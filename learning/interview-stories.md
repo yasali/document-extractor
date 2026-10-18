@@ -19,3 +19,5 @@ T002 technical result: the learner resolved/synchronized dependencies and report
 T003 draft: strict records separate field meaning and complete source coverage from source correctness. A synthetic test deliberately retains a wrong-meaning citation with valid membership. Tests and learner explanation are pending; do not present this as measured extraction quality or an independently completed diagnosis.
 
 T003 first observed results: learner ran 74 passing contract tests and successful Ruff checks. Mentor corrected two optional-lookup typing defects after the learner reported them; mypy rerun remains pending. This is guided verification/repair, not independent learner diagnosis or extraction-quality evidence.
+
+T003 closure: the learner's mypy rerun passed on three source files. Together with 74 contract cases and Ruff checks, this completes the guided contract task. Independent explanation and extraction-quality evidence remain absent.

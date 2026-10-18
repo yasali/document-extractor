@@ -20,8 +20,8 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: learner reruns `uv run --locked --no-sync mypy` after two local-name corrections. Their first T003 run passed 74 tests and Ruff lint/format; type verification remains open. Do not rerun the unchanged test suite solely for this rename or start T004.
-- Last prior commit: `fb51c54` (`feat: draft strict Extract contracts and focused fault tests`). The typing correction and observed evidence are committed next; hash reported in chat.
+- Next exact step: review T004 immutable rules/model profiles, approved resource limits, explicit currency/convention policy and canonical hashes in config.py, two TOML profiles and focused config tests. T001–T003 are complete; no T004 implementation is authorized yet. Conceptual understanding remains unassessed.
+- Last prior commit: `f4eca82` (`fix: separate optional contract lookup variables for mypy`). T003 closure is committed next; its hash is reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
@@ -70,3 +70,9 @@
 - Learner reported 74 tests passing in 1.91s, successful Ruff lint and four formatted files. Mypy found two incompatible assignments from reusing non-optional loop variable names for optional lookups.
 - Mentor renamed the two lookup locals while preserving null guards and all behavior. Normalized AST comparison matches the prior source; tests, contracts, limits and dependencies are unchanged. No checks rerun by the mentor.
 - Strict mypy rerun remains learner-owned and pending; T003 stays unchecked. Execution is guided; conceptual understanding is unassessed.
+
+## 2026-10-18 — T003 complete
+
+- Learner supplied `Success: no issues found in 3 source files` after the typing correction. Combined with their 74 passing contract cases and successful Ruff lint/format, T003 technical verification is complete. Marked T003 checked; no extra commands or tests were run by the mentor.
+- Preserve the distinction between guided technical execution and unassessed conceptual understanding. Contracts/evidence membership do not establish correct extraction or real-provider readiness.
+- Next proposed task is T004: immutable versioned rules/model profiles, all approved R7/U1 limits, canonical hashes and explicit convention/currency settings, with focused invalid-config/boundary tests. Writable implementation paths: src/extraction_workbench/config.py, configs/extract-rules.toml, configs/extract-model.toml and tests/unit/test_config.py. The learner would run focused pytest/static checks after drafting. Proposed initial currency support is USD/EUR/GBP/SEK at scale two, with no inferred/default currency or ambiguous date/number convention; these settings await approval with T004.

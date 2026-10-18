@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001–T002 complete. T003 has 74 learner-passing tests and passing Ruff checks; two typing defects corrected, mypy rerun pending. T004–T040 await bounded approval; conceptual explanations remain unassessed.
+**Created**: 2026-10-18 · **Status**: T001–T003 complete through learner verification, including 74 contract cases and passing Ruff/mypy checks. T004–T040 await bounded approval; conceptual explanations remain unassessed.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement
@@ -44,7 +44,7 @@ Establish a minimal package and reviewed core environment. No extraction behavio
 
 Shared prerequisites for every story. Complete all foundation tasks before the native MVP. Focused tests specified by the approved verification guide are part of each bounded task; write the rejecting cases before their validators.
 
-- [ ] T003 Define strict source, attempt, proposal and candidate contracts in `src/extraction_workbench/contracts.py`, `tests/unit/test_contracts.py`.
+- [x] T003 Define strict source, attempt, proposal and candidate contracts in `src/extraction_workbench/contracts.py`, `tests/unit/test_contracts.py`.
   - **Depends on**: T002. **Requirements**: EXT-004, EXT-007, EXT-008, EXT-009, EXT-010, EXT-012, EXT-015, EXT-017, EXT-024; SC-003, SC-004.
   - **Work / boundary**: Implement every entity/field constraint in the verbatim register below, including required nullable keys, strict types, unknown-key rejection, identities, states, evidence and complete-candidate rules. Write focused rejecting examples before the corresponding validators. Reserve derived for later; do not add approval records.
   - **Design / alternative**: Coercing invalid fields hides failures; reject them explicitly.

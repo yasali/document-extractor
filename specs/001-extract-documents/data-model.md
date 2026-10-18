@@ -1,6 +1,6 @@
 # Extract data model and invariants
 
-**Status**: Design and U1 limits approved by the learner on 2026-10-18. T003 contracts are drafted; learner verification and runtime tables remain pending.
+**Status**: Design/U1 limits approved on 2026-10-18; T003 contracts verified by learner-run tests and static checks. Runtime tables and processing remain future tasks.
 **Governing requirements**: EXT-001–024 and constitution v1.0.0.
 
 ## Contract conventions

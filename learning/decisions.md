@@ -91,3 +91,9 @@ Use strict frozen records/tuples and domain-specific field classes. CandidateEnv
 ## 2026-10-18 — Correct T003 typing without weakening checks
 
 Record the learner's 74 passing tests and successful Ruff checks independently of the failed mypy result. Rename optional lookup locals instead of adding casts/type ignores or changing the schema/tests. With normalized AST unchanged, request only the outstanding mypy rerun; preserve observed behavioral evidence and keep T003 open until that result is inspected.
+
+## 2026-10-18 — Close T003; propose explicit T004 profiles
+
+Accept the learner's successful mypy rerun and close T003 against retained 74-case/Ruff evidence. No further regression run is needed for the normalized-AST-equivalent local rename. Keep conceptual understanding unassessed. U1 is resolved and approved; do not ask for those same limits again.
+
+Propose T004 with its four named implementation files and learner-run verification. Initial USD/EUR/GBP/SEK two-decimal support and unambiguous-only default date/number interpretation are explicit review choices, not machine-locale defaults or provider readiness. Implementation/settings await T004 approval.
