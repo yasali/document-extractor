@@ -13,3 +13,9 @@ Inspect actual assets before adopting them. Reuse simple Python/FastAPI, provide
 The learner explicitly asked the mentor to use their GitHub repository and actually commit the work. This authorizes local Git repair, staging and commits for agreed work, with a commit summary at each checkpoint. Other important learning commands remain learner-run unless separately delegated. A commit does not authorize implementation of another task, pushing, merging, publishing or release.
 
 GitHub verified `yasali/document-extractor`, default branch `main`. The moved project folder lacked `.git`; Git therefore discovered the home repository. Restore metadata from a fresh clone of the intended repository instead of creating unrelated history. Existing README and LICENSE exactly matched the clone. Preserve its initial commit `fc8d3e2` and all current project files; leave the home repository untouched. Record this repair as mentor-executed, not learner-independent diagnosis or recovery.
+
+## 2026-10-18 — Constitution v1.0.0 adopted
+
+The learner explicitly approved the drafted constitution. Record 2026-10-18 as the ratification and last-amended date for v1.0.0, the initial adopted version. Finalization removes the temporary review report and draft status without changing principles. Preserve the approved distinction between missing and zero, source and derived values, typed validity and semantic correctness, human approval and processing status, and delegated execution versus independent learning.
+
+Retain the installed Spec Kit 1.1.3 workflow and ten shared Codex skills in the setup commit. The next approved workflow stage is learner-invoked Extract specification drafting, not application implementation. Feature scope and acceptance remain subject to review.

@@ -1,6 +1,6 @@
 # Document Extractor handover inventory
 
-Inspected 2026-10-18 (Europe/Stockholm). Initial mentor inspection; learner review and current environment checks are pending. No application implementation is authorized or completed by this inventory.
+Inspected 2026-10-18 (Europe/Stockholm). Tool inventory and project setup are verified; constitution v1.0.0 is approved. Learner transfer exercises remain pending. No application implementation is authorized or completed by this inventory.
 
 ## Current position and evidence
 
@@ -16,7 +16,7 @@ Statuses describe the inspected asset or gap; they do not assert runtime readine
 | Item | Status | Observed evidence | Reuse recommendation |
 | --- | --- | --- | --- |
 | Agent instructions | needs adaptation | Previous `AGENTS.md` protects expectations and bounds tasks, but contains a broader execution delegation for that repository | Draft extraction-specific rules later; follow the current learner-run command agreement |
-| Spec Kit project integration | exists | Previous repository's manifests record version 1.1.3 and ten Codex skills; learner now confirms current CLI 1.1.3 and initialization help | Retain the existing version; the new project still needs its own integration files after the repository boundary check |
+| Spec Kit project integration | exists | Learner initialized the current project; inspected manifests record version 1.1.3 with ten Codex skills and six shell scripts | Retain this installed version and use the ratified constitution v1.0.0 for feature drafting |
 | Local model adapter | needs adaptation | `generator.py` has runtime/usage records, provider identity checks and an Ollama implementation; `provider_output.py` selects at most two passages | Reuse provider-boundary ideas; replace question/passage contracts and retest nested extraction schemas rather than copying the adapter unchanged |
 | Evaluation implementation | needs adaptation | `evaluation.py` imports question, evidence-span and retrieval contracts; focused evaluator/artifact tests exist | Preserve the earlier evaluator; design a field/row/status scorer and an extraction-specific interface |
 | Reusable evaluation skill | not implemented | Project-local skill inventory contains Spec Kit skills; no dedicated evaluation skill was identified there | Check any user-supplied external skill later; do not assume this infrastructure exists |
@@ -37,4 +37,4 @@ Learner supplied the four tool-command outputs: Git 2.54.0 (Apple Git-157), uv 0
 
 Initial learner-run root inspection returned `/Users/Yasir.Ali`. The learner initialized local Git and verified the intended root, but a later folder move left that metadata absent. With explicit learner delegation, the mentor restored metadata from the verified `yasali/document-extractor` GitHub repository, preserving initial commit `fc8d3e2`, README, LICENSE and all project records. The root is now `/Users/Yasir.Ali/yasir_docs/document-extractor`, with branch `main` and the correct GitHub origin. Git management and local commits for agreed work are delegated; other learning commands remain learner-run.
 
-Next, learner runs `specify init --here --integration codex --integration-options="--skills" --script sh` in the project terminal and supplies output. Review generated artifacts before constitution work. The guide's `extract-workbench` commands remain future application commands and do not exist here.
+Learner completed in-place Spec Kit initialization and supplied successful output. Mentor inspected generated artifacts and drafted the constitution; the learner explicitly approved v1.0.0 on 2026-10-18. Next, learner invokes `$speckit-specify` in coding-agent chat for Extract using the guide's prompt. Review the feature specification and built-in quality checklist before clarification or planning. The guide's `extract-workbench` commands remain future application commands and do not exist here.
