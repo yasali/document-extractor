@@ -13,8 +13,9 @@
   T003 contracts/U1 limits are verified: 74 tests and Ruff/mypy checks passed through learner
   execution. T004 profiles/configuration are complete: learner redacted inspection matches the
   approved settings; mentor checks under explicit learner delegation passed 163 tests and
-  Ruff/mypy. T005 immutable artifacts is approved, implemented and technically verified:
-  209 unit tests and Ruff/mypy passed. Learner review remains pending; keep T005 open.
+  Ruff/mypy. T005 immutable artifacts is complete: 209 unit tests and Ruff/mypy passed,
+  and the learner approved its review. T006 journal/migration is the next bounded proposal;
+  await approval before implementation.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification

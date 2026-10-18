@@ -20,8 +20,8 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: review the implemented T005 artifact diff and evidence. T001–T004 are complete; T005 technical checks pass with 209 unit tests and Ruff/mypy. Keep T005 open until learner review; conceptual understanding remains unassessed.
-- Last prior commit: `282af8b` (`docs: close T004 after delegated tests and static checks pass`). T005 implementation/evidence is committed next; its hash is reported in chat.
+- Next exact step: review the bounded T006 SQLite journal/migration proposal. T001–T005 are complete; learner approved T005 review after 209 passing unit tests and Ruff/mypy. T006 implementation awaits approval; conceptual understanding remains unassessed.
+- Last prior commit: `79c74a3` (`feat: implement bounded immutable artifact storage for T005`). T005 closure is committed next; its hash is reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
@@ -138,3 +138,15 @@
 - No dependencies, lock, profiles, contracts, labels or later-task implementation changed.
   T005 remains unchecked until learner review; T006 journal/migration implementation is unapproved.
   Checks are mentor-executed and independent learner explanation remains unassessed.
+
+## 2026-10-18 — T005 review approved; complete
+
+- Learner replied `approve` to the explicit T005 implementation-review request. Closed T005 using
+  that approval and the retained 46 artifact/209 total unit cases with successful Ruff/mypy.
+  No source, test, dependency or profile change occurred, so no verification rerun is needed.
+- Keep the attribution: mentor implementation and delegated verification; learner scope/review
+  approval. No independent conceptual explanation or extraction/provider result is supplied.
+- Next bounded proposal is T006: storage.py, Alembic configuration/baseline and storage integration
+  tests. Enforce associations, foreign keys, uniqueness, terminal immutability and atomic candidate
+  success publication. Proposed checks migrate only disposable test databases; runtime database
+  migration remains learner-owned. No T006 implementation or migration is approved/executed yet.

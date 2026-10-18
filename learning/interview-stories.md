@@ -42,3 +42,7 @@ and trusted ID resolution under learner-approved scope. Forty-six filesystem fau
 including an isolated abrupt writer exit; the full 209-case suite and Ruff/mypy passed. Attribute
 the implementation/verification to the mentor. Learner review and explanation are pending; there
 is no independently demonstrated recovery skill, hardware power-loss result or database guarantee.
+
+T005 closure: the learner explicitly approved review after the passing filesystem/static checks.
+This is a completed guided artifact-storage task. Do not recast mentor implementation and fault
+verification as independent learner recovery skill or as a database/extraction result.

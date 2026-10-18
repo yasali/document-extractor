@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001–T004 complete. T005 is approved, implemented and technically verified: 209 unit tests and Ruff/mypy passed under mentor execution; learner review remains pending. T006–T040 await bounded approval; conceptual explanations remain unassessed.
+**Created**: 2026-10-18 · **Status**: T001–T005 complete. T005 combines learner review approval with mentor verification: 209 unit tests and Ruff/mypy passed. T006–T040 await bounded approval; conceptual explanations remain unassessed.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement
@@ -58,7 +58,7 @@ Shared prerequisites for every story. Complete all foundation tasks before the n
   - **Learner verification / expected evidence**: Run invalid/missing/nonfinite-limit and inclusive-boundary tests; inspect a redacted resolved profile and hash. Expected: invalid configuration starts no processing, and either profile is identifiable without provider acquisition.
   - **Learning checkpoint**: Why does recording a context limit not prove the selected model can use it?
 
-- [ ] T005 [P] Implement immutable hashed artifacts in `src/extraction_workbench/artifacts.py`, `tests/unit/test_artifacts.py`.
+- [x] T005 [P] Implement immutable hashed artifacts in `src/extraction_workbench/artifacts.py`, `tests/unit/test_artifacts.py`.
   - **Depends on**: T004. **Requirements**: EXT-003, EXT-012, EXT-019, EXT-020; SC-008.
   - **Work / boundary**: Write bounded temporary files, hash and atomically rename on the same filesystem; resolve IDs through trusted locators. Reject path escape, symlinks, corruption and hash/size mismatch. Keep crash orphans unreferenced and retain artifacts pending explicit cleanup. Use the register's Artifact and SourceObject constraints.
   - **Design / alternative**: Direct final-path writes expose partial bytes; atomically rename verified files.

@@ -143,3 +143,11 @@ Keep pending/final orphans unreferenced and retained. Do not add deletion, adopt
 or recovery behavior. File bytes and SQLite publication remain separate; T006 supplies the journal.
 Record passed 46-case focused and 209-case full unit checks with Ruff/mypy as mentor evidence.
 Leave T005 open for learner review and keep independent understanding unassessed.
+
+## 2026-10-18 — Close T005 on explicit review approval
+
+Accept the learner's `approve` response to the T005 review request. Mark T005 complete against
+the existing passing technical evidence; do not rerun unchanged source checks or treat approval
+as an independent explanation. Propose T006 with its six named files and approved database
+constraints. Scope any proposed automated migration checks to disposable test databases; no
+runtime migration, new implementation or later milestone is authorized by this review response.

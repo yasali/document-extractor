@@ -56,3 +56,7 @@ Temporary-filesystem tests observed retained partial bytes after abrupt child ex
 complete orphans after sync failure and preserved existing artifacts on collision. Mentor execution
 passed 46 artifact cases and all 209 unit tests with Ruff/mypy. Learner approved task scope; final
 review and independent explanation remain pending. No hardware durability or extraction claim follows.
+
+T005 review is now explicitly approved and the bounded task is complete. Retain mentor attribution
+for code/checks and learner attribution for review. Independent explanation, database atomicity,
+hardware durability, extraction quality and publication approval remain unestablished.
