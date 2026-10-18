@@ -20,8 +20,8 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: review T004 immutable rules/model profiles, approved resource limits, explicit currency/convention policy and canonical hashes in config.py, two TOML profiles and focused config tests. T001–T003 are complete; no T004 implementation is authorized yet. Conceptual understanding remains unassessed.
-- Last prior commit: `f4eca82` (`fix: separate optional contract lookup variables for mypy`). T003 closure is committed next; its hash is reported in chat.
+- Next exact step: run the T004 learner verification and redacted inspection commands in docs/evidence/extract/T004.md. T001–T003 are complete; T004 implementation/settings are approved and drafted, with verification pending. Conceptual understanding remains unassessed.
+- Last prior commit: `eda3ca8` (`docs: close T003 after passing learner verification`). T004 draft is committed next; its hash is reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
@@ -76,3 +76,22 @@
 - Learner supplied `Success: no issues found in 3 source files` after the typing correction. Combined with their 74 passing contract cases and successful Ruff lint/format, T003 technical verification is complete. Marked T003 checked; no extra commands or tests were run by the mentor.
 - Preserve the distinction between guided technical execution and unassessed conceptual understanding. Contracts/evidence membership do not establish correct extraction or real-provider readiness.
 - Next proposed task is T004: immutable versioned rules/model profiles, all approved R7/U1 limits, canonical hashes and explicit convention/currency settings, with focused invalid-config/boundary tests. Writable implementation paths: src/extraction_workbench/config.py, configs/extract-rules.toml, configs/extract-model.toml and tests/unit/test_config.py. The learner would run focused pytest/static checks after drafting. Proposed initial currency support is USD/EUR/GBP/SEK at scale two, with no inferred/default currency or ambiguous date/number convention; these settings await approval with T004.
+
+
+## 2026-10-18 — T004 approved and drafted
+
+- Learner replied `Approve T004 with these settings`. Approved initial currency support is USD,
+  EUR, GBP and SEK with two decimals; currency requires source evidence, and ambiguous dates/numbers
+  remain unresolved without a reliable declaration. R7/U1 limits remain as previously approved.
+- Drafted config.py, separate rules/model TOML profiles and configuration fault/boundary tests.
+  Required frozen records retain canonical configuration/convention hashes, explicit local asset
+  declarations and inclusive budget checks. No normalizer, pipeline, OCR/model adapter or CLI
+  processing command is added.
+- Read-only inspection found the existing pinned tokenizer/config/license files. Paths and prior
+  manifest content identities are declarations, not freshly verified integrity or compatibility.
+  OCR remains unprovisioned and model readiness unverified; no provider IO/acquisition occurred.
+- Requirements-quality markers remain 16/16 and 32/32. Source formatting and AST/TOML/shell syntax
+  inspection are mentor edits/read-only inspection, not application tests or successful static checks.
+- Next exact step: learner runs unit tests, Ruff and mypy, then inspects redacted profiles/hashes
+  using the commands in ../docs/evidence/extract/T004.md. T004 remains unchecked; T005 is unapproved.
+  No execution result or independent conceptual explanation has been supplied yet.

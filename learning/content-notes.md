@@ -33,3 +33,10 @@ T003 teaching candidate: missing tax and printed zero can both have valid but di
 T003 now has 74 learner-passing tests and successful Ruff checks, plus a concrete example of runtime tests passing while static typing fails. The mentor fixed two reused local names; type verification remains pending. No learner-independent diagnosis or publication claim is supported.
 
 T003 verification is complete after the learner's successful mypy rerun. Retain the earlier passing test/lint evidence and the distinction between mechanical contracts and semantic extraction; no independent-mastery or publication claim follows.
+
+
+T004 teaching candidate: a reproducible hash identifies explicit settings, while model readiness
+needs fresh observed evidence for the actual schema, tokenizer, output reserve and transport.
+Learner approved the four two-decimal currencies and ambiguity policy. Profiles and fault tests
+are drafted; no learner test results, provider experiment, independent explanation or publication
+approval exists yet. An unprovisioned OCR declaration must stay distinguishable from readiness.

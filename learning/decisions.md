@@ -97,3 +97,18 @@ Record the learner's 74 passing tests and successful Ruff checks independently o
 Accept the learner's successful mypy rerun and close T003 against retained 74-case/Ruff evidence. No further regression run is needed for the normalized-AST-equivalent local rename. Keep conceptual understanding unassessed. U1 is resolved and approved; do not ask for those same limits again.
 
 Propose T004 with its four named implementation files and learner-run verification. Initial USD/EUR/GBP/SEK two-decimal support and unambiguous-only default date/number interpretation are explicit review choices, not machine-locale defaults or provider readiness. Implementation/settings await T004 approval.
+
+
+## 2026-10-18 — T004 settings approved and profiles drafted
+
+The learner explicitly approved T004 with USD/EUR/GBP/SEK at two decimals, source-only currency
+and unambiguous-only date/number defaults. Preserve the approved R7/U1 budgets. Use required
+frozen typed records and canonical configuration/convention hashes instead of implicit defaults.
+Keep original inputs and ambiguity semantics; normalization is T009.
+
+Declare existing pinned tokenizer paths/content identities without copying assets or treating
+historical passage probes as extraction readiness. OCR is explicitly unprovisioned until T020.
+Loading reads only the chosen TOML, performs no provider acquisition/probe and exposes a redacted
+operator summary with readiness unverified. Absolute asset paths participate in the full hash.
+Learner tests, static checks, redacted inspection and conceptual explanation remain pending;
+keep T004 unchecked and later tasks unapproved. Dependencies, lock and approved thresholds do not change.

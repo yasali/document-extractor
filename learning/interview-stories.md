@@ -21,3 +21,9 @@ T003 draft: strict records separate field meaning and complete source coverage f
 T003 first observed results: learner ran 74 passing contract tests and successful Ruff checks. Mentor corrected two optional-lookup typing defects after the learner reported them; mypy rerun remains pending. This is guided verification/repair, not independent learner diagnosis or extraction-quality evidence.
 
 T003 closure: the learner's mypy rerun passed on three source files. Together with 74 contract cases and Ruff checks, this completes the guided contract task. Independent explanation and extraction-quality evidence remain absent.
+
+
+T004 draft: approved resource/convention settings now have separate immutable rules/model profiles
+and deterministic identities, with private local asset paths removed from inspection output.
+Existing tokenizer metadata is declared without certifying extraction compatibility. Verification
+and learner explanation remain pending; this is not a completed engineering or mastery claim.
