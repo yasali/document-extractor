@@ -19,3 +19,7 @@ Actual source inspection found a documentation-specific passage-selection adapte
 ## T001 scaffold drafted
 
 A small independent package now defines a help-only standard-library CLI and tool settings. Local Python 3.12.14 exists; no environment/dependencies/lock or application checks were run by the mentor. A possible later teaching example is the difference between a distribution name, Python import package and console entry point. Wait for learner execution/explanation before claiming demonstrated understanding or publishing.
+
+## T001 observed setup result
+
+Learner output now verifies CLI help, Ruff lint/format and strict mypy on two source files. The generated lock and installed tool metadata agree. This supports a small packaging demonstration; it establishes no OCR/model/extraction result, independent understanding or publication approval.

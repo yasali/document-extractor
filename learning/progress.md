@@ -20,8 +20,8 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: learner runs the T001 lock/sync/help/Ruff/mypy commands in `docs/evidence/extract/T001.md` and supplies output. Inspect the generated lock and results before closing T001. Do not begin T002.
-- Last prior commit: `5ee2786` (`docs: record checklist approval and draft bounded Extract tasks`). The T001 drafting commit is reported in chat after creation; learner-generated lock/environment remain pending.
+- Next exact step: learner explains why CLI help works without OCR/model dependencies and what the checks establish. Setup/help/Ruff/mypy output and local package identity are verified; T001 remains open for learner explanation/review. Do not begin T002.
+- Last prior commit: `a38ecbf` (`chore: scaffold T001 package and help-only CLI`). The learner-generated lock and verification record are committed next; the hash is reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
@@ -34,3 +34,9 @@
 - Learner replied `approve` to T001 and the offer of a limit proposal. Only T001 implementation and an inactive proposal are authorized; T002 and activation of new limits are not.
 - Drafted package, help-only argparse CLI, Python/tool settings, project instructions and ignore rules. Existing Python 3.12.14 and uv 0.12.5 discovered read-only. No environment/dependencies/lock, application execution or tool checks were run by the mentor.
 - Both quality checklists remain unchanged at 16/16 and 32/32. Learner setup/help/static checks and explanation are pending; T001 stays unchecked. Exact commands and inactive U1 proposals are in `../docs/evidence/extract/T001.md`.
+
+## 2026-10-18 — Learner T001 verification received
+
+- Learner output confirms local editable project installation, expected CLI help, Ruff lint success, two formatted source files and strict mypy success on two files. No application test suite or extraction/provider check was run.
+- Mentor read-only inspection confirms the generated 13-package lock, Python 3.12 environment, project-local launcher/editable source path and installed versions matching mypy 1.20.2, pytest 9.1.1 and Ruff 0.17.1. The environment/caches are ignored; no checks or dependency resolution were rerun.
+- Technical scaffold checks are satisfied. Learner explanation/review remains pending, so T001 is still unchecked and understanding remains unassessed. T002 and activation of proposed U1 limits are not authorized.

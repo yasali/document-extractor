@@ -65,3 +65,7 @@ Place the independent scorer and initial rules baseline before model tuning. Req
 The learner approved the proposed T001 scope and preparation of text-limit options. Implement only minimal independent packaging and standard-library CLI help, using the approved Python/package names. Pin the setuptools build backend, declare development tools and leave exact lock resolution/environment creation to learner commands. Do not invent uv.lock or install providers. Keep T001 open until output and review arrive.
 
 U1 numerical text/collection limits are proposed in the T001 evidence note for later review; no approved contract/policy is changed. Generated task coverage and completed requirements-quality checklists establish neither software readiness nor independent mastery.
+
+## 2026-10-18 — Record T001 technical evidence without assuming mastery
+
+Accept learner-supplied CLI/Ruff/mypy results and inspect their generated lock and environment metadata without rerunning important commands. Commit the generated lock unchanged with observed evidence. Keep T001 unchecked until learner explanation/review; installed pytest and successful static checks do not establish extraction correctness or provider readiness. No T002 execution or new policy activation is inferred.
