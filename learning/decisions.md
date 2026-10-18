@@ -19,3 +19,11 @@ GitHub verified `yasali/document-extractor`, default branch `main`. The moved pr
 The learner explicitly approved the drafted constitution. Record 2026-10-18 as the ratification and last-amended date for v1.0.0, the initial adopted version. Finalization removes the temporary review report and draft status without changing principles. Preserve the approved distinction between missing and zero, source and derived values, typed validity and semantic correctness, human approval and processing status, and delegated execution versus independent learning.
 
 Retain the installed Spec Kit 1.1.3 workflow and ten shared Codex skills in the setup commit. The next approved workflow stage is learner-invoked Extract specification drafting, not application implementation. Feature scope and acceptance remain subject to review.
+
+## 2026-10-18 — Extract draft and executable review instructions
+
+The learner requested continuing the project and providing commands to run after a chat prompt failed in zsh. The mentor proceeds with the already scoped Extract specification and built-in quality checklist; no further copy/paste of the same invocation is required. This authorizes document drafting, not application implementation or agent-run learner testing.
+
+Resolve active templates, use sequential feature directory `specs/001-extract-documents`, and keep its local pointer separate from branch `main`. Record 20 MB as a proposed 20,000,000-byte limit for learner review; resource configuration must be finite and recorded, with concrete defaults justified in the later design. Keep the initial 12-case baseline distinct from the required full 120-record benchmark, and defer approval/export and later milestone behavior.
+
+Future terminal blocks must contain executable shell syntax with verified paths. Agent-chat prose must be clearly separated. For the current draft review use existing `less` and `cat`; no application CLI or quality checks are claimed to exist yet. Document review remains pending.
