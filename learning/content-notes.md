@@ -60,3 +60,10 @@ review and independent explanation remain pending. No hardware durability or ext
 T005 review is now explicitly approved and the bounded task is complete. Retain mentor attribution
 for code/checks and learner attribution for review. Independent explanation, database atomicity,
 hardware durability, extraction quality and publication approval remain unestablished.
+
+T006 teaching candidate: a successful file write and a candidate JSON shape cannot independently
+publish a successful attempt. Disposable database tests demonstrate deferred commit-time rejection
+of either half, rollback after injected publication failure and immutable retained records. Mentor
+execution passed 239 total tests, including 30 storage cases, plus Ruff/mypy. Learner approved scope;
+final review and independent explanation remain pending. No runtime migration, extraction-quality,
+provider-readiness or publication result is claimed.

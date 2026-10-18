@@ -20,8 +20,8 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: review the bounded T006 SQLite journal/migration proposal. T001–T005 are complete; learner approved T005 review after 209 passing unit tests and Ruff/mypy. T006 implementation awaits approval; conceptual understanding remains unassessed.
-- Last prior commit: `79c74a3` (`feat: implement bounded immutable artifact storage for T005`). T005 closure is committed next; its hash is reported in chat.
+- Next exact step: review the implemented T006 journal/migration diff and evidence. T001–T005 are complete; T006 passes 239 total tests and Ruff/mypy, with learner review pending. No runtime migration is needed for review; conceptual understanding remains unassessed.
+- Last prior commit: `ca5a6e7` (`docs: close learner-approved T005 and propose T006 journal`). T006 implementation/evidence is committed next; its hash is reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
@@ -150,3 +150,26 @@
   tests. Enforce associations, foreign keys, uniqueness, terminal immutability and atomic candidate
   success publication. Proposed checks migrate only disposable test databases; runtime database
   migration remains learner-owned. No T006 implementation or migration is approved/executed yet.
+
+## 2026-10-18 — T006 approved, implemented and technically verified
+
+- Learner explicitly replied `approve T006`, including the proposed disposable-database checks.
+  Mentor implemented storage.py, Alembic configuration/environment/template/baseline and storage
+  integration tests, plus factual status/evidence/learning updates. No runtime database migration.
+- Ten journal tables use canonical strict JSON with relational keys/constraints. Foreign keys and
+  recursive triggers are enabled per factory connection and checked by journal operations.
+  Source reuse, retry ownership, page/unit/call/event associations, state graphs and retained
+  immutable rows are enforced. No review/export/provider/supervisor behavior was added.
+- Publication verifies candidate/source/page/call bytes before a short DB transaction, compares
+  saved records with the validated assembly envelope, and commits candidate reference plus success
+  together. Deferred reciprocal foreign keys reject either half alone at commit. This is not a
+  joint filesystem/database transaction or proof of correct source meaning.
+- Initial mentor checks found two fixture source-reuse errors, 16 long SQL literals and five
+  missing raw-result annotations. Corrected canonical-source fixture reuse, split literals without
+  changing their parsed values and added precise types. No approved expectation was weakened.
+- Final mentor execution: 239 tests passed in 3.58s, including 30 storage integration cases;
+  Ruff lint/format passed on 12 files; mypy passed on six source files. Disposable migrations,
+  empty downgrade/upgrade and refusal of nonempty downgrade were tested. No source changes after
+  these final checks; no rerun needed for docs/status updates. Lock/dependencies remain unchanged.
+- T006 remains unchecked for learner review. Runtime initialization/migration and T007 are separate
+  later steps. Implementation/checks are mentor-executed; learner explanation remains unassessed.

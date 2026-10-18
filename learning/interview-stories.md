@@ -46,3 +46,9 @@ is no independently demonstrated recovery skill, hardware power-loss result or d
 T005 closure: the learner explicitly approved review after the passing filesystem/static checks.
 This is a completed guided artifact-storage task. Do not recast mentor implementation and fault
 verification as independent learner recovery skill or as a database/extraction result.
+
+T006 draft story: under learner-approved scope, the mentor implemented the journal/baseline and
+verified atomic candidate/success publication, relational ownership and terminal immutability in
+disposable databases. All 239 software tests and Ruff/mypy passed. Review/explanation are pending;
+attribute implementation and test execution correctly. This does not demonstrate independent
+learner migration/recovery skill, hardware durability or measured extraction quality.

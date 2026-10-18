@@ -14,8 +14,8 @@
   execution. T004 profiles/configuration are complete: learner redacted inspection matches the
   approved settings; mentor checks under explicit learner delegation passed 163 tests and
   Ruff/mypy. T005 immutable artifacts is complete: 209 unit tests and Ruff/mypy passed,
-  and the learner approved its review. T006 journal/migration is the next bounded proposal;
-  await approval before implementation.
+  and the learner approved its review. T006 journal/migration is approved, implemented and
+  technically verified: 239 tests and Ruff/mypy passed; learner review remains pending.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification
@@ -32,6 +32,8 @@
   Record those as mentor-executed verification, not learner execution or independent mastery.
 - Carry that instruction to obtain deterministic pytest/Ruff/mypy results forward for approved
   T005. It does not authorize provider acquisition, migration, recovery or later implementation.
+- T006 approval includes the proposed deterministic checks and migrations of disposable test
+  databases only. Runtime database initialization/migration remains a separate learner-owned step.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

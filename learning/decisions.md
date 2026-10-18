@@ -151,3 +151,18 @@ the existing passing technical evidence; do not rerun unchanged source checks or
 as an independent explanation. Propose T006 with its six named files and approved database
 constraints. Scope any proposed automated migration checks to disposable test databases; no
 runtime migration, new implementation or later milestone is authorized by this review response.
+
+## 2026-10-18 — T006 journal and test-only migrations approved
+
+The learner explicitly approved T006 after its proposal, including deterministic checks against
+disposable databases. Keep runtime database migration separate. Use the existing SQLite/SQLAlchemy
+environment, a frozen Alembic baseline and strict JSON records with generated relationship keys.
+Preserve source/artifact agreement, same-document retries, immutable histories and scoped artifacts.
+Use deferred reciprocal foreign keys so candidate and success can commit only together, after
+actual file verification and matching saved assembly records. Reject unconfigured connections.
+
+The alternative is weaker JSONL-only publication. Preserve the separate file/DB boundary: no
+distributed transaction, recovery or hardware-durability claim. Empty-schema downgrade is tested;
+nonempty downgrade refuses to erase history. The first fixture errors were identity conflicts,
+resolved through canonical source reuse rather than weakening constraints. Final mentor checks
+passed 239 tests and Ruff/mypy. Keep T006 open for learner review and understanding unassessed.
