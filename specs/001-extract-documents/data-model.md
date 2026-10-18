@@ -1,6 +1,6 @@
 # Extract data model and invariants
 
-**Status**: Design approved by the learner on 2026-10-18. These records and tables do not exist in application code yet.
+**Status**: Design and U1 limits approved by the learner on 2026-10-18. T003 contracts are drafted; learner verification and runtime tables remain pending.
 **Governing requirements**: EXT-001–024 and constitution v1.0.0.
 
 ## Contract conventions
@@ -16,18 +16,41 @@ floats. Text lengths and source/context limits are bounded by the selected versi
 exceeded bound fails explicitly rather than trimming text or rows. All paths are constructed by
 trusted artifact services, never accepted as source/provider output.
 
+### Approved text and collection limits — extract-limits-v1
+
+The learner approved these U1 values with T003 on 2026-10-18, resolving the analysis gap.
+All boundaries are inclusive; an excess fails explicitly and never trims a field, region or row.
+
+| Scope | Maximum |
+| --- | --- |
+| Extracted vendor name | 512 Unicode code points |
+| Extracted document number | 128 code points |
+| Extracted row description | 4,096 code points |
+| Raw text per field proposal | 16,384 code points |
+| Recognized text per page | 200,000 code points |
+| Observed regions per page | 10,000 |
+| Tokens per page | 50,000 |
+| Line items per document | 1,000 |
+
+Count original text with Python string length, including whitespace, before normalization.
+For the three extracted text domains, both original raw text and the resulting value must fit
+the domain limit. Unreadable/ambiguous diagnostic raw text remains subject to the raw-text cap.
+Page text and the sum of recognized region-text lengths each respect the page cap. These are
+resource guardrails, not accuracy or speed thresholds. T004 must record this policy identity;
+profile checks may impose tighter bounds, while raising a contract cap requires a reviewed version.
+
 ## Entities
 
 | Entity | Important fields | Relationships and constraints |
 | --- | --- | --- |
-| SourceObject | content_sha256, byte_count, detected_media_type, artifact_id | Immutable accepted original; same bytes may be shared by multiple document records |
+| SourceObject | content_sha256, byte_count, detected_media_type, artifact_id, page_count | Immutable accepted original; inclusive upload/page limits; an image has one page; same bytes may be shared by multiple document records |
 | Document | document_id, source_sha256, original_filename, created_at | Filename is display metadata; one business document per upload; attempts retained independently |
 | Attempt | attempt_id, document_id, retry_of_attempt_id, profile_id, configuration_sha256, version_manifest, state, started_at, finished_at, reason | Each explicit processing request creates a new identity; frozen profile/conventions; no silent overwrite or stage replay |
-| PageObservation | observation_id, attempt_id, page_number, state, method, routing_signals, geometry, source_artifact_ids, error | One final observation per attempt/page; one-based pages; native observations retained even if OCR is selected |
+| PageObservation | observation_id, attempt_id, page_number, state, method, routing_signals, geometry, text, regions, tokens, source_artifact_ids, error | One final observation per attempt/page; one-based pages; native observations retained even if OCR is selected |
 | SourceRegion | region_id, observation_id, raw_polygon, canonical_bbox, text, recognition_score | Region may exist with null/empty text when recognition fails; preserve the location rather than invent text |
 | TextToken | token_id, region_id, source_order, text, raw_span | Stable within the immutable observation; tokens cannot reference a different page/attempt |
-| MappingUnit | unit_id, attempt_id, page_numbers, kind, primary_region_ids, primary_token_ids, context_token_ids, input_sha256, state | Predeclared complete header/table/totals unit; full source coverage and preserved ordering |
-| ModelCall | call_id, unit_id, call_number, model/prompt/schema hashes, response_artifact_id, usage, duration, finish_reason, error | call_number is 1 or 2; unique per unit/number; call 2 only for eligible syntax/schema repair |
+| MappingUnit | unit_id, attempt_id, primary_page, page_numbers, kind, expected_roles, primary_region_ids, primary_token_ids, context_token_ids, input_sha256, state, error | Predeclared complete header/table/totals unit; full source coverage and preserved ordering |
+| ModelCall | call_id, unit_id, call_number, unit_input_sha256, model/prompt/schema hashes, request_artifact_id, response_artifact_id, usage, duration, finish_reason, error, validation_error_kind | call_number is 1 or 2; unique per unit/number; call 2 only for eligible syntax/schema repair |
 | Candidate | candidate_id, attempt_id, schema_version, candidate_artifact_id, proposal_only | At most one complete candidate per successful attempt; no approval/revision semantics |
 | StageEvent | event_id, sequence, attempt_id, page/unit/call IDs, stage, state, elapsed_seconds, safe error/details | Append-only observable events; no private reasoning or duplicated raw documents |
 | Artifact | artifact_id, content_sha256, byte_count, kind, media_type, internal_locator | Immutable bounded file, identity scoped to document/attempt where applicable |
@@ -50,9 +73,14 @@ Missing required keys, unsupported statuses and a non-null unresolved field are 
 A failed/unprocessed page is not evidence that a field is missing. Store usable partial observations
 as diagnostics; do not manufacture a complete FieldProposal set for a failed attempt.
 
+For an extracted field, at least one reference supplies recognized tokens or an explicit raw span.
+`ambiguous` retains observable alternative text as well as evidence. `derived` remains an enum
+meaning reserved for later schemas and is rejected by the Extract field validator.
+
 Normalization rules are explicit identifiers such as a declared decimal-comma rule or day/month/year
 date rule. Normalize from trusted source spans. Preserve the original text and rule identity. The
 operator's declared convention is processing input; it cannot be copied from hidden source labels.
+An extracted value differing from its raw text requires a recorded normalization-rule identity.
 Two distinct supported occurrences with conflicting values produce `ambiguous`, retaining both
 references. Repeated identical headers may support one header field without becoming duplicate rows.
 
@@ -86,11 +114,37 @@ Required top-level keys:
 - `printed_subtotal`, `printed_tax`, `printed_total` as source FieldProposal records.
 - `page_outcomes`, `findings`, `processing_outcome`, `proposal_only: true`.
 
+The concrete T003 schema identity is `extract-v1`. Row source associations use required
+`source_order`, sorted `page_numbers` and row-level `evidence`, in addition to the named fields.
+Distinct rows cannot reuse the same source anchors; identical content at distinct anchors is valid.
+
 `document_type` is `invoice` or `quotation` only after the boundary/type check succeeds.
 `document_type_evidence` records the observable regions supporting that classification.
 `extraction_id` equals the immutable candidate identity; `pipeline_id` identifies the selected
 configuration/version manifest. `processing_outcome` is `complete` only for a published candidate;
 an incomplete attempt has diagnostic observations but no complete candidate. Approval is unavailable.
+
+### Host assembly boundary
+
+T003 defines `CandidateEnvelope` as a host-only aggregate of source, document, proposed terminal
+attempt, observations, mapping units, calls, currency policy, candidate manifest and typed candidate.
+It checks cross-record identities, complete page/unit coverage, source membership, declared currency
+support and repair eligibility. The service must validate this aggregate before publication; the
+public CandidateExtraction shape alone cannot prove coverage of the accepted original.
+
+All mapped field references in a model profile bind an actual supplied unit and successful call,
+and the field role must be declared by that unit.
+Host classification, row anchors and host findings may retain source-only references; these must
+still resolve to the accepted observations. This prevents inventing model provenance for a boundary
+classification performed before inference. Records use frozen models and nested tuples. Strict JSON
+validation accepts UUID/UTC timestamp string encodings; trusted Python callers supply native UUID,
+datetime and tuple values. Unsupported strings, booleans and numbers are never coerced into facts.
+
+Envelope validation is a pure contract check, not database publication, transform computation or
+semantic evidence verification. Trusted source resolution, normalization and journal operations
+remain their later tasks. Geometry shapes retain invertible finite transforms; calculating/checking
+the actual transformed corners belongs to the evidence resolver. Error strings hide input values;
+future API/log adapters must also exclude input/context when serializing detailed error objects.
 
 Rows use observed page/source positions and deterministic host ordinals for identity. Two rows with
 identical text/amounts but different source positions remain two records. A continued row preserves
@@ -109,6 +163,7 @@ page's top-left frame. Transform all polygon corners before constructing a bound
 The page record retains MediaBox/CropBox or original image dimensions, PDF/image orientation,
 actual bitmap width/height, render DPI, source frame and invertible preprocessing transforms.
 JPEG orientation is normalized once and recorded. Do not accept a model's proposed coordinates.
+Source-frame tags distinguish PDF bottom-left points, PDF top-left points and image top-left pixels.
 
 Unrecognized OCR regions can support `unreadable` with region IDs even when no TextToken exists.
 Do not discard a region solely because its score is low. Evidence membership/geometry checks are

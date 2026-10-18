@@ -81,3 +81,9 @@ Declare the approved core web, validation, PDF/image and journal libraries with 
 ## 2026-10-18 — Close T002 on observed core-environment evidence
 
 Learner-reported import success and read-only lock/environment inspection satisfy T002 technical acceptance. Preserve all existing pins and commit the generated lock unchanged; do not rerun installation/imports or claim adapter/extraction correctness. Propose T003 strict contracts/tests and bring the previously drafted U1 limits to review before affected field validators; implementation and new limit activation are not inferred from T002 results.
+
+## 2026-10-18 — Adopt U1 caps and draft T003 boundary records
+
+The learner approved T003 plus the previously linked numerical limits. Record the exact eight caps as extract-limits-v1 before their validators, check original text before normalization and fail rather than trim. Retain the old proposal as historical evidence with its later approval noted.
+
+Use strict frozen records/tuples and domain-specific field classes. CandidateEnvelope is a host assembly check against trusted records, separate from persistence/publication, actual coordinate transforms and semantic correctness. Model field evidence binds supplied units/calls/roles; pre-inference classification may remain source-only. Do not fabricate call provenance. Detailed validation errors must not expose raw input in operational output; future API adapters also omit input/context. Keep execution checks learner-owned and mastery unassessed.

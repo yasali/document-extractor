@@ -15,3 +15,5 @@ The learner executed package setup and supplied passing help/Ruff/mypy output. M
 T001 closure: the learner approved the verified scaffold. This is a completed guided packaging task, with the conceptual explanation still unassessed; it is not an extraction-quality or independent-mastery claim.
 
 T002 technical result: the learner resolved/synchronized dependencies and reported all eleven core imports successful. Mentor inspection confirmed matching installed versions and unchanged earlier pins. This is guided environment-compatibility evidence; document behavior and independent explanation remain unverified.
+
+T003 draft: strict records separate field meaning and complete source coverage from source correctness. A synthetic test deliberately retains a wrong-meaning citation with valid membership. Tests and learner explanation are pending; do not present this as measured extraction quality or an independently completed diagnosis.

@@ -145,6 +145,12 @@ schema, stop with `model_incompatible`; a larger-budget experiment needs an expl
 | Provider response envelope | 262,144 bytes |
 | Sampling | Temperature 0; all settings recorded |
 
+**U1 amendment, learner-approved with T003 on 2026-10-18**: text/collection caps are now
+specified as `extract-limits-v1` in [the data model](data-model.md#approved-text-and-collection-limits--extract-limits-v1).
+They cover vendor/document-number/description text, raw field text, page text/regions/tokens
+and document rows. They are inclusive resource guardrails with explicit failure rather than
+trimming, not measured performance or accuracy thresholds. T004 records the policy identity.
+
 The initial and repair requests must each satisfy `rendered_prompt_tokens + verified_overhead +
 output_reserve <= context_limit`. The output reserve differs from the old adapter and therefore
 requires new probes. No extraction compatibility or speed result exists yet. The page deadline
