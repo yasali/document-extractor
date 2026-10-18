@@ -20,8 +20,8 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: review the bounded T005 immutable-artifact proposal. T001–T004 are complete; T004 combines learner profile inspection with explicitly delegated mentor checks. Conceptual understanding remains unassessed; T005 implementation awaits approval.
-- Last prior commit: `3cfe36c` (`docs: record learner T004 profile inspection evidence`). T004 closure is committed next; its hash is reported in chat.
+- Next exact step: review the implemented T005 artifact diff and evidence. T001–T004 are complete; T005 technical checks pass with 209 unit tests and Ruff/mypy. Keep T005 open until learner review; conceptual understanding remains unassessed.
+- Last prior commit: `282af8b` (`docs: close T004 after delegated tests and static checks pass`). T005 implementation/evidence is committed next; its hash is reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
@@ -118,3 +118,23 @@
 - T005 proposes artifacts.py and test_artifacts.py: bounded hashed temporary writes, atomic rename,
   trusted ID resolution and traversal/symlink/corruption/interruption tests. Await bounded approval;
   no implementation or execution of T005 is inferred from T004 approval. Explanation remains unassessed.
+
+## 2026-10-18 — T005 approved, implemented and technically verified
+
+- Learner replied `approve` to the next bounded artifact-storage proposal. Mentor implemented only
+  artifacts.py and test_artifacts.py plus factual status/evidence/learning updates. Carry forward
+  the learner's instruction to obtain deterministic pytest/Ruff/mypy results for this approved task.
+- The store streams under explicit byte caps, verifies actual hash/size, flushes and atomically
+  renames complete nonempty artifact directories. Trusted UUID metadata lookup, descriptor-based
+  no-symlink traversal and fresh integrity checks keep paths/content outside caller authority.
+  Failed pending/final orphans are retained without adoption or automatic cleanup.
+- Mentor execution: 46 artifact tests passed in 0.49s; strict mypy passed on five source files.
+  Ruff found one unused outer test import, which was removed. Full unit regression then passed
+  209 tests in 2.09s; Ruff lint and formatting passed on eight files. No source fix or expectation
+  change was required; the unaffected passing source mypy check was retained.
+- A real isolated child exited with code 23 mid-write; its partial bytes stayed pending and
+  unreferenced on reopen. Controlled rename/sync/collision/corruption faults also passed. These
+  are temporary filesystem checks, not database durability, power-loss or extraction evidence.
+- No dependencies, lock, profiles, contracts, labels or later-task implementation changed.
+  T005 remains unchecked until learner review; T006 journal/migration implementation is unapproved.
+  Checks are mentor-executed and independent learner explanation remains unassessed.

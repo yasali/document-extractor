@@ -50,3 +50,9 @@ T004 closure: the learner delegated checks; mentor execution passed 163 unit tes
 mypy without fixes. Alongside learner profile inspection, this completes the configuration task.
 It supports a configuration-identity demonstration; real-provider/extraction quality, independent
 understanding and publication approval remain absent.
+
+T005 teaching candidate: an atomic file publication cannot also commit a SQLite association.
+Temporary-filesystem tests observed retained partial bytes after abrupt child exit, unreferenced
+complete orphans after sync failure and preserved existing artifacts on collision. Mentor execution
+passed 46 artifact cases and all 209 unit tests with Ruff/mypy. Learner approved task scope; final
+review and independent explanation remain pending. No hardware durability or extraction claim follows.

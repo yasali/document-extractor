@@ -36,3 +36,9 @@ T004 closure: learner-approved profiles and learner inspection are backed by men
 under explicit delegation: 163 unit tests and Ruff/mypy passed without fixes. Attribute execution
 correctly; this is a completed guided configuration task, not independent mastery, provider
 compatibility or measured extraction quality.
+
+T005 draft story: the mentor implemented bounded hashed storage with atomic directory publication
+and trusted ID resolution under learner-approved scope. Forty-six filesystem fault cases passed,
+including an isolated abrupt writer exit; the full 209-case suite and Ruff/mypy passed. Attribute
+the implementation/verification to the mentor. Learner review and explanation are pending; there
+is no independently demonstrated recovery skill, hardware power-loss result or database guarantee.

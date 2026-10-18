@@ -13,7 +13,8 @@
   T003 contracts/U1 limits are verified: 74 tests and Ruff/mypy checks passed through learner
   execution. T004 profiles/configuration are complete: learner redacted inspection matches the
   approved settings; mentor checks under explicit learner delegation passed 163 tests and
-  Ruff/mypy. T005 immutable artifacts is the next bounded proposal; await approval.
+  Ruff/mypy. T005 immutable artifacts is approved, implemented and technically verified:
+  209 unit tests and Ruff/mypy passed. Learner review remains pending; keep T005 open.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification
@@ -28,6 +29,8 @@
   generated code or checked requirements-quality checklist is not a passing application test.
 - The learner explicitly delegated the outstanding T004 pytest/Ruff/mypy checks on 2026-10-18.
   Record those as mentor-executed verification, not learner execution or independent mastery.
+- Carry that instruction to obtain deterministic pytest/Ruff/mypy results forward for approved
+  T005. It does not authorize provider acquisition, migration, recovery or later implementation.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

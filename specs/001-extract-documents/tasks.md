@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001–T004 complete. T004 combines learner profile inspection with explicitly delegated mentor verification: 163 unit tests and Ruff/mypy passed. T005–T040 await bounded approval; conceptual explanations remain unassessed.
+**Created**: 2026-10-18 · **Status**: T001–T004 complete. T005 is approved, implemented and technically verified: 209 unit tests and Ruff/mypy passed under mentor execution; learner review remains pending. T006–T040 await bounded approval; conceptual explanations remain unassessed.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement

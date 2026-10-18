@@ -129,3 +129,17 @@ Run the existing .venv tools directly, without installation or changing the lock
 Close T004 with the learner's prior profile inspection and current review approval; record mentor
 execution honestly and keep conceptual understanding/provider compatibility unassessed. Propose
 T005 separately rather than treating this task's check delegation as approval of later implementation.
+
+## 2026-10-18 — T005 bounded artifact service and atomic directory publication
+
+The learner approved T005 after its explicit proposal. Preserve the earlier instruction to obtain
+deterministic test/static results for the newly approved task; other important commands retain
+their existing ownership. Use generated UUID locators and trusted metadata lookup rather than
+source filenames or caller paths. Stream within a declared cap, verify actual stored bytes and
+publish a flushed nonempty directory by same-filesystem atomic rename. Reject existing targets;
+nonempty directory semantics protect valid published artifacts even across a collision race.
+
+Keep pending/final orphans unreferenced and retained. Do not add deletion, adoption, DB ownership
+or recovery behavior. File bytes and SQLite publication remain separate; T006 supplies the journal.
+Record passed 46-case focused and 209-case full unit checks with Ruff/mypy as mentor evidence.
+Leave T005 open for learner review and keep independent understanding unassessed.
