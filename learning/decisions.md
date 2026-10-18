@@ -73,3 +73,7 @@ Accept learner-supplied CLI/Ruff/mypy results and inspect their generated lock a
 ## 2026-10-18 — Accept T001 review; retain the learning gap
 
 The learner approved the T001 review after successful guided execution. Mark the technical task complete without interpreting approval as an explanation. Preserve the unassessed conceptual gap and propose T002 by its explicit dependency/file/verification scope; do not infer authorization for its implementation or for activating U1 limits.
+
+## 2026-10-18 — T002 approved: core environment before providers
+
+Declare the approved core web, validation, PDF/image and journal libraries with explicit compatible version ranges. Use python-multipart as the multipart distribution and verify its python_multipart import. Keep T001 dev/build settings and source unchanged; learner resolves and syncs the lock without an upgrade request. Do not equate successful imports with actual rendering, OCR, model compatibility or extraction quality. T002 verification and learner review remain pending.

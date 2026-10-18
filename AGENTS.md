@@ -9,8 +9,8 @@
 - Implement one agreed task at a time. A task must name requirements, its design and
   alternative, allowed files, protected artifacts, verification and learning checkpoint.
   Approval of a document does not authorize every implementation task.
-- T001 packaging/help scaffold is verified and learner-approved. The next proposed task
-  is T002 core dependencies; wait for its bounded approval before implementing it.
+- T001 packaging/help scaffold is verified and learner-approved. T002 core dependencies
+  are explicitly approved; declaration is drafted and learner lock/sync/import checks are pending.
   The learner has not supplied the T001 conceptual explanation; do not claim mastery.
 
 ## Collaboration and verification

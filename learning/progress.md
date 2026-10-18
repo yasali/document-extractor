@@ -20,7 +20,7 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: review the bounded T002 proposal: declare the approved core runtime libraries in pyproject.toml; learner resolves/syncs the updated lock and checks imports. T001 is complete following learner verification and explicit review approval; its conceptual explanation remains an unassessed learning gap. Do not execute T002 before its approval.
+- Next exact step: T002 is explicitly approved and its eleven dependencies are declared. Learner runs the lock/sync/import commands in docs/evidence/extract/T002.md and supplies output. The updated lock and installed compatibility remain pending; do not start T003. T001 is complete with its conceptual explanation still unassessed.
 - Last prior commit: `5389e4e` (`chore: lock T001 environment and record learner verification`). T001 closure is committed next and its hash reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
@@ -46,3 +46,9 @@
 - Learner replied `approve` after the verified scaffold result. Close T001 as technically verified and reviewed; keep its conceptual learning gap unassessed because approval supplied no explanation. Do not repeat the question as an approval gate or claim independent mastery.
 - Next bounded proposal is T002, with writable implementation files pyproject.toml and learner-generated uv.lock. Add FastAPI, Pydantic v2, HTTPX, Jinja2, python-multipart, pdfplumber, pypdfium2, Pillow, ReportLab, SQLAlchemy 2 and Alembic. The alternative is installing providers now; preserve the existing decision to defer OCR/model dependencies until their own compatibility tasks.
 - Learner verification after approval: resolve/sync the reviewed lock, confirm Python/platform compatibility and import the core libraries. Expected: reproducible core environment; no provider or extraction readiness claim. T002 is proposed, not executed. U1 limits remain inactive.
+
+## 2026-10-18 — T002 explicitly approved; declarations drafted
+
+- Learner explicitly replied `Approve T002`. Mentor declared the eleven approved core dependencies in pyproject.toml with bounded version ranges; Python, dev tool declarations and CLI source are unchanged.
+- Read-only prerequisite/checklist inspection passed (16/16 and 32/32 requirements-quality criteria). Learner lock resolution/sync and eleven import results remain pending. The existing lock still reflects T001 until that execution; no lockfile was invented or installation performed by the mentor.
+- Exact commands, allowed/protected scope and the learning distinction between resolution/import and adapter correctness are in `../docs/evidence/extract/T002.md`. T002 remains unchecked.

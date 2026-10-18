@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001 verified and approved by the learner; complete. T002–T040 await bounded implementation approval. Learning explanation remains unassessed.
+**Created**: 2026-10-18 · **Status**: T001 complete. T002 explicitly approved; dependency declarations drafted, learner resolution/sync/import verification pending. T003–T040 await bounded approval. T001 learning explanation remains unassessed.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement
