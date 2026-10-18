@@ -4,7 +4,7 @@
 
 **Feature**: `specs/001-extract-documents`
 
-**Status**: Design draft; learner review pending. No implementation task is approved by this plan.
+**Status**: Design approved by the learner on 2026-10-18. No implementation task is approved by this plan.
 
 **Input**: Approved Extract requirements and completed clarification: one invoice or quotation per
 upload; reject bundled business documents. The learner ran the setup-plan script; the generated

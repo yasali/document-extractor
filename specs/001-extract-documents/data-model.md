@@ -1,6 +1,6 @@
 # Extract data model and invariants
 
-**Status**: Design draft, 2026-10-18. These records and tables do not exist in application code yet.
+**Status**: Design approved by the learner on 2026-10-18. These records and tables do not exist in application code yet.
 **Governing requirements**: EXT-001–024 and constitution v1.0.0.
 
 ## Contract conventions

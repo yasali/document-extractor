@@ -1,7 +1,7 @@
 # Extract research and design decisions
 
 **Date**: 2026-10-18
-**Status**: Design draft for learner review; no dependency installation or runtime probes performed.
+**Status**: Design approved by the learner on 2026-10-18; no dependency installation or runtime probes performed.
 **Inputs**: Approved [specification](spec.md), ratified constitution, project guide, actual
 Documentation Assistant source and official documentation. The planning workflow's research
 subtasks were read-only; they created no application code or infrastructure.
@@ -223,7 +223,7 @@ field and row extraction.
 
 ## Research disposition
 
-All design choices above are explicit proposals for review; no unresolved design placeholder remains.
+The learner approved these design choices on 2026-10-18; no unresolved design placeholder remains.
 Empirical gates are future implementation evidence, not research claims: environment resolution,
 real OCR, new model-schema compatibility, ten overlays, timeout/cleanup checks, baseline reports and
 access-control verification. Failure of a gate stops the affected task and prompts diagnosis before

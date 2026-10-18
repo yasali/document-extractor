@@ -1,6 +1,6 @@
 # Extract interface contracts
 
-**Status**: Proposed design, 2026-10-18. None of the application commands/routes below exists yet.
+**Status**: Design approved by the learner on 2026-10-18. None of the application commands/routes below exists yet.
 See [data model](../data-model.md) for records and [research](../research.md) for policy defaults.
 
 ## Shared service boundary

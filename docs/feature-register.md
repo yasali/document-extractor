@@ -2,7 +2,7 @@
 
 | Feature | Path | Status | Next step |
 | --- | --- | --- | --- |
-| Extract | `specs/001-extract-documents` | Requirements approved; clarification complete (1 answer); plan/research/data-model/interfaces/quickstart drafted for learner review | Learner reviews design; custom checklist, tasks and analysis follow approval |
+| Extract | `specs/001-extract-documents` | Requirements and design approved; clarification complete; custom design checklist generated with 32 unchecked reviewer items | Learner reviews checklist before bounded task generation and consistency analysis |
 
 The active local pointer is `.specify/feature.json`, currently selecting `specs/001-extract-documents`.
 It is ignored by the installed toolkit and is not shared Git state. A fresh checkout must select

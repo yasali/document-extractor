@@ -47,3 +47,9 @@ Preserve the guide's Python 3.12/uv, FastAPI/Pydantic/Jinja and PDF/OCR adapter 
 Reuse provider transport, counting and provenance patterns, not the Documentation Assistant's passage-selection schema or compatibility verdict. Proposed extraction policy uses 4096 context/1024 output reserve and predeclared complete source units; it requires fresh schema/counting/termination experiments. Proposed page/render/deadline/routing defaults and alternatives are recorded in research.md for learner review, not claimed as measured capacity.
 
 The planning skill explicitly requested research agents; their subtasks were read-only research, not runtime agents in the product. The current environment's broad filesystem read permissions cannot enforce a held-out boundary by directory placement alone. Record that limitation and require a separately restricted evaluation context before an enforced-separation claim. These are design proposals; learner approval is pending.
+
+## 2026-10-18 — Design approved; reviewer checklist generated
+
+The learner explicitly approved the five-document Extract design. Record that approval without interpreting it as provider readiness, measured performance, working implementation or independent learning evidence. Metadata finalization changes no approved architecture, budgets or acceptance conditions.
+
+Generate a standard-depth requirements-quality checklist for the learner before task generation. Its 32 items cover the approved scope, field/evidence meaning, failure/resource boundaries and evaluation integrity; no new feature requirement is introduced. The custom checklist skill requires newly generated items to remain unchecked. Prior approval cannot approve a not-yet-created review artifact; leave decisions to the reviewer and explain that distinction. After checklist review, prepare bounded tasks and analyze them before application implementation.

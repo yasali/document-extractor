@@ -1,6 +1,6 @@
 # Extract verification guide
 
-**Status**: Design draft, 2026-10-18. The application has not been implemented.
+**Status**: Design approved by the learner on 2026-10-18. The application has not been implemented.
 The learner runs important commands, predicts relevant outcomes and shares evidence after each
 bounded step. Do not run every section as a batch.
 
@@ -21,7 +21,7 @@ less specs/001-extract-documents/contracts/interfaces.md
 ```
 
 `research.md` explains choices/sources/alternatives. `quickstart.md` is this verification guide.
-Design approval comes before the custom checklist, task generation and consistency analysis.
+Design approval is recorded. The custom checklist, task generation and consistency analysis follow.
 Do not treat a copied plan template, a clean Git tree or checklist approval as working software.
 
 ## Future: foundation setup and static checks
