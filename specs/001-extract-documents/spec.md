@@ -6,7 +6,7 @@
 
 **Created**: 2026-10-18
 
-**Status**: Requirements approved by the learner on 2026-10-18; clarification in progress
+**Status**: Requirements approved by the learner on 2026-10-18; clarification complete
 
 **Input**: Draft the Extract feature from the Document Extractor guide and ratified constitution;
 include the built-in quality checklist and stop before planning or implementation.
@@ -15,6 +15,14 @@ Extract turns a local supplier quotation or invoice into inspectable proposed fi
 coordinator must be able to see what was read, where it came from and what failed. The operator
 must be able to reproduce an attempt and inspect a baseline without treating valid output shape
 as proof of correct values.
+
+## Clarifications
+
+### Session 2026-10-18
+
+- Q: If one uploaded PDF contains two separate invoices, how should the first release handle it?
+  → A: Reject the bundle with a clear message asking for one invoice or quotation per upload;
+  automatic splitting into separate business documents is outside scope.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -129,6 +137,10 @@ provider; inspect outcomes and retained attempt identities without requiring the
 6. **Given** a provider is unavailable or times out, **When** processing is attempted, **Then** the
    error identifies the affected method/stage and its attempt; substituting a mock does not turn
    the unavailable real-provider check into a pass. (EXT-014, EXT-019, EXT-023)
+7. **Given** one file containing two separate invoices or quotations, **When** processed, **Then**
+   it is rejected with a message asking for one business document per upload; no merged candidate
+   or automatically split records are produced. A single invoice spanning multiple pages remains
+   supported, including repeated headings and continuation rows. (EXT-001, EXT-013)
 
 ### User Story 5 - Inspect a reproducible extraction baseline (Priority: P3)
 
@@ -162,6 +174,8 @@ report's accounting; real extraction quality requires separate real-adapter runs
 
 - A supported file at 20,000,000 bytes or ten pages is within the upload limit; one unit over is not.
 - A file with a supported extension but incompatible content is rejected; filenames are metadata.
+- A file bundling separate invoices or quotations is rejected for separate upload. Multiple pages
+  belonging to one business document remain supported; repeated page headings alone are not a bundle.
 - A page with native characters but unusable text can require OCR; the routing reason is recorded.
 - A field can be missing in an otherwise successfully processed document; this differs from a failed page.
 - A present field can be unreadable; its hidden fixture value is unavailable to extraction.
@@ -182,7 +196,10 @@ report's accounting; real extraction quality requires separate real-adapter runs
 
 - **EXT-001**: Accept English-language quotations and invoices as PDF, PNG or JPEG after inspecting
   actual content. Reject corrupt, password-protected, unsupported and unclassifiable documents with
-  a stated reason. Images count as one page; mixed native/scanned PDFs are supported.
+  a stated reason. Accept one business document per upload; reject bundles containing separate
+  invoices or quotations with a clear request for separate uploads. Do not automatically split or
+  merge business documents. Images count as one page; multi-page and mixed native/scanned PDFs
+  belonging to a single business document are supported.
 - **EXT-002**: Enforce inclusive limits of 20,000,000 upload bytes and ten pages. Enforce a declared
   rendered-pixel limit before accepting a rendered page; expose its configured value and rejection
   reason. Never silently truncate inputs to meet a bound.
@@ -278,7 +295,7 @@ report's accounting; real extraction quality requires separate real-adapter runs
 
 ### Measurable Outcomes
 
-- **SC-001**: All declared upload-format/content and inclusive byte/page/pixel boundary cases return
+- **SC-001**: All declared upload-format/content, separate-document bundle and inclusive byte/page/pixel boundary cases return
   their specified accepted/rejected outcomes; none produce silent truncation. (EXT-001–003)
 - **SC-002**: At least ten inspected overlays cover native, scanned, rotated and multi-page sources;
   each highlights the correct printed field. A systematic displacement blocks progression to mapping.
@@ -309,6 +326,8 @@ report's accounting; real extraction quality requires separate real-adapter runs
 
 - The user is a single local purchasing coordinator/operator. Multi-user authentication and remote
   hosting are outside this milestone. Development begins with synthetic or permission-cleared files.
+- Each uploaded file represents one quotation or invoice. Automatic splitting of bundled business
+  documents is excluded by the learner's clarification; a single document may span multiple pages.
 - The guide's 20 MB means 20,000,000 bytes. The learner approved this interpretation with the
   specification on 2026-10-18; later changes require an explicit requirements amendment.
 - Rendered-pixel, processing-time and context budgets are mandatory recorded configuration values.

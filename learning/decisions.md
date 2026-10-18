@@ -33,3 +33,9 @@ Future terminal blocks must contain executable shell syntax with verified paths.
 The learner explicitly approved the Extract specification and built-in quality checklist. Record their approved status without implying implementation approval, application correctness or independent mastery. Clarification now checks for decisions absent from the document rather than repeating choices already covered by approval.
 
 The approved document describes one quotation/invoice but does not specify behavior for a file containing two separate business documents. This affects identity, row association and whether document segmentation belongs in scope. Ask one targeted question; no answer or new requirement is adopted until the learner chooses. Concrete renderer, provider and resource-default choices remain design work.
+
+## 2026-10-18 — One business document per upload
+
+Learner selected option A in clarification: reject bundles of separate invoices/quotations and ask for separate uploads. Automatic business-document segmentation is outside Extract scope; one invoice spanning several pages, with repeated headings or row continuations, remains supported. The alternative was automatic splitting into separate records, which would add segmentation and identity responsibilities before the first extraction path is established.
+
+Integrated this answer without changing the 24 requirement identifiers, acceptance thresholds or protected labels. Clarification ends after this one material scope decision; no further behavioral ambiguities warrant questions. Compatibility checks, routing thresholds and concrete resource budgets belong to the design. Learner ownership of the choice is recorded; no independent diagnostic or implementation skill is inferred.
