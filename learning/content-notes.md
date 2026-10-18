@@ -29,3 +29,5 @@ T001 review is now approved and the guided technical task is complete. Retain th
 T002 now has observed core-import success and a matching 42-package lock with all earlier pins retained. A useful later teaching distinction is package resolution versus installed imports versus correct adapter behavior; no extraction-quality or independent-understanding claim follows from these checks.
 
 T003 teaching candidate: missing tax and printed zero can both have valid but distinct schemas; a mechanically valid source reference can still support the wrong field meaning. Contracts/fault tests are drafted and numerical limits approved, with learner verification still pending. No demonstrated learning or extraction-performance claim yet.
+
+T003 now has 74 learner-passing tests and successful Ruff checks, plus a concrete example of runtime tests passing while static typing fails. The mentor fixed two reused local names; type verification remains pending. No learner-independent diagnosis or publication claim is supported.

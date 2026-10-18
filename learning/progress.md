@@ -20,8 +20,8 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: T003 and U1 limits are approved; learner runs focused pytest, Ruff lint/format and strict mypy from docs/evidence/extract/T003.md and supplies output. Contracts/tests are drafted, but no verification pass is claimed and T003 remains unchecked. Do not begin T004.
-- Last prior commit: `93aa4af` (`chore: lock core dependencies and record T002 verification`). T003 drafting is committed next; its hash is reported in chat.
+- Next exact step: learner reruns `uv run --locked --no-sync mypy` after two local-name corrections. Their first T003 run passed 74 tests and Ruff lint/format; type verification remains open. Do not rerun the unchanged test suite solely for this rename or start T004.
+- Last prior commit: `fb51c54` (`feat: draft strict Extract contracts and focused fault tests`). The typing correction and observed evidence are committed next; hash reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
@@ -64,3 +64,9 @@
 - Learner replied `approve` to strict contracts/tests and the linked U1 limits. Recorded extract-limits-v1 in the data model/research and refreshed the exact task constraint snapshot. Requirements-quality checklist markers and acceptance thresholds remain unchanged.
 - Drafted strict immutable domain/entity/candidate records and a host-only assembly envelope; synthetic tests cover nullable/status/decimal/identity/coverage/repair/limit faults, including a known but semantically wrong citation that mechanical checks accept. No storage, evidence-transform calculation, normalization, inference or scoring behavior is implemented.
 - Source formatting is an agent edit. Learner pytest/lint/type checks and explanations are pending; no application checks were run by the mentor. Dependencies and lock are unchanged. T003 stays unchecked until observed verification/review.
+
+## 2026-10-18 — T003 first learner results and typing fix
+
+- Learner reported 74 tests passing in 1.91s, successful Ruff lint and four formatted files. Mypy found two incompatible assignments from reusing non-optional loop variable names for optional lookups.
+- Mentor renamed the two lookup locals while preserving null guards and all behavior. Normalized AST comparison matches the prior source; tests, contracts, limits and dependencies are unchanged. No checks rerun by the mentor.
+- Strict mypy rerun remains learner-owned and pending; T003 stays unchecked. Execution is guided; conceptual understanding is unassessed.

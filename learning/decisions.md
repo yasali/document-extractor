@@ -87,3 +87,7 @@ Learner-reported import success and read-only lock/environment inspection satisf
 The learner approved T003 plus the previously linked numerical limits. Record the exact eight caps as extract-limits-v1 before their validators, check original text before normalization and fail rather than trim. Retain the old proposal as historical evidence with its later approval noted.
 
 Use strict frozen records/tuples and domain-specific field classes. CandidateEnvelope is a host assembly check against trusted records, separate from persistence/publication, actual coordinate transforms and semantic correctness. Model field evidence binds supplied units/calls/roles; pre-inference classification may remain source-only. Do not fabricate call provenance. Detailed validation errors must not expose raw input in operational output; future API adapters also omit input/context. Keep execution checks learner-owned and mastery unassessed.
+
+## 2026-10-18 — Correct T003 typing without weakening checks
+
+Record the learner's 74 passing tests and successful Ruff checks independently of the failed mypy result. Rename optional lookup locals instead of adding casts/type ignores or changing the schema/tests. With normalized AST unchanged, request only the outstanding mypy rerun; preserve observed behavioral evidence and keep T003 open until that result is inspected.

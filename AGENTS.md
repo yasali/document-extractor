@@ -10,8 +10,9 @@
   alternative, allowed files, protected artifacts, verification and learning checkpoint.
   Approval of a document does not authorize every implementation task.
 - T001 packaging and T002 core environment are verified through learner execution.
-  T003 contracts/tests and U1 text limits are explicitly approved. Contract code/tests are
-  drafted; learner pytest/lint/type results remain pending. Do not begin T004 yet.
+  T003 contracts/tests and U1 limits are approved. The learner reports 74 tests and Ruff checks
+  passing; two mypy assignment defects are corrected, with the learner mypy rerun pending.
+  Do not begin T004 yet.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification

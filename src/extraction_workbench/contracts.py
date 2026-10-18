@@ -322,12 +322,12 @@ class PageObservation(StrictRecord):
         if len(set(token_ids)) != len(token_ids) or orders != sorted(set(orders)):
             raise ValueError("tokens must have unique identities and increasing source order")
         for token in self.tokens:
-            region = regions.get(token.region_id)
-            if region is None or region.text is None:
+            source_region = regions.get(token.region_id)
+            if source_region is None or source_region.text is None:
                 raise ValueError("token needs a recognized region in this observation")
-            if token.raw_span.end > len(region.text):
+            if token.raw_span.end > len(source_region.text):
                 raise ValueError("token span exceeds region text")
-            if token.text != region.text[token.raw_span.start : token.raw_span.end]:
+            if token.text != source_region.text[token.raw_span.start : token.raw_span.end]:
                 raise ValueError("token text disagrees with its raw span")
         return self
 
@@ -649,10 +649,10 @@ class CandidateExtraction(StrictRecord):
         if len(set(anchors)) != len(anchors):
             raise ValueError("different rows cannot reuse the same source anchors")
         for ref in self.all_evidence():
-            page = pages.get(ref.page_number)
-            if ref.attempt_id != self.attempt_id or page is None:
+            source_page = pages.get(ref.page_number)
+            if ref.attempt_id != self.attempt_id or source_page is None:
                 raise ValueError("evidence belongs to another attempt/page")
-            if ref.observation_id != page.observation_id or ref.method != page.method:
+            if ref.observation_id != source_page.observation_id or ref.method != source_page.method:
                 raise ValueError("evidence observation/method differs from page outcome")
         if len({ref.document_sha256 for ref in self.all_evidence()}) != 1:
             raise ValueError("candidate evidence must share one source identity")
