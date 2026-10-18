@@ -9,8 +9,9 @@
 - Implement one agreed task at a time. A task must name requirements, its design and
   alternative, allowed files, protected artifacts, verification and learning checkpoint.
   Approval of a document does not authorize every implementation task.
-- Current authorization is T001: minimal packaging, tool configuration and CLI help.
-  T001 remains open until learner-run setup/checks and review are recorded.
+- T001 packaging/help scaffold is verified and learner-approved. The next proposed task
+  is T002 core dependencies; wait for its bounded approval before implementing it.
+  The learner has not supplied the T001 conceptual explanation; do not claim mastery.
 
 ## Collaboration and verification
 

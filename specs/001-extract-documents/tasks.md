@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001 setup/help/static checks passed; learner explanation/review pending. Remaining implementation tasks await bounded approval.
+**Created**: 2026-10-18 · **Status**: T001 verified and approved by the learner; complete. T002–T040 await bounded implementation approval. Learning explanation remains unassessed.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement
@@ -26,7 +26,7 @@
 
 Establish a minimal package and reviewed core environment. No extraction behavior is required.
 
-- [ ] T001 Create the minimal Python package and project instructions in `AGENTS.md`, `.gitignore`, `.python-version`, `pyproject.toml`, `uv.lock`, `src/extraction_workbench/__init__.py`, `src/extraction_workbench/cli.py`.
+- [x] T001 Create the minimal Python package and project instructions in `AGENTS.md`, `.gitignore`, `.python-version`, `pyproject.toml`, `uv.lock`, `src/extraction_workbench/__init__.py`, `src/extraction_workbench/cli.py`.
   - **Depends on**: None. **Requirements**: EXT-008, EXT-019, EXT-024; constitution V.
   - **Work / boundary**: Use Python 3.12, uv, package extraction_workbench and side-effect-free extract-workbench --help. Add Ruff, mypy and pytest configuration; keep provider packages out of this task. Prefer a small new package over copying docs-assistant. The learner runs environment/lock commands; do not install anything automatically.
   - **Design / alternative**: Copying the older application imports passage contracts; use a small new package.

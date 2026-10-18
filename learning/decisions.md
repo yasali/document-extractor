@@ -69,3 +69,7 @@ U1 numerical text/collection limits are proposed in the T001 evidence note for l
 ## 2026-10-18 — Record T001 technical evidence without assuming mastery
 
 Accept learner-supplied CLI/Ruff/mypy results and inspect their generated lock and environment metadata without rerunning important commands. Commit the generated lock unchanged with observed evidence. Keep T001 unchecked until learner explanation/review; installed pytest and successful static checks do not establish extraction correctness or provider readiness. No T002 execution or new policy activation is inferred.
+
+## 2026-10-18 — Accept T001 review; retain the learning gap
+
+The learner approved the T001 review after successful guided execution. Mark the technical task complete without interpreting approval as an explanation. Preserve the unassessed conceptual gap and propose T002 by its explicit dependency/file/verification scope; do not infer authorization for its implementation or for activating U1 limits.

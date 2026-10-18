@@ -1,6 +1,6 @@
 # Interview stories
 
-No completed learner-verified Document Extractor implementation or measured extraction result exists yet. T001 packaging/help code is drafted; setup and verification are pending.
+T001 packaging/help scaffold is complete through guided learner verification and explicit review approval. No measured extraction result or independent conceptual explanation exists yet.
 
 Candidate story after evidence is collected: assess an existing question-answering model adapter for invoice extraction. Current inspection shows a passage-selection output contract, so nested-field support cannot be assumed. Record the chosen boundary, alternatives, learner explanation and observed extraction check before presenting this as a completed engineering result.
 
@@ -11,3 +11,5 @@ The mentor drafted an independent help-only package and separated development se
 ## T001 technical verification received
 
 The learner executed package setup and supplied passing help/Ruff/mypy output. Mentor inspection confirmed the generated lock and local editable package identity. This supports a guided environment/packaging example; the learner explanation and any extraction result are still pending.
+
+T001 closure: the learner approved the verified scaffold. This is a completed guided packaging task, with the conceptual explanation still unassessed; it is not an extraction-quality or independent-mastery claim.
