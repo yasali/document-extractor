@@ -20,8 +20,8 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: collect the learner's T004 pytest/Ruff/mypy output. Redacted profile inspection is reviewed and matches the approved settings; do not request its rerun. T001–T003 are complete; T004 remains open pending the missing verification results. Conceptual understanding remains unassessed.
-- Last prior commit: `eda3ca8` (`docs: close T003 after passing learner verification`). T004 draft is committed next; its hash is reported in chat.
+- Next exact step: review the bounded T005 immutable-artifact proposal. T001–T004 are complete; T004 combines learner profile inspection with explicitly delegated mentor checks. Conceptual understanding remains unassessed; T005 implementation awaits approval.
+- Last prior commit: `3cfe36c` (`docs: record learner T004 profile inspection evidence`). T004 closure is committed next; its hash is reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
@@ -106,3 +106,15 @@
 - The attachment contains no pytest, Ruff or mypy results; whether those commands ran is unknown.
   Request existing results, without repeating the successful inspection. No mentor checks rerun.
   T004 remains unchecked, T005 unapproved and conceptual explanation unassessed.
+
+## 2026-10-18 — T004 delegated checks passed; complete
+
+- Learner asked the mentor to obtain pytest/Ruff/mypy results and explicitly approved. Mentor ran
+  the existing project-local tools: 163 unit tests passed in 1.86s; Ruff lint passed; six files
+  passed formatting; strict mypy found no issues in four source files. No fixes were needed.
+- Closed T004 using this delegated verification and the earlier learner profile inspection.
+  Source, tests, profiles, dependencies and lock are unchanged. No provider or extraction experiment
+  was performed. These checks are mentor-executed, not learner-independent execution or mastery.
+- T005 proposes artifacts.py and test_artifacts.py: bounded hashed temporary writes, atomic rename,
+  trusted ID resolution and traversal/symlink/corruption/interruption tests. Await bounded approval;
+  no implementation or execution of T005 is inferred from T004 approval. Explanation remains unassessed.

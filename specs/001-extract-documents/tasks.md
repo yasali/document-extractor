@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001–T003 complete through learner verification, including 74 contract cases and passing Ruff/mypy checks. T004 redacted profile inspection matches approved settings; test/Ruff/mypy results remain unreported. T005–T040 await bounded approval; conceptual explanations remain unassessed.
+**Created**: 2026-10-18 · **Status**: T001–T004 complete. T004 combines learner profile inspection with explicitly delegated mentor verification: 163 unit tests and Ruff/mypy passed. T005–T040 await bounded approval; conceptual explanations remain unassessed.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement
@@ -51,7 +51,7 @@ Shared prerequisites for every story. Complete all foundation tasks before the n
   - **Learner verification / expected evidence**: Run the contract tests: omitted keys, float money, non-finite/exponent values, foreign evidence shape, non-null unresolved values and incomplete complete-candidates must fail; supported missing/zero/ambiguous shapes stay distinct.
   - **Learning checkpoint**: How can a schema-valid proposal still contain the wrong extracted value?
 
-- [ ] T004 Create immutable versioned processing profiles in `src/extraction_workbench/config.py`, `configs/extract-rules.toml`, `configs/extract-model.toml`, `tests/unit/test_config.py`.
+- [x] T004 Create immutable versioned processing profiles in `src/extraction_workbench/config.py`, `configs/extract-rules.toml`, `configs/extract-model.toml`, `tests/unit/test_config.py`.
   - **Depends on**: T003. **Requirements**: EXT-002, EXT-010, EXT-011, EXT-014, EXT-016, EXT-019; SC-001, SC-004.
   - **Work / boundary**: Encode research R7 exactly, separate rules/model identities, explicit currencies/scales and number/date conventions, canonical hashes and provisioned local provider paths. Declare finite text/region/row bounds before processing; fail rather than trim. Proposed values absent from the approved design require a recorded learner decision before this task completes.
   - **Design / alternative**: Implicit defaults hide policy; freeze explicit versioned profiles.

@@ -31,3 +31,8 @@ and learner explanation remain pending; this is not a completed engineering or m
 T004 partial evidence: learner supplied redacted profile summaries matching the approved policy.
 This supports a guided configuration-inspection example. Tests/static checks and independent
 explanation remain unreported; extraction quality and real-provider readiness remain unverified.
+
+T004 closure: learner-approved profiles and learner inspection are backed by mentor verification
+under explicit delegation: 163 unit tests and Ruff/mypy passed without fixes. Attribute execution
+correctly; this is a completed guided configuration task, not independent mastery, provider
+compatibility or measured extraction quality.

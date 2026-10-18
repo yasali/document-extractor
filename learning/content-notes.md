@@ -45,3 +45,8 @@ T004 observed update: learner JSON inspection confirms the approved settings, di
 identities, shared convention policy and path redaction. Provider readiness remains unverified.
 No test/static-check results or conceptual explanation accompanied this output; no broader success
 or mastery claim is supported.
+
+T004 closure: the learner delegated checks; mentor execution passed 163 unit tests plus Ruff and
+mypy without fixes. Alongside learner profile inspection, this completes the configuration task.
+It supports a configuration-identity demonstration; real-provider/extraction quality, independent
+understanding and publication approval remain absent.

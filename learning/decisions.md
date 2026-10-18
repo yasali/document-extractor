@@ -120,3 +120,12 @@ Record their distinct configuration hashes, shared convention-policy hash and ex
 provider states. The pasted attachment supplies no pytest/Ruff/mypy results; do not assume failure,
 success or non-execution. Request existing results before any rerun. Keep T004 open and preserve
 the distinction between configuration identity, provider readiness and independent understanding.
+
+## 2026-10-18 — Accept explicit T004 check delegation and close on evidence
+
+The learner explicitly authorized the mentor to obtain the outstanding pytest/Ruff/mypy results.
+Run the existing .venv tools directly, without installation or changing the lock. All checks passed:
+163 unit tests, Ruff lint/format and strict mypy. No implementation change or rerun is needed.
+Close T004 with the learner's prior profile inspection and current review approval; record mentor
+execution honestly and keep conceptual understanding/provider compatibility unassessed. Propose
+T005 separately rather than treating this task's check delegation as approval of later implementation.

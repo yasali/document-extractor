@@ -11,9 +11,9 @@
   Approval of a document does not authorize every implementation task.
 - T001 packaging and T002 core environment are verified through learner execution.
   T003 contracts/U1 limits are verified: 74 tests and Ruff/mypy checks passed through learner
-  execution. T004 versioned profiles/configuration and USD/EUR/GBP/SEK two-decimal support
-  are approved and drafted; learner redacted inspection matches the approved settings.
-  Configuration test and static-check results remain unreported. Do not begin T005 automatically.
+  execution. T004 profiles/configuration are complete: learner redacted inspection matches the
+  approved settings; mentor checks under explicit learner delegation passed 163 tests and
+  Ruff/mypy. T005 immutable artifacts is the next bounded proposal; await approval.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification
@@ -26,6 +26,8 @@
   Record guided execution separately from independently demonstrated understanding.
 - Run checks appropriate to the change when delegated. A skipped/unavailable provider,
   generated code or checked requirements-quality checklist is not a passing application test.
+- The learner explicitly delegated the outstanding T004 pytest/Ruff/mypy checks on 2026-10-18.
+  Record those as mentor-executed verification, not learner execution or independent mastery.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,
