@@ -1,0 +1,144 @@
+# Extract interface contracts
+
+**Status**: Proposed design, 2026-10-18. None of the application commands/routes below exists yet.
+See [data model](../data-model.md) for records and [research](../research.md) for policy defaults.
+
+## Shared service boundary
+
+Both CLI and HTTP use extraction-owned services for ingest, attempt creation, bounded processing,
+inspection, preview resolution and capability reporting. The extraction runner accepts document IDs,
+an immutable resolved profile and source artifacts. It accepts no label directory, hidden fixture IDs,
+arbitrary provider URL or document instruction as executable behavior.
+
+Evaluation invokes the runner on permitted documents and scores saved results separately. Generation
+constructs independent fixture expectations; neither service is called by the mapper. This is an
+application contract, not a claim that the current OS permissions isolate every Python process.
+
+## Future CLI
+
+Entry point: `extract-workbench`; intended invocation after implementation:
+`uv run --locked extract-workbench COMMAND`. Standard output contains the bounded result/IDs;
+diagnostics go to standard error. `--help` is side-effect free. No command installs dependencies,
+downloads models, starts a hosted service, edits gold labels or enables approval.
+
+| Command | Inputs | Observable result and side effects |
+| --- | --- | --- |
+| `doctor [--config CONFIG]` | Optional trusted operator profile path | Read-only dependency/provider/model-file/version/capability report; no inference, acquisition or database initialization |
+| `fixtures --split dev` | Approved development generator configuration | Generate the scoped development documents, observable labels and public provenance; no held-out path lookup or automatic full-corpus expansion |
+| `ingest --file FILE` | Explicit local operator file | Enforce container/byte/page bounds; retain accepted original; print document ID/content hash and accepted/rejected container result |
+| `process --document DOC_ID --config CONFIG [--retry-of ATTEMPT_ID]` | Existing document and approved operator profile | Print new attempt ID, execute in foreground under the shared supervisor and print complete/failed outcome; retain earlier attempts |
+| `inspect --document DOC_ID [--attempt ATTEMPT_ID]` | Existing identities | Read-only history, fields/statuses, page methods/errors, evidence/trace/artifact identities; labeled proposal/diagnostic data |
+| `eval --split smoke\|dev --config CONFIG` | Versioned permitted dataset/profile | Separate scorer saves complete run/report artifacts, all case outcomes and denominators; no policy/label edits |
+| `compare --baseline RUN_ID --candidate RUN_ID` | Two retained compatible run identities | Read-only case/field/slice differences and configuration changes; incompatible comparisons are explained |
+| `serve [--port PORT]` | Local port, default 8001 | Start the preview/API on 127.0.0.1; no occupied-port takeover or dependency acquisition |
+
+`CONFIG` is a trusted local operator input, resolved to a validated profile and canonical hash before
+processing. Each process request freezes that profile/conventions. Browser callers select only an
+allowlisted profile ID. `--retry-of` must reference an earlier attempt for the same document; retry
+never overwrites it. Ingest acceptance means the container is valid, not that its business type or
+fields have already been classified.
+
+`review`, `export` and `recover` are absent in Extract and must be rejected as unsupported commands.
+Raw proposal inspection is clearly labeled and is not an approved final export.
+
+### Exit semantics
+
+| Exit | Meaning |
+| --- | --- |
+| 0 | Requested operation/report completed under its declared checks; not a claim of field accuracy or approval |
+| 1 | Rejected document or failed processing/check/artifact operation; retained evidence identifies the reason |
+| 2 | Invalid command usage or configuration; no processing started |
+| 3 | Explicitly required capability/provider unavailable or incompatible |
+| 4 | Another supervisor owns processing; no competing attempt started |
+| 130 | Operator cancellation; retain interruption/cancellation evidence |
+
+Evaluation exit 0 means the report completed and its declared mandatory software/expected-error
+checks passed. An ordinary wrong/missing field remains a scored failure even before an accuracy
+gate exists. Unplanned unavailable providers or incomplete execution cannot be promoted to a real-
+quality pass; preserve their records and return 3 or 1 respectively. Expected fault fixtures can
+pass their error-behavior check while recording that no successful extraction occurred.
+
+## Future HTTP and browser surface
+
+Bind only to loopback. Reject unapproved Host/Origin values and require a session nonce on browser
+writes; permissive CORS is not write protection. CLI services operate locally without that browser
+transport. Request JSON rejects extra keys. No endpoint accepts an arbitrary local path or URL.
+
+| Method/path | Request | Result |
+| --- | --- | --- |
+| `GET /health` | None | Server responsiveness only; never model/readiness/quality proof |
+| `GET /api/capabilities` | None | Read-only safe capability/version status; no downloads or inference |
+| `POST /api/documents` | Bounded multipart file | 201 with document/content IDs, detected media type and `received`; content/size rejection uses the error envelope |
+| `POST /api/documents/{document_id}/attempts` | `profile_id`, optional declared number/date/currency conventions, optional `retry_of_attempt_id` | 202 with new attempt ID and polling location after ownership/record creation; 409 if processing is busy |
+| `GET /api/documents/{document_id}` | None | 200 with original metadata and attempt history; 404 unknown ID |
+| `GET /api/attempts/{attempt_id}` | None | 200 with progress/outcome/findings and complete proposal if available; failed attempt is still a successful inspection response |
+| `GET /api/attempts/{attempt_id}/pages/{page_number}/preview` | Valid associated identity/page | Image for that attempt's page with declared dimensions; 404 if unavailable; never arbitrary file access |
+| `GET /api/attempts/{attempt_id}/evidence/{reference_id}` | Valid associated reference | Trusted source metadata, raw text and region/transform details; 404/422 for invalid membership |
+| `GET /` and `GET /documents/{document_id}` | None | Escaped source/field preview, labeled controls, keyboard access and text statuses |
+
+Every candidate/progress response exposes `proposal_only: true` and `approval_available: false`.
+There are no correction/approve/export/recovery routes. Page failures show incomplete diagnostics;
+the UI cannot show a failed-page subset as a completed document. Source previews and raw field text
+remain inert; a document containing links or markup cannot execute them or request approval.
+
+A backend provider failure after attempt creation is recorded on that attempt and observed through
+the polling response. HTTP 202/200 describe transport/inspection success, not successful extraction.
+Database/worker startup failure before an attempt can be recorded returns a safe 503 error.
+
+## Error envelope
+
+Use `code`, safe `message`, `stage`, nullable `document_id`, `attempt_id`, `page_number`, `unit_id`,
+nullable `limit_name`, `configured_limit`, `observed_value`, and boolean `retryable`.
+Errors contain no provider traceback, credential or full private input. A retryable error still
+requires an explicit new process request; it does not grant an automatic retry loop.
+
+| Error family | Examples | Meaning |
+| --- | --- | --- |
+| Input | `unsupported_media`, `corrupt_document`, `encrypted_document` | No supported usable container |
+| Bounds | `upload_too_large`, `page_limit_exceeded`, `pixel_limit_exceeded`, `stage_timeout`, `context_budget_exceeded`, `response_limit_exceeded` | Identify the actual bound and stage; no truncation |
+| Business boundary | `multiple_documents`, `unclassifiable_document` | Reject bundle or unresolved business-document identity; no automatic splitting |
+| Observation | `provider_unavailable`, `invalid_geometry`, `no_usable_text` | Required page observation failed |
+| Model | `model_incompatible`, `invalid_model_output`, `invalid_evidence`, `output_truncated` | Preserve response/call evidence; never quietly accept |
+| Execution/storage | `processing_busy`, `attempt_interrupted`, `artifact_write_failed`, `artifact_hash_mismatch`, `journal_write_failed` | Safe visible failure; no false completion |
+
+Synchronous upload HTTP errors use 413 for byte/page/pixel excess detected at ingress, 415 for
+unsupported media, 422 for corrupt/encrypted/unclassifiable content, 403 for invalid write origin,
+404 for unknown identity and 503 for unavailable infrastructure. Processing-stage errors live in
+the attempt envelope after an accepted 202. Unit/field findings that preserve a valid candidate
+remain findings; failed required pages/units prevent publication.
+
+## Provider and adapter boundary
+
+### Native/render/OCR observation
+
+Adapters consume an accepted source artifact plus one-based page, geometry policy and remaining
+deadline. They produce immutable PageObservation/SourceRegion/TextToken records or a typed error.
+The parent owns timeout enforcement; native parser/engine code runs in a child process. Validate
+dimensions before allocation and actual output afterward. Engine selection and local assets are
+explicit and hashed. Score values are engine signals, not calibrated field correctness.
+
+### Model unit request/response
+
+The request binds unit/source/config identities, an ordered evidence universe, declared conventions,
+compact output schema and counted prompt. It contains no gold labels or full machine paths. The
+model proposes field roles/statuses and allowed text spans/IDs; host code supplies raw-text integrity,
+geometry, normalization and all application identities. Additional fields/coordinates are invalid.
+
+Initial and eligible repair requests must fit the full-context equation in research R7, each with
+the same recorded source universe and remaining document deadline. Preserve raw bounded output,
+finish reason, elapsed time and known/unknown usage. A repair is allowed only for syntax/schema
+shape; it cannot cure semantic disagreement or foreign evidence. No semantic output is silently
+replaced from deterministic results, source labels or hidden fixture values.
+
+New extraction compatibility records must bind model/provider/tokenizer/prompt/schema/policy hashes
+and observed counting/termination/cancellation behavior. Documentation Assistant's compatibility
+record is historical evidence only. An absent extraction record blocks model-profile readiness;
+rules/native paths remain independently testable where their required capabilities exist.
+
+## Acceptance mapping
+
+- Ingest/identity/boundary errors: EXT-001–004, SC-001, SC-008.
+- Page/geometry/proposal inspection: EXT-005–013, EXT-018, SC-002, SC-003, SC-005.
+- Provider calls, finite bounds and interrupted diagnostics: EXT-014–020, SC-004, SC-008.
+- Separate fixtures/eval/compare contracts: EXT-021–023, SC-006, SC-007.
+- Absent approval/export/recovery and proposal-only responses: EXT-024, SC-005, SC-008.

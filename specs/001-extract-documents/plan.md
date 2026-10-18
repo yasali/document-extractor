@@ -1,0 +1,269 @@
+# Implementation Plan: Extract
+
+**Branch**: `main` | **Date**: 2026-10-18 | **Spec**: [spec.md](spec.md)
+
+**Feature**: `specs/001-extract-documents`
+
+**Status**: Design draft; learner review pending. No implementation task is approved by this plan.
+
+**Input**: Approved Extract requirements and completed clarification: one invoice or quotation per
+upload; reject bundled business documents. The learner ran the setup-plan script; the generated
+template was inspected directly and reused without rerunning their setup command.
+
+## Summary
+
+Build a local pipeline that preserves an uploaded original, observes each page through native text
+or OCR, maps bounded source units into typed proposed fields, and shows those fields with source
+highlights and explicit errors. Start with deterministic rules and 12 development documents before
+measuring the existing local model through a new extraction-specific adapter. Expand the benchmark
+only after the initial evidence is inspected. Approval, correction commits, final export, automatic
+workflow recovery and later milestone behavior remain unavailable.
+
+The important separation is source observation -> proposed field -> contract/evidence checks.
+None of those stages alone establishes semantic correctness or approval.
+
+## Technical Context
+
+**Language/Version**: Python 3.12, selected in a new project-local uv environment. The Python used
+by the installed Specify CLI is independent. Exact resolved versions belong in the future lockfile.
+
+**Primary Dependencies**: FastAPI, Pydantic v2, HTTPX, Jinja2, multipart upload support, pdfplumber,
+pypdfium2, Pillow, ReportLab, SQLAlchemy 2 and Alembic. PaddleOCR/native ARM64 CPU PaddlePaddle is
+the primary OCR candidate; a separately verified Tesseract TSV adapter is the configured alternative.
+The previous pinned tokenizer/model assets remain candidates, not newly certified capabilities.
+No dependency or model is installed by this design step.
+
+**Storage**: SQLite with short transactions, foreign keys and versioned schema; hashed original,
+page, provider-output and candidate artifacts under ignored `var/`. Development inputs/manifests
+and independent labels have separate access boundaries. No approval/revision tables yet.
+
+**Testing**: pytest, focused real-adapter checks, Ruff and strict mypy after their scaffold exists.
+Use deterministic provider fixtures for contracts and explicit opt-in real OCR/model probes.
+Tests, evaluation and setup remain learner-run unless specifically delegated.
+
+**Target Platform**: The existing ARM64 macOS machine, Python 3.12, CPU OCR and loopback Ollama.
+Platform documentation was checked; actual runtime readiness remains unverified.
+
+**Project Type**: One Python package, CLI, local FastAPI service and server-rendered preview UI.
+
+**Performance Goals**: Establish per-stage timing/resource baselines before a latency claim. Proposed
+finite limits in [research R7](research.md#r7--finite-initial-policy-defaults-not-measured-performance)
+are operational ceilings, not measured speed or commercial quality. One processing attempt runs at
+a time; the UI reads persisted progress while processing runs separately.
+
+**Constraints**: Approved 20,000,000-byte/10-page inputs; per-page routing; complete source coverage;
+explicit null/status semantics; no model-built geometry; at most two model calls per recorded unit;
+local processing; no runtime downloads; protected evaluation; one reviewable implementation task
+at a time. Dependency pins, platform imports, new model compatibility and overlays require evidence
+before the affected path is called ready.
+
+**Scale/Scope**: One local operator, one business document per upload, an initial 12-case development
+subset and ten-case smoke set, then 120 records/six families with the approved 80/40 family split.
+The full dataset is prepared through separate bounded tasks, never a reason to expose held-out data.
+
+## Constitution Check
+
+Gates apply before research and after design. PASS below means the design contains the required
+constraints; it does not mean application checks have passed.
+
+| Principle | Before research | After design | Evidence in design |
+| --- | --- | --- | --- |
+| I. Evidence and explicit field meaning | PASS | PASS | [Field/evidence contracts](data-model.md); trusted geometry; complete-unit coverage; missing distinct from zero |
+| II. Declared arithmetic | PASS | PASS | Decimal-string inputs/outputs; explicit normalization; no computed totals or arithmetic verdict in Extract |
+| III. Durable human decisions | PASS | PASS | Approval/export absent; complete candidate distinct from diagnostic partial pages; interrupted attempts retained; Review services deferred |
+| IV. Protected evaluation | PASS | PASS | [Research R10](research.md#r10--evaluation-is-a-separate-consumer-of-saved-predictions); separate scorer; complete denominators; actual access limitations recorded |
+| V. Spec-driven learner ownership | PASS | PASS | Approved spec; one clarification; design review before checklist/tasks/analyze; learner-run checks; local commits only |
+| Local scope and bounded processing | PASS | PASS | Process isolation, finite budgets, inert rendering, identity-only HTTP paths, no hosted fallback or runtime browsing |
+
+No constitution exception is proposed. The first real environment/OCR/model checks are operational
+prerequisites, not already-passed design gates. A failed compatibility experiment stops the affected
+task without weakening protected expectations.
+
+## Project Structure
+
+### Documentation (this feature)
+
+```text
+specs/001-extract-documents/
+├── spec.md                     # approved requirements and clarification
+├── plan.md                     # this design draft
+├── research.md                 # choices, alternatives, sources and empirical gates
+├── data-model.md               # contracts, relationships, states and invariants
+├── contracts/interfaces.md     # future CLI/HTTP/provider contracts
+├── quickstart.md               # staged verification guide; future commands labeled
+└── checklists/requirements.md  # built-in requirements quality assessment
+```
+
+A custom design checklist and `tasks.md` are future reviewed workflow artifacts, not generated here.
+The active local feature pointer is ignored; `docs/feature-register.md` preserves the shared path.
+
+### Source Code (repository root)
+
+The following is a proposed layout, not existing application code:
+
+```text
+pyproject.toml                  # distribution, CLI and tool settings
+uv.lock                         # resolved versions after learner-run setup
+configs/                        # rules/model profiles and versioned policies
+prompts/                        # extraction/repair templates, never gold labels
+src/extraction_workbench/
+├── api.py, cli.py               # transport and operator entry points
+├── contracts.py, config.py      # strict records and resolved immutable profiles
+├── pipeline.py, worker.py       # orchestration and bounded child supervision
+├── storage.py, artifacts.py     # journal transactions and hashed file publication
+├── evidence.py, routing.py      # coordinate conversion and per-page decisions
+├── mapping.py, normalization.py # rules/units/merge and declared field normalization
+├── adapters/pdf.py              # native text and rendering boundary
+├── adapters/ocr.py              # explicit Paddle/Tesseract providers
+├── adapters/ollama.py           # extraction-owned provider contract and budget checks
+├── fixtures.py, evaluation.py   # separate generation/scoring entry points
+├── tracing.py                   # safe stage events and version manifests
+├── templates/index.html
+└── static/app.js, app.css
+migrations/                     # initial attempt-journal schema, later changes reviewed
+tests/
+├── unit/
+├── integration/
+├── fixtures/
+└── real_adapters/
+data/manifest.json              # public provenance, not held-out answers
+var/                            # ignored local artifacts and SQLite database
+experiments/                    # portable outcomes; avoid committing raw private inputs
+.github/workflows/checks.yml    # future deterministic checks; no real providers/held-out data
+```
+
+**Structure Decision**: Keep one package and shared services. Adapters isolate changing provider
+APIs. Generation/evaluation execute in separate command contexts from the extraction runner, even
+when their source lives in the same package. No imports or runtime dependency on `docs_assistant`.
+
+## Processing and Data Flow
+
+```mermaid
+flowchart TD
+  A[Upload and bounded container validation] --> B[Original and document record]
+  B --> C[New attempt and exclusive supervisor]
+  C --> D[Native text and bounded page rendering]
+  D --> E{Usable native text?}
+  E -->|yes| F[Native evidence]
+  E -->|no| G[Explicit OCR provider]
+  G --> H[Canonical page evidence]
+  F --> H
+  H --> I[Business-document boundary check]
+  I -->|bundle or unresolved boundary| X[Visible failed attempt]
+  I -->|one document| J[Rules or bounded model units]
+  J --> K[Membership and normalization checks]
+  K --> L{All required pages and units processed?}
+  L -->|no| X
+  L -->|yes| M[Proposed typed candidate and source preview]
+```
+
+1. Stream bytes to an application-owned temporary file while enforcing the actual byte count.
+   Parse container metadata/content in a worker, enforcing pages and image/render dimensions before
+   large allocations. An accepted container is not yet a classified invoice. Store original bytes
+   by SHA-256 and create a UUID document record; filenames remain metadata.
+2. Create a new attempt for each explicit process request. Its profile, conventions and versions are
+   immutable snapshots. Reuploading identical bytes may share the source object but creates another
+   document record; prior documents/attempts remain inspectable.
+3. A supervisor obtains the process lock before accepting work. It runs one bounded page worker at
+   a time; records source geometry, render transforms and native signals; invokes configured OCR
+   only for pages requiring it. A required missing provider fails the page.
+4. Apply the observable bundle/continuation policy before merging fields. Reject detected bundles;
+   unresolved business-document identity fails explicitly. Preserve bundle and continuation cases
+   in evaluation rather than claim universal detection of arbitrary noisy documents.
+5. Rules and model profiles consume the same saved observation contract. Model units are declared
+   before inference and cover every source token. A page can reference adjacent continuation/header
+   context without deleting or duplicating legitimate rows. Unknown/overlong units fail visibly.
+6. Validate types, required keys, statuses, source membership and spans, then reconstruct trusted
+   evidence and normalize under recorded conventions. A valid reference may still be semantically
+   wrong; the evaluator/human audit records that distinction.
+7. Publish a complete candidate only when all required pages/units and contracts succeed. Missing
+   fields may exist in a processed candidate. Failed pages/units expose diagnostic artifacts and
+   an incomplete outcome, not a cropped successful candidate.
+8. The UI polls progress, displays the source beside fields and highlights evidence. All results
+   remain proposals. There is no approve, edit-commit, final-export or automatic recovery action.
+
+## Persistence and Execution Boundaries
+
+Use the entities and transitions in [data-model.md](data-model.md). SQLite transactions are short;
+never hold a database transaction across parsing, OCR or inference. Enable foreign keys per
+connection and retain schema/version identity through Alembic.
+
+Files are written completely, hashed and atomically renamed within the artifact filesystem before
+committing references. A candidate's manifest and successful attempt state commit together. Failed
+publication leaves a failed/interrupted attempt or unreferenced orphan, never a successful result.
+Database commits and arbitrary filesystem writes are not one atomic transaction.
+
+The processing supervisor uses an exclusive OS file lock shared with its worker descendants.
+Workers inherit the lock descriptor; a replacement supervisor cannot start while those workers
+retain ownership. Do not unlink the lock inode. Only after acquiring ownership may startup mark
+unfinished prior attempts interrupted. It does not replay stages. CLI/HTTP manual retry creates a
+new attempt with a link to the earlier attempt. Process-group timeout cleanup must be tested,
+including abrupt parent death; a Python thread timeout does not stop native code.
+
+The independent Ollama service is not killed by worker cleanup. A timed-out request is a failed
+call even if backend computation continues; inspect service readiness before a later retry. This
+limitation is part of the trace, not an exactly-once or hard GPU-time guarantee.
+
+## Interface and Configuration Decisions
+
+See [interfaces](contracts/interfaces.md) for exact public command/route and exit/error semantics.
+Operator CLI paths are trusted explicit local input; HTTP clients choose allowlisted profile IDs
+and document/attempt IDs, never arbitrary filesystem paths or provider URLs. Bind the UI/API to
+`127.0.0.1`; validate Host/Origin and require a same-origin nonce for writes. Treat all source/model
+text as inert. The CLI calls services directly and does not need a browser session.
+
+Provide future commands only for Extract: `doctor`, `fixtures`, `ingest`, `process`, `inspect`,
+`eval`, `compare` and `serve`. The guide's `review`, `export` and `recover` are explicitly absent.
+`inspect` returns labeled proposal/diagnostic data; it is not a final approved export.
+
+Keep deterministic and model profiles distinct and identifiable. A missing OCR/provider is not a
+license for silent fallback. Local model/tokenizer/model-directory paths are explicitly provisioned
+and hashed; profiles cannot cause runtime acquisition. Policy defaults are defined once in research
+R7 and copied into versioned configuration only by the future approved task.
+
+## Verification and Delivery Sequence
+
+This sequence informs later tasks; it does not authorize their execution now.
+
+1. Review this design, then create/review the custom requirements-quality checklist, generate bounded
+   tasks and run consistency analysis. Every task must name requirements, writable/protected paths,
+   checks, expected output and one relevant learning checkpoint.
+2. Establish packaging/tool settings and project instructions. Learner executes environment/dependency
+   commands. Keep exact versions in the lockfile; do not upgrade the working model or Spec Kit.
+3. Implement contracts, artifact/storage boundaries and independent labeled development fixtures.
+   Inspect rendered labels before trusting them. Tests cover missing/zero/ambiguous and bad evidence.
+4. Implement native text, bounded rendering, routing and real OCR adapter checks. Learner inspects
+   at least ten overlays before field mapping is considered ready.
+5. Establish deterministic field extraction and a separate scorer on the initial 12 cases. Retain
+   the failures. Verify model schema/counting/termination/timeouts separately before model mapping.
+6. Implement bounded model units, trusted normalization/merge, errors/traces and the preview. Compare
+   profiles on fixed observations. Exercise partial-page, invalid-output, injection and retry faults.
+7. Prepare the remaining corpus and protected split through a separately bounded task. Complete the
+   milestone evidence/interview/teach-back checks without claiming an independent held-out grade.
+
+The deterministic CI workflow is new work, not inherited infrastructure. It runs the reviewed
+lockfile/static/mock-contract checks without real model/OCR assets or held-out material. Real-adapter
+evidence remains a separate explicit local experiment; an excluded provider check is never a pass.
+
+[Quickstart](quickstart.md) distinguishes commands that exist now from future application checks.
+No `uv run extract-workbench ...`, application test or provider-readiness command has been executed.
+
+## Requirement-to-Design Coverage
+
+| Requirements | Design responsibility | Verification evidence required later |
+| --- | --- | --- |
+| EXT-001–004 | Ingestion, bundle policy, original/document/attempt identities | Content/size/page boundaries; bundles versus continuation; same bytes/new attempts |
+| EXT-005–007 | PDF/OCR adapters, routing and canonical transforms | Native/scanned/mixed/rotated/crop-box fixtures; ten inspected overlays |
+| EXT-008–011 | Strict candidate/field contracts and host normalization | Required nullable keys; missing/zero/illegible/ambiguous; decimal strings |
+| EXT-012–013 | Evidence resolver and ordered row/continuation merge | Foreign/unknown spans; wrong-page boxes; repeated headings and legitimate duplicate rows |
+| EXT-014–016 | Rules/model profiles, unit manifests and process supervision | First baseline; new schema compatibility; two-call cap; input/output/time bounds |
+| EXT-017–020 | Attempt journal, partial diagnostics, preview and inert boundaries | Page failure; interrupted/manual retry; busy runner; keyboard/source display; injection |
+| EXT-021–023 | Separate fixtures/scorer and portable reports | 12/10 initial cases; complete denominators; 120-record family split; access limitations |
+| EXT-024 | Feature boundaries across every public interface | No approval/correction commit/export/recovery capability; proposals clearly labeled |
+
+## Complexity Tracking
+
+No constitution violation or special exception is proposed. The child supervisor and initial
+journal are justified by bounded native processing and retained attempts. Distributed jobs,
+LangGraph, agents in the product, vector search and approval infrastructure are excluded. If any
+future task needs those additions, bring a separate requirement and alternative for review.

@@ -11,3 +11,7 @@ Evidence: `../docs/handover.md` identifies the inspected files. This session did
 ## Git recovery observation
 
 A moved folder contained the repository's README and LICENSE but no `.git`. Git discovered a home-directory repository instead. Under explicit learner delegation, the mentor restored metadata from the intended GitHub repository, retaining its initial commit and the project's working files. Root, origin and history were inspected. This supports a small demonstration of working files versus Git metadata; it is not evidence of independent learner recovery skill.
+
+## Extract design research
+
+Actual source inspection found a documentation-specific passage-selection adapter and historical compatibility probes. Those probes do not establish invoice-field schema compatibility. Official provider/platform documentation supports proposed adapter choices, but no extraction imports, inference, timings or accuracy were measured. A future evidence-backed teaching topic is why provider connectivity, typed output, evidence membership and semantic correctness need different checks. The design and its proposed budgets remain awaiting learner review.

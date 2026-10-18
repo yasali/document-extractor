@@ -39,3 +39,11 @@ The approved document describes one quotation/invoice but does not specify behav
 Learner selected option A in clarification: reject bundles of separate invoices/quotations and ask for separate uploads. Automatic business-document segmentation is outside Extract scope; one invoice spanning several pages, with repeated headings or row continuations, remains supported. The alternative was automatic splitting into separate records, which would add segmentation and identity responsibilities before the first extraction path is established.
 
 Integrated this answer without changing the 24 requirement identifiers, acceptance thresholds or protected labels. Clarification ends after this one material scope decision; no further behavioral ambiguities warrant questions. Compatibility checks, routing thresholds and concrete resource budgets belong to the design. Learner ownership of the choice is recorded; no independent diagnostic or implementation skill is inferred.
+
+## 2026-10-18 — Extract design proposed for review
+
+Preserve the guide's Python 3.12/uv, FastAPI/Pydantic/Jinja and PDF/OCR adapter defaults. Propose one local supervisor, a SQLite attempt journal and hashed artifacts rather than a broker or workflow graph. Keep CLI and HTTP behavior in shared typed services; retain partial diagnostics but publish a complete proposal only after all required page/unit checks succeed. No Review approval/revision/export implementation is added.
+
+Reuse provider transport, counting and provenance patterns, not the Documentation Assistant's passage-selection schema or compatibility verdict. Proposed extraction policy uses 4096 context/1024 output reserve and predeclared complete source units; it requires fresh schema/counting/termination experiments. Proposed page/render/deadline/routing defaults and alternatives are recorded in research.md for learner review, not claimed as measured capacity.
+
+The planning skill explicitly requested research agents; their subtasks were read-only research, not runtime agents in the product. The current environment's broad filesystem read permissions cannot enforce a held-out boundary by directory placement alone. Record that limitation and require a separately restricted evaluation context before an enforced-separation claim. These are design proposals; learner approval is pending.
