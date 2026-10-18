@@ -25,3 +25,5 @@ A small independent package now defines a help-only standard-library CLI and too
 Learner output now verifies CLI help, Ruff lint/format and strict mypy on two source files. The generated lock and installed tool metadata agree. This supports a small packaging demonstration; it establishes no OCR/model/extraction result, independent understanding or publication approval.
 
 T001 review is now approved and the guided technical task is complete. Retain the distinction between observed setup success and the still-unassessed conceptual explanation; publication remains a separate learner decision.
+
+T002 now has observed core-import success and a matching 42-package lock with all earlier pins retained. A useful later teaching distinction is package resolution versus installed imports versus correct adapter behavior; no extraction-quality or independent-understanding claim follows from these checks.

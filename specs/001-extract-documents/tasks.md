@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001 complete. T002 explicitly approved; dependency declarations drafted, learner resolution/sync/import verification pending. T003–T040 await bounded approval. T001 learning explanation remains unassessed.
+**Created**: 2026-10-18 · **Status**: T001–T002 complete through learner verification. T003–T040 await bounded approval; conceptual explanations remain unassessed.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement
@@ -33,7 +33,7 @@ Establish a minimal package and reviewed core environment. No extraction behavio
   - **Learner verification / expected evidence**: After learner setup, run uv run --locked extract-workbench --help and the configured static checks. Expected: help succeeds without DB creation, inference or downloads. Inspect package import location and lockfile.
   - **Learning checkpoint**: Why should showing CLI help work before an OCR engine or model exists?
 
-- [ ] T002 Declare the shared runtime dependencies in `pyproject.toml`, `uv.lock`.
+- [x] T002 Declare the shared runtime dependencies in `pyproject.toml`, `uv.lock`.
   - **Depends on**: T001. **Requirements**: EXT-005, EXT-008, EXT-019; plan Technical Context.
   - **Work / boundary**: Declare FastAPI, Pydantic v2, HTTPX, Jinja2, multipart, pdfplumber, pypdfium2, Pillow, ReportLab, SQLAlchemy 2 and Alembic under the reviewed lock. Keep OCR as a later explicit optional extra. The learner executes dependency resolution/sync and reports results; do not upgrade the existing model or Spec Kit.
   - **Design / alternative**: Installing every provider up front obscures core dependencies; defer OCR to its explicit gate.

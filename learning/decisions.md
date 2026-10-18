@@ -77,3 +77,7 @@ The learner approved the T001 review after successful guided execution. Mark the
 ## 2026-10-18 — T002 approved: core environment before providers
 
 Declare the approved core web, validation, PDF/image and journal libraries with explicit compatible version ranges. Use python-multipart as the multipart distribution and verify its python_multipart import. Keep T001 dev/build settings and source unchanged; learner resolves and syncs the lock without an upgrade request. Do not equate successful imports with actual rendering, OCR, model compatibility or extraction quality. T002 verification and learner review remain pending.
+
+## 2026-10-18 — Close T002 on observed core-environment evidence
+
+Learner-reported import success and read-only lock/environment inspection satisfy T002 technical acceptance. Preserve all existing pins and commit the generated lock unchanged; do not rerun installation/imports or claim adapter/extraction correctness. Propose T003 strict contracts/tests and bring the previously drafted U1 limits to review before affected field validators; implementation and new limit activation are not inferred from T002 results.

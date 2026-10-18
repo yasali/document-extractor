@@ -20,8 +20,8 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: T002 is explicitly approved and its eleven dependencies are declared. Learner runs the lock/sync/import commands in docs/evidence/extract/T002.md and supplies output. The updated lock and installed compatibility remain pending; do not start T003. T001 is complete with its conceptual explanation still unassessed.
-- Last prior commit: `5389e4e` (`chore: lock T001 environment and record learner verification`). T001 closure is committed next and its hash reported in chat.
+- Next exact step: review T003 contracts/tests in src/extraction_workbench/contracts.py and tests/unit/test_contracts.py, plus the inactive U1 limits in docs/evidence/extract/T001.md before affected validators. T001–T002 technical work is complete. T003 implementation and activation of limits await approval; conceptual understanding remains unassessed.
+- Last prior commit: `6475be8` (`chore: declare T002 core runtime dependencies`). The updated T002 lock and verified completion are committed next; the hash is reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
@@ -52,3 +52,9 @@
 - Learner explicitly replied `Approve T002`. Mentor declared the eleven approved core dependencies in pyproject.toml with bounded version ranges; Python, dev tool declarations and CLI source are unchanged.
 - Read-only prerequisite/checklist inspection passed (16/16 and 32/32 requirements-quality criteria). Learner lock resolution/sync and eleven import results remain pending. The existing lock still reflects T001 until that execution; no lockfile was invented or installation performed by the mentor.
 - Exact commands, allowed/protected scope and the learning distinction between resolution/import and adapter correctness are in `../docs/evidence/extract/T002.md`. T002 remains unchecked.
+
+## 2026-10-18 — T002 verified and complete
+
+- Learner supplied `All 11 core imports OK`. Mentor read-only inspection found all eleven installed core versions match the 42-package lock; all 13 prior pins were retained with 29 added packages. Python 3.12 and the local editable project identity are confirmed.
+- Complete T002 technical acceptance and commit the learner-generated lock unchanged. No import rerun, adapter test, OCR/model readiness or extraction-quality result is claimed. No conceptual explanation was supplied; understanding remains unassessed.
+- T003 proposes strict source/attempt/proposal/candidate contracts and focused rejecting tests in its two named files. Reject coercion/unknown keys and enforce identity/status/decimal/evidence rules. Learner runs focused pytest and static checks after implementation. Review the existing inactive U1 limits before affected validators; no T003 code or policy activation is authorized yet.
