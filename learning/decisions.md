@@ -53,3 +53,9 @@ The planning skill explicitly requested research agents; their subtasks were rea
 The learner explicitly approved the five-document Extract design. Record that approval without interpreting it as provider readiness, measured performance, working implementation or independent learning evidence. Metadata finalization changes no approved architecture, budgets or acceptance conditions.
 
 Generate a standard-depth requirements-quality checklist for the learner before task generation. Its 32 items cover the approved scope, field/evidence meaning, failure/resource boundaries and evaluation integrity; no new feature requirement is introduced. The custom checklist skill requires newly generated items to remain unchecked. Prior approval cannot approve a not-yet-created review artifact; leave decisions to the reviewer and explain that distinction. After checklist review, prepare bounded tasks and analyze them before application implementation.
+
+## 2026-10-18 — Checklist approved; bounded tasks drafted
+
+Record the learner's explicit approval of the custom 32-item checklist without interpreting it as software readiness or approval to implement the entire feature. Draft 40 tasks, each with exact writable paths, explicit dependencies, requirements, verification evidence and a learning checkpoint. Learner-owned setup/provider/test/evaluation execution remains unchanged.
+
+Place the independent scorer and initial rules baseline before model tuning. Require native overlay inspection before enabling native mapping, then extend the overlay audit to real OCR before mapping those observations. Retain separate real-provider compatibility gates and separately restricted preparation of the protected corpus. T001 proposes only minimal packaging and CLI help; wait for its bounded approval before code or dependency work. Perform the following consistency analysis without modifying artifacts.

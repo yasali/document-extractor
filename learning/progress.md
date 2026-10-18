@@ -24,3 +24,6 @@
 - Last completed project commit: `c9b855b` (`docs: draft Extract design and verification guide`). Checkpoint `docs: approve Extract design and add review checklist` is reported in chat after creation.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
+
+- Custom checklist approval: learner explicitly approved the 32-item design checklist; recorded 32/32 satisfied criteria. Their later pasted excerpt did not revoke that decision. These are requirements-quality decisions, not software verification.
+- Task draft: generated 40 dependency-ordered tasks with bounded paths, requirements, learner-run verification and teach-back questions. Setup 2, foundation 9, US1 8, US2 5, US3 5, US4 4, US5 4, polish 3. T001 is the first proposed implementation checkpoint; no implementation task is approved or executed. Read-only cross-artifact analysis follows this drafting commit and will be delivered in chat.
