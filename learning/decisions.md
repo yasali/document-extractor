@@ -1,0 +1,15 @@
+# Decisions
+
+## 2026-10-18 — Working agreement
+
+The learner's current request establishes guided implementation: the mentor drafts code/documents for agreed tasks; the learner runs important setup, Spec Kit, test, evaluation, migration, recovery and release commands unless explicitly delegated. Earlier repository-specific execution delegation is not carried into this project. Scope this session to initial handover and the first environment inspection step.
+
+## 2026-10-18 — Reuse remains provisional
+
+Inspect actual assets before adopting them. Reuse simple Python/FastAPI, provider-boundary, trace and evaluation patterns where suitable; extraction contracts require adaptation. Fresh reconstruction is an alternative when existing code is too coupled to question answering. No library selection, copying, installation, model change or foundation implementation has been approved here. Confirm current tooling before initialization; no automatic upgrades.
+
+## 2026-10-18 — Git management delegated and existing history retained
+
+The learner explicitly asked the mentor to use their GitHub repository and actually commit the work. This authorizes local Git repair, staging and commits for agreed work, with a commit summary at each checkpoint. Other important learning commands remain learner-run unless separately delegated. A commit does not authorize implementation of another task, pushing, merging, publishing or release.
+
+GitHub verified `yasali/document-extractor`, default branch `main`. The moved project folder lacked `.git`; Git therefore discovered the home repository. Restore metadata from a fresh clone of the intended repository instead of creating unrelated history. Existing README and LICENSE exactly matched the clone. Preserve its initial commit `fc8d3e2` and all current project files; leave the home repository untouched. Record this repair as mentor-executed, not learner-independent diagnosis or recovery.
