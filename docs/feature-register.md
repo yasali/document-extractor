@@ -2,7 +2,7 @@
 
 | Feature | Path | Status | Next step |
 | --- | --- | --- | --- |
-| Extract | `specs/001-extract-documents` | Specification drafted; learner review pending; built-in mentor quality assessment 16/16 | Learner inspects spec and checklist; clarification follows review |
+| Extract | `specs/001-extract-documents` | Specification and built-in checklist approved 2026-10-18; clarification in progress | Resolve handling of a file containing multiple separate business documents before planning |
 
 The active local pointer is `.specify/feature.json`, currently selecting `specs/001-extract-documents`.
 It is ignored by the installed toolkit and is not shared Git state. A fresh checkout must select

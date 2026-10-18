@@ -2,7 +2,7 @@
 
 ## 2026-10-18 — Initial handover inspection
 
-- Built: initial handover and learning records; project Git metadata restored; Spec Kit initialized; project constitution v1.0.0 approved and ratified; Extract specification and built-in quality checklist drafted. No application code or Python scaffold.
+- Built: initial handover and learning records; project Git metadata restored; Spec Kit initialized; project constitution v1.0.0 approved and ratified; Extract specification and built-in quality checklist approved. No application code or Python scaffold.
 - Mentor evidence: read the current guide, inspected the neighboring Documentation Assistant's source/configuration and historical acceptance reports. See `../docs/handover.md`.
 - Learner understanding demonstrated this session: none assessed yet. Earlier generated code and agent-run checks are not independent mastery.
 - Current state: learner supplied the four requested tool outputs; Git 2.54.0, uv 0.12.5 and Spec Kit 1.1.3 confirmed. Initialization help inspected; see `../docs/setup-decisions.md`. No tool installation, tests, evaluation, Spec Kit initialization, migration or release commands executed by the mentor.
@@ -14,7 +14,9 @@
 - Unclear: nested-field model suitability, separate cumulative curriculum contents and retained learner understanding. Recall and prediction answers remain unanswered.
 - Command diagnosis: mentor reproduced the learner's exact zsh parse error with a syntax-only check of the previously supplied chat prompt. The prose line beginning "for my review" was interpreted as shell syntax. This is a command-location/instruction failure, not an application failure; no learner-independent diagnosis is claimed.
 - Extract drafting: after the learner requested progress and executable commands, the mentor applied the installed specify workflow to the agreed Extract scope. Active feature is `specs/001-extract-documents`; local `.specify/feature.json` and shared `docs/feature-register.md` record it. Draft contains 24 EXT requirements, five user stories and eight success criteria. Built-in quality assessment is mentor-reviewed; learner approval remains pending.
-- Next exact step: learner reads the draft using `less specs/001-extract-documents/spec.md` and the built-in checklist using `cat specs/001-extract-documents/checklists/requirements.md` from the project terminal, then approves or requests edits. Stop before clarification, planning or implementation until review is supplied.
-- Last completed project commit: `ad3c0e1` (`docs: adopt constitution v1.0.0 and record Spec Kit setup`). The Extract draft is a new review checkpoint; any local commit records draft status and is reported in chat.
+- Specification approval: learner explicitly replied "approved" on 2026-10-18. Recorded approval of the specification and built-in quality checklist without claiming independently demonstrated understanding or passing software checks.
+- Clarification: mentor applied speckit-clarify and ran its internal paths-only prerequisite check. Active spec resolves correctly. One high-impact scope question is pending: handling a single uploaded file containing two separate invoices/quotations. No answer is inferred from approval of the existing spec.
+- Next exact step: learner chooses whether the initial release rejects bundled business documents for separate upload or automatically splits them into separate records. Record the answer in the specification and reassess its quality checklist before planning. No implementation work is authorized.
+- Last completed project commit: `05e701e` (`docs: draft Extract specification and quality checklist`). Approval checkpoint `docs: approve Extract requirements` is reported in chat after commit creation.
 - Selected runtime configuration: none. Guide defaults remain proposals.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.

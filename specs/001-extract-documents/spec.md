@@ -6,7 +6,7 @@
 
 **Created**: 2026-10-18
 
-**Status**: Draft — learner review pending
+**Status**: Requirements approved by the learner on 2026-10-18; clarification in progress
 
 **Input**: Draft the Extract feature from the Document Extractor guide and ratified constitution;
 include the built-in quality checklist and stop before planning or implementation.
@@ -309,8 +309,8 @@ report's accounting; real extraction quality requires separate real-adapter runs
 
 - The user is a single local purchasing coordinator/operator. Multi-user authentication and remote
   hosting are outside this milestone. Development begins with synthetic or permission-cleared files.
-- The guide's 20 MB means 20,000,000 bytes in this draft. This interpretation and other draft defaults
-  require learner review before they become implementation acceptance conditions.
+- The guide's 20 MB means 20,000,000 bytes. The learner approved this interpretation with the
+  specification on 2026-10-18; later changes require an explicit requirements amendment.
 - Rendered-pixel, processing-time and context budgets are mandatory recorded configuration values.
   Concrete defaults and usable-native-text signals must be justified in the reviewed design before
   implementation. A test can vary these declared limits to verify overrun behavior; this document
@@ -327,5 +327,5 @@ report's accounting; real extraction quality requires separate real-adapter runs
 - Arithmetic consistency, durable correction/approval, export, workflow checkpoint/recovery drills,
   review-policy experiments, compatible schema changes and credit-note transfer remain the later
   Validate, Review and Evolve scope described in the guide. Extending this scope requires review.
-- This is a requirements draft. It approves no implementation task or release, and its quality
+- This is an approved requirements specification. It approves no implementation task or release, and its quality
   checklist cannot establish application correctness or independent learner mastery.

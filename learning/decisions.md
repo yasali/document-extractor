@@ -27,3 +27,9 @@ The learner requested continuing the project and providing commands to run after
 Resolve active templates, use sequential feature directory `specs/001-extract-documents`, and keep its local pointer separate from branch `main`. Record 20 MB as a proposed 20,000,000-byte limit for learner review; resource configuration must be finite and recorded, with concrete defaults justified in the later design. Keep the initial 12-case baseline distinct from the required full 120-record benchmark, and defer approval/export and later milestone behavior.
 
 Future terminal blocks must contain executable shell syntax with verified paths. Agent-chat prose must be clearly separated. For the current draft review use existing `less` and `cat`; no application CLI or quality checks are claimed to exist yet. Document review remains pending.
+
+## 2026-10-18 — Extract requirements approved
+
+The learner explicitly approved the Extract specification and built-in quality checklist. Record their approved status without implying implementation approval, application correctness or independent mastery. Clarification now checks for decisions absent from the document rather than repeating choices already covered by approval.
+
+The approved document describes one quotation/invoice but does not specify behavior for a file containing two separate business documents. This affects identity, row association and whether document segmentation belongs in scope. Ask one targeted question; no answer or new requirement is adopted until the learner chooses. Concrete renderer, provider and resource-default choices remain design work.

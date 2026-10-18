@@ -35,7 +35,8 @@ implemented behavior, passing tests or measured extraction quality.
 
 ## Notes
 
-- Initial mentor assessment: 16/16 criteria satisfied against this draft. Learner review is pending.
+- Initial mentor assessment: 16/16 criteria satisfied. The learner explicitly approved the specification
+  and checklist on 2026-10-18. Clarification review precedes planning; no software result is inferred.
 - "Feature meets measurable outcomes" means the written requirements define those outcomes; it is
   not a claim that a working feature exists or has met them.
 - Requirements EXT-001–024 are referenced by the five user stories and eight success criteria.
@@ -43,8 +44,8 @@ implemented behavior, passing tests or measured extraction quality.
   and baseline accounting. SC-007 preserves the guide's full synthetic benchmark obligation.
 - Limits for rendered pixels, time and context are explicitly required configuration values;
   concrete defaults and routing thresholds belong in the reviewed design, as stated in Assumptions.
-- Learner review should confirm the 20 MB interpretation, scope of unresolved fields, and separation
-  of initial development checks from the full protected benchmark. These are recorded draft choices,
-  not fabricated prior approvals.
+- Learner approval covers the 20 MB interpretation, scope of unresolved fields, and separation of
+  initial development checks from the full protected benchmark as written. Later clarification
+  answers are recorded separately; approval is not independent learner explanation or measured quality.
 - No custom reviewer checklist markers were generated or modified. No application tests were run.
-- Planning and implementation remain paused for learner review of this specification.
+- Specification review is complete. Clarification must finish before planning; implementation is not authorized.
