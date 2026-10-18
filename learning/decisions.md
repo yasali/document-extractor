@@ -59,3 +59,9 @@ Generate a standard-depth requirements-quality checklist for the learner before 
 Record the learner's explicit approval of the custom 32-item checklist without interpreting it as software readiness or approval to implement the entire feature. Draft 40 tasks, each with exact writable paths, explicit dependencies, requirements, verification evidence and a learning checkpoint. Learner-owned setup/provider/test/evaluation execution remains unchanged.
 
 Place the independent scorer and initial rules baseline before model tuning. Require native overlay inspection before enabling native mapping, then extend the overlay audit to real OCR before mapping those observations. Retain separate real-provider compatibility gates and separately restricted preparation of the protected corpus. T001 proposes only minimal packaging and CLI help; wait for its bounded approval before code or dependency work. Perform the following consistency analysis without modifying artifacts.
+
+## 2026-10-18 — T001 authorized; learner verification pending
+
+The learner approved the proposed T001 scope and preparation of text-limit options. Implement only minimal independent packaging and standard-library CLI help, using the approved Python/package names. Pin the setuptools build backend, declare development tools and leave exact lock resolution/environment creation to learner commands. Do not invent uv.lock or install providers. Keep T001 open until output and review arrive.
+
+U1 numerical text/collection limits are proposed in the T001 evidence note for later review; no approved contract/policy is changed. Generated task coverage and completed requirements-quality checklists establish neither software readiness nor independent mastery.

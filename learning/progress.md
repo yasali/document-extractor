@@ -2,7 +2,7 @@
 
 ## 2026-10-18 — Initial handover inspection
 
-- Built: initial handover and learning records; project Git metadata restored; Spec Kit initialized; constitution, Extract requirements and design approved; clarification complete; 32-item custom design checklist generated. No application code, task list or Python scaffold.
+- Built: Git/Spec Kit restored and initialized; constitution, Extract spec/design and both quality checklists reviewed; 40 tasks drafted. T001 packaging and help-only CLI are now drafted under learner approval. No extraction pipeline/provider integration exists.
 - Mentor evidence: read the current guide, inspected the neighboring Documentation Assistant's source/configuration and historical acceptance reports. See `../docs/handover.md`.
 - Learner understanding demonstrated this session: none assessed yet. Earlier generated code and agent-run checks are not independent mastery.
 - Current state: learner supplied the four requested tool outputs; Git 2.54.0, uv 0.12.5 and Spec Kit 1.1.3 confirmed. Initialization help inspected; see `../docs/setup-decisions.md`. No tool installation, tests, evaluation, Spec Kit initialization, migration or release commands executed by the mentor.
@@ -20,10 +20,17 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: learner runs `less specs/001-extract-documents/checklists/design.md` from the project terminal and approves the written requirements-quality criteria or identifies gaps by CHK ID. Only then record reviewer decisions, generate bounded tasks and run consistency analysis. No future application quickstart command is ready yet.
-- Last completed project commit: `c9b855b` (`docs: draft Extract design and verification guide`). Checkpoint `docs: approve Extract design and add review checklist` is reported in chat after creation.
+- Next exact step: learner runs the T001 lock/sync/help/Ruff/mypy commands in `docs/evidence/extract/T001.md` and supplies output. Inspect the generated lock and results before closing T001. Do not begin T002.
+- Last prior commit: `5ee2786` (`docs: record checklist approval and draft bounded Extract tasks`). The T001 drafting commit is reported in chat after creation; learner-generated lock/environment remain pending.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
 - Custom checklist approval: learner explicitly approved the 32-item design checklist; recorded 32/32 satisfied criteria. Their later pasted excerpt did not revoke that decision. These are requirements-quality decisions, not software verification.
 - Task draft: generated 40 dependency-ordered tasks with bounded paths, requirements, learner-run verification and teach-back questions. Setup 2, foundation 9, US1 8, US2 5, US3 5, US4 4, US5 4, polish 3. T001 is the first proposed implementation checkpoint; no implementation task is approved or executed. Read-only cross-artifact analysis follows this drafting commit and will be delivered in chat.
+
+## 2026-10-18 — T001 approved and drafted
+
+- Read-only analysis delivered: 32/32 requirements have task coverage, zero critical/constitution findings; U1 medium concerns unspecified numeric text bounds. Task coverage is not software verification.
+- Learner replied `approve` to T001 and the offer of a limit proposal. Only T001 implementation and an inactive proposal are authorized; T002 and activation of new limits are not.
+- Drafted package, help-only argparse CLI, Python/tool settings, project instructions and ignore rules. Existing Python 3.12.14 and uv 0.12.5 discovered read-only. No environment/dependencies/lock, application execution or tool checks were run by the mentor.
+- Both quality checklists remain unchanged at 16/16 and 32/32. Learner setup/help/static checks and explanation are pending; T001 stays unchecked. Exact commands and inactive U1 proposals are in `../docs/evidence/extract/T001.md`.

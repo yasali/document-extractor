@@ -15,3 +15,7 @@ A moved folder contained the repository's README and LICENSE but no `.git`. Git 
 ## Extract design research
 
 Actual source inspection found a documentation-specific passage-selection adapter and historical compatibility probes. Those probes do not establish invoice-field schema compatibility. Official provider/platform documentation supports selected adapter choices, but no extraction imports, inference, timings or accuracy were measured. A future evidence-backed teaching topic is why provider connectivity, typed output, evidence membership and semantic correctness need different checks. The learner approved the design and initial policy defaults; operational readiness and performance remain unmeasured.
+
+## T001 scaffold drafted
+
+A small independent package now defines a help-only standard-library CLI and tool settings. Local Python 3.12.14 exists; no environment/dependencies/lock or application checks were run by the mentor. A possible later teaching example is the difference between a distribution name, Python import package and console entry point. Wait for learner execution/explanation before claiming demonstrated understanding or publishing.

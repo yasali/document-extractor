@@ -1,2 +1,24 @@
 # Local macOS folder metadata
 .DS_Store
+
+# Python environments, builds and tool outputs
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local source documents, labels, runtime artifacts and databases
+/var/
+
+# Local secrets (share example configuration explicitly)
+.env
+.env.*
+!.env.example
