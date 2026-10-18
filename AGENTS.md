@@ -12,8 +12,8 @@
 - T001 packaging and T002 core environment are verified through learner execution.
   T003 contracts/U1 limits are verified: 74 tests and Ruff/mypy checks passed through learner
   execution. T004 versioned profiles/configuration and USD/EUR/GBP/SEK two-decimal support
-  are approved and drafted; learner configuration tests, redacted inspection and static checks
-  remain pending. Do not begin T005 automatically.
+  are approved and drafted; learner redacted inspection matches the approved settings.
+  Configuration test and static-check results remain unreported. Do not begin T005 automatically.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification

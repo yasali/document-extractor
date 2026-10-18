@@ -40,3 +40,8 @@ needs fresh observed evidence for the actual schema, tokenizer, output reserve a
 Learner approved the four two-decimal currencies and ambiguity policy. Profiles and fault tests
 are drafted; no learner test results, provider experiment, independent explanation or publication
 approval exists yet. An unprovisioned OCR declaration must stay distinguishable from readiness.
+
+T004 observed update: learner JSON inspection confirms the approved settings, distinct configuration
+identities, shared convention policy and path redaction. Provider readiness remains unverified.
+No test/static-check results or conceptual explanation accompanied this output; no broader success
+or mastery claim is supported.

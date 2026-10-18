@@ -27,3 +27,7 @@ T004 draft: approved resource/convention settings now have separate immutable ru
 and deterministic identities, with private local asset paths removed from inspection output.
 Existing tokenizer metadata is declared without certifying extraction compatibility. Verification
 and learner explanation remain pending; this is not a completed engineering or mastery claim.
+
+T004 partial evidence: learner supplied redacted profile summaries matching the approved policy.
+This supports a guided configuration-inspection example. Tests/static checks and independent
+explanation remain unreported; extraction quality and real-provider readiness remain unverified.

@@ -20,7 +20,7 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: run the T004 learner verification and redacted inspection commands in docs/evidence/extract/T004.md. T001–T003 are complete; T004 implementation/settings are approved and drafted, with verification pending. Conceptual understanding remains unassessed.
+- Next exact step: collect the learner's T004 pytest/Ruff/mypy output. Redacted profile inspection is reviewed and matches the approved settings; do not request its rerun. T001–T003 are complete; T004 remains open pending the missing verification results. Conceptual understanding remains unassessed.
 - Last prior commit: `eda3ca8` (`docs: close T003 after passing learner verification`). T004 draft is committed next; its hash is reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
@@ -95,3 +95,14 @@
 - Next exact step: learner runs unit tests, Ruff and mypy, then inspects redacted profiles/hashes
   using the commands in ../docs/evidence/extract/T004.md. T004 remains unchecked; T005 is unapproved.
   No execution result or independent conceptual explanation has been supplied yet.
+
+## 2026-10-18 — T004 profile inspection received
+
+- Learner supplied both redacted JSON summaries. Approved limits, currencies, conventions, routing
+  and candidate settings match; configuration hashes differ and the convention-policy hash agrees.
+  Full observed identities are recorded in ../docs/evidence/extract/T004.md. No asset paths appear.
+- OCR unprovisioned and provider readiness unverified are expected. Successful profile inspection
+  establishes neither actual asset integrity nor extraction/model compatibility.
+- The attachment contains no pytest, Ruff or mypy results; whether those commands ran is unknown.
+  Request existing results, without repeating the successful inspection. No mentor checks rerun.
+  T004 remains unchecked, T005 unapproved and conceptual explanation unassessed.

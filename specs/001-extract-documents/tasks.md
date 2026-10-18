@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001–T003 complete through learner verification, including 74 contract cases and passing Ruff/mypy checks. T004 profiles/settings are approved and drafted; learner verification is pending. T005–T040 await bounded approval; conceptual explanations remain unassessed.
+**Created**: 2026-10-18 · **Status**: T001–T003 complete through learner verification, including 74 contract cases and passing Ruff/mypy checks. T004 redacted profile inspection matches approved settings; test/Ruff/mypy results remain unreported. T005–T040 await bounded approval; conceptual explanations remain unassessed.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement

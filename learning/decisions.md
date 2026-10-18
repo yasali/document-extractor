@@ -112,3 +112,11 @@ Loading reads only the chosen TOML, performs no provider acquisition/probe and e
 operator summary with readiness unverified. Absolute asset paths participate in the full hash.
 Learner tests, static checks, redacted inspection and conceptual explanation remain pending;
 keep T004 unchecked and later tasks unapproved. Dependencies, lock and approved thresholds do not change.
+
+## 2026-10-18 — Record T004 inspection without inferring other checks
+
+Accept the learner's two redacted profile summaries as observed configuration-inspection evidence.
+Record their distinct configuration hashes, shared convention-policy hash and expected unverified
+provider states. The pasted attachment supplies no pytest/Ruff/mypy results; do not assume failure,
+success or non-execution. Request existing results before any rerun. Keep T004 open and preserve
+the distinction between configuration identity, provider readiness and independent understanding.
