@@ -20,8 +20,8 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: learner runs the T010 generator and inspects all twelve documents (thirteen pages) against observable labels and overlays. T001–T009 are complete; T010 passes 431 tests and Ruff/mypy, with generation/visual review pending. T011 is not approved; conceptual understanding remains unassessed.
-- Last prior commit: `a8d3258` (`docs: close approved T009 review and propose T010 fixtures`). T010 implementation/evidence is committed next; the hash is reported in chat.
+- Next exact step: learner inspects the generated twelve-document/thirteen-page set against labels and overlays. T010 implementation review is approved; delegated generation and artifact/reference checks passed. Visual acceptance remains pending; T011 is unapproved and conceptual understanding unassessed.
+- Last prior commit: `d3e486a` (`feat: implement T010 independent development fixtures and provenance`). T010 approval/delegated-generation evidence is committed next; the hash is reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
@@ -308,3 +308,23 @@
 - Final diff cleanup removed a TOML trailing blank line and refreshed only its public configuration
   identity. Source/preview/label references stayed identical; the full suite passed again (431 in
   11.06s). Existing Ruff/mypy results remain valid for unchanged Python source/tests.
+
+
+## 2026-10-19 — T010 implementation approved; local generation delegated and verified
+
+- Learner replied `approve` to the implementation handoff. The local set was absent; recorded no
+  generation/inspection claim from approval alone. Learner then explicitly chose `Generate it for
+  me` when offered the generation ownership choice. Visual acceptance remains learner-owned.
+- Mentor generated var/fixtures/extract-initial-v1 using the module command. Observed twelve
+  development sources, ten smoke cases and matching reference hashes across thirteen pages.
+- Read-only checks verified READY/manifest/reference equality, all 25 source/preview hashes and
+  sizes, twelve label hashes and review-page presence without displaying label contents. Opened
+  the local HTML for inspection. Outputs are ignored and not committed; no source/test changes or
+  reruns were needed. Retain the passing 431-test/Ruff/mypy evidence.
+- T010 stays unchecked pending learner all-source visual acceptance. Next exact step: inspect
+  all twelve documents, labels and overlays and report any disagreement. Independent explanation,
+  real extraction quality and T011 approval remain absent.
+
+- Direct macOS HTML opening failed. A temporary read-only preview serving only this dataset was
+  started on 127.0.0.1:55778 after the sandbox bind required approved escalation. The in-app
+  browser loaded the page visibly and the tab is retained. This adds no application serve code.

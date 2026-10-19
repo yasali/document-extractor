@@ -114,3 +114,9 @@ ambiguous, wrong printed and unreadable meanings. Eighteen fixture cases and all
 Ruff/mypy passed; mentor PDFium visual QA covered thirteen source pages and selected overlays.
 Learner generation/all-source review, independent explanation and extraction quality remain pending.
 Do not present this development corpus as an independently isolated benchmark or publish it yet.
+
+
+2026-10-19 T010 generation update: learner approved implementation and explicitly delegated local
+set generation. Mentor generated twelve sources/thirteen pages and verified the committed
+reference plus source/preview/label hashes. Visual label acceptance and independent explanation
+remain pending; reproducible bytes do not establish label correctness or extraction quality.

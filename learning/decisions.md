@@ -273,3 +273,13 @@ Disposable mentor tests and visual QA found/corrected header-caption spacing wit
 expected facts; 431 tests and Ruff/mypy pass. Poppler failed the bounded retry, so actual PDFium
 previews were inspected instead. Keep meaningful generation/all-source visual acceptance learner-
 owned and T010 open. Independent explanation, T011 and provider work remain unassessed/unapproved.
+
+
+## 2026-10-19 — Accept explicit T010 generation delegation without inferring visual review
+
+Record the learner's implementation approval, then inspect generation state rather than assuming
+it ran. The set was absent. Learner explicitly selected `Generate it for me`, superseding only
+generation ownership. Run the existing module command without changing code, labels or reference.
+Generation succeeded; independently verify READY/reference and all source/preview/label hashes.
+Open the review pack and retain T010 as pending human visual acceptance. Attribute execution to
+the mentor; do not infer learner inspection or independent understanding from approval/delegation.

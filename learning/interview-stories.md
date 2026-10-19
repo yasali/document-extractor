@@ -94,3 +94,9 @@ Eighteen fixture tests and all 431 checks plus Ruff/mypy pass. Mentor visual QA 
 source pages and selected overlays; text-crop tests exposed/fixed a real spacing defect. Meaningful
 learner generation/visual acceptance and explanation remain pending. Attribute implementation and
 checks honestly; no extraction-quality, enforced held-out isolation or release result is established.
+
+
+2026-10-19 T010 update: learner approved implementation and delegated local generation. Mentor
+execution produced the twelve-source/thirteen-page set with matching reference and artifact hashes.
+Keep this as delegated generation/integrity evidence; learner visual acceptance and independent
+explanation remain pending. No extraction-quality or benchmark-isolation result is established.

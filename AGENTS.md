@@ -19,8 +19,9 @@
   Ruff/mypy passed. T008 evidence membership/geometry is complete after learner review approval,
   with 343 tests and Ruff/mypy passed. T009 normalization is complete after learner review approval,
   with 413 tests and Ruff/mypy passed. T010 development fixtures is approved, implemented and
-  technically verified: 431 tests and Ruff/mypy passed. Learner generation, all-source visual
-  inspection and final review remain pending. T011 is not approved.
+  technically verified: 431 tests and Ruff/mypy passed. Implementation review is approved and
+  delegated local generation is verified; learner all-source visual acceptance remains pending.
+  T011 is not approved.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification
@@ -46,7 +47,8 @@
 - T009 approval includes the proposed deterministic normalization and regression checks using the
   existing .venv. No provider acquisition, runtime migration or later implementation is authorized.
 - T010 approval includes deterministic generation/tests in disposable test directories and static
-  checks. Meaningful development-set generation and visual acceptance remain learner-owned.
+  checks. The learner subsequently delegated meaningful local generation on 2026-10-19; mentor
+  generation and reference/artifact hash checks succeeded. Visual acceptance remains learner-owned.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,
