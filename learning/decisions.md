@@ -445,3 +445,11 @@ All 21 integration/723 total tests and static checks pass under delegation. Veri
 native synthetic proposal and fault storage evidence; parent local IO/commit checkpoints are not
 universal realtime/peak-memory isolation. T030–T031 deeper faults and learner review/explanation
 remain pending. No runtime migration, provider acquisition or public transport is authorized.
+
+## 2026-10-19 — T016 review accepted; T017 bounded proposal
+
+Learner approval closes T016 with its recorded native/fault evidence and limitations. The pending
+review statements above are historical; independent explanation remains unassessed. T017 proposes
+shared CLI/API services, a pipeline attempt-start notification for correct 202 ownership/identity
+semantics, and a minimal Uvicorn server dependency because no ASGI server is installed/locked.
+These additions require T017 approval; no dependency, runtime DB or transport change was made.

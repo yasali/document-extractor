@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001–T015 complete. T016 native pipeline is approved, implemented and technically verified: 723 tests and Ruff/mypy passed; learner implementation review remains pending, so T016 stays unchecked. T017–T040 await bounded approval; known scope limits and unassessed understanding remain recorded.
+**Created**: 2026-10-18 · **Status**: T001–T016 complete after learner implementation review approval. T016 verification: 723 tests and Ruff/mypy passed. T017 CLI/local API is proposed in docs/evidence/extract/T017.md; T017–T040 await bounded approval. Known scope limits and unassessed understanding remain recorded.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement
@@ -139,7 +139,7 @@ Independent acceptance after prerequisites: ingest a valid native quotation/invo
   - **Learner verification / expected evidence**: Run required-field, missing/zero, wrong printed total, ambiguous source and duplicate-row cases. Expected: source amounts remain unchanged and every non-null field has trusted evidence; unsupported layouts remain reported failures.
   - **Learning checkpoint**: Why should a mathematically wrong printed total still be extracted as printed?
 
-- [ ] T016 [US1] Connect the serial supervisor and native pipeline in `src/extraction_workbench/pipeline.py`, `src/extraction_workbench/worker.py`, `tests/integration/test_native_pipeline.py`.
+- [x] T016 [US1] Connect the serial supervisor and native pipeline in `src/extraction_workbench/pipeline.py`, `src/extraction_workbench/worker.py`, `tests/integration/test_native_pipeline.py`.
   - **Depends on**: T007, T013, T015. **Requirements**: EXT-004, EXT-014, EXT-016, EXT-017, EXT-019; SC-004, SC-008.
   - **Work / boundary**: Acquire the shared OS lock before work, inherit its descriptor in bounded worker descendants and keep its inode. Run serial native observation and rules mapping under remaining deadlines. Preserve page diagnostics and publish a candidate only after every required page/unit succeeds. Add basic timeout and publication faults now; T030–T031 deepen failure coverage.
   - **Design / alternative**: Thread timeouts cannot stop native work; supervise owned processes.

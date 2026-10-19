@@ -177,3 +177,9 @@ synthetic acquisition commits source-preserving proposals; controlled process/st
 no partial candidate, retained rollback orphans and inspectable lost-response outcomes. Attribute
 code/checks/visual QA to the mentor. Learner review/explanation, broader fault coverage, real corpus
 quality and public application wiring remain unassessed or unbuilt.
+
+2026-10-19 T016 acceptance: learner approved the bounded implementation review after the recorded
+mentor-run native/fault and static checks. Attribute implementation and verification to the mentor;
+independent explanation, general-layout reliability and corpus quality remain unassessed. T017
+public interfaces and their server/lifecycle additions are proposed only, with no working CLI/API
+claim or public application launch.

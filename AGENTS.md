@@ -29,9 +29,9 @@
   2026-10-19, with 656 tests and Ruff/mypy passed. Known recognition limitations remain recorded.
   T015 deterministic native mapping is complete after learner implementation review approval on
   2026-10-19, with 702 tests and Ruff/mypy passed. Its supported layout scope remains explicit.
-  T016 serial native pipeline/process supervision is approved, implemented and technically verified:
-  723 tests and Ruff/mypy passed, including 21 native/owned-process integration cases. Learner
-  implementation review is pending; T016 stays unchecked and T017 is not approved.
+  T016 serial native pipeline/process supervision is complete after learner implementation review
+  approval on 2026-10-19: 723 tests and Ruff/mypy passed, including 21 native/owned-process integration
+  cases. T017 CLI/local API is proposed in docs/evidence/extract/T017.md and is not approved.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification

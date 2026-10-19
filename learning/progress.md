@@ -20,8 +20,8 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: learner reviews T016 implementation and actual native/fault evidence in `../docs/evidence/extract/T016.md`. All 723 tests and Ruff/mypy passed under delegation. T016 stays unchecked until review; T017 is unapproved and understanding remains unassessed.
-- Last prior commit: `bcdacdf` (`docs: close T015 native rules and propose T016 pipeline`). T016 implementation/evidence is committed next; the hash is reported in chat.
+- Next exact step: learner reviews the bounded T017 CLI/local API proposal in `../docs/evidence/extract/T017.md`. T016 is complete after implementation review approval; T017 implementation and its proposed lifecycle/dependency additions await approval. Independent understanding remains unassessed.
+- Last implementation commit: `62dc513` (`feat: implement T016 supervised native extraction pipeline`). The docs-only T016 closure/T017 proposal commit is reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
@@ -533,3 +533,13 @@
   bounds; deeper faults, real OCR, general layouts and measured corpus quality remain open.
 - Learner implementation review and optional prediction/explanation are pending. T016 stays unchecked;
   T017 remains unapproved. Next step: implementation/evidence review; no public process command yet.
+
+## 2026-10-19 — T016 accepted; T017 proposed
+
+- Learner replied `approve` to the T016 implementation review. T016 is checked complete; the
+  mentor's recorded 21 focused / 723 total tests and Ruff/mypy evidence remains unchanged.
+- Drafted T017 CLI/local API scope and verification, including explicit proposed lifecycle hooks
+  for the 202 handshake and a required local ASGI-server dependency. Neither addition is approved
+  or implemented. Read-only inspection confirmed FastAPI installed and Uvicorn/Hypercorn absent.
+- No application tests rerun, package installation, runtime migration, corpus evaluation or
+  server launch in this docs-only closure. Prediction/explanation remains unassessed.

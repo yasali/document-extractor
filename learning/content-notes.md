@@ -206,3 +206,8 @@ while a lost response after commit preserves saved success for inspection. All 2
 total tests and Ruff/mypy pass. A real native synthetic proposal preserves wrong printed values
 and duplicate rows; this is not corpus accuracy or independent learner implementation. Learner
 review/prediction/explanation remain pending; no publication authorization.
+
+2026-10-19 T016 closure: learner accepted the implementation review; no teach-back answer was
+provided. Prior pending-review notes are superseded. A future T017 teaching example will distinguish
+HTTP receipt/inspection from extraction outcome and from semantic correctness. Its planned API
+contract checks and saved-result scoring harness are not existing execution or quality evidence.
