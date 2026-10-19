@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001–T015 complete after learner review approval; T015 retained 702 passing tests and Ruff/mypy checks with supported scope documented. T016 native pipeline is proposed only. T016–T040 await bounded approval; known recognition limitations and unassessed understanding remain recorded.
+**Created**: 2026-10-18 · **Status**: T001–T015 complete. T016 native pipeline is approved, implemented and technically verified: 723 tests and Ruff/mypy passed; learner implementation review remains pending, so T016 stays unchecked. T017–T040 await bounded approval; known scope limits and unassessed understanding remain recorded.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement

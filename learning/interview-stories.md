@@ -169,3 +169,11 @@ mentor; learner review/explanation, real extraction quality and runtime publicat
 completes the guided task with retained synthetic/software evidence and declared layout limits;
 it does not demonstrate independent coding, explanation or real-corpus quality. T016 supervision,
 crash ownership and candidate publication are proposed only, with no runtime-pipeline outcome yet.
+
+2026-10-19 T016 draft: under bounded learner approval, mentor implemented serial inherited-lock
+ownership, bounded native/rules workers and verified candidate publication using existing storage
+contracts. Twenty-one integration cases and 723 total tests plus Ruff/mypy pass. Actual local native
+synthetic acquisition commits source-preserving proposals; controlled process/storage faults prove
+no partial candidate, retained rollback orphans and inspectable lost-response outcomes. Attribute
+code/checks/visual QA to the mentor. Learner review/explanation, broader fault coverage, real corpus
+quality and public application wiring remain unassessed or unbuilt.

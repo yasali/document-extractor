@@ -426,3 +426,22 @@ candidates through the existing journal transaction. Thread cancellation cannot 
 native parser. Explicitly bound test delegation to owned processes and disposable databases/files;
 no runtime migration, provider acquisition, public CLI/API/UI or full fault/recovery campaign.
 T016 approval is still required; no new execution or publication evidence exists yet.
+
+## 2026-10-19 — T016 owns processes and publishes success through the existing journal
+
+Under explicit approval, keep one shared stable lock inode and close only the supervisor descriptor:
+LOCK_UN would release ownership shared with surviving workers. Use inherited descriptors and private
+bounded JSON files, not document-selected commands or unbounded response pipes. Enforce remaining
+page/attempt deadlines for actual owned native/rules jobs; persist receipts with exit/reaping facts.
+
+Preserve native observing until frozen usability rules pass. Check returned source/attempt scope
+and region/token coverage before assembling host rules units and a strict CandidateEnvelope.
+Publish file first, then candidate/succeeded metadata together with existing Journal.publish;
+retain orphan files on rollback and unknown outcomes on lost responses. Never overwrite committed
+success or retry blindly. Stale created records use the journal's required running transition before
+interruption; this records reconciliation rather than invented earlier native execution.
+
+All 21 integration/723 total tests and static checks pass under delegation. Verified a real local
+native synthetic proposal and fault storage evidence; parent local IO/commit checkpoints are not
+universal realtime/peak-memory isolation. T030–T031 deeper faults and learner review/explanation
+remain pending. No runtime migration, provider acquisition or public transport is authorized.

@@ -20,8 +20,8 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: learner reviews the bounded T016 native-pipeline/process-supervision proposal in `../docs/evidence/extract/T016.md` and approves that task before implementation. T015 is complete after review approval with retained 702-test and Ruff/mypy evidence. Understanding remains unassessed.
-- Last implementation commit: `5fb8862` (`feat: implement T015 source-preserving native rules mapping`). The documentation-only T015 closure/T016 proposal commit is reported in chat.
+- Next exact step: learner reviews T016 implementation and actual native/fault evidence in `../docs/evidence/extract/T016.md`. All 723 tests and Ruff/mypy passed under delegation. T016 stays unchecked until review; T017 is unapproved and understanding remains unassessed.
+- Last prior commit: `bcdacdf` (`docs: close T015 native rules and propose T016 pipeline`). T016 implementation/evidence is committed next; the hash is reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
@@ -509,3 +509,27 @@
 - No technical rerun was needed for documentation-only changes. Learner review acceptance remains
   separate from mentor code/checks, independent explanation and measured real extraction quality.
 - Next step: learner approval of docs/evidence/extract/T016.md before implementation.
+
+## 2026-10-19 — Approved T016 native pipeline implemented and verified
+
+- Learner approved T016 including owned-process native/fault verification and disposable test DB
+  migrations. Mentor drafted integration tests first, then new pipeline/worker modules only.
+- Implemented stable inode ownership with inherited descriptors, bounded strict JSON worker jobs,
+  remaining deadlines, native eligibility, scoped diagnostics, source/coverage validation and existing
+  CandidateEnvelope/Journal publication. No earlier service/contract/policy/dependency changed.
+- Initial 13 cases passed. Corrected static annotations/imports and a fault fixture's attempt to
+  write a read-only artifact; only that disposable original was made writable for corruption.
+  Added actual elapsed deadline values, parent coverage checks and successful worker receipts.
+- Final 21 integration cases and 723 total tests pass, with Ruff on 33 files and mypy on 17 source
+  files. Tests prove direct child termination/reaping, inherited ownership after clean/abrupt
+  supervisor exit, failed second page, busy owner, invalid worker responses and atomic rollback.
+- Real native synthetic PDF integration committed a proposal preserving printed 999.00/0.00 and two
+  identical rows with disjoint anchors. Verified nine artifacts/ten events and visually inspected
+  the legible preview. Fault DBs retain no partial success and keep the rollback orphan file.
+- Lost commit response returns a known unknown-outcome ID without overwriting saved success.
+  Startup trace uncertainty remains inspectable; later exclusive ownership interrupts rather than
+  replays unfinished work. No reconstruction of prior monotonic downtime is claimed.
+- Parent IO/validation and physical commit are checkpointed rather than universal preemptive OS
+  bounds; deeper faults, real OCR, general layouts and measured corpus quality remain open.
+- Learner implementation review and optional prediction/explanation are pending. T016 stays unchecked;
+  T017 remains unapproved. Next step: implementation/evidence review; no public process command yet.

@@ -29,7 +29,9 @@
   2026-10-19, with 656 tests and Ruff/mypy passed. Known recognition limitations remain recorded.
   T015 deterministic native mapping is complete after learner implementation review approval on
   2026-10-19, with 702 tests and Ruff/mypy passed. Its supported layout scope remains explicit.
-  T016 serial native pipeline/process supervision is proposed only and is not approved.
+  T016 serial native pipeline/process supervision is approved, implemented and technically verified:
+  723 tests and Ruff/mypy passed, including 21 native/owned-process integration cases. Learner
+  implementation review is pending; T016 stays unchecked and T017 is not approved.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification
@@ -74,6 +76,10 @@
 - T015 approval includes deterministic saved-native-observation rules/regression tests and static
   checks using the existing .venv; existing tests may migrate disposable databases only. No runtime
   migration, provider acquisition, worker/pipeline publication or CLI/API/UI wiring is authorized.
+- T016 approval explicitly includes deterministic native integration, owned-process timeout/crash/
+  lock/publication fault tests, static checks and migrations of disposable test databases only.
+  No existing runtime DB/root or unrelated process may be targeted; no provider acquisition,
+  public CLI/API/UI wiring or later implementation is authorized.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

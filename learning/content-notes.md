@@ -197,3 +197,12 @@ mentor and review acceptance to the learner; independent explanation and real qu
 unassessed. T016 is proposed only: a future ownership example must show why worker lock inheritance
 matters after supervisor death and why timeout reporting needs actual process termination/reaping.
 No supervision or end-to-end extraction outcome has been measured yet.
+
+2026-10-19 T016 teaching candidate: close versus unlock matters when a worker inherits the same
+open-file lock description. Clean and abrupt supervisor exits leave the inode busy until the
+surviving worker exits. Actual child timeout checks assert termination/reaping; timing alone is
+insufficient. File publication and SQLite success remain separate: rollback retains an orphan,
+while a lost response after commit preserves saved success for inspection. All 21 integration/723
+total tests and Ruff/mypy pass. A real native synthetic proposal preserves wrong printed values
+and duplicate rows; this is not corpus accuracy or independent learner implementation. Learner
+review/prediction/explanation remain pending; no publication authorization.
