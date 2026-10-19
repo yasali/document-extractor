@@ -388,3 +388,15 @@ recognition heuristics with their known standalone-reference false alarm and sam
 these characterize limits without claiming corpus quality. Label delimiters must not split numbering
 into number + ing. All 72 boundary/656 total tests and Ruff/mypy passed under delegation. Saved
 synthetic decisions round-trip exactly; learner review and explanation remain pending.
+
+## 2026-10-19 — Accept T014 review and propose deterministic native mapping
+
+Record the learner's approve as T014 implementation-review acceptance against retained checks and
+the disclosed false alarm/miss. Keep those limitations and the product requirement intact; no
+independent explanation or real-corpus quality verdict follows. Propose T015 separately, starting
+with complete saved native observations and straight tables under the accepted T012 geometry gate.
+Reuse trusted resolution and declared normalization rather than reparsing numbers or inventing
+source values. Preserve printed totals even when mathematically wrong, distinguish absent tax from
+zero and retain same-content rows at distinct anchors. Conflicting vendor/date/currency occurrences
+remain ambiguous; distinct document identities still fail at T014 before field merge. Unsupported
+row boundaries stay explicit failures. T015 code and its proposed checks require bounded approval.

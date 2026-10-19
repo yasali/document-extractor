@@ -20,8 +20,8 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: learner reviews T014 implementation, the saved bundle/continuation examples and known false alarm/miss in `../docs/evidence/extract/T014.md`. All 656 tests and Ruff/mypy passed under delegation. T014 stays unchecked until review; T015 is unapproved and understanding remains unassessed.
-- Last prior commit: `7f430b7` (`docs: close T013 ingestion and propose T014 boundary detection`). T014 implementation/evidence is committed next; the hash is reported in chat.
+- Next exact step: learner reviews the bounded T015 native-mapping proposal in `../docs/evidence/extract/T015.md` and approves that task before implementation. T014 is complete after review approval with retained 656-test and Ruff/mypy evidence and known recognition limits. Understanding remains unassessed.
+- Last implementation commit: `120b80b` (`feat: implement T014 source-backed document boundary checks`). The documentation-only T014 closure/T015 proposal commit is reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
@@ -457,3 +457,18 @@
   identifier-collision miss; no universal detection or measured extraction quality is claimed.
 - Learner implementation review and independent explanation remain pending. T014 stays unchecked;
   T015 remains unapproved. Next exact step is the implementation/evidence review.
+
+## 2026-10-19 — T014 review approved; T015 native mapping proposed
+
+- Learner replied approve to the T014 implementation-review handoff, including its explicit known
+  false alarm/miss. T014 is checked complete against retained 72-boundary/656-total-test and
+  Ruff/mypy evidence from 120b80b. This supersedes earlier pending-review status; no code changed.
+- Known limitations remain visible and do not weaken the one-business-document requirement or
+  establish universal detection, measured extraction quality or independently explained concepts.
+- Prepared T015's bounded deterministic native field/straight-table proposal using strict contracts,
+  trusted evidence and the existing normalizer. Preserve printed values, explicit missingness,
+  conflicting header evidence and distinct duplicate rows; fail unsupported/unresolved row layouts.
+- T015 remains unapproved and unimplemented. Its proposed deterministic checks use the existing
+  environment; no provider acquisition, runtime migration, pipeline publication or CLI/UI wiring.
+- No technical rerun was needed for documentation-only closure. Next step: learner approval of
+  docs/evidence/extract/T015.md before implementation. Independent explanation remains unassessed.

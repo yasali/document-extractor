@@ -176,3 +176,9 @@ boundaries prevent numbering becoming number + ing. All 72 boundary/656 total so
 Ruff/mypy pass. Retained false alarm and identifier-collision miss show why this is not universal
 recognition. Learner asked to continue implementation, without a prediction answer; review,
 independent explanation and real quality remain unassessed. No publication authorization.
+
+2026-10-19 T014 closure: learner accepted implementation review after the handoff disclosed a
+reference-header false alarm and same-identifier miss. Retain mentor attribution for 72 boundary
+cases/656 total tests and static checks; independent explanation and real quality remain unassessed.
+T015 is proposed only: printed total extraction must preserve a wrong printed value, and legitimate
+identical rows need separate source identities. No field-mapping result or publication exists yet.

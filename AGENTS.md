@@ -25,9 +25,9 @@
   observation is complete after learner ten-overlay acceptance and implementation review approval
   on 2026-10-19, with 541 tests and Ruff/mypy passed. T013 ingestion is complete after learner
   implementation review approval on 2026-10-19, with 584 tests and Ruff/mypy passed.
-  T014 boundary detection is approved, implemented and technically verified: 656 tests and
-  Ruff/mypy passed. Learner implementation review is pending; T014 stays unchecked and T015
-  is not approved.
+  T014 boundary detection is complete after learner implementation review approval on
+  2026-10-19, with 656 tests and Ruff/mypy passed. Known recognition limitations remain recorded.
+  T015 deterministic native mapping is proposed only and is not approved.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification

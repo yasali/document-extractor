@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001–T013 complete. T014 boundary detection is approved, implemented and technically verified: 656 tests and Ruff/mypy passed; learner implementation review remains pending, so T014 stays unchecked. T015–T040 await bounded approval; conceptual explanations remain unassessed.
+**Created**: 2026-10-18 · **Status**: T001–T014 complete after learner review approval; T014 retained 656 passing tests and Ruff/mypy checks with known recognition limitations documented. T015 native mapping is proposed only. T015–T040 await bounded approval; conceptual explanations remain unassessed.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement
@@ -125,7 +125,7 @@ Independent acceptance after prerequisites: ingest a valid native quotation/invo
   - **Learner verification / expected evidence**: Test limit and limit+1, extension/content disagreement, malicious filename, repeated upload and persistence failure. Expected: stable source hash, distinct document IDs and preserved originals; rejected containers create no success.
   - **Learning checkpoint**: Why can two document records legitimately share one content hash?
 
-- [ ] T014 [US1] Reject separate-document bundles using observable anchors in `src/extraction_workbench/mapping.py`, `tests/unit/test_document_boundary.py`.
+- [x] T014 [US1] Reject separate-document bundles using observable anchors in `src/extraction_workbench/mapping.py`, `tests/unit/test_document_boundary.py`.
   - **Depends on**: T012, T013. **Requirements**: EXT-001, EXT-012, EXT-013, EXT-015; SC-001.
   - **Work / boundary**: Implement research R9 type/identity anchors and continuation relationships before candidate merge. Classify invoice/quotation with source evidence; reject separate identities as multiple_documents and unresolved identity as unclassifiable_document. Repeated page headings alone do not establish a bundle. Never auto-split.
   - **Design / alternative**: Auto-splitting bundles changes scope; reject or fail unresolved identity.
