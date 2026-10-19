@@ -241,3 +241,15 @@ prevents cached policy identity drifting from behavior. Missing currency keeps m
 it is not a processing exception. Report length-bound failures with safe limit/count metadata.
 Mentor verification passed 413 tests and Ruff/mypy. Leave review and independent explanation open;
 no extraction-quality, provider, arithmetic, source-label or later-task claim follows.
+
+
+## 2026-10-19 — Close T009 review and propose independent T010 fixtures
+
+Accept `approve` as T009 review approval against retained 413-test/Ruff/mypy evidence. Do not
+rerun unchanged code or treat review as independent explanation. Propose T010 separately using
+independent observable generation facts, never the normalizer, for expected values and visibility.
+Fix the initial twelve development cases and ten-case smoke subset; keep malformed provider payloads
+separate from source documents. Preserve originals/derivative family membership and public provenance
+without committing labels or generated binaries. Meaningful generation and all-source visual label
+inspection stay learner-owned; deterministic software checks are proposed under continuing
+explicit delegation. No full corpus expansion, held-out access or extraction/scorer work is included.

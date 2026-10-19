@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001–T008 complete. T009 is approved, implemented and technically verified: 413 tests and Ruff/mypy passed; learner review remains pending. T010–T040 await bounded approval; conceptual explanations remain unassessed.
+**Created**: 2026-10-18 · **Status**: T001–T009 complete. Latest retained verification: 413 tests and Ruff/mypy passed. T010–T040 await bounded approval; conceptual explanations remain unassessed.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement
@@ -86,7 +86,7 @@ Shared prerequisites for every story. Complete all foundation tasks before the n
   - **Learner verification / expected evidence**: Run wrong-attempt/page/unit, malformed-span, crop, four-rotation and nonfinite/degenerate-box tests. Expected: foreign references fail even when their coordinates look plausible.
   - **Learning checkpoint**: What additional check is needed after a box passes geometry and membership validation?
 
-- [ ] T009 [P] Implement explicit host normalization in `src/extraction_workbench/normalization.py`, `tests/unit/test_normalization.py`.
+- [x] T009 [P] Implement explicit host normalization in `src/extraction_workbench/normalization.py`, `tests/unit/test_normalization.py`.
   - **Depends on**: T004. **Requirements**: EXT-009, EXT-010, EXT-011; SC-003.
   - **Work / boundary**: Implement the register's domain values from trusted raw spans using Decimal strings and recorded conventions/rules. Preserve printed amounts; do not calculate totals. Missing tax, explicit zero, unsupported precision/currency and conflicting date conventions retain distinct outcomes without locale defaults.
   - **Design / alternative**: Locale guessing changes meaning; use explicit conventions and Decimal strings.

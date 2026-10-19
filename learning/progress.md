@@ -20,8 +20,8 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: review the implemented T009 normalizer and evidence. T001–T008 are complete; T009 passes 413 tests and Ruff/mypy, with learner review pending. T010 is not approved; conceptual understanding remains unassessed.
-- Last prior commit: `05bfe0f` (`docs: close approved T008 review and propose T009 normalization`). T009 implementation/evidence is committed next; the hash is reported in chat.
+- Next exact step: review the bounded T010 development-fixture proposal. T001–T009 are complete; retained verification is 413 tests and Ruff/mypy. T010 is not approved; conceptual understanding remains unassessed.
+- Last prior commit: `8e6ac43` (`feat: implement T009 explicit source-preserving normalization`). T009 review closure and the T010 proposal are committed next; the hash is reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
@@ -260,3 +260,18 @@
 - T009 remains open for learner review. No provider, runtime migration or measured extraction
   result exists; T010 is unapproved. Teach-back remains unassessed: explain why absent tax differs
   from printed zero and why a precision limit cannot select a number convention.
+
+
+## 2026-10-19 — T009 review approved; T010 proposed
+
+- Learner replied `approve` to the explicit T009 review request. Marked T009 complete using
+  retained 413-test/Ruff/mypy evidence. No source/test/profile changes or reruns were needed.
+- Prepared T010's bounded generator/config/public-manifest/tests proposal: twelve distinct
+  development sources, a fixed ten-case smoke subset and separate malformed-output faults.
+  Observable labels must be independent of the extraction normalizer; generated files/labels
+  remain local ignored artifacts. No held-out corpus or full 120-record expansion is included.
+- Proposed deterministic test/static execution remains delegated after bounded approval. Meaningful
+  generation and visual inspection of all twelve sources/labels remain learner-owned, with exact
+  executable instructions supplied after the generator exists. No fixture code or generation yet.
+- Next exact step: learner approval of the T010 proposal. Independent explanation remains
+  unassessed; T009 review approval does not establish extraction quality or fixture correctness.

@@ -81,3 +81,8 @@ Decimal formatting and locale ambiguity before precision checks. Code/checks are
 learner review/explanation and real extraction outcomes remain pending. No arithmetic validation,
 independent implementation, provider readiness or normalization coverage beyond the stated grammar
 is claimed.
+
+
+2026-10-19 T009 closure: learner explicitly approved implementation review. This completes the
+guided normalization task with mentor code and delegated verification; independent explanation
+and extraction quality remain unassessed. T010 fixtures is proposed, not generated or inspected.

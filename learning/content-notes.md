@@ -99,3 +99,9 @@ monetary precision. Another synthetic test preserves a large Decimal-string amou
 context precision set to two. Mentor checks passed 70 normalization cases and all 413 tests plus
 Ruff/mypy. Learner review/explanation remain pending; no measured extraction quality or publication
 approval is established. Original snippets, including whitespace and punctuation, remain inspectable.
+
+
+2026-10-19 T009 closure: learner approved review against retained passing evidence. Independent
+explanation and measured extraction quality remain unassessed. T010 is proposed only: independent
+observable fixture labels can expose bugs that shared normalization would hide. No generated
+source/label inspection or new fixture result exists yet; publication remains a separate decision.
