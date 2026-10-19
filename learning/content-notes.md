@@ -138,3 +138,11 @@ review/explanation and measured extraction quality remain pending; publication i
 Frozen scorer semantics are unchanged; independent explanation and real extraction quality remain
 unassessed. T012 is proposed only. A future native-adapter example can show why preflight dimensions
 and post-decode checks serve different purposes; no new adapter or overlay result exists yet.
+
+2026-10-19 T012 teaching candidate: valid transforms alone did not preserve rotated words; the
+word extractor's segmentation direction mattered. Pixel checks exposed that difference without
+weakening expected text. Plain PNG EXIF inspection can also consume the decoder before verify;
+alpha must composite onto white to avoid exposing invisible RGB. Sixty-three adapter cases and
+541 total tests plus Ruff/mypy passed. Nine calibration sources/ten overlays were generated under
+delegation and verified, with mentor visual QA. Learner acceptance/explanation and real extraction
+quality remain pending; no publication authorization is established.

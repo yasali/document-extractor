@@ -319,3 +319,18 @@ Keep 200 DPI and existing bounds; do not silently downsample, crop or drop pages
 termination is later T016, so do not imply hard parser deadlines from in-process checks alone.
 Native overlay inspection is a separate learner gate before T015 mapping, with real OCR extended
 later at T024. No native/OCR/model or later task is authorized by T011 review approval.
+
+## 2026-10-19 — Native acquisition preserves raw geometry and awaits routing
+
+Under T012 approval, preflight actual bytes/pages/pixels, then recheck rendered/decoded outputs.
+Invert pdfplumber's applied rotation before mapping MediaBox-local bottom-left points through the
+cropped display transform. Preserve original media/crop/parser geometry and excluded words; do not
+clip partial/invalid boxes into evidence. Set rotation-aware segmentation directions so intact
+rotated words stay intact. Keep acquisition observing rather than claim usable/extracted fields.
+
+Render ordinary form appearances with no JS platform/XFA/document-action calls; reject unsupported
+XFA/UserUnit rather than hide assumptions. Keep native image pixels and explicit EXIF transforms,
+white-composite alpha to avoid exposing invisible RGB, and verify PNG on a fresh decoder after EXIF
+inspection. No silent normalization, downsampling, fallback or new policy. All 541 tests and static
+checks pass. Learner delegated audit generation; integrity and mentor QA passed, but human native
+overlay acceptance and independent explanation remain open. T016 worker guarantees remain absent.

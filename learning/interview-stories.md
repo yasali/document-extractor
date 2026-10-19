@@ -117,3 +117,11 @@ extraction baseline, independent diagnosis, quality target or release achievemen
 the guided scorer task with mentor code and delegated verification; independent learner explanation
 and real extraction results remain absent. T012 native observation is only proposed, with no adapter
 or native overlay acceptance claimed. Keep this separate from a measured extraction achievement.
+
+2026-10-19 T012 draft: under bounded learner approval, mentor implemented content-based container
+checks, bounded rendering and source-preserving native geometry, then fixed rotation segmentation,
+form preview and PNG decoder/alpha defects found by verification. All 63 adapter and 541 total
+software tests plus Ruff/mypy passed. Learner delegated native audit generation; mentor verified
+nine sources/ten overlays and 50 artifact hashes with pixel-aligned visual QA. Attribute code/checks
+to the mentor. Learner review/explanation, process supervision and real extraction quality remain
+unassessed; this is not independent learner implementation or a completed extraction milestone.
