@@ -220,3 +220,24 @@ strings rather than OS locale guessing. Missing, unreadable, ambiguous, unsuppor
 zero cases must stay distinguishable. Preserve original text and normalization-rule provenance;
 never round unsupported precision or compute totals. Carry forward deterministic check delegation
 only when this bounded proposal is approved; no implementation or provider work has started.
+
+## 2026-10-19 — Approved T009 uses explicit Decimal/date/currency normalization
+
+Implement only the approved normalizer/tests and factual records. Consume trusted resolved
+occurrences, retaining each snippet plus reference; use documented newline boundaries for the
+field's aggregate raw_text. Complete coverage remains a caller verdict required for missingness.
+Do not treat parsing failure as absence or silently choose one conflicting occurrence.
+
+Bind a frozen convention/limit snapshot to extract-normalizer-v1 rule identities. Validate both
+decimal/grouping interpretations before precision checks so supported currency scale cannot
+resolve a genuinely ambiguous source number. Use Decimal strings without arithmetic/quantize;
+retain quantity precision and reject higher monetary precision without rounding. Require explicit
+supported source currency codes and matching attempt/policy context before promoting a money value.
+Support numeric calendar dates with explicit or unambiguous ordering and four-digit years; bare
+symbols, unsupported syntax and conflicts remain unresolved with safe findings.
+
+Retain no-op source values as well as changed values with rule provenance. Snapshot immutability
+prevents cached policy identity drifting from behavior. Missing currency keeps money unresolved;
+it is not a processing exception. Report length-bound failures with safe limit/count metadata.
+Mentor verification passed 413 tests and Ruff/mypy. Leave review and independent explanation open;
+no extraction-quality, provider, arithmetic, source-label or later-task claim follows.

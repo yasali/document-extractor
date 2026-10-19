@@ -17,7 +17,8 @@
   and the learner approved its review. T006 journal/migration is complete after learner review
   approval. T007 tracing is complete after learner review approval, with 269 tests and
   Ruff/mypy passed. T008 evidence membership/geometry is complete after learner review approval,
-  with 343 tests and Ruff/mypy passed. T009 normalization is proposed, not approved.
+  with 343 tests and Ruff/mypy passed. T009 normalization is approved, implemented and technically
+  verified: 413 tests and Ruff/mypy passed; learner review remains pending. T010 is not approved.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification
@@ -39,6 +40,8 @@
 - T007 approval carries forward deterministic pytest/Ruff/mypy delegation and disposable test
   database migrations for tracing checks. No runtime migration or provider acquisition is authorized.
 - T008 approval includes the proposed deterministic evidence and regression checks using the
+  existing .venv. No provider acquisition, runtime migration or later implementation is authorized.
+- T009 approval includes the proposed deterministic normalization and regression checks using the
   existing .venv. No provider acquisition, runtime migration or later implementation is authorized.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.

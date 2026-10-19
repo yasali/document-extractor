@@ -92,3 +92,10 @@ overlay evidence remain pending; no extraction-quality or publication claim is s
 Independent explanation and real overlays remain unassessed. T009 is proposed only; a future
 teaching example can contrast missing tax, printed zero and unsupported precision without changing
 source meaning. No normalization result or publication approval exists yet.
+
+2026-10-19 T009 teaching candidate: scale checks cannot determine whether 1,234 means one point
+two three four or one thousand two hundred thirty-four. Compare interpretations before checking
+monetary precision. Another synthetic test preserves a large Decimal-string amount even with
+context precision set to two. Mentor checks passed 70 normalization cases and all 413 tests plus
+Ruff/mypy. Learner review/explanation remain pending; no measured extraction quality or publication
+approval is established. Original snippets, including whitespace and punctuation, remain inspectable.

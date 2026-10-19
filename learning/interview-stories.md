@@ -73,3 +73,11 @@ to the mentor; learner review/explanation and real overlay/extraction outcomes r
 2026-10-19 T008 closure: learner explicitly approved review. The guided evidence/geometry task is
 complete with mentor implementation and delegated verification. Independent explanation and real
 extraction/overlay evidence remain absent. T009 normalization is proposed, not implemented.
+
+2026-10-19 T009 draft: under bounded learner approval the mentor implemented explicit convention
+normalization with source-preserving provenance and safe unresolved outcomes. Seventy new cases
+and all 413 tests plus Ruff/mypy passed, including missing versus zero, context-independent large
+Decimal formatting and locale ambiguity before precision checks. Code/checks are mentor-attributed;
+learner review/explanation and real extraction outcomes remain pending. No arithmetic validation,
+independent implementation, provider readiness or normalization coverage beyond the stated grammar
+is claimed.
