@@ -100,3 +100,8 @@ checks honestly; no extraction-quality, enforced held-out isolation or release r
 execution produced the twelve-source/thirteen-page set with matching reference and artifact hashes.
 Keep this as delegated generation/integrity evidence; learner visual acceptance and independent
 explanation remain pending. No extraction-quality or benchmark-isolation result is established.
+
+2026-10-19 T010 closure: learner accepted visual review of the generated twelve-source/thirteen-
+page set. This completes the guided fixture task against retained software and integrity checks.
+Do not recast mentor generation/code as independent learner implementation or review acceptance as
+an independent explanation. T011 is proposed only; no extraction-quality or scorer outcome exists.

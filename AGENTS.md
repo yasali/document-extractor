@@ -18,10 +18,10 @@
   approval. T007 tracing is complete after learner review approval, with 269 tests and
   Ruff/mypy passed. T008 evidence membership/geometry is complete after learner review approval,
   with 343 tests and Ruff/mypy passed. T009 normalization is complete after learner review approval,
-  with 413 tests and Ruff/mypy passed. T010 development fixtures is approved, implemented and
-  technically verified: 431 tests and Ruff/mypy passed. Implementation review is approved and
-  delegated local generation is verified; learner all-source visual acceptance remains pending.
-  T011 is not approved.
+  with 413 tests and Ruff/mypy passed. T010 development fixtures is complete: 431 tests and
+  Ruff/mypy passed; delegated local generation and integrity checks are verified. The learner
+  accepted the generated all-source visual review on 2026-10-19. T011 scorer v1 is proposed in
+  docs/evidence/extract/T011.md and is not approved.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification
@@ -48,7 +48,8 @@
   existing .venv. No provider acquisition, runtime migration or later implementation is authorized.
 - T010 approval includes deterministic generation/tests in disposable test directories and static
   checks. The learner subsequently delegated meaningful local generation on 2026-10-19; mentor
-  generation and reference/artifact hash checks succeeded. Visual acceptance remains learner-owned.
+  generation and reference/artifact hash checks succeeded. Learner visual acceptance was received
+  on 2026-10-19; independent conceptual explanation remains unassessed.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

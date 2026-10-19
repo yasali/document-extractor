@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001–T009 complete. T010 is approved, implemented and technically verified: 431 tests and Ruff/mypy passed; implementation review is approved and delegated generation is verified; learner visual acceptance remains pending. T011–T040 await bounded approval; conceptual explanations remain unassessed.
+**Created**: 2026-10-18 · **Status**: T001–T010 complete. T010 has 431 passing tests, Ruff/mypy, verified delegated generation and learner visual acceptance on 2026-10-19. T011 scorer v1 is proposed separately; T011–T040 await bounded approval. Conceptual explanations remain unassessed.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement
@@ -93,7 +93,7 @@ Shared prerequisites for every story. Complete all foundation tasks before the n
   - **Learner verification / expected evidence**: Run missing/zero/negative/comma/dot, ambiguous dates/currencies and higher-precision cases. Expected: no float path, guessed date or silent rounding; original text and rule identity survive.
   - **Learning checkpoint**: Why must an absent tax amount remain different from a printed 0.00?
 
-- [ ] T010 [P] Build independent initial development fixtures in `src/extraction_workbench/fixtures.py`, `configs/fixtures-initial.toml`, `data/manifests/extract-initial.json`, `tests/unit/test_fixtures.py`.
+- [x] T010 [P] Build independent initial development fixtures in `src/extraction_workbench/fixtures.py`, `configs/fixtures-initial.toml`, `data/manifests/extract-initial.json`, `tests/unit/test_fixtures.py`.
   - **Depends on**: T004. **Requirements**: EXT-021, EXT-022; SC-003, SC-006.
   - **Work / boundary**: Generate 12 distinct development sources and a declared ten-case smoke selection with scan, missing field, ambiguous date, wrong printed total and multi-page table coverage. Add separate controlled malformed-output fault payloads. Observable labels come from generation facts/visibility decisions, never the extraction normalizer. Keep generated binaries and labels in ignored local storage; commit public provenance only.
   - **Design / alternative**: Labels copied from extraction share bugs; use independent observable facts.

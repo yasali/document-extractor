@@ -120,3 +120,9 @@ Do not present this development corpus as an independently isolated benchmark or
 set generation. Mentor generated twelve sources/thirteen pages and verified the committed
 reference plus source/preview/label hashes. Visual label acceptance and independent explanation
 remain pending; reproducible bytes do not establish label correctness or extraction quality.
+
+2026-10-19 T010 closure: learner accepted the generated visual review with no disagreements
+reported. Retain mentor attribution for generation/verification and learner attribution for review.
+T011 is only proposed: matching rows using correct amounts can inflate apparent accuracy, so the
+approved description/order matcher must be frozen first. No scorer result, independent explanation,
+measured extraction quality or publication authorization is established.

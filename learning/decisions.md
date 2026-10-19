@@ -283,3 +283,13 @@ generation ownership. Run the existing module command without changing code, lab
 Generation succeeded; independently verify READY/reference and all source/preview/label hashes.
 Open the review pack and retain T010 as pending human visual acceptance. Attribute execution to
 the mentor; do not infer learner inspection or independent understanding from approval/delegation.
+
+## 2026-10-19 — Accept T010 visual review; propose T011 before tuning
+
+Accept the learner's `approve` in the generated review context as the outstanding visual acceptance.
+Close T010 using retained software and generation/hash evidence without repeating unchanged checks.
+Keep independent explanation unassessed. Propose a separate saved-prediction scorer bounded to
+its three task paths and factual records. Freeze description/source-order row matching and label
+version, retain missing/extra rows and every failed/unavailable case, and keep simulated checks
+separate from measured extraction. Amount-based matching could conceal row errors. T011 remains
+unapproved; no scorer, model tuning, evaluation run or later implementation begins.
