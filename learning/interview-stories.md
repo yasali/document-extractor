@@ -144,3 +144,11 @@ DB migration, public ingestion flow or release is demonstrated.
 the guided task with retained identity/failure evidence and mentor-executed checks. It does not
 establish independent learner coding or explanation. T014 boundary detection is proposed only;
 no bundle-classification, runtime processing or measured extraction-quality achievement is claimed.
+
+2026-10-19 T014 draft: under bounded learner approval, mentor implemented a pure complete-page
+boundary check with verifiable type/identity/continuation evidence. Seventy-two boundary cases and
+656 total tests plus Ruff/mypy passed. Saved synthetic examples distinguish two invoice identities
+from one paginated continuation. Explicitly retained a reference-header false alarm and a colliding-ID
+miss; do not claim arbitrary-document detection or real extraction quality. Attribute code/checks
+to the mentor; learner review and explanation remain pending, and no field mapping or runtime
+pipeline has been delivered.

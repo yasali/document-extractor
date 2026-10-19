@@ -167,3 +167,12 @@ upload identities without merging their history. Independent explanation remains
 T014 is proposed only: a second source-backed invoice number differs from a repeated page heading;
 continuation evidence must support one document across pages. No classifier or recognition-quality
 result exists yet, and publication remains a separate learner decision.
+
+2026-10-19 T014 teaching candidate: repeated invoice headings are compatible with a single document,
+whereas distinct source-backed numbers identify a detected bundle. A headerless continuation needs
+observable page relationships; filenames and fixture metadata cannot supply them. Recognition-only
+word assembly preserves exact original spans rather than creating synthetic evidence. Tight label
+boundaries prevent numbering becoming number + ing. All 72 boundary/656 total software tests and
+Ruff/mypy pass. Retained false alarm and identifier-collision miss show why this is not universal
+recognition. Learner asked to continue implementation, without a prediction answer; review,
+independent explanation and real quality remain unassessed. No publication authorization.

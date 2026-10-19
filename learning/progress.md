@@ -20,8 +20,8 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: learner reviews the bounded T014 boundary-detection proposal in `../docs/evidence/extract/T014.md` and approves that task before implementation. T013 is complete after review approval with retained 584-test and Ruff/mypy evidence. Understanding remains unassessed.
-- Last implementation commit: `7d3722c` (`feat: implement T013 bounded ingestion and upload identities`). The documentation-only T013 closure/T014 proposal commit is reported in chat.
+- Next exact step: learner reviews T014 implementation, the saved bundle/continuation examples and known false alarm/miss in `../docs/evidence/extract/T014.md`. All 656 tests and Ruff/mypy passed under delegation. T014 stays unchecked until review; T015 is unapproved and understanding remains unassessed.
+- Last prior commit: `7f430b7` (`docs: close T013 ingestion and propose T014 boundary detection`). T014 implementation/evidence is committed next; the hash is reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
@@ -438,3 +438,22 @@
 - Learner review acceptance is recorded separately from mentor code/checks. Independent conceptual
   explanation, runtime supervision and measured extraction quality remain unassessed.
 - Next step: learner approval of docs/evidence/extract/T014.md before any implementation.
+
+## 2026-10-19 — Approved T014 boundary check implemented and verified
+
+- Learner explicitly approved T014 and steered continue implementation at the optional prediction
+  checkpoint. No independent answer was supplied. Mentor wrote tests before the pure boundary check.
+- Implemented source-backed type/number anchors, geometry-based word assembly, complete page/region
+  consistency and explicit identity/pagination continuation relationships. Separate types/numbers
+  reject; unresolved identity/coverage fails. No candidate merge, field/row mapping or auto-split.
+- Corrected a four-word draft count and overwide synthetic test geometry. Static checks found UUID
+  index typing and long messages; fixed them. Final inspection tightened label delimiters and
+  balanced continuation headings with regression coverage. No prior code/policy/labels changed.
+- All 72 boundary cases and 656 total tests pass, plus Ruff on 29 files and mypy on 15 source files.
+  Full suite used fresh disposable test directories; no runtime DB migration or provider call.
+- Saved/restored synthetic observation examples show distinct INV-100/INV-200 rejected versus one
+  INV-100 with consistent Page 1/2 and Continued Page 2/2 accepted. Placeholder hashes do not
+  authenticate real originals. Explicit tests retain a standalone-reference false alarm and an
+  identifier-collision miss; no universal detection or measured extraction quality is claimed.
+- Learner implementation review and independent explanation remain pending. T014 stays unchecked;
+  T015 remains unapproved. Next exact step is the implementation/evidence review.

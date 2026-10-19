@@ -25,7 +25,9 @@
   observation is complete after learner ten-overlay acceptance and implementation review approval
   on 2026-10-19, with 541 tests and Ruff/mypy passed. T013 ingestion is complete after learner
   implementation review approval on 2026-10-19, with 584 tests and Ruff/mypy passed.
-  T014 boundary detection is proposed only and is not approved.
+  T014 boundary detection is approved, implemented and technically verified: 656 tests and
+  Ruff/mypy passed. Learner implementation review is pending; T014 stays unchecked and T015
+  is not approved.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification
@@ -64,6 +66,9 @@
 - T013 approval includes deterministic ingestion/regression tests, static checks and migrations
   of disposable test databases only. No runtime DB initialization/migration, provider acquisition,
   processing, CLI/API/UI wiring or later implementation is authorized.
+- T014 approval includes deterministic saved-observation boundary/regression tests and static
+  checks using the existing .venv. Existing regression tests use disposable test migrations only.
+  No runtime migration, real provider, field mapping, pipeline or CLI/API/UI wiring is authorized.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

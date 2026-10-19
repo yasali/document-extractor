@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001–T013 complete after learner review approval; T013 retained 584 passing tests and Ruff/mypy checks. T014 boundary detection is proposed only. T014–T040 await bounded approval; conceptual explanations remain unassessed.
+**Created**: 2026-10-18 · **Status**: T001–T013 complete. T014 boundary detection is approved, implemented and technically verified: 656 tests and Ruff/mypy passed; learner implementation review remains pending, so T014 stays unchecked. T015–T040 await bounded approval; conceptual explanations remain unassessed.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement

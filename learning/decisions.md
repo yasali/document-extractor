@@ -372,3 +372,19 @@ row continuation alone cannot establish a bundle. Never auto-split or infer iden
 fixture IDs or private labels. Record controlled false alarms/misses and grammar limitations rather
 than claim arbitrary-document recognition. T014 implementation and its proposed deterministic
 checks still require bounded task approval.
+
+## 2026-10-19 — T014 freezes conservative source-backed boundary recognition
+
+Under explicit T014 approval, use the existing trusted evidence snapshot and complete observed page
+coverage. Reconstruct only close same-band words with verified geometry and preserve every source
+span/token reference. Reject unanchored, unreadable, multi-line or overlapping observation content
+explicitly. Case-insensitive English labels identify type; preserve exact identifier case and zeros.
+Do not make document numbers mandatory: one numberless heading can classify a single page, while
+continuations need a repeated identity or complete consistent pagination plus heading/continuation.
+
+Distinct type/number anchors reject as multiple_documents; unresolved relationships stay
+unclassifiable_document. No auto-split, field mapping, runtime processing or new policy. Freeze
+recognition heuristics with their known standalone-reference false alarm and same-identifier miss;
+these characterize limits without claiming corpus quality. Label delimiters must not split numbering
+into number + ing. All 72 boundary/656 total tests and Ruff/mypy passed under delegation. Saved
+synthetic decisions round-trip exactly; learner review and explanation remain pending.
