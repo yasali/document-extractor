@@ -415,3 +415,14 @@ caps. Source-derived row identity/order preserves duplicate legitimate rows. Kee
 999.00 even when rows print 40.00; missing tax never becomes zero. All 46 rules/702 total tests
 and static checks pass. Unsupported native layouts and real OCR remain explicit gaps; learner review
 and independent explanation are pending. No candidate publication or later pipeline is authorized.
+
+## 2026-10-19 — Accept T015 review and propose bounded native execution
+
+Record the learner's approve as T015 implementation-review acceptance against retained checks and
+saved source-fact examples; preserve unsupported-layout failures and unassessed explanation. Propose
+T016 separately: acquire shared OS ownership before creating work, retain the lock inode and pass
+its descriptor to owned workers, enforce remaining deadlines and publish only complete verified
+candidates through the existing journal transaction. Thread cancellation cannot terminate a hung
+native parser. Explicitly bound test delegation to owned processes and disposable databases/files;
+no runtime migration, provider acquisition, public CLI/API/UI or full fault/recovery campaign.
+T016 approval is still required; no new execution or publication evidence exists yet.

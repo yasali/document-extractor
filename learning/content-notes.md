@@ -190,3 +190,10 @@ text with real spans and an explicit rule instead of inventing a region. Common 
 also need strict domain validation at final assembly. All 46 rules/702 total tests and Ruff/mypy
 passed under delegation. Unsupported rows fail with no proposal. Optional prediction unanswered;
 learner review/explanation and real-corpus quality remain unassessed. Publication is not authorized.
+
+2026-10-19 T015 closure: learner accepted implementation review against retained 46-rules/702-total
+checks, wrong-total/missing-versus-zero-tax and duplicate-row examples. Attribute code/checks to the
+mentor and review acceptance to the learner; independent explanation and real quality remain
+unassessed. T016 is proposed only: a future ownership example must show why worker lock inheritance
+matters after supervisor death and why timeout reporting needs actual process termination/reaping.
+No supervision or end-to-end extraction outcome has been measured yet.

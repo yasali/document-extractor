@@ -20,8 +20,8 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: learner reviews T015 implementation and the wrong-total/missing-zero-tax/duplicate-row examples in `../docs/evidence/extract/T015.md`. All 702 tests and Ruff/mypy passed under delegation. T015 stays unchecked until review; T016 is unapproved and understanding remains unassessed.
-- Last prior commit: `713ca68` (`docs: close T014 boundary review and propose T015 mapping`). T015 implementation/evidence is committed next; the hash is reported in chat.
+- Next exact step: learner reviews the bounded T016 native-pipeline/process-supervision proposal in `../docs/evidence/extract/T016.md` and approves that task before implementation. T015 is complete after review approval with retained 702-test and Ruff/mypy evidence. Understanding remains unassessed.
+- Last implementation commit: `5fb8862` (`feat: implement T015 source-preserving native rules mapping`). The documentation-only T015 closure/T016 proposal commit is reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
@@ -494,3 +494,18 @@
   readiness, persisted extraction, worker supervision or public processing flow is established.
 - Learner review and independent explanation remain pending; optional prediction is unanswered.
   T015 stays unchecked and T016 is unapproved. Next step: implementation/evidence review.
+
+## 2026-10-19 — T015 review approved; T016 native pipeline proposed
+
+- Learner replied approve to the T015 implementation-review handoff. T015 is checked complete
+  against retained 46-rules/702-total-test, Ruff/mypy and saved synthetic evidence from 5fb8862.
+  This supersedes earlier pending-review status; code and supported-layout limits are unchanged.
+- Prepared T016's bounded serial ownership/worker/native observation/rules/journal publication
+  proposal. It includes finite deadlines, inherited lock ownership and basic failure/publication
+  tests, with deeper T030–T031 faults left for later tasks.
+- Proposed delegation explicitly includes controlled owned-process timeout/crash/lock/publication
+  tests in disposable storage and existing test DB migrations. T016 remains unapproved; no worker,
+  native pipeline, interruption drill or runtime migration was executed during this closure.
+- No technical rerun was needed for documentation-only changes. Learner review acceptance remains
+  separate from mentor code/checks, independent explanation and measured real extraction quality.
+- Next step: learner approval of docs/evidence/extract/T016.md before implementation.

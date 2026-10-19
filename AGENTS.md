@@ -27,9 +27,9 @@
   implementation review approval on 2026-10-19, with 584 tests and Ruff/mypy passed.
   T014 boundary detection is complete after learner implementation review approval on
   2026-10-19, with 656 tests and Ruff/mypy passed. Known recognition limitations remain recorded.
-  T015 deterministic native mapping is approved, implemented and technically verified: 702 tests
-  and Ruff/mypy passed. Learner implementation review is pending; T015 stays unchecked and T016
-  is not approved.
+  T015 deterministic native mapping is complete after learner implementation review approval on
+  2026-10-19, with 702 tests and Ruff/mypy passed. Its supported layout scope remains explicit.
+  T016 serial native pipeline/process supervision is proposed only and is not approved.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification

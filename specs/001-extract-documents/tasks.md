@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001–T014 complete. T015 native mapping is approved, implemented and technically verified: 702 tests and Ruff/mypy passed; learner implementation review remains pending, so T015 stays unchecked. T016–T040 await bounded approval; known recognition limitations and unassessed understanding remain recorded.
+**Created**: 2026-10-18 · **Status**: T001–T015 complete after learner review approval; T015 retained 702 passing tests and Ruff/mypy checks with supported scope documented. T016 native pipeline is proposed only. T016–T040 await bounded approval; known recognition limitations and unassessed understanding remain recorded.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement
@@ -132,7 +132,7 @@ Independent acceptance after prerequisites: ingest a valid native quotation/invo
   - **Learner verification / expected evidence**: Test two-invoice bundles, mixed quotation/invoice, repeated same-document heading and uncertain identity. Expected: explicit classification evidence and failure reasons; record false positives/negatives rather than claim perfect arbitrary-document detection.
   - **Learning checkpoint**: Which source evidence distinguishes a second invoice from a repeated page heading?
 
-- [ ] T015 [US1] Implement the deterministic native field and row mapper in `src/extraction_workbench/mapping.py`, `tests/unit/test_rules_mapping.py`.
+- [x] T015 [US1] Implement the deterministic native field and row mapper in `src/extraction_workbench/mapping.py`, `tests/unit/test_rules_mapping.py`.
   - **Depends on**: T009, T014. **Requirements**: EXT-008, EXT-009, EXT-010, EXT-011, EXT-012, EXT-013, EXT-014, EXT-015; SC-003.
   - **Work / boundary**: Build rules proposals from complete saved observations using the strict contracts, evidence resolver and normalizer. Preserve source order, repeated legitimate rows and conflicting header values. Establish relevant coverage before missingness; unresolved row boundaries fail explicitly. Begin with native straight-table cases, preserving unsupported-case failures. Implement/test with fixed observations first; enable native mapping only after the T012 overlay gate is satisfied.
   - **Design / alternative**: Starting with the model loses the reference; implement deterministic rules first.

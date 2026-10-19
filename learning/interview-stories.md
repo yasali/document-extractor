@@ -164,3 +164,8 @@ normalizer policy and existing boundary behavior. Forty-six rules cases and 702 
 Ruff/mypy pass. Saved synthetic evidence preserves wrong printed amounts, missing-versus-zero tax
 and duplicate rows, while rejecting unresolved continuation. Attribute implementation/checks to the
 mentor; learner review/explanation, real extraction quality and runtime publication remain absent.
+
+2026-10-19 T015 closure: learner approved the bounded native mapper implementation review. This
+completes the guided task with retained synthetic/software evidence and declared layout limits;
+it does not demonstrate independent coding, explanation or real-corpus quality. T016 supervision,
+crash ownership and candidate publication are proposed only, with no runtime-pipeline outcome yet.
