@@ -500,3 +500,14 @@ Offline packaging includes all four resources and final API bytes. The isolated 
 case/outcome including unsupported_content and failed-page retry. All 791 tests/static checks pass;
 learner visual/implementation acceptance and independent explanation remain pending. No new
 dependency, runtime migration outside disposable storage, corpus evaluation or next task.
+
+
+## 2026-10-19 — T018 closure and proposed T019 boundary
+
+Learner accepted T018 visual/implementation review. Preserve the implemented scope and recorded
+limitations; approval does not demonstrate independent understanding. T019 needs a separate operator
+corpus driver because T017 eval only consumes saved predictions. Propose a new baseline module and
+focused tests rather than adding corpus/label handling to the native mapper or changing the frozen
+scorer. Driver inputs passed into extraction exclude labels and expected facts; only the separate
+operator scoring preparation may read approved development labels. Meaningful runs and new runtime
+creation remain learner-run unless explicitly delegated. This is a proposal, not authorization.

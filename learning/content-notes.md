@@ -234,3 +234,12 @@ A real publication-boundary read race survived an initial full-suite pass; contr
 and a narrow terminal re-read established the fix while persistent inconsistency stays rejected.
 Mentor pointer/keyboard/zoom/viewport checks and 791 tests are execution evidence. Learner visual
 acceptance, independent explanation, corpus quality and expanded OCR overlays remain unestablished.
+
+
+2026-10-19 T018 closure/T019 proposal: learner accepted the source/proposal visual and implementation
+review. Earlier pending-acceptance notes are historical; no independent explanation was supplied.
+The next teaching example distinguishes capability failures (scan with no OCR or unsupported layout)
+from wrong predicted fields, and both from successful expected-error behavior. Preserve all intended
+cases in denominators. A saved-result scorer is not a corpus runner: first retain actual attempts,
+then project independently generated development labels in a separate operator process. Frozen score
+semantics and unknown semantic-support measurements remain unchanged. No T019 execution has occurred.

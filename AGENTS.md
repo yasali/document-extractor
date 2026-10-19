@@ -34,10 +34,11 @@
   cases. T017 CLI/local API is complete after learner implementation review approval on
   2026-10-19: 55 interface / 778 total tests and Ruff/mypy passed. Its ingress hard-timeout gap
   and other scope limits remain recorded in docs/evidence/extract/T017.md. T018 source/evidence
-  preview is approved, implemented and technically verified: 13 preview / 791 total tests and
-  Ruff/mypy/JavaScript syntax checks passed; packaged resources and mentor browser checks are
-  verified. Learner visual/implementation review remains pending; T018 stays unchecked and T019
-  is unapproved. See docs/evidence/extract/T018.md.
+  preview is complete after learner visual/implementation review approval on 2026-10-19:
+  13 preview / 791 total tests and Ruff/mypy/JavaScript syntax checks passed; packaged resources
+  and mentor browser checks are verified. T019 native-baseline scope is proposed only, including
+  a separate corpus driver and development-label projection; no T019 execution is authorized.
+  See docs/evidence/extract/T018.md and T019.md.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification

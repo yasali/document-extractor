@@ -20,8 +20,8 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: learner inspects the live T018 native preview, missing/ambiguous case and failed second page linked in `../docs/evidence/extract/T018.md`, including pointer/keyboard evidence navigation, then reviews the implementation. Mentor checks passed 13 preview / 791 total tests and static/package/browser verification. T018 stays unchecked pending learner visual/implementation acceptance; T019 is unapproved and independent understanding remains unassessed.
-- Last implementation commit: `a299e9f` (`feat: expose native extraction through CLI and local API`). T017 closure/T018 proposal is commit `7c66c1e`; the T018 implementation commit is reported in chat.
+- Next exact step: learner reviews the bounded T019 proposal in `../docs/evidence/extract/T019.md`. It adds a separate corpus driver/development-label projection to prepare the first native rules baseline. T018 visual/implementation review is accepted and checked. T019 implementation remains unapproved; meaningful corpus extraction/scoring and its new runtime creation remain learner-run unless separately delegated. Independent understanding remains unassessed.
+- Last implementation commit: `4c4bf4e` (`feat: add source and proposal preview`). The T018 closure/T019 proposal documentation commit is reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
@@ -601,3 +601,10 @@
   `/private/tmp/document-extractor-t018-verified-oj161rgw`. Tab retained for learner inspection.
 - Ingress hard-parser timeout, parent IO/deeper fault limits and native-layout scope remain. T018
   awaits learner visual/implementation review and teach-back remains unanswered. T019 is unapproved.
+
+
+## 2026-10-19 — T018 accepted; T019 proposed
+
+- Learner replied `approve` after T018 visual/implementation handoff. Close T018 using existing mentor evidence: 13 preview / 791 total tests, static checks, packaged resources and native browser inspection. No source changes or application checks in this documentation closure. Approval records review acceptance; independent explanation remains unassessed.
+- Read-only interface inspection confirms T017 eval scores saved bundles and cannot run the fixed corpus. T019 explicitly proposes `baseline.py` and focused driver/projection tests in addition to its original acceptance test/report files. The runner receives source-only inputs; a separate operator process projects independent development labels for frozen scoring.
+- T019 keeps every one of 12 development documents and ten smoke members, failures and unavailable capabilities. No label/artifact read, corpus generation/run, provider call, runtime migration, tuning or accuracy result occurred. Next: approve the bounded proposal; implementation checks are delegated only upon that approval, while meaningful baseline commands remain learner-owned unless delegated.

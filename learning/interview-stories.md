@@ -206,3 +206,10 @@ record refresh preserves the success invariant and negative tests still reject i
 Final 791 tests, static checks, offline packaged resources and native browser smoke checks pass.
 Retain attribution to mentor implementation/debugging/verification. Learner visual review and
 independent explanation, a real baseline and universal layout/accessibility claims remain pending.
+
+
+2026-10-19 T018 acceptance: learner approved visual/implementation review after the documented
+791-test, static/package and mentor browser verification. The guided story can now include accepted
+source/proposal inspection, while credit for implementation and debugging remains with the mentor.
+Independent explanation remains unassessed. T019 proposes an honest all-case native baseline with
+explicit unsupported/scan outcomes; no actual baseline finding or improvement claim exists yet.
