@@ -225,3 +225,12 @@ answer or corpus-quality claim exists, and the learner's implementation review r
 historical. No independent explanation was supplied. The proposed T018 teaching example will let a
 reviewer select a proposal field and inspect its page/raw text while textual labels distinguish
 extracted from approved. Browser inspection and keyboard acceptance have not occurred yet.
+
+2026-10-19 T018 teaching candidate: select printed 999.00 and inspect its actual source; printed
+zero, missing tax and an ambiguous date retain different meanings. A complete page/unit proposal
+can contain unresolved fields and still cannot grant approval. Evidence/reference controls must
+keep the chosen attempt/page, and asynchronous reads must ignore stale navigation responses.
+A real publication-boundary read race survived an initial full-suite pass; controlled reproduction
+and a narrow terminal re-read established the fix while persistent inconsistency stays rejected.
+Mentor pointer/keyboard/zoom/viewport checks and 791 tests are execution evidence. Learner visual
+acceptance, independent explanation, corpus quality and expanded OCR overlays remain unestablished.

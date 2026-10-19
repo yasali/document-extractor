@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Extract · Document workbench</title>
+  <link rel="stylesheet" href="/static/workbench.css">
+  <script src="/static/workbench.js" defer></script>
+</head>
+<body data-view="index">
+  <a class="skip" href="#main">Skip to workspace</a>
+  <header class="site-header"><a class="brand" href="/">extract<span>Document workbench</span></a><span class="badge">Local · proposal only</span></header>
+  <main id="main" class="landing">
+    <section class="intro"><p class="eyebrow">SOURCE FIRST</p><h1>Every field has<br>a place to look.</h1><p class="lead">Bring one invoice or quotation. Inspect its proposed fields alongside the source, with uncertainty left visible.</p><p class="scope">Native PDF rules are available. OCR and model processing are not ready. Approval and final export are unavailable.</p></section>
+    <section class="upload-panel panel" aria-labelledby="upload-title">
+      <p class="eyebrow">01 / ADD A DOCUMENT</p><h2 id="upload-title">Start with the original</h2>
+      <form id="upload-form">
+        <label for="upload-file">Choose a PDF, PNG or JPEG</label>
+        <input id="upload-file" name="file" type="file" accept="application/pdf,image/png,image/jpeg" required>
+        <p class="hint">One business document · up to {{ limits.max_pages }} pages · {{ limits.max_upload_bytes }} bytes. Container acceptance does not mean extraction succeeded.</p>
+        <button id="upload-button" type="submit" disabled>Add document <span aria-hidden="true">↗</span></button>
+      </form>
+      <p id="upload-status" class="notice" role="status" aria-live="polite">Connecting to the local workbench…</p>
+      <p id="action-error" class="error-message" role="alert" hidden></p>
+      <div class="open-existing"><h3>Already have a document?</h3><form id="open-form"><label for="open-document">Document ID</label><div class="inline"><input id="open-document" type="text" required autocomplete="off" spellcheck="false" placeholder="Paste its document ID"><button type="submit" class="secondary">Open</button></div></form></div>
+    </section>
+    <section class="steps" aria-label="How it works"><div><span>01</span><h3>Keep the original</h3><p>Accepted bytes retain their own identity.</p></div><div><span>02</span><h3>Inspect the proposal</h3><p>Choose when to process, then follow each page.</p></div><div><span>03</span><h3>Go back to the source</h3><p>Select a field to locate its evidence.</p></div></section>
+  </main>
+  <footer>Extract milestone <span>Source evidence supports inspection. It does not grant approval.</span></footer>
+</body>
+</html>

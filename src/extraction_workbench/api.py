@@ -1,7 +1,7 @@
 """Local transport and shared operator services. No schema creation or provider acquisition.
 
 Only trusted factory/CLI configuration supplies paths. HTTP uses associated identities and
-allowlisted immutable profiles. HTML preview is a later task.
+allowlisted immutable profiles. The preview presents proposals without approval actions.
 """
 
 import hashlib
@@ -21,7 +21,8 @@ from uuid import UUID
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse, Response
+from fastapi.responses import HTMLResponse, JSONResponse, Response
+from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from pydantic import ValidationError
 from sqlalchemy import text
 from starlette.concurrency import run_in_threadpool
@@ -347,7 +348,10 @@ class Workbench:
         candidate_record = self.journal.get_candidate(identity)
         candidate = None
         if candidate_record is not None:
-            if attempt.state != "succeeded":
+            # Publication commits candidate/success together. The first attempt read may
+            # predate that commit; a terminal record is immutable once it is visible.
+            attempt = self.journal.get_attempt(identity)
+            if attempt is None or attempt.state != "succeeded":
                 raise fail("invalid_saved_candidate", attempt_id=identity)
             candidate = CandidateExtraction.model_validate_json(
                 self.files.read_bytes(
@@ -452,6 +456,101 @@ async def bounded_stream(request: Request, maximum: int) -> AsyncGenerator[bytes
         yield chunk
 
 
+_HEADER_FIELDS = (
+    ("vendor_name", "Vendor"),
+    ("document_number", "Document number"),
+    ("document_date", "Document date"),
+    ("currency", "Currency"),
+    ("printed_subtotal", "Printed subtotal"),
+    ("printed_tax", "Printed tax"),
+    ("printed_total", "Printed total"),
+)
+_ROW_FIELDS = (
+    ("description", "Description"),
+    ("quantity", "Quantity"),
+    ("unit_price", "Unit price"),
+    ("printed_line_total", "Printed line total"),
+)
+
+
+def preview_context(snapshot: dict[str, Any] | None, page_count: int) -> dict[str, Any]:
+    """Presentation only. Never repairs records or publishes a candidate from partial pages."""
+    attempt = snapshot["attempt"] if snapshot else None
+    pages = snapshot["pages"] if snapshot else []
+    units = snapshot["units"] if snapshot else []
+    candidate = snapshot.get("candidate") if snapshot else None
+    complete = bool(
+        snapshot
+        and attempt
+        and attempt["state"] == "succeeded"
+        and candidate
+        and candidate["processing_outcome"] == "complete"
+        and len(pages) == page_count
+        and all(p["state"] == "observed" for p in pages)
+        and units
+        and all(u["state"] == "mapped" for u in units)
+        and snapshot.get("proposal_only") is True
+        and snapshot.get("approval_available") is False
+    )
+    outcome = (
+        "Complete proposal"
+        if complete
+        else (
+            "No attempt yet"
+            if attempt is None
+            else "Processing"
+            if attempt["state"] in {"created", "running"}
+            else "Incomplete"
+        )
+    )
+    lookup = {
+        json.dumps(ref, sort_keys=True): key
+        for key, ref in (snapshot.get("evidence_references", {}) if snapshot else {}).items()
+    }
+
+    def item(role: str, label: str, value: dict[str, Any]) -> dict[str, Any]:
+        refs = [
+            {"key": lookup.get(json.dumps(ref, sort_keys=True)), "page": ref["page_number"]}
+            for ref in value["evidence"]
+        ]
+        return {**value, "role": role, "label": label, "references": refs}
+
+    candidate = candidate or {}
+    fields = (
+        [item(role, label, candidate[role]) for role, label in _HEADER_FIELDS] if complete else []
+    )
+    rows = (
+        [
+            {
+                "row_id": row["row_id"],
+                "source_order": row["source_order"],
+                "page_numbers": row["page_numbers"],
+                "fields": [item(role, label, row[role]) for role, label in _ROW_FIELDS],
+            }
+            for row in candidate["line_items"]
+        ]
+        if complete
+        else []
+    )
+    return {
+        "outcome": outcome,
+        "complete": complete,
+        "attempt": attempt,
+        "pages": pages,
+        "fields": fields,
+        "rows": rows,
+        "candidate": candidate if complete else None,
+        "findings": candidate["findings"] if complete else [],
+        "type_references": [
+            {"key": lookup.get(json.dumps(ref, sort_keys=True)), "page": ref["page_number"]}
+            for ref in candidate["document_type_evidence"]
+        ]
+        if complete
+        else [],
+        "execution_error": snapshot.get("execution_error") if snapshot else None,
+    }
+
+
 def create_app(service: Workbench, *, port: int = 8001, nonce: str | None = None) -> FastAPI:
     if type(port) is not int or not 1 <= port <= 65535:
         raise fail("invalid_port", exit_code=2)
@@ -467,6 +566,51 @@ def create_app(service: Workbench, *, port: int = 8001, nonce: str | None = None
             await run_in_threadpool(service.stop)
 
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
+    package = Path(__file__).resolve().parent
+    templates = Environment(
+        loader=FileSystemLoader(package / "templates"),
+        autoescape=select_autoescape(("html",)),
+        undefined=StrictUndefined,
+    )
+
+    @app.get("/", response_class=HTMLResponse)
+    def index_page() -> HTMLResponse:
+        return HTMLResponse(
+            templates.get_template("index.html").render(limits=service.default_profile.limits)
+        )
+
+    @app.get("/documents/{document_id}", response_class=HTMLResponse)
+    def document_page(document_id: UUID, attempt: UUID | None = None) -> HTMLResponse:
+        try:
+            record = service.document(document_id)
+            selected = attempt or (
+                UUID(record["attempts"][-1]["attempt_id"]) if record["attempts"] else None
+            )
+            snapshot = service.inspect_attempt(selected) if selected else None
+            if snapshot and snapshot["attempt"]["document_id"] != str(document_id):
+                raise fail("unknown_attempt", status=404)
+        except ServiceError as error:
+            if error.status != 404:
+                raise
+            return HTMLResponse(
+                templates.get_template("document.html").render(record=None), status_code=404
+            )
+        return HTMLResponse(
+            templates.get_template("document.html").render(
+                record=record,
+                view=preview_context(snapshot, record["source"]["page_count"]),
+                selected_id=str(selected) if selected else "",
+            )
+        )
+
+    @app.get("/static/{asset_name}")
+    def preview_asset(asset_name: str) -> Response:
+        media = {"workbench.css": "text/css", "workbench.js": "application/javascript"}
+        if asset_name not in media:
+            raise fail("unknown_asset", status=404)
+        return Response(
+            (package / "static" / asset_name).read_bytes(), media_type=media[asset_name]
+        )
 
     @app.middleware("http")
     async def protect(
@@ -488,7 +632,11 @@ def create_app(service: Workbench, *, port: int = 8001, nonce: str | None = None
             response = JSONResponse(safe.failure.model_dump(mode="json"), status_code=safe.status)
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Cache-Control"] = "no-store"
-        response.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; "
+            "connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; "
+            "frame-ancestors 'none'"
+        )
         return response
 
     @app.exception_handler(ServiceError)

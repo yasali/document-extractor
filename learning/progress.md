@@ -20,8 +20,8 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: learner reviews the bounded T018 source/evidence preview proposal in `../docs/evidence/extract/T018.md`, including its explicit route/CSP and asset-packaging additions. T017 is complete after implementation review approval; T018 remains unapproved. Independent understanding remains unassessed.
-- Last implementation commit: `a299e9f` (`feat: expose native extraction through CLI and local API`). The docs-only T017 closure/T018 proposal commit is reported in chat.
+- Next exact step: learner inspects the live T018 native preview, missing/ambiguous case and failed second page linked in `../docs/evidence/extract/T018.md`, including pointer/keyboard evidence navigation, then reviews the implementation. Mentor checks passed 13 preview / 791 total tests and static/package/browser verification. T018 stays unchecked pending learner visual/implementation acceptance; T019 is unapproved and independent understanding remains unassessed.
+- Last implementation commit: `a299e9f` (`feat: expose native extraction through CLI and local API`). T017 closure/T018 proposal is commit `7c66c1e`; the T018 implementation commit is reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
@@ -575,3 +575,29 @@
   and pyproject.toml packaged assets; they are not approved or implemented.
 - No source change, dependency acquisition, application test rerun, runtime initialization, real
   corpus evaluation or server launch occurred during this docs-only closure. T018 awaits approval.
+
+## 2026-10-19 — T018 approved, implemented and technically verified
+
+- Learner approved the bounded preview proposal and named api.py/packaging additions. Mentor built
+  local HTML/CSS/JavaScript source/proposal views, identity-scoped evidence controls, page/zoom and
+  history/retry controls, textual statuses, inert source display and keyboard focus/return paths.
+- Mentor browser checks used a new temporary runtime and synthetic PDFs only. Actual UI upload
+  stayed received until explicit processing, then preserved 999.00, printed zero and duplicate rows.
+  Missing vendor/tax and ambiguous date remained explicit; markup-like filename stayed text.
+  Failed second page/manual retry and unsupported two-page layout remained failed without candidates.
+- Native highlight placement was checked at 150% zoom and a narrow viewport override; relative box
+  errors were under 0.001 rendered CSS pixels in the sampled DOM measurements. Pointer, Enter,
+  return-to-field, page-boundary focus and rapid attempt switching were inspected. These are mentor
+  smoke checks, not learner acceptance, a full accessibility audit or semantic quality evidence.
+- A focused poll returned transient invalid_saved_candidate. An initial 789-test pass did not resolve
+  it; a controlled commit-boundary test reproduced the stale running-record/new-candidate read.
+  A narrow terminal re-read in api.py fixes this integration race; a simulated persistent invalid
+  state is still rejected. No publication/storage/scorer/rules semantics were relaxed.
+- Final verification: 13 focused tests, 791 total tests in 51.67s, Ruff, 36 formatted files, strict
+  mypy on 18 source files, Node syntax check and offline wheel/resource byte verification passed.
+  No dependency/lock update, provider acquisition, existing runtime migration or corpus run.
+- Review server: http://127.0.0.1:55818/ using only
+  `/private/tmp/document-extractor-t018-review-vwabf48v`. Final evidence/build root:
+  `/private/tmp/document-extractor-t018-verified-oj161rgw`. Tab retained for learner inspection.
+- Ingress hard-parser timeout, parent IO/deeper fault limits and native-layout scope remain. T018
+  awaits learner visual/implementation review and teach-back remains unanswered. T019 is unapproved.

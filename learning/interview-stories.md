@@ -197,3 +197,12 @@ remain pending or unestablished. This is a guided engineering story, not unaided
 verification. This closes the guided task without claiming independent coding/explanation or fixing
 its retained ingress timeout gap. T018 source/evidence browser work and its route/CSP/packaging
 additions are proposed only; no preview UI or new browser acceptance outcome is established.
+
+2026-10-19 T018 draft: mentor built a source/proposal workbench with inert text, associated
+highlights and accessible native controls. Live testing found page-boundary focus loss and verified
+the focus/return fix. A new polling failure revealed an old/new record read across atomic candidate
+publication; a deterministic boundary test reproduced it after an interim full pass. A terminal
+record refresh preserves the success invariant and negative tests still reject invalid state.
+Final 791 tests, static checks, offline packaged resources and native browser smoke checks pass.
+Retain attribution to mentor implementation/debugging/verification. Learner visual review and
+independent explanation, a real baseline and universal layout/accessibility claims remain pending.

@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001–T017 complete after learner implementation review approval. T017 verification: 55 interface / 778 total tests and Ruff/mypy passed. T018 source/evidence preview is proposed in docs/evidence/extract/T018.md; T018–T040 await bounded approval. Known scope limits and unassessed understanding remain recorded.
+**Created**: 2026-10-18 · **Status**: T001–T017 complete. T018 preview is approved, implemented and technically verified: 13 preview / 791 total tests, Ruff/mypy/JS syntax, packaged resources and mentor browser checks passed. Learner visual/implementation review is pending, so T018 stays unchecked. T019–T040 await bounded approval; known scope limits and unassessed understanding remain recorded.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement
@@ -153,7 +153,7 @@ Independent acceptance after prerequisites: ingest a valid native quotation/invo
   - **Learner verification / expected evidence**: Run API/CLI contract tests for accepted/rejected containers, status polling, invalid IDs/config, malicious origin and unavailable capabilities. Expected: HTTP success is transport only, no hidden downloads/DB init in doctor, and review/export/recover are unavailable.
   - **Learning checkpoint**: Why is a successful HTTP response insufficient to call extraction successful?
 
-- [ ] T018 [US1] Build the source/evidence proposal preview in `src/extraction_workbench/templates/index.html`, `src/extraction_workbench/templates/document.html`, `src/extraction_workbench/static/workbench.css`, `src/extraction_workbench/static/workbench.js`, `tests/integration/test_preview.py`.
+- [ ] T018 [US1] Build the source/evidence proposal preview in `src/extraction_workbench/templates/index.html`, `src/extraction_workbench/templates/document.html`, `src/extraction_workbench/static/workbench.css`, `src/extraction_workbench/static/workbench.js`, `tests/integration/test_preview.py`. Approved scope additions (2026-10-19): limited HTML/assets/CSP/template-context integration in `src/extraction_workbench/api.py` and resource packaging in `pyproject.toml`; see `docs/evidence/extract/T018.md`.
   - **Depends on**: T017. **Requirements**: EXT-007, EXT-018, EXT-020, EXT-024; SC-002, SC-005.
   - **Work / boundary**: Show source beside proposed fields, selectable overlays, raw/normalized text, identities, text statuses and page errors. Provide keyboard controls, labels and loading/empty/failure states. Keep processing outside request handling and render source text inertly. Approval/correction commit/final export controls remain unavailable.
   - **Design / alternative**: A fields-only view hides provenance; show source and proposals together.

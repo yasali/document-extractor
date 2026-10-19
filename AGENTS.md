@@ -34,7 +34,10 @@
   cases. T017 CLI/local API is complete after learner implementation review approval on
   2026-10-19: 55 interface / 778 total tests and Ruff/mypy passed. Its ingress hard-timeout gap
   and other scope limits remain recorded in docs/evidence/extract/T017.md. T018 source/evidence
-  preview is proposed in docs/evidence/extract/T018.md and is not approved.
+  preview is approved, implemented and technically verified: 13 preview / 791 total tests and
+  Ruff/mypy/JavaScript syntax checks passed; packaged resources and mentor browser checks are
+  verified. Learner visual/implementation review remains pending; T018 stays unchecked and T019
+  is unapproved. See docs/evidence/extract/T018.md.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification
@@ -87,6 +90,11 @@
   its evidence proposal, project-only uv lock/sync, deterministic/interface/regression/static checks,
   disposable migrations and finite owned-server/worker interruption drills. Existing runtime DBs,
   fixture corpora, unrelated processes, real corpus evaluation and provider acquisition are excluded.
+- T018 approval includes its explicit api.py route/CSP/context and pyproject.toml resource additions,
+  deterministic/regression/static checks, disposable test migrations, offline builds with cached
+  tools and an isolated synthetic loopback/browser review setup. No existing runtime/corpus,
+  provider acquisition or later implementation is authorized. Mentor checks do not replace learner
+  visual acceptance or an independently supplied explanation.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

@@ -479,3 +479,24 @@ statuses and keyboard controls. Its original template/static-only paths cannot m
 permit local assets through the existing restrictive CSP or include assets in built distributions;
 explicitly propose those narrow api.py and pyproject.toml additions before implementation.
 No new dependencies, runtime migration, extraction-policy changes or later milestone controls.
+
+## 2026-10-19 — T018 implemented; source identity and view consistency
+
+Use autoescaped Jinja templates and fixed local assets with same-origin CSP/nonce protections.
+Typed proposal text is inserted through textContent; evidence controls use only the associated
+reference-hash map and verified PNG route. Keep complete-proposal rendering gated by required
+page/unit completion, preserve zero/duplicates and expose missingness/failures. SVG normalized
+boxes share the image's rendered frame across zoom and responsive layouts. Explicit evidence
+navigation moves focus to the source heading and provides return-to-field; boundary navigation
+keeps focus on the page selector. Polls preserve existing controls and use epochs/abort handling.
+
+Live integration exposed a pre-existing T017 read race: an attempt read could precede atomic
+candidate publication while the following candidate read followed it. The required narrow api.py
+read integration fix reloads the immutable terminal attempt after observing a candidate, retaining
+the invalid-state guard. Controlled positive/negative regressions pass without changing journal
+publication, protected expectations or domain rules. An interim full pass alone was insufficient.
+
+Offline packaging includes all four resources and final API bytes. The isolated demo retains every
+case/outcome including unsupported_content and failed-page retry. All 791 tests/static checks pass;
+learner visual/implementation acceptance and independent explanation remain pending. No new
+dependency, runtime migration outside disposable storage, corpus evaluation or next task.
