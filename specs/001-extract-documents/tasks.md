@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001–T012 complete. T012 has 541 passing tests and Ruff/mypy, verified delegated audit generation and learner ten-overlay/implementation review approval on 2026-10-19. T013 ingestion is proposed separately; T013–T040 await bounded approval. Conceptual explanations remain unassessed.
+**Created**: 2026-10-18 · **Status**: T001–T012 complete. T013 ingestion is approved, implemented and technically verified: 584 tests and Ruff/mypy passed; learner implementation review remains pending, so T013 stays unchecked. T014–T040 await bounded approval; conceptual explanations remain unassessed.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement

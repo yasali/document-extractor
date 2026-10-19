@@ -152,3 +152,11 @@ checks, and approved the native audit and implementation. Retain mentor attribut
 generation and checks, learner attribution for review, and the unassessed explanation gap. T013 is
 proposed only: identical source bytes and distinct upload/document identities are a future teaching
 example. No ingestion, extraction-quality or publication outcome exists yet.
+
+2026-10-19 T013 teaching candidate: a renamed upload can keep the exact same content hash and
+original artifact while receiving a distinct document ID and its own filename/history. Actual test
+receipts demonstrate three documents sharing one original. Controlled metadata failure retains a
+file orphan without an accepted document. Forty-three ingestion checks and all 584 tests plus
+Ruff/mypy passed under mentor delegation, with only disposable DB migrations. Learner review and
+independent explanation remain pending; no runtime ingestion, extraction-quality or publication
+claim follows from these software results.

@@ -131,3 +131,11 @@ after concrete inspection guidance. This completes the guided observation task w
 software/integrity evidence, without establishing unaided implementation or a geometry explanation.
 T013 ingestion is proposed only; source/document reuse, runtime supervision and real extraction
 results are not yet completed outcomes.
+
+2026-10-19 T013 draft: under explicit bounded approval, mentor connected actual-byte stream limits,
+content validation and immutable file/journal services while preserving source-versus-document
+identity. Forty-three ingestion cases and 584 total tests plus Ruff/mypy passed. Observed receipts
+retain three upload records over one verified original; injected journal and source-race failures
+preserve earlier records and unreferenced file evidence. Attribute code/checks to the mentor;
+learner review/explanation, runtime supervision and extraction quality remain unassessed. No runtime
+DB migration, public ingestion flow or release is demonstrated.

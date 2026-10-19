@@ -23,8 +23,9 @@
   accepted the generated all-source visual review on 2026-10-19. T011 scorer v1 is complete
   after learner implementation review approval, with 478 tests and Ruff/mypy passed. T012 native
   observation is complete after learner ten-overlay acceptance and implementation review approval
-  on 2026-10-19, with 541 tests and Ruff/mypy passed. T013 ingestion is proposed in
-  docs/evidence/extract/T013.md and is not approved.
+  on 2026-10-19, with 541 tests and Ruff/mypy passed. T013 ingestion is approved, implemented
+  and technically verified: 584 tests and Ruff/mypy passed. Learner implementation review is
+  pending; T013 stays unchecked and T014 is not approved.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification
@@ -60,6 +61,9 @@
   explicitly delegated meaningful audit-pack generation/opening on 2026-10-19. Mentor generated
   nine synthetic PDFs/ten native overlays; learner accepted their review on 2026-10-19.
   No real OCR/model, runtime migration or later implementation is authorized.
+- T013 approval includes deterministic ingestion/regression tests, static checks and migrations
+  of disposable test databases only. No runtime DB initialization/migration, provider acquisition,
+  processing, CLI/API/UI wiring or later implementation is authorized.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

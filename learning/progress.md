@@ -20,8 +20,8 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: learner reviews the bounded T013 ingestion proposal in `../docs/evidence/extract/T013.md` and approves it before implementation. T001–T012 are complete, including learner native-overlay acceptance. Independent understanding remains unassessed.
-- Last prior commit: `3ac0d2a` (`feat: implement T012 bounded native observation and geometry audit`). T012 closure/T013 proposal are committed next; the hash is reported in chat.
+- Next exact step: learner reviews T013 implementation and the actual repeat-upload example in `../docs/evidence/extract/T013.md`. All 584 tests and Ruff/mypy passed under delegation. T013 stays unchecked until review; T014 is unapproved and understanding remains unassessed.
+- Last prior commit: `43449ae` (`docs: close T012 native audit and propose T013 ingestion`). T013 implementation/evidence is committed next; the hash is reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
@@ -405,3 +405,22 @@
   runtime DB initialization, processing, UI/CLI and later work remain unapproved.
 - Learner review approval does not establish unaided implementation, provider readiness or measured
   extraction quality. Next step is T013 proposal approval.
+
+## 2026-10-19 — Approved T013 ingestion implemented and verified
+
+- Learner explicitly approved T013, including deterministic checks and disposable test migrations.
+  Mentor drafted tests first, then connected bounded actual-byte staging, T012 content inspection,
+  verified immutable artifact/source reuse and fresh UTC document identities through existing APIs.
+  No earlier source, contracts, schema, dependencies, configs, labels or scorer semantics changed.
+- Initial 38/39 pass: the journal deliberately rejected a source-insert conflict with its existing
+  invalid_journal_record code. Corrected the draft assertion to that contract and strengthened
+  winner/loser record checks. Added fault coverage; all 43 ingestion cases and 584 total tests pass
+  plus Ruff on 27 files and mypy on 14 source files. Formatting fixes only after initial checks.
+- Actual saved test receipts show one source/artifact and three distinct documents for identical
+  bytes under first.pdf, renamed.png and first.pdf. The prior seeded attempt history remains intact;
+  ingestion creates no processing attempt. Corrupt originals are not repaired or silently reused.
+- Controlled journal failure leaves no accepted records and retains the completed storage file.
+  Native parser/blocked producer termination still requires T016. Test SQLite migrations occurred
+  only in disposable directories, never runtime storage. No CLI/API/UI ingestion exists yet.
+- Mentor implementation/checks are separate from learner review and independent explanation, both
+  still pending. T013 stays unchecked; T014 is unapproved. Next step is implementation review.

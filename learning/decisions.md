@@ -345,3 +345,18 @@ per accepted upload. Filename metadata never selects storage paths. Revalidate r
 retain storage orphans on failed journal publication; filesystem and SQLite are not one transaction.
 Tests may use disposable migrated databases only after task approval. No runtime initialization,
 processing or later implementation is authorized by T012 review approval.
+
+## 2026-10-19 — T013 preserves upload events independently of original bytes
+
+Under explicit T013 approval, stage synchronous chunks in a private unnamed bounded temporary
+file, count/hash actual bytes before parser materialization, and ignore transport length hints for
+acceptance. Preserve literal filename metadata without path use. Inspect complete containers before
+accepted storage, verify existing originals and metadata before reuse, and verify the selected
+artifact again before the existing journal transaction. Create a fresh Document on every accepted
+upload and no processing attempt. Earlier services/schema remain unchanged.
+
+Treat deterministic conflicting inserts as explicit failures without source rewrites or retries.
+Retain published file orphans on metadata rollback; provide safe known IDs for later inspection of
+uncertain outcomes. Closing this call's ephemeral staging file is separate from cleaning durable
+artifacts. Hard deadlines for blocked iterators/parsers remain T016. All 43 ingestion/584 total
+checks plus Ruff/mypy pass. Learner review/explanation and actual extraction quality remain open.
