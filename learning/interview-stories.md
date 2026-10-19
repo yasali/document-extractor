@@ -68,3 +68,8 @@ model unit/call scope checks and affine geometry with 74 new synthetic checks. A
 Ruff/mypy passed. Tests catch foreign references, unseen context text, invalid transforms and
 boxes while preserving a mechanically valid but semantically wrong citation. Attribute code/checks
 to the mentor; learner review/explanation and real overlay/extraction outcomes remain pending.
+
+
+2026-10-19 T008 closure: learner explicitly approved review. The guided evidence/geometry task is
+complete with mentor implementation and delegated verification. Independent explanation and real
+extraction/overlay evidence remain absent. T009 normalization is proposed, not implemented.

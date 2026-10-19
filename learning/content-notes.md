@@ -86,3 +86,9 @@ also require a narrower text universe than an entire recognized region. Mentor v
 74 synthetic evidence cases and all 343 tests plus Ruff/mypy. A valid citation to 0.00 as a vendor
 name illustrates the remaining semantic gap. Review/independent explanation and real adapter
 overlay evidence remain pending; no extraction-quality or publication claim is supported.
+
+
+2026-10-19 T008 closure: learner approved implementation review against retained passing evidence.
+Independent explanation and real overlays remain unassessed. T009 is proposed only; a future
+teaching example can contrast missing tax, printed zero and unsupported precision without changing
+source meaning. No normalization result or publication approval exists yet.

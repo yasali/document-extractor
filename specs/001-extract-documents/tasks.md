@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001–T007 complete. T008 is approved, implemented and technically verified: 343 tests and Ruff/mypy passed; learner review remains pending. T009–T040 await bounded approval; conceptual explanations remain unassessed.
+**Created**: 2026-10-18 · **Status**: T001–T008 complete. Latest retained verification: 343 tests and Ruff/mypy passed. T009–T040 await bounded approval; conceptual explanations remain unassessed.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement
@@ -79,7 +79,7 @@ Shared prerequisites for every story. Complete all foundation tasks before the n
   - **Learner verification / expected evidence**: Run event ordering, redaction, failure-link and unknown-usage tests. Expected: unknown usage remains null, not zero, and a failed call still has an inspectable identity.
   - **Learning checkpoint**: Why is a missing usage counter different from zero tokens used?
 
-- [ ] T008 [P] Implement trusted evidence membership and geometry in `src/extraction_workbench/evidence.py`, `tests/unit/test_evidence.py`.
+- [x] T008 [P] Implement trusted evidence membership and geometry in `src/extraction_workbench/evidence.py`, `tests/unit/test_evidence.py`.
   - **Depends on**: T004. **Requirements**: EXT-007, EXT-012; SC-002.
   - **Work / boundary**: Resolve source-bound IDs/spans into raw text and canonical boxes under the register. Transform every polygon corner, retain page/CropBox/orientation/render transforms and validate inverse mappings. Accept observed unreadable regions without tokens. A model supplies no trusted coordinates.
   - **Design / alternative**: Model coordinates bypass provenance; resolve boxes from source records.

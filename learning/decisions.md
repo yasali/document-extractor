@@ -209,3 +209,14 @@ Floating-point comparison tolerances apply only to numerical consistency, not co
 or semantic quality gates. Retain the mechanically valid wrong-meaning citation as an explicit
 limit of this service. Mentor checks passed 343 tests and Ruff/mypy. T008 review and independent
 understanding remain pending; no provider, normalization or later-task work is inferred.
+
+
+## 2026-10-19 — Close T008 review and propose T009 normalization
+
+Accept the learner's `Approve` response as T008 implementation-review approval against retained
+343-test/Ruff/mypy results. Keep independent explanation and real overlay alignment unassessed.
+Propose T009 separately: normalize trusted spans through explicit versioned conventions and Decimal
+strings rather than OS locale guessing. Missing, unreadable, ambiguous, unsupported and printed
+zero cases must stay distinguishable. Preserve original text and normalization-rule provenance;
+never round unsupported precision or compute totals. Carry forward deterministic check delegation
+only when this bounded proposal is approved; no implementation or provider work has started.

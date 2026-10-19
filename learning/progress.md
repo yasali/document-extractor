@@ -20,8 +20,8 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: review the implemented T008 evidence resolver and geometry evidence. T001–T007 are complete; T008 passes 343 total tests and Ruff/mypy, with learner review pending. T009 is not approved; conceptual understanding remains unassessed.
-- Last prior commit: `d64652b` (`docs: close approved T007 review and propose T008 evidence resolver`). T008 implementation/evidence is committed next; the hash is reported in chat.
+- Next exact step: review the bounded T009 normalization proposal. T001–T008 are complete; retained verification is 343 total tests and Ruff/mypy. T009 is not approved; conceptual understanding remains unassessed.
+- Last prior commit: `ee40aa1` (`feat: implement T008 trusted evidence resolution and affine geometry`). T008 review closure and the T009 proposal are committed next; the hash is reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
@@ -225,3 +225,15 @@
 - T008 remains unchecked for learner review. No independent explanation or measured extraction
   result exists; T009 remains unapproved. Inspect the known wrong-meaning citation test before
   explaining why geometry and source membership alone cannot prove field correctness.
+
+
+## 2026-10-19 — T008 review approved; T009 proposed
+
+- Learner replied `Approve` to the explicit T008 implementation-review request. Closed T008 using
+  retained 343-test/Ruff/mypy evidence; no code/test/configuration change or rerun was needed.
+- Proposed T009's two named implementation paths: normalization.py and test_normalization.py,
+  plus its evidence and factual learning/status records. Preserve trusted source text, explicit
+  conventions and Decimal-string meaning; unresolved inputs remain explicit, without locale guesses
+  or silent rounding. No totals arithmetic, provider, dependency or runtime migration is included.
+- Next exact step is learner approval of the T009 proposal and its delegated deterministic checks.
+  Independent explanation and real extraction/overlay results remain unassessed.

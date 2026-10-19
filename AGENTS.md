@@ -16,8 +16,8 @@
   Ruff/mypy. T005 immutable artifacts is complete: 209 unit tests and Ruff/mypy passed,
   and the learner approved its review. T006 journal/migration is complete after learner review
   approval. T007 tracing is complete after learner review approval, with 269 tests and
-  Ruff/mypy passed. T008 evidence membership/geometry is approved, implemented and technically
-  verified: 343 tests and Ruff/mypy passed; learner review remains pending. T009 is not approved.
+  Ruff/mypy passed. T008 evidence membership/geometry is complete after learner review approval,
+  with 343 tests and Ruff/mypy passed. T009 normalization is proposed, not approved.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification
