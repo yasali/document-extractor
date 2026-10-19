@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001–T014 complete after learner review approval; T014 retained 656 passing tests and Ruff/mypy checks with known recognition limitations documented. T015 native mapping is proposed only. T015–T040 await bounded approval; conceptual explanations remain unassessed.
+**Created**: 2026-10-18 · **Status**: T001–T014 complete. T015 native mapping is approved, implemented and technically verified: 702 tests and Ruff/mypy passed; learner implementation review remains pending, so T015 stays unchecked. T016–T040 await bounded approval; known recognition limitations and unassessed understanding remain recorded.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement

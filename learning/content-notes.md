@@ -182,3 +182,11 @@ reference-header false alarm and same-identifier miss. Retain mentor attribution
 cases/656 total tests and static checks; independent explanation and real quality remain unassessed.
 T015 is proposed only: printed total extraction must preserve a wrong printed value, and legitimate
 identical rows need separate source identities. No field-mapping result or publication exists yet.
+
+2026-10-19 T015 teaching candidate: two identical Steel bolt rows retain different source anchors
+and IDs; an incorrect printed total remains 999.00, while missing tax and printed 0.00 retain
+separate meanings. T009 alternatives differ from fragments within one name, so the host composes
+text with real spans and an explicit rule instead of inventing a region. Common normalized fields
+also need strict domain validation at final assembly. All 46 rules/702 total tests and Ruff/mypy
+passed under delegation. Unsupported rows fail with no proposal. Optional prediction unanswered;
+learner review/explanation and real-corpus quality remain unassessed. Publication is not authorized.

@@ -1,7 +1,7 @@
-"""Conservative source-backed document boundaries over trusted, complete saved observations.
+"""Conservative source-backed boundaries and native rules over complete saved observations.
 
-This module currently implements only T014, not field/row mapping or candidate publication.
-The English line grammar and geometric assembly are versioned recognition heuristics, not a
+T014 classifies boundaries; T015 proposes native fields/straight-table rows without publication.
+The English line grammars and geometric assembly are versioned recognition heuristics, not a
 semantic guarantee. In particular, reference headers can cause false alarms and colliding
 business identifiers can conceal bundles. See docs/evidence/extract/T014.md for the frozen scope.
 """
@@ -9,22 +9,36 @@ business identifiers can conceal bundles. See docs/evidence/extract/T014.md for 
 import re
 from collections import Counter
 from dataclasses import dataclass
+from dataclasses import field as dataclass_field
 from typing import Final, Literal
-from uuid import UUID
+from uuid import UUID, uuid5
 
+from extraction_workbench.config import ProcessingProfile, canonical_sha256
 from extraction_workbench.contracts import (
     Attempt,
+    CurrencyField,
+    DescriptionField,
     Document,
+    DocumentDateField,
     DocumentNumber,
+    DocumentNumberField,
     EvidenceReference,
     Failure,
+    FieldProposal,
+    Finding,
+    LineItem,
+    MoneyField,
     PageNumber,
     PageObservation,
     RawSpan,
+    Sha256,
     SourceObject,
     StrictRecord,
+    TextToken,
+    VendorField,
 )
-from extraction_workbench.evidence import EvidenceError, EvidenceResolver
+from extraction_workbench.evidence import EvidenceError, EvidenceResolver, ResolvedEvidence
+from extraction_workbench.normalization import NormalizationError, Normalizer, Role
 
 BOUNDARY_VERSION: Final = "extract-boundary-v1"
 DocumentType = Literal["invoice", "quotation"]
@@ -408,3 +422,586 @@ def check_document_boundary(
         diagnostics=("observable_boundary_established",),
         failure=None,
     )
+
+
+# T015 is a separate pure rules stage. The T014 grammar/functions above remain unchanged.
+RULES_VERSION: Final = "extract-native-rules-v1"
+CoveragePurpose = Literal["field", "heading", "context", "table_header", "row"]
+_SCALAR_HEADER_ROLES: tuple[Role, ...] = (
+    "document_number",
+    "document_date",
+    "printed_subtotal",
+    "printed_tax",
+    "printed_total",
+)
+_HEADER_FIELD_ROLES: tuple[Role, ...] = ("vendor_name", "currency") + _SCALAR_HEADER_ROLES
+_HEADER_ROLES: dict[str, Role] = {
+    "vendor": "vendor_name",
+    "supplier": "vendor_name",
+    "date": "document_date",
+    "document date": "document_date",
+    "invoice date": "document_date",
+    "quotation date": "document_date",
+    "currency": "currency",
+    "subtotal": "printed_subtotal",
+    "sub-total": "printed_subtotal",
+    "tax": "printed_tax",
+    "vat": "printed_tax",
+    "total": "printed_total",
+    "grand total": "printed_total",
+}
+_FIELD_LINE = re.compile(
+    r"(?P<label>vendor|supplier|(?:document |invoice |quotation )?date|currency|sub-?total|tax|vat|"
+    r"(?:grand )?total)\s*:\s*(?P<value>.*)",
+    re.I,
+)
+_TABLE_LINE = re.compile(
+    r"(?P<description>Description)\s+(?P<quantity>Qty|Quantity)\s+"
+    r"(?P<unit_price>Unit\s+Price)\s+(?P<printed_line_total>Amount|Line\s+Total)",
+    re.I,
+)
+_CONTEXT_LINE = re.compile(r"(?:bill to|ship to|address|terms|notes)\s*:\s*\S.*", re.I)
+_ROW_ROLES: tuple[Role, ...] = ("description", "quantity", "unit_price", "printed_line_total")
+_MONEY_ROLES = frozenset(
+    {"printed_subtotal", "printed_tax", "printed_total", "unit_price", "printed_line_total"}
+)
+
+
+class RulesMappingError(ValueError):
+    """Safe fixed codes for bad caller inputs or unsupported observed structure."""
+
+    def __init__(
+        self,
+        code: str,
+        *,
+        evidence: tuple[EvidenceReference, ...] = (),
+        limit_name: str | None = None,
+        configured_limit: int | None = None,
+        observed_value: int | None = None,
+    ) -> None:
+        super().__init__(code)
+        self.evidence = evidence
+        self.limit_name = limit_name
+        self.configured_limit = configured_limit
+        self.observed_value = observed_value
+
+
+class RulesCoverage(StrictRecord):
+    observation_id: UUID
+    page_number: PageNumber
+    region_id: UUID
+    token_ids: tuple[UUID, ...]
+    purpose: CoveragePurpose
+
+
+class RulesProposal(StrictRecord):
+    vendor_name: VendorField
+    document_number: DocumentNumberField
+    document_date: DocumentDateField
+    currency: CurrencyField
+    line_items: tuple[LineItem, ...]
+    printed_subtotal: MoneyField
+    printed_tax: MoneyField
+    printed_total: MoneyField
+
+    def fields(self) -> tuple[FieldProposal, ...]:
+        return (
+            self.vendor_name,
+            self.document_number,
+            self.document_date,
+            self.currency,
+            self.printed_subtotal,
+            self.printed_tax,
+            self.printed_total,
+        ) + tuple(
+            field
+            for row in self.line_items
+            for field in (row.description, row.quantity, row.unit_price, row.printed_line_total)
+        )
+
+
+class RulesMappingResult(StrictRecord):
+    rules_version: Literal["extract-native-rules-v1"]
+    configuration_sha256: Sha256
+    pipeline_id: Sha256
+    source_sha256: Sha256
+    document_id: UUID
+    attempt_id: UUID
+    boundary: BoundaryDecision
+    proposal: RulesProposal | None
+    coverage: tuple[RulesCoverage, ...]
+    findings: tuple[Finding, ...]
+    failure: Failure | None
+
+    @property
+    def mapped(self) -> bool:
+        return self.failure is None and self.proposal is not None
+
+
+@dataclass(frozen=True)
+class _Band:
+    segments: tuple[_Line, ...]
+
+    @property
+    def line(self) -> _Line:
+        return _Line(tuple(piece for segment in self.segments for piece in segment.pieces))
+
+
+def _rule_bands(lines: tuple[_Line, ...]) -> tuple[_Band, ...]:
+    bands: list[list[_Line]] = []
+    for line in lines:
+        piece = line.pieces[0]
+        first = bands[-1][0].pieces[0] if bands else None
+        if first is None or abs(piece.center - first.center) > min(piece.height, first.height) / 2:
+            bands.append([line])
+        else:
+            bands[-1].append(line)
+    return tuple(_Band(tuple(band)) for band in bands)
+
+
+def _rule_text(line: _Line) -> str:
+    # Keep internal source whitespace for exact slicing; only inter-region joins are synthetic.
+    return " ".join(p.text for p in line.pieces)
+
+
+def _rule_slice(
+    line: _Line,
+    start: int,
+    end: int,
+    resolver: EvidenceResolver,
+    token_index: dict[UUID, TextToken],
+) -> tuple[ResolvedEvidence, ...]:
+    sources = []
+    cursor = 0
+    for piece in line.pieces:
+        left, right = max(start, cursor), min(end, cursor + len(piece.text))
+        if left < right:
+            reference = piece.reference
+            assert reference.raw_span is not None
+            raw_start = reference.raw_span.start + left - cursor
+            raw_end = reference.raw_span.start + right - cursor
+            # Whitespace-only overlap is not a printed value or a fabricated fragment.
+            fragment = piece.text[left - cursor : right - cursor]
+            if fragment.strip():
+                trimmed = len(fragment) - len(fragment.lstrip())
+                raw_start += trimmed
+                raw_end -= len(fragment) - len(fragment.rstrip())
+                tokens = tuple(
+                    t.token_id
+                    for identity in reference.token_ids
+                    for t in (token_index[identity],)
+                    if t.region_id == reference.region_id
+                    and t.raw_span.end > raw_start
+                    and t.raw_span.start < raw_end
+                )
+                ref = reference.model_copy(
+                    update={"raw_span": RawSpan(start=raw_start, end=raw_end), "token_ids": tokens}
+                )
+                sources.append(resolver.resolve(ref))
+        cursor += len(piece.text) + 1
+    return tuple(sources)
+
+
+def _metadata(line: _Line) -> tuple[Role | None, tuple[int, int] | None, CoveragePurpose] | None:
+    text = _rule_text(line)
+    for grammar in (_TYPED_NUMBER, _BARE_NUMBER, _GENERIC_NUMBER):
+        match = grammar.fullmatch(text)
+        if match and (grammar is not _BARE_NUMBER or any(c.isdigit() for c in match["number"])):
+            return "document_number", match.span("number"), "field"
+    match = _FIELD_LINE.fullmatch(text)
+    if match:
+        return _HEADER_ROLES[match["label"].lower()], match.span("value"), "field"
+    if (
+        _HEADING.fullmatch(text)
+        or _PAGE.fullmatch(text)
+        or text.lower() in {"continued", "continued from previous page"}
+    ):
+        return None, None, "heading"
+    if _CONTEXT_LINE.fullmatch(text):
+        return None, None, "context"
+    return None
+
+
+def _columns(
+    line: _Line,
+    match: re.Match[str],
+    resolver: EvidenceResolver,
+    page: PageObservation,
+    token_index: dict[UUID, TextToken],
+) -> tuple[float, ...]:
+    groups = [_rule_slice(line, *match.span(role), resolver, token_index) for role in _ROW_ROLES]
+    memberships = [set(s.reference.region_id for s in group) for group in groups]
+    if any(not group for group in groups) or any(
+        memberships[i] & memberships[j] for i in range(4) for j in range(i + 1, 4)
+    ):
+        raise RulesMappingError("unsupported_column_geometry", evidence=line.evidence)
+    boxes = {p.reference.region_id: p for p in line.pieces}
+    edges = [
+        (
+            min(boxes[s.reference.region_id].left for s in group),
+            max(boxes[s.reference.region_id].right for s in group),
+        )
+        for group in groups
+    ]
+    if any(a[1] >= b[0] for a, b in zip(edges[:-1], edges[1:], strict=True)):
+        raise RulesMappingError("unresolved_column_boundary", evidence=line.evidence)
+    assert page.geometry is not None
+    return (
+        (0.0,)
+        + tuple((a[1] + b[0]) / 2 for a, b in zip(edges[:-1], edges[1:], strict=True))
+        + (float(page.geometry.bitmap_width),)
+    )
+
+
+def _row_sources(
+    line: _Line, columns: tuple[float, ...], resolver: EvidenceResolver
+) -> dict[Role, tuple[ResolvedEvidence, ...]]:
+    cells: dict[Role, list[ResolvedEvidence]] = {role: [] for role in _ROW_ROLES}
+    for piece in line.pieces:
+        destinations = [
+            i for i in range(4) if columns[i] <= piece.left and piece.right <= columns[i + 1]
+        ]
+        if len(destinations) != 1:
+            raise RulesMappingError("unresolved_column_boundary", evidence=line.evidence)
+        cells[_ROW_ROLES[destinations[0]]].append(resolver.resolve(piece.reference))
+    if not cells["description"] or not any(cells[role] for role in _ROW_ROLES[1:]):
+        raise RulesMappingError("unresolved_row_boundary", evidence=line.evidence)
+    if any(len(cells[role]) > 1 for role in _ROW_ROLES[1:]):
+        raise RulesMappingError("unsupported_split_value", evidence=line.evidence)
+    return {role: tuple(sources) for role, sources in cells.items()}
+
+
+def _corrupt(sources: tuple[ResolvedEvidence, ...]) -> bool:
+    return any("\ufffd" in (s.raw_text or "") or "(cid:" in (s.raw_text or "") for s in sources)
+
+
+def _bound(size: int, maximum: int, name: str, code: str = "original_text_limit_exceeded") -> None:
+    if size > maximum:
+        raise RulesMappingError(
+            code, limit_name=name, configured_limit=maximum, observed_value=size
+        )
+
+
+@dataclass(frozen=True)
+class RulesMapper:
+    """Frozen rules-profile mapping over trusted snapshots; no I/O, publication or arithmetic."""
+
+    profile: ProcessingProfile
+    _normalizer: Normalizer = dataclass_field(init=False, repr=False)
+
+    def __post_init__(self) -> None:
+        try:
+            selected = ProcessingProfile.model_validate(self.profile)
+            if selected.mode != "rules":
+                raise RulesMappingError("invalid_rules_profile")
+            object.__setattr__(self, "profile", selected)
+            object.__setattr__(
+                self, "_normalizer", Normalizer(selected.conventions, selected.limits)
+            )
+        except (ValueError, TypeError):
+            raise RulesMappingError("invalid_rules_profile") from None
+
+    def _text(
+        self,
+        role: Literal["vendor_name", "description"],
+        occurrences: tuple[tuple[ResolvedEvidence, ...], ...],
+        path: str,
+    ) -> tuple[FieldProposal, tuple[Finding, ...]]:
+        if not occurrences:
+            return self._normalizer.normalize(role, (), coverage_complete=True).field, ()
+        sources = tuple(s for group in occurrences for s in group)
+        refs = tuple(s.reference for s in sources)
+        raw = "\n".join(s.raw_text or "" for s in sources)
+        parsed = [
+            self._normalizer.normalize(role, (s,), unreadable=_corrupt((s,))).field for s in sources
+        ]
+        values, cursor = [], 0
+        for group in occurrences:
+            parts = parsed[cursor : cursor + len(group)]
+            values.append(" ".join(p.value or "" for p in parts))
+            cursor += len(group)
+        unreadable = any(p.status == "unreadable" for p in parsed)
+        status: Literal["extracted", "ambiguous", "unreadable"] = (
+            "unreadable" if unreadable else "extracted" if len(set(values)) == 1 else "ambiguous"
+        )
+        maximum = (
+            self.profile.limits.max_vendor_characters
+            if role == "vendor_name"
+            else self.profile.limits.max_description_characters
+        )
+        _bound(len(raw), self.profile.limits.max_raw_text_characters, "max_raw_text_characters")
+        if status == "extracted":
+            _bound(
+                max(len(raw), max(map(len, values))),
+                maximum,
+                "max_vendor_characters" if role == "vendor_name" else "max_description_characters",
+            )
+        field_class = VendorField if role == "vendor_name" else DescriptionField
+        result = field_class(
+            value=values[0] if status == "extracted" else None,
+            status=status,
+            raw_text=raw,
+            evidence=refs,
+            normalization_rule=f"{RULES_VERSION}/text-fragments/"
+            f"{canonical_sha256(self.profile.conventions)}/{canonical_sha256(self.profile.limits)}",
+        )
+        findings = (
+            ()
+            if status == "extracted"
+            else (
+                Finding(
+                    code="source_unreadable" if unreadable else "conflicting_occurrences",
+                    severity="warning",
+                    field_paths=(path,),
+                    page_numbers=tuple(sorted({r.page_number for r in refs})),
+                    evidence=refs,
+                    explanation="Observed text remains unresolved; source references are retained.",
+                ),
+            )
+        )
+        return result, findings
+
+    def map(
+        self,
+        source: SourceObject,
+        document: Document,
+        attempt: Attempt,
+        observations: tuple[PageObservation, ...],
+    ) -> RulesMappingResult:
+        try:
+            source, document, attempt = (
+                SourceObject.model_validate(source),
+                Document.model_validate(document),
+                Attempt.model_validate(attempt),
+            )
+            resolver = EvidenceResolver(source, document, attempt, observations)
+            pages = tuple(sorted(observations, key=lambda p: p.page_number))
+            boundary = check_document_boundary(source, document, attempt, observations)
+        except (ValueError, TypeError):
+            raise RulesMappingError("invalid_evidence") from None
+        if (
+            attempt.profile_id != self.profile.profile_id
+            or attempt.configuration_sha256 != self.profile.configuration_sha256
+        ):
+            raise RulesMappingError("configuration_mismatch")
+        coverage: list[RulesCoverage] = []
+        findings: list[Finding] = []
+
+        def finish(proposal: RulesProposal | None, failure: Failure | None) -> RulesMappingResult:
+            return RulesMappingResult(
+                rules_version=RULES_VERSION,
+                configuration_sha256=self.profile.configuration_sha256,
+                pipeline_id=attempt.version_manifest.pipeline_id,
+                source_sha256=source.content_sha256,
+                document_id=document.document_id,
+                attempt_id=attempt.attempt_id,
+                boundary=boundary,
+                proposal=proposal,
+                coverage=tuple(coverage),
+                findings=tuple(findings),
+                failure=failure,
+            )
+
+        if boundary.failure is not None:
+            return finish(None, boundary.failure)
+        limits = self.profile.limits
+        occurrences: dict[Role, list[tuple[ResolvedEvidence, ...]]] = {
+            role: [] for role in _HEADER_FIELD_ROLES
+        }
+        raw_rows: list[tuple[_Line, dict[Role, tuple[ResolvedEvidence, ...]]]] = []
+        try:
+            _bound(source.page_count, limits.max_pages, "max_pages", "mapping_limit_exceeded")
+            for page in pages:
+                if page.method != "native":
+                    raise RulesMappingError("unsupported_observation_method")
+                _bound(
+                    max(len(page.text or ""), sum(len(r.text or "") for r in page.regions)),
+                    limits.max_page_characters,
+                    "max_page_characters",
+                    "mapping_limit_exceeded",
+                )
+                _bound(
+                    len(page.regions),
+                    limits.max_page_regions,
+                    "max_page_regions",
+                    "mapping_limit_exceeded",
+                )
+                _bound(
+                    len(page.tokens),
+                    limits.max_page_tokens,
+                    "max_page_tokens",
+                    "mapping_limit_exceeded",
+                )
+                lines, problem = _lines(source, page, resolver)
+                if problem:
+                    raise RulesMappingError(problem)
+                token_index = {t.token_id: t for t in page.tokens}
+                tokens_by_region: dict[UUID, list[UUID]] = {r.region_id: [] for r in page.regions}
+                for token in page.tokens:
+                    tokens_by_region[token.region_id].append(token.token_id)
+                columns: tuple[float, ...] | None = None
+                for band in _rule_bands(lines):
+                    line = band.line
+                    table = _TABLE_LINE.fullmatch(_rule_text(line))
+                    classified: list[tuple[_Line, CoveragePurpose]]
+                    if table:
+                        columns = _columns(line, table, resolver, page, token_index)
+                        classified = [(line, "table_header")]
+                    else:
+                        metadata = [_metadata(segment) for segment in band.segments]
+                        if columns is not None and (
+                            any(m is None for m in metadata) or len(band.segments) > 1
+                        ):
+                            _bound(
+                                len(raw_rows) + 1,
+                                limits.max_document_rows,
+                                "max_document_rows",
+                                "row_limit_exceeded",
+                            )
+                            raw_rows.append((line, _row_sources(line, columns, resolver)))
+                            classified = [(line, "row")]
+                        else:
+                            classified = []
+                            for segment, meta in zip(band.segments, metadata, strict=True):
+                                if meta is None:
+                                    raise RulesMappingError(
+                                        "unsupported_content", evidence=segment.evidence
+                                    )
+                                field_role, span, category = meta
+                                if field_role is not None and span is not None:
+                                    selected = _rule_slice(segment, *span, resolver, token_index)
+                                    if not selected:
+                                        raise RulesMappingError(
+                                            "unresolved_field_value", evidence=segment.evidence
+                                        )
+                                    if field_role != "vendor_name" and len(selected) != 1:
+                                        raise RulesMappingError(
+                                            "unsupported_split_value", evidence=segment.evidence
+                                        )
+                                    occurrences[field_role].append(selected)
+                                    if field_role in {
+                                        "printed_subtotal",
+                                        "printed_tax",
+                                        "printed_total",
+                                    }:
+                                        columns = None
+                                classified.append((segment, category))
+                    for selected_line, purpose in classified:
+                        for piece in selected_line.pieces:
+                            ref = piece.reference
+                            coverage.append(
+                                RulesCoverage(
+                                    observation_id=ref.observation_id,
+                                    page_number=ref.page_number,
+                                    region_id=ref.region_id,
+                                    token_ids=tuple(tokens_by_region[ref.region_id]),
+                                    purpose=purpose,
+                                )
+                            )
+            if Counter(c.region_id for c in coverage) != Counter(
+                {r.region_id: 1 for p in pages for r in p.regions}
+            ):
+                raise RulesMappingError("incomplete_mapping_coverage")
+            currency_sources = tuple(s for group in occurrences["currency"] for s in group)
+            currency = self._normalizer.normalize(
+                "currency",
+                currency_sources,
+                coverage_complete=True,
+                unreadable=_corrupt(currency_sources),
+            )
+            fields: dict[str, FieldProposal] = {"currency": currency.field}
+            findings.extend(currency.findings)
+            fields["vendor_name"], text_findings = self._text(
+                "vendor_name", tuple(occurrences["vendor_name"]), "vendor_name"
+            )
+            findings.extend(text_findings)
+            for role in _SCALAR_HEADER_ROLES:
+                values = tuple(s for group in occurrences[role] for s in group)
+                normalized = self._normalizer.normalize(
+                    role,
+                    values,
+                    coverage_complete=True,
+                    unreadable=_corrupt(values),
+                    currency=currency if role in _MONEY_ROLES else None,
+                )
+                fields[role] = normalized.field
+                findings.extend(normalized.findings)
+            rows = []
+            for ordinal, (line, cells) in enumerate(raw_rows):
+                description, text_findings = self._text(
+                    "description", (cells["description"],), f"line_items[{ordinal}].description"
+                )
+                findings.extend(text_findings)
+                row_fields: dict[str, FieldProposal] = {"description": description}
+                for role in _ROW_ROLES[1:]:
+                    normalized = self._normalizer.normalize(
+                        role,
+                        cells[role],
+                        coverage_complete=True,
+                        unreadable=_corrupt(cells[role]),
+                        currency=currency if role in _MONEY_ROLES else None,
+                    )
+                    row_fields[role] = normalized.field
+                    findings.extend(
+                        f.model_copy(update={"field_paths": (f"line_items[{ordinal}].{role}",)})
+                        for f in normalized.findings
+                    )
+                anchors = "/".join(
+                    f"{r.observation_id}:{r.region_id}:{r.raw_span}" for r in line.evidence
+                )
+                rows.append(
+                    LineItem.model_validate(
+                        dict(
+                            row_id=uuid5(
+                                attempt.attempt_id, f"{RULES_VERSION}/{ordinal}/{anchors}"
+                            ),
+                            source_order=ordinal,
+                            page_numbers=tuple(sorted({r.page_number for r in line.evidence})),
+                            evidence=line.evidence,
+                            **{name: value.model_dump() for name, value in row_fields.items()},
+                        )
+                    )
+                )
+            proposal = RulesProposal.model_validate(
+                dict(
+                    line_items=tuple(rows),
+                    **{name: value.model_dump() for name, value in fields.items()},
+                )
+            )
+            return finish(proposal, None)
+        except NormalizationError as error:
+            problem_error = RulesMappingError(
+                str(error),
+                limit_name=error.limit_name,
+                configured_limit=error.configured_limit,
+                observed_value=error.observed_value,
+            )
+        except RulesMappingError as error:
+            problem_error = error
+        except (ValueError, TypeError, AssertionError):
+            problem_error = RulesMappingError("invalid_mapping_output")
+        refs = problem_error.evidence
+        findings.append(
+            Finding(
+                code=str(problem_error),
+                severity="error",
+                field_paths=(),
+                page_numbers=tuple(sorted({r.page_number for r in refs})),
+                evidence=refs,
+                explanation="Native rules mapping could not resolve all required source structure.",
+            )
+        )
+        failure = Failure(
+            code=str(problem_error),
+            message="Native rules mapping failed; inspect its diagnostics.",
+            stage="rules_mapping",
+            document_id=document.document_id,
+            attempt_id=attempt.attempt_id,
+            page_number=refs[0].page_number if refs else None,
+            unit_id=None,
+            limit_name=problem_error.limit_name,
+            configured_limit=problem_error.configured_limit,
+            observed_value=problem_error.observed_value,
+            retryable=False,
+        )
+        return finish(None, failure)

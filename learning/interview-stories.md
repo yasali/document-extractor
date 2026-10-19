@@ -157,3 +157,10 @@ pipeline has been delivered.
 synthetic evidence and retained passing checks. Known false alarms/misses remain disclosed; this
 is not universal recognition, independent learner coding or measured corpus quality. T015 native
 field/row mapping is proposed only, with no mapping or runtime-pipeline achievement claimed.
+
+2026-10-19 T015 draft: under bounded learner approval, mentor implemented source-preserving native
+rules for labeled fields and straight tables, fixed a typed-field assembly defect, and retained
+normalizer policy and existing boundary behavior. Forty-six rules cases and 702 total tests plus
+Ruff/mypy pass. Saved synthetic evidence preserves wrong printed amounts, missing-versus-zero tax
+and duplicate rows, while rejecting unresolved continuation. Attribute implementation/checks to the
+mentor; learner review/explanation, real extraction quality and runtime publication remain absent.

@@ -27,7 +27,9 @@
   implementation review approval on 2026-10-19, with 584 tests and Ruff/mypy passed.
   T014 boundary detection is complete after learner implementation review approval on
   2026-10-19, with 656 tests and Ruff/mypy passed. Known recognition limitations remain recorded.
-  T015 deterministic native mapping is proposed only and is not approved.
+  T015 deterministic native mapping is approved, implemented and technically verified: 702 tests
+  and Ruff/mypy passed. Learner implementation review is pending; T015 stays unchecked and T016
+  is not approved.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification
@@ -69,6 +71,9 @@
 - T014 approval includes deterministic saved-observation boundary/regression tests and static
   checks using the existing .venv. Existing regression tests use disposable test migrations only.
   No runtime migration, real provider, field mapping, pipeline or CLI/API/UI wiring is authorized.
+- T015 approval includes deterministic saved-native-observation rules/regression tests and static
+  checks using the existing .venv; existing tests may migrate disposable databases only. No runtime
+  migration, provider acquisition, worker/pipeline publication or CLI/API/UI wiring is authorized.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

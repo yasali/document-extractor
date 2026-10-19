@@ -20,8 +20,8 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: learner reviews the bounded T015 native-mapping proposal in `../docs/evidence/extract/T015.md` and approves that task before implementation. T014 is complete after review approval with retained 656-test and Ruff/mypy evidence and known recognition limits. Understanding remains unassessed.
-- Last implementation commit: `120b80b` (`feat: implement T014 source-backed document boundary checks`). The documentation-only T014 closure/T015 proposal commit is reported in chat.
+- Next exact step: learner reviews T015 implementation and the wrong-total/missing-zero-tax/duplicate-row examples in `../docs/evidence/extract/T015.md`. All 702 tests and Ruff/mypy passed under delegation. T015 stays unchecked until review; T016 is unapproved and understanding remains unassessed.
+- Last prior commit: `713ca68` (`docs: close T014 boundary review and propose T015 mapping`). T015 implementation/evidence is committed next; the hash is reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
@@ -472,3 +472,25 @@
   environment; no provider acquisition, runtime migration, pipeline publication or CLI/UI wiring.
 - No technical rerun was needed for documentation-only closure. Next step: learner approval of
   docs/evidence/extract/T015.md before implementation. Independent explanation remains unassessed.
+
+## 2026-10-19 — Approved T015 native rules implemented and verified
+
+- Learner replied approve to the bounded T015 proposal with deterministic verification delegation.
+  Mentor drafted tests first and implemented pure rules proposals for explicit labeled native
+  fields and straight tables. T014 function/class ASTs and boundary tests remain unchanged.
+- Reuse trusted evidence and T009 conventions; compose vendor/description fragments with explicit
+  rule identity and real raw spans. Normalize scalar occurrences through T009, then explicitly
+  revalidate common returned fields into final domain-specific types. No arithmetic replacements.
+- Initial typed-field assembly failures were corrected without changing expectations. Static checks
+  exposed broad annotations/import/zip issues; fixed them and indexed token lookups. Corrected an
+  invalid tighter test profile to preserve existing raw/domain-cap consistency. Final review aligned
+  composed ambiguous text limits with T009 and retained every conflicting vendor occurrence.
+- All 46 rules and 72 boundary cases pass; full regression 702 tests passed in 10.44s, Ruff on 30
+  files and mypy on 15 source files passed. Only disposable regression DB migrations occurred.
+- Saved/restored synthetic receipts preserve wrong printed total 999.00, missing tax versus printed
+  zero, and two identical rows with disjoint source anchors/stable IDs. Description-only continuation
+  fails with no proposal. Placeholder source hashes do not authenticate real original documents.
+- Unsupported layouts/labels/continuations remain visible failures. No real corpus quality, provider
+  readiness, persisted extraction, worker supervision or public processing flow is established.
+- Learner review and independent explanation remain pending; optional prediction is unanswered.
+  T015 stays unchecked and T016 is unapproved. Next step: implementation/evidence review.

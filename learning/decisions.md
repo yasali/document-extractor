@@ -400,3 +400,18 @@ source values. Preserve printed totals even when mathematically wrong, distingui
 zero and retain same-content rows at distinct anchors. Conflicting vendor/date/currency occurrences
 remain ambiguous; distinct document identities still fail at T014 before field merge. Unsupported
 row boundaries stay explicit failures. T015 code and its proposed checks require bounded approval.
+
+## 2026-10-19 — T015 separates printed facts from future arithmetic validation
+
+Under bounded approval, freeze the actual rules profile and require matching attempt configuration.
+Use unchanged T014 rejection first, then complete native observations, explicit colon labels and
+observable straight-table columns. Unknown content or unresolved row/cell geometry fails rather
+than disappearing into missingness. Coverage accounts for every region/token before missing fields.
+
+Keep scalar normalization in T009. Its common field outputs need explicit final domain validation.
+Multiword names/descriptions require declared fragment composition with all real spans, not a fake
+joined source region. Preserve conflicts as ambiguous, following T009 raw-versus-extracted-domain
+caps. Source-derived row identity/order preserves duplicate legitimate rows. Keep the printed
+999.00 even when rows print 40.00; missing tax never becomes zero. All 46 rules/702 total tests
+and static checks pass. Unsupported native layouts and real OCR remain explicit gaps; learner review
+and independent explanation are pending. No candidate publication or later pipeline is authorized.
