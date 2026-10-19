@@ -126,3 +126,10 @@ reported. Retain mentor attribution for generation/verification and learner attr
 T011 is only proposed: matching rows using correct amounts can inflate apparent accuracy, so the
 approved description/order matcher must be frozen first. No scorer result, independent explanation,
 measured extraction quality or publication authorization is established.
+
+2026-10-19 T011 teaching candidate: duplicate rows can align perfectly while both have wrong
+amounts. The frozen source-order matcher records alignment 2/2 and correct rows 0/2 for swapped
+amounts instead of searching for an answer-compatible pairing. Forty-seven scorer cases and all
+478 software tests plus Ruff/mypy passed under mentor delegation. Complete failure denominators,
+empty-slice 0/0 metrics and simulated/real intersections prevent misleading summaries. Learner
+review/explanation and measured extraction quality remain pending; publication is not authorized.

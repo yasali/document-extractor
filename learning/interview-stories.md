@@ -105,3 +105,10 @@ explanation remain pending. No extraction-quality or benchmark-isolation result 
 page set. This completes the guided fixture task against retained software and integrity checks.
 Do not recast mentor generation/code as independent learner implementation or review acceptance as
 an independent explanation. T011 is proposed only; no extraction-quality or scorer outcome exists.
+
+2026-10-19 T011 draft: under bounded learner approval, mentor implemented a pure saved-prediction
+scorer, explicit frozen v1 formulas, provenance hashes and complete case/failure denominators.
+Forty-seven fabricated scorer checks and all 478 software tests plus Ruff/mypy passed. A concrete
+duplicate-description test retains wrong amounts as failures despite perfect alignment. Attribute
+code/checks to the mentor; learner review and independent explanation remain pending. No actual
+extraction baseline, independent diagnosis, quality target or release achievement is established.

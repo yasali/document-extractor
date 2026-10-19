@@ -20,8 +20,9 @@
   with 343 tests and Ruff/mypy passed. T009 normalization is complete after learner review approval,
   with 413 tests and Ruff/mypy passed. T010 development fixtures is complete: 431 tests and
   Ruff/mypy passed; delegated local generation and integrity checks are verified. The learner
-  accepted the generated all-source visual review on 2026-10-19. T011 scorer v1 is proposed in
-  docs/evidence/extract/T011.md and is not approved.
+  accepted the generated all-source visual review on 2026-10-19. T011 scorer v1 is approved,
+  implemented and technically verified: 478 tests and Ruff/mypy passed. Learner implementation
+  review remains pending; T011 stays unchecked and T012 is not approved.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification
@@ -50,6 +51,9 @@
   checks. The learner subsequently delegated meaningful local generation on 2026-10-19; mentor
   generation and reference/artifact hash checks succeeded. Learner visual acceptance was received
   on 2026-10-19; independent conceptual explanation remains unassessed.
+- T011 approval carries forward deterministic scorer/regression pytest, Ruff and mypy checks
+  using the existing .venv. Fabricated saved predictions/expectations establish software contracts,
+  not extraction quality. No real dataset evaluation, provider acquisition or runtime migration.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

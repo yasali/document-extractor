@@ -20,8 +20,8 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: learner reviews the bounded T011 scorer-v1 proposal in `../docs/evidence/extract/T011.md` and approves it before implementation. T001–T010 are complete, including learner visual acceptance of the generated set. Conceptual understanding remains unassessed.
-- Last prior commit: `1c5e168` (`docs: record T010 approval and delegated fixture generation`). T010 closure/T011 proposal are committed next; the hash is reported in chat.
+- Next exact step: learner reviews T011 scorer v1 implementation and frozen formulas in `../docs/evidence/extract/T011.md`. All 478 tests and Ruff/mypy passed under mentor delegation. T011 stays unchecked until review; T012 is unapproved and conceptual understanding remains unassessed.
+- Last prior commit: `59f2a93` (`docs: close T010 visual review and propose T011 scorer`). T011 implementation/evidence is committed next; the hash is reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
@@ -340,3 +340,21 @@
   Implementation, evaluation runs, provider acquisition and later tasks are not authorized.
 - Implementation/generation/checks remain mentor-attributed. Independent explanations remain
   unassessed; there is no measured extraction-quality result. Next step is T011 proposal approval.
+
+## 2026-10-19 — Approved T011 scorer implemented and verified
+
+- Learner replied `approve` to the bounded T011 proposal, including deterministic check delegation.
+  Mentor drafted tests first, then the pure saved-prediction scorer and frozen v1 metric document.
+  No extraction/provider/evaluation CLI, actual corpus evaluation or later task was implemented.
+- Initial test collection correctly failed before the service existed; initial 36 cases then passed.
+  Fixed fifteen long-line findings through formatting only. Expanded meaningful coverage to 47
+  scorer cases; full regression passed 478 tests in 11.48s, Ruff passed on 22 files and mypy on
+  eleven source files. Dependencies, lock, fixture references/labels and prior code are unchanged.
+- Duplicate descriptions with swapped amounts retain alignment 2/2 but correct rows 0/2. Complete
+  case/field/row denominators preserve failures and missing predictions. Empty real slices have
+  zero denominators; quality_gate stays not_assessed and semantic evidence support unknown.
+- Outputs bind canonical prediction hashes, extraction/version/trace identities and unknown-versus-
+  zero resources. Simulated/real execution slices and intersections are explicit. Fabricated tests
+  do not establish real extraction quality. No actual private or held-out labels were opened.
+- Learner implementation review and independent explanation remain pending. T011 stays unchecked;
+  T012 is unapproved. Next step is review of the frozen formulas and duplicate-row example.

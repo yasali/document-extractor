@@ -293,3 +293,18 @@ its three task paths and factual records. Freeze description/source-order row ma
 version, retain missing/extra rows and every failed/unavailable case, and keep simulated checks
 separate from measured extraction. Amount-based matching could conceal row errors. T011 remains
 unapproved; no scorer, model tuning, evaluation run or later implementation begins.
+
+## 2026-10-19 — Approved T011 freezes explicit scorer behavior before tuning
+
+Use a pure saved-record consumer and independently supplied observable projections. Keep hash-byte
+verification/label loading/publication with the later evaluation caller. Revalidate strict nested
+records, reject ambiguous joins, retain missing predictions as interrupted cases, and preserve
+source/config/code/pipeline identities. Hash canonical prediction content and keep extraction links.
+
+Freeze description/order queues, earliest unmatched duplicate matching, exact normalized strings
+outside description whitespace, union matched/unmatched field slots and explicit value-eligible
+slots. Reordered unique rows may match diagnostically but cannot pass exact-document order. Count
+all intended failures; keep zero denominators unknown. Unsupported fills include extra-row fields.
+Expose real/simulated/source/family intersections and retain unknown resource measurements. No
+quality gate is inferred; semantic evidence audit is separate. All 47 scorer and 478 regression
+tests plus Ruff/mypy passed under delegation. Learner review/explanation remain pending.

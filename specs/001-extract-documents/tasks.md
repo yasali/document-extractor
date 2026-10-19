@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001–T010 complete. T010 has 431 passing tests, Ruff/mypy, verified delegated generation and learner visual acceptance on 2026-10-19. T011 scorer v1 is proposed separately; T011–T040 await bounded approval. Conceptual explanations remain unassessed.
+**Created**: 2026-10-18 · **Status**: T001–T010 complete. T011 scorer v1 is approved, implemented and technically verified: 478 tests and Ruff/mypy passed; learner implementation review remains pending. T011 stays unchecked; T012–T040 await bounded approval. Conceptual explanations remain unassessed.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement
