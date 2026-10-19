@@ -23,9 +23,9 @@
   accepted the generated all-source visual review on 2026-10-19. T011 scorer v1 is complete
   after learner implementation review approval, with 478 tests and Ruff/mypy passed. T012 native
   observation is complete after learner ten-overlay acceptance and implementation review approval
-  on 2026-10-19, with 541 tests and Ruff/mypy passed. T013 ingestion is approved, implemented
-  and technically verified: 584 tests and Ruff/mypy passed. Learner implementation review is
-  pending; T013 stays unchecked and T014 is not approved.
+  on 2026-10-19, with 541 tests and Ruff/mypy passed. T013 ingestion is complete after learner
+  implementation review approval on 2026-10-19, with 584 tests and Ruff/mypy passed.
+  T014 boundary detection is proposed only and is not approved.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification

@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001–T012 complete. T013 ingestion is approved, implemented and technically verified: 584 tests and Ruff/mypy passed; learner implementation review remains pending, so T013 stays unchecked. T014–T040 await bounded approval; conceptual explanations remain unassessed.
+**Created**: 2026-10-18 · **Status**: T001–T013 complete after learner review approval; T013 retained 584 passing tests and Ruff/mypy checks. T014 boundary detection is proposed only. T014–T040 await bounded approval; conceptual explanations remain unassessed.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement
@@ -118,7 +118,7 @@ Independent acceptance after prerequisites: ingest a valid native quotation/invo
   - **Learner verification / expected evidence**: Run native, sparse, broken-text, rotated/CropBox, corrupt/encrypted, inclusive byte/page and oversized-pixel examples. Expected: bounded observations or explicit errors; no silent page clipping. Record the native overlay decisions in T012 evidence; this does not certify scanned evidence.
   - **Learning checkpoint**: Why must dimensions be checked before rendering and again after decoding?
 
-- [ ] T013 [US1] Implement ingestion and original/document identities in `src/extraction_workbench/ingestion.py`, `tests/integration/test_ingestion.py`.
+- [x] T013 [US1] Implement ingestion and original/document identities in `src/extraction_workbench/ingestion.py`, `tests/integration/test_ingestion.py`.
   - **Depends on**: T006, T012. **Requirements**: EXT-001, EXT-002, EXT-003, EXT-004, EXT-020; SC-001, SC-008.
   - **Work / boundary**: Stream actual bytes under limits, validate container content through T012 and persist accepted sources/documents through trusted artifact/storage services. Keep business classification separate from container acceptance. Same bytes may share a SourceObject but each accepted upload creates a document; filenames are escaped display metadata.
   - **Design / alternative**: Filename storage mixes identity and display; use content hashes plus UUIDs.

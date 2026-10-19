@@ -360,3 +360,15 @@ Retain published file orphans on metadata rollback; provide safe known IDs for l
 uncertain outcomes. Closing this call's ephemeral staging file is separate from cleaning durable
 artifacts. Hard deadlines for blocked iterators/parsers remain T016. All 43 ingestion/584 total
 checks plus Ruff/mypy pass. Learner review/explanation and actual extraction quality remain open.
+
+## 2026-10-19 — Close T013 review and propose observable document boundaries
+
+Accept the learner's approve as T013 implementation-review acceptance against retained passing
+checks, without rerunning unchanged code or claiming an independent explanation. Keep source and
+upload identities distinct. Propose T014 separately under research R9: use observable type/number
+anchors and continuation relationships over the complete saved page set before candidate merge.
+Distinct business identities fail; unresolved boundaries fail explicitly. Repeated headings and
+row continuation alone cannot establish a bundle. Never auto-split or infer identity from filenames,
+fixture IDs or private labels. Record controlled false alarms/misses and grammar limitations rather
+than claim arbitrary-document recognition. T014 implementation and its proposed deterministic
+checks still require bounded task approval.

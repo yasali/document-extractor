@@ -20,8 +20,8 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: learner reviews T013 implementation and the actual repeat-upload example in `../docs/evidence/extract/T013.md`. All 584 tests and Ruff/mypy passed under delegation. T013 stays unchecked until review; T014 is unapproved and understanding remains unassessed.
-- Last prior commit: `43449ae` (`docs: close T012 native audit and propose T013 ingestion`). T013 implementation/evidence is committed next; the hash is reported in chat.
+- Next exact step: learner reviews the bounded T014 boundary-detection proposal in `../docs/evidence/extract/T014.md` and approves that task before implementation. T013 is complete after review approval with retained 584-test and Ruff/mypy evidence. Understanding remains unassessed.
+- Last implementation commit: `7d3722c` (`feat: implement T013 bounded ingestion and upload identities`). The documentation-only T013 closure/T014 proposal commit is reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
@@ -424,3 +424,17 @@
   only in disposable directories, never runtime storage. No CLI/API/UI ingestion exists yet.
 - Mentor implementation/checks are separate from learner review and independent explanation, both
   still pending. T013 stays unchecked; T014 is unapproved. Next step is implementation review.
+
+## 2026-10-19 — T013 review approved; T014 boundary detection proposed
+
+- Learner replied approve to the T013 implementation-review handoff. T013 is checked complete
+  against retained 43-ingestion/584-total-test and Ruff/mypy evidence from implementation 7d3722c.
+  This supersedes the earlier pending-review status; no code, tests or technical rerun changed.
+- Prepared T014's bounded source-backed invoice/quotation identity and continuation check proposal.
+  Separate identities must fail as multiple_documents; unresolved identity fails as
+  unclassifiable_document. Repeated headings alone do not prove a second document; no auto-split.
+- T014 remains unapproved and unimplemented. Deterministic tests/static checks are proposed under
+  continued delegation; no field mapping, runtime migration, provider, CLI/UI or corpus evaluation.
+- Learner review acceptance is recorded separately from mentor code/checks. Independent conceptual
+  explanation, runtime supervision and measured extraction quality remain unassessed.
+- Next step: learner approval of docs/evidence/extract/T014.md before any implementation.

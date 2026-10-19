@@ -160,3 +160,10 @@ file orphan without an accepted document. Forty-three ingestion checks and all 5
 Ruff/mypy passed under mentor delegation, with only disposable DB migrations. Learner review and
 independent explanation remain pending; no runtime ingestion, extraction-quality or publication
 claim follows from these software results.
+
+2026-10-19 T013 closure: learner approved implementation review; retain mentor attribution for
+43 ingestion/584 total tests and Ruff/mypy verification. One stored original can support three
+upload identities without merging their history. Independent explanation remains unassessed.
+T014 is proposed only: a second source-backed invoice number differs from a repeated page heading;
+continuation evidence must support one document across pages. No classifier or recognition-quality
+result exists yet, and publication remains a separate learner decision.
