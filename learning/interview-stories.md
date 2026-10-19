@@ -112,3 +112,8 @@ Forty-seven fabricated scorer checks and all 478 software tests plus Ruff/mypy p
 duplicate-description test retains wrong amounts as failures despite perfect alignment. Attribute
 code/checks to the mentor; learner review and independent explanation remain pending. No actual
 extraction baseline, independent diagnosis, quality target or release achievement is established.
+
+2026-10-19 T011 closure: learner explicitly approved the verified implementation. This completes
+the guided scorer task with mentor code and delegated verification; independent learner explanation
+and real extraction results remain absent. T012 native observation is only proposed, with no adapter
+or native overlay acceptance claimed. Keep this separate from a measured extraction achievement.

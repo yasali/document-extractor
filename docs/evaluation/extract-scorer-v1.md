@@ -169,4 +169,5 @@ written synthetic expectations rather than loading the generated private corpus.
 
 Explain why the duplicate-description example gives alignment 2/2 but correct rows 0/2, and why
 aligning by correct amounts would overstate extraction quality. Learner explanation remains
-unassessed. Freeze review is still pending; no provider baseline or later task is implemented.
+unassessed. Learner approved implementation review on 2026-10-19; no provider baseline or later
+task is implemented. Scoring semantics are unchanged by that review approval.

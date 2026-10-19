@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001–T010 complete. T011 scorer v1 is approved, implemented and technically verified: 478 tests and Ruff/mypy passed; learner implementation review remains pending. T011 stays unchecked; T012–T040 await bounded approval. Conceptual explanations remain unassessed.
+**Created**: 2026-10-18 · **Status**: T001–T011 complete. T011 has 478 passing tests and Ruff/mypy plus learner implementation review approval on 2026-10-19. T012 native PDF/image observation is proposed separately; T012–T040 await bounded approval. Conceptual explanations remain unassessed.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement
@@ -100,7 +100,7 @@ Shared prerequisites for every story. Complete all foundation tasks before the n
   - **Learner verification / expected evidence**: The learner generates and visually inspects all 12 sources against observable labels. Test reproducibility, distinct source hashes and derivative split membership. Expected: unreadable printed fields are not labeled with hidden latent values.
   - **Learning checkpoint**: How could sharing the extractor's normalizer with label generation hide a bug?
 
-- [ ] T011 Freeze scorer v1 before any model tuning in `src/extraction_workbench/evaluation.py`, `tests/unit/test_scoring.py`, `docs/evaluation/extract-scorer-v1.md`.
+- [x] T011 Freeze scorer v1 before any model tuning in `src/extraction_workbench/evaluation.py`, `tests/unit/test_scoring.py`, `docs/evaluation/extract-scorer-v1.md`.
   - **Depends on**: T003, T007, T010. **Requirements**: EXT-021, EXT-022, EXT-023; SC-006.
   - **Work / boundary**: Score saved predictions separately from extraction. Use the register's row matcher verbatim, explicit matched/unmatched denominators, field/status/row/exact-document metrics, unsupported fills, slices and all-case failure records. Freeze scorer/label versions now; use fabricated saved predictions for these tests, not a tuned model.
   - **Design / alternative**: Amount-based row alignment leaks answers; freeze description/order matching.

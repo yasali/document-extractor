@@ -308,3 +308,14 @@ all intended failures; keep zero denominators unknown. Unsupported fills include
 Expose real/simulated/source/family intersections and retain unknown resource measurements. No
 quality gate is inferred; semantic evidence audit is separate. All 47 scorer and 478 regression
 tests plus Ruff/mypy passed under delegation. Learner review/explanation remain pending.
+
+## 2026-10-19 — Close reviewed T011 and propose bounded native observation
+
+Accept `approve` as T011 implementation-review approval against retained passing results. Update
+review status without changing frozen scorer semantics or rerunning unchanged code. Independent
+explanation remains unassessed. Propose T012 separately: inspect actual containers and dimensions
+before allocating, then recheck decoded/rendered results and preserve source-to-canonical geometry.
+Keep 200 DPI and existing bounds; do not silently downsample, crop or drop pages/text. Worker
+termination is later T016, so do not imply hard parser deadlines from in-process checks alone.
+Native overlay inspection is a separate learner gate before T015 mapping, with real OCR extended
+later at T024. No native/OCR/model or later task is authorized by T011 review approval.

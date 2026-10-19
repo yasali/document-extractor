@@ -133,3 +133,8 @@ amounts instead of searching for an answer-compatible pairing. Forty-seven score
 478 software tests plus Ruff/mypy passed under mentor delegation. Complete failure denominators,
 empty-slice 0/0 metrics and simulated/real intersections prevent misleading summaries. Learner
 review/explanation and measured extraction quality remain pending; publication is not authorized.
+
+2026-10-19 T011 closure: learner approved implementation review against retained software checks.
+Frozen scorer semantics are unchanged; independent explanation and real extraction quality remain
+unassessed. T012 is proposed only. A future native-adapter example can show why preflight dimensions
+and post-decode checks serve different purposes; no new adapter or overlay result exists yet.

@@ -20,9 +20,9 @@
   with 343 tests and Ruff/mypy passed. T009 normalization is complete after learner review approval,
   with 413 tests and Ruff/mypy passed. T010 development fixtures is complete: 431 tests and
   Ruff/mypy passed; delegated local generation and integrity checks are verified. The learner
-  accepted the generated all-source visual review on 2026-10-19. T011 scorer v1 is approved,
-  implemented and technically verified: 478 tests and Ruff/mypy passed. Learner implementation
-  review remains pending; T011 stays unchecked and T012 is not approved.
+  accepted the generated all-source visual review on 2026-10-19. T011 scorer v1 is complete
+  after learner implementation review approval, with 478 tests and Ruff/mypy passed. T012 native
+  PDF/image observation is proposed in docs/evidence/extract/T012.md and is not approved.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification

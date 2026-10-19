@@ -20,8 +20,8 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: learner reviews T011 scorer v1 implementation and frozen formulas in `../docs/evidence/extract/T011.md`. All 478 tests and Ruff/mypy passed under mentor delegation. T011 stays unchecked until review; T012 is unapproved and conceptual understanding remains unassessed.
-- Last prior commit: `59f2a93` (`docs: close T010 visual review and propose T011 scorer`). T011 implementation/evidence is committed next; the hash is reported in chat.
+- Next exact step: learner reviews the bounded T012 native PDF/image observation proposal in `../docs/evidence/extract/T012.md` and approves it before implementation. T001–T011 are complete; T012 is unapproved and conceptual understanding remains unassessed.
+- Last prior commit: `31de5b5` (`feat: freeze T011 saved-prediction scorer and failure denominators`). T011 closure/T012 proposal are committed next; the hash is reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
@@ -358,3 +358,16 @@
   do not establish real extraction quality. No actual private or held-out labels were opened.
 - Learner implementation review and independent explanation remain pending. T011 stays unchecked;
   T012 is unapproved. Next step is review of the frozen formulas and duplicate-row example.
+
+## 2026-10-19 — T011 review approved; T012 native observation proposed
+
+- Learner replied `approve` to the explicit implementation-review handoff. T011 is checked complete
+  against retained 47-scorer/478-total-test and Ruff/mypy evidence. Scorer semantics, code, tests,
+  labels and dependencies are unchanged. No technical rerun was needed for factual record updates.
+- Prepared a bounded T012 proposal for actual PDF/PNG/JPEG container inspection, native text/geometry
+  and 200-DPI rendering under the approved inclusive limits. Deterministic test delegation is
+  proposed; meaningful native overlay audit generation and at least ten-overlay learner inspection
+  remain learner-owned unless explicitly delegated. T012 and later implementation are unapproved.
+- Keep mentor implementation/checks separate from learner review approval. Independent explanation,
+  semantic evidence audit, provider readiness and real extraction quality remain unassessed.
+  Next step is T012 proposal approval, followed by its bounded implementation only.
