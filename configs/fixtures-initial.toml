@@ -1,0 +1,123 @@
+schema_version = "extract-fixtures-v1"
+label_version = "observable-labels-v1"
+render_dpi = 144
+
+[[cases]]
+record_id = "dev-001"
+family = "dev-a"
+split = "development"
+seed = 20261020
+source_format = "native_pdf"
+document_type = "invoice"
+variant = "ordinary"
+smoke = true
+
+[[cases]]
+record_id = "dev-002"
+family = "dev-b"
+split = "development"
+seed = 20261021
+source_format = "native_pdf"
+document_type = "quotation"
+variant = "ordinary"
+smoke = true
+
+[[cases]]
+record_id = "dev-003"
+family = "dev-c"
+split = "development"
+seed = 20261022
+source_format = "raster_pdf"
+document_type = "invoice"
+variant = "scan"
+smoke = true
+
+[[cases]]
+record_id = "dev-004"
+family = "dev-d"
+split = "development"
+seed = 20261023
+source_format = "png"
+document_type = "quotation"
+variant = "image"
+smoke = true
+
+[[cases]]
+record_id = "dev-005"
+family = "dev-a"
+split = "development"
+seed = 20261024
+source_format = "native_pdf"
+document_type = "invoice"
+variant = "missing_tax"
+smoke = true
+
+[[cases]]
+record_id = "dev-006"
+family = "dev-b"
+split = "development"
+seed = 20261025
+source_format = "native_pdf"
+document_type = "invoice"
+variant = "zero_tax"
+smoke = true
+
+[[cases]]
+record_id = "dev-007"
+family = "dev-c"
+split = "development"
+seed = 20261026
+source_format = "native_pdf"
+document_type = "quotation"
+variant = "ambiguous_date"
+smoke = true
+
+[[cases]]
+record_id = "dev-008"
+family = "dev-d"
+split = "development"
+seed = 20261027
+source_format = "native_pdf"
+document_type = "invoice"
+variant = "wrong_total"
+smoke = true
+
+[[cases]]
+record_id = "dev-009"
+family = "dev-a"
+split = "development"
+seed = 20261028
+source_format = "native_pdf"
+document_type = "invoice"
+variant = "multi_page"
+smoke = true
+
+[[cases]]
+record_id = "dev-010"
+family = "dev-b"
+split = "development"
+seed = 20261029
+source_format = "jpeg"
+document_type = "invoice"
+variant = "unreadable_total"
+smoke = true
+
+[[cases]]
+record_id = "dev-011"
+family = "dev-c"
+split = "development"
+seed = 20261030
+source_format = "native_pdf"
+document_type = "quotation"
+variant = "decimal_comma"
+smoke = false
+
+[[cases]]
+record_id = "dev-012"
+family = "dev-d"
+split = "development"
+seed = 20261031
+source_format = "native_pdf"
+document_type = "invoice"
+variant = "negative"
+smoke = false

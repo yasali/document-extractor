@@ -253,3 +253,23 @@ separate from source documents. Preserve originals/derivative family membership 
 without committing labels or generated binaries. Meaningful generation and all-source visual label
 inspection stay learner-owned; deterministic software checks are proposed under continuing
 explicit delegation. No full corpus expansion, held-out access or extraction/scorer work is included.
+
+
+## 2026-10-19 — Approved T010 freezes independent observable facts and public provenance
+
+Keep initial scope at the reviewed twelve sources/four development families and ten smoke IDs.
+Explicit facts and visibility decisions supply labels without normalizer/mapper/scorer imports.
+Draw an unreadable total as a hatch without any underlying numeric glyph/value; raster sources
+have no native answer text layer. Preserve the wrong printed total as a printed fact.
+
+Use invariant ReportLab PDFs and pinned PDFium/Pillow rendering with fixed seeds/scan transforms.
+Public provenance binds source, preview and label hashes plus code/config/runtime identity without
+answer values. Source filenames contain content hashes, not fixture IDs. Private labels and review
+packs stay outside extraction inputs. This is a transparent development set, not an independently
+isolated held-out benchmark. Fresh-only directories and a final READY prevent partial-output reuse;
+the learner module command compares the checked-in reference and restricts output to project var/.
+
+Disposable mentor tests and visual QA found/corrected header-caption spacing without changing
+expected facts; 431 tests and Ruff/mypy pass. Poppler failed the bounded retry, so actual PDFium
+previews were inspected instead. Keep meaningful generation/all-source visual acceptance learner-
+owned and T010 open. Independent explanation, T011 and provider work remain unassessed/unapproved.

@@ -86,3 +86,11 @@ is claimed.
 2026-10-19 T009 closure: learner explicitly approved implementation review. This completes the
 guided normalization task with mentor code and delegated verification; independent explanation
 and extraction quality remain unassessed. T010 fixtures is proposed, not generated or inspected.
+
+
+2026-10-19 T010 draft: mentor built a bounded twelve-source/four-layout development generator,
+independent observable labels and reproducible public provenance under explicit learner approval.
+Eighteen fixture tests and all 431 checks plus Ruff/mypy pass. Mentor visual QA covered thirteen
+source pages and selected overlays; text-crop tests exposed/fixed a real spacing defect. Meaningful
+learner generation/visual acceptance and explanation remain pending. Attribute implementation and
+checks honestly; no extraction-quality, enforced held-out isolation or release result is established.

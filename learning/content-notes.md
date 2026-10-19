@@ -105,3 +105,12 @@ approval is established. Original snippets, including whitespace and punctuation
 explanation and measured extraction quality remain unassessed. T010 is proposed only: independent
 observable fixture labels can expose bugs that shared normalization would hide. No generated
 source/label inspection or new fixture result exists yet; publication remains a separate decision.
+
+
+2026-10-19 T010 teaching candidate: hash-stable fixtures can still have bad geometry. A native
+text-crop check caught header-caption contamination despite passing reproducibility tests; spacing
+was corrected without weakening labels. Independent observable facts preserve missing/zero,
+ambiguous, wrong printed and unreadable meanings. Eighteen fixture cases and all 431 tests plus
+Ruff/mypy passed; mentor PDFium visual QA covered thirteen source pages and selected overlays.
+Learner generation/all-source review, independent explanation and extraction quality remain pending.
+Do not present this development corpus as an independently isolated benchmark or publish it yet.

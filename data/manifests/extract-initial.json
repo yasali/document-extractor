@@ -1,0 +1,446 @@
+{
+  "configuration_sha256": "7e655595daaea053fed6d6229ff220e05f4c75fda868aa033289d356631b8ea7",
+  "fault_payloads": [
+    {
+      "byte_count": 10,
+      "media_type": "text/plain",
+      "path": "faults/malformed-json.txt",
+      "sha256": "aa4b143348f3e7cc620a0b03986c3a428677bfccc9f998f5a7f447f832fcf389"
+    },
+    {
+      "byte_count": 2,
+      "media_type": "text/plain",
+      "path": "faults/missing-required-keys.txt",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "byte_count": 11,
+      "media_type": "text/plain",
+      "path": "faults/truncated-json.txt",
+      "sha256": "902a80189a525c433e8285822c85e17f791aa062ea16b032cbbb956f4c9ce56c"
+    }
+  ],
+  "generator_sha256": "73843863e7372bd55f8caa7551fe785b28fa269766d2feab97b8d660fd1e53c8",
+  "label_access": "procedural_development_only",
+  "label_version": "observable-labels-v1",
+  "records": [
+    {
+      "document_type": "invoice",
+      "family": "dev-a",
+      "observable_labels_sha256": "bfff20e2f7cc7c67efbccd2b9469556b97a0105c5e5d2dc66d65b9ab43da3117",
+      "page_count": 1,
+      "previews": [
+        {
+          "byte_count": 76058,
+          "family": "dev-a",
+          "media_type": "image/png",
+          "page_number": 1,
+          "parent_sha256": "5984272d308dec761e1048f211df2db9914287615c9c667341e4385371686265",
+          "path": "previews/5984272d308dec761e1048f211df2db9914287615c9c667341e4385371686265-1.png",
+          "sha256": "bd480e972f0f43783a141772777b294e8945da56cc2e32a80deba4e27bc0abae",
+          "split": "development"
+        }
+      ],
+      "record_id": "dev-001",
+      "scan_transforms": [],
+      "seed": 20261020,
+      "source": {
+        "byte_count": 2093,
+        "media_type": "application/pdf",
+        "path": "inputs/5984272d308dec761e1048f211df2db9914287615c9c667341e4385371686265.pdf",
+        "sha256": "5984272d308dec761e1048f211df2db9914287615c9c667341e4385371686265"
+      },
+      "source_format": "native_pdf",
+      "split": "development"
+    },
+    {
+      "document_type": "quotation",
+      "family": "dev-b",
+      "observable_labels_sha256": "8fa9a69aa557c6f2053554d9e1de153cf8d686c117905a0f948536ab8e19637b",
+      "page_count": 1,
+      "previews": [
+        {
+          "byte_count": 78076,
+          "family": "dev-b",
+          "media_type": "image/png",
+          "page_number": 1,
+          "parent_sha256": "ba0a0414167f987285c792aece307d2913cfefcb8b5b833fc2fcadc62bd87be6",
+          "path": "previews/ba0a0414167f987285c792aece307d2913cfefcb8b5b833fc2fcadc62bd87be6-1.png",
+          "sha256": "1a80ec1650f29e70910013c69b29954c8fb6365f22f7c3e12874188fd8888d04",
+          "split": "development"
+        }
+      ],
+      "record_id": "dev-002",
+      "scan_transforms": [],
+      "seed": 20261021,
+      "source": {
+        "byte_count": 2142,
+        "media_type": "application/pdf",
+        "path": "inputs/ba0a0414167f987285c792aece307d2913cfefcb8b5b833fc2fcadc62bd87be6.pdf",
+        "sha256": "ba0a0414167f987285c792aece307d2913cfefcb8b5b833fc2fcadc62bd87be6"
+      },
+      "source_format": "native_pdf",
+      "split": "development"
+    },
+    {
+      "document_type": "invoice",
+      "family": "dev-c",
+      "observable_labels_sha256": "a2a76b035ba82504e23a8aebd9d483775632e1b97d64cb1cae2c3ded7a3d0fe2",
+      "page_count": 1,
+      "previews": [
+        {
+          "byte_count": 83589,
+          "family": "dev-c",
+          "media_type": "image/png",
+          "page_number": 1,
+          "parent_sha256": "3e8ecaf23559e13598a88b7720a4878639969c83b23f0ff05484341c5dca3d63",
+          "path": "previews/3e8ecaf23559e13598a88b7720a4878639969c83b23f0ff05484341c5dca3d63-1.png",
+          "sha256": "3d680c93c7d4f15101ac7c67808192e3c149a7b60498900ce366e26cc0e2bf5b",
+          "split": "development"
+        }
+      ],
+      "record_id": "dev-003",
+      "scan_transforms": [
+        {
+          "dpi": 144,
+          "operation": "rasterize"
+        },
+        {
+          "operation": "grayscale"
+        },
+        {
+          "operation": "gaussian_blur",
+          "radius": 0.3
+        }
+      ],
+      "seed": 20261022,
+      "source": {
+        "byte_count": 77158,
+        "media_type": "application/pdf",
+        "path": "inputs/3e8ecaf23559e13598a88b7720a4878639969c83b23f0ff05484341c5dca3d63.pdf",
+        "sha256": "3e8ecaf23559e13598a88b7720a4878639969c83b23f0ff05484341c5dca3d63"
+      },
+      "source_format": "raster_pdf",
+      "split": "development"
+    },
+    {
+      "document_type": "quotation",
+      "family": "dev-d",
+      "observable_labels_sha256": "9466e386b609725be8e1ab00db651c832411b5f8320247cf980135df56840088",
+      "page_count": 1,
+      "previews": [
+        {
+          "byte_count": 83163,
+          "family": "dev-d",
+          "media_type": "image/png",
+          "page_number": 1,
+          "parent_sha256": "d672247780d46eec24ee84746db6ff92c093db93044722dcea6b590c29723670",
+          "path": "previews/d672247780d46eec24ee84746db6ff92c093db93044722dcea6b590c29723670-1.png",
+          "sha256": "d672247780d46eec24ee84746db6ff92c093db93044722dcea6b590c29723670",
+          "split": "development"
+        }
+      ],
+      "record_id": "dev-004",
+      "scan_transforms": [
+        {
+          "dpi": 144,
+          "operation": "rasterize"
+        },
+        {
+          "operation": "grayscale"
+        },
+        {
+          "operation": "gaussian_blur",
+          "radius": 0.3
+        }
+      ],
+      "seed": 20261023,
+      "source": {
+        "byte_count": 83163,
+        "media_type": "image/png",
+        "path": "inputs/d672247780d46eec24ee84746db6ff92c093db93044722dcea6b590c29723670.png",
+        "sha256": "d672247780d46eec24ee84746db6ff92c093db93044722dcea6b590c29723670"
+      },
+      "source_format": "png",
+      "split": "development"
+    },
+    {
+      "document_type": "invoice",
+      "family": "dev-a",
+      "observable_labels_sha256": "1442d1e129afabbb69ae17233d468b7c7b4da973dc41cec1d13cd4ac071d131e",
+      "page_count": 1,
+      "previews": [
+        {
+          "byte_count": 72755,
+          "family": "dev-a",
+          "media_type": "image/png",
+          "page_number": 1,
+          "parent_sha256": "086af4b05446c22bb2852bbf074873e5611756fe26df38991b742370c2788f45",
+          "path": "previews/086af4b05446c22bb2852bbf074873e5611756fe26df38991b742370c2788f45-1.png",
+          "sha256": "334f9b4795e5b8fd986e0d6aeba69d5f9064cdcee40e8a03b4994422ac515f6b",
+          "split": "development"
+        }
+      ],
+      "record_id": "dev-005",
+      "scan_transforms": [],
+      "seed": 20261024,
+      "source": {
+        "byte_count": 2078,
+        "media_type": "application/pdf",
+        "path": "inputs/086af4b05446c22bb2852bbf074873e5611756fe26df38991b742370c2788f45.pdf",
+        "sha256": "086af4b05446c22bb2852bbf074873e5611756fe26df38991b742370c2788f45"
+      },
+      "source_format": "native_pdf",
+      "split": "development"
+    },
+    {
+      "document_type": "invoice",
+      "family": "dev-b",
+      "observable_labels_sha256": "00bc438c220bac7e5ebfdf18c7be53d06f87d35a0040a59a54bc30781fcdbb98",
+      "page_count": 1,
+      "previews": [
+        {
+          "byte_count": 77184,
+          "family": "dev-b",
+          "media_type": "image/png",
+          "page_number": 1,
+          "parent_sha256": "7b27d9a121470d1bfef9310dd7dbade7d8164dfd328276ca8f376f40418da04c",
+          "path": "previews/7b27d9a121470d1bfef9310dd7dbade7d8164dfd328276ca8f376f40418da04c-1.png",
+          "sha256": "70ed57344e469e298e1d1a5df50147d9f46a72d8f457d2c88d890a53c5901f35",
+          "split": "development"
+        }
+      ],
+      "record_id": "dev-006",
+      "scan_transforms": [],
+      "seed": 20261025,
+      "source": {
+        "byte_count": 2133,
+        "media_type": "application/pdf",
+        "path": "inputs/7b27d9a121470d1bfef9310dd7dbade7d8164dfd328276ca8f376f40418da04c.pdf",
+        "sha256": "7b27d9a121470d1bfef9310dd7dbade7d8164dfd328276ca8f376f40418da04c"
+      },
+      "source_format": "native_pdf",
+      "split": "development"
+    },
+    {
+      "document_type": "quotation",
+      "family": "dev-c",
+      "observable_labels_sha256": "ecd7a4afa0f9b9ef63a5cc38e9a0fcaaba110ff61804d41399efa3d5ad2e3bfa",
+      "page_count": 1,
+      "previews": [
+        {
+          "byte_count": 77920,
+          "family": "dev-c",
+          "media_type": "image/png",
+          "page_number": 1,
+          "parent_sha256": "853a3589468dc0b1599463f9a0a5bb34ee98b2962a4ee1b18348aa13bda806ce",
+          "path": "previews/853a3589468dc0b1599463f9a0a5bb34ee98b2962a4ee1b18348aa13bda806ce-1.png",
+          "sha256": "c68c525aca601b48801df5222d90c7d17a0ab6e46c3fcc2e082243969992e7a7",
+          "split": "development"
+        }
+      ],
+      "record_id": "dev-007",
+      "scan_transforms": [],
+      "seed": 20261026,
+      "source": {
+        "byte_count": 2108,
+        "media_type": "application/pdf",
+        "path": "inputs/853a3589468dc0b1599463f9a0a5bb34ee98b2962a4ee1b18348aa13bda806ce.pdf",
+        "sha256": "853a3589468dc0b1599463f9a0a5bb34ee98b2962a4ee1b18348aa13bda806ce"
+      },
+      "source_format": "native_pdf",
+      "split": "development"
+    },
+    {
+      "document_type": "invoice",
+      "family": "dev-d",
+      "observable_labels_sha256": "519f8101ebbd8fa8346eab7d1f3d2fd54f0be3f388509d3735b8006e948fe710",
+      "page_count": 1,
+      "previews": [
+        {
+          "byte_count": 76425,
+          "family": "dev-d",
+          "media_type": "image/png",
+          "page_number": 1,
+          "parent_sha256": "59c029dadf49905c8aee7281e8360b0281d0f132cfca32824d87e1a7ad227a6f",
+          "path": "previews/59c029dadf49905c8aee7281e8360b0281d0f132cfca32824d87e1a7ad227a6f-1.png",
+          "sha256": "f3371cd08694f284aefdb34760ac0da3af69646ce67a14fa77514d0545e8aff1",
+          "split": "development"
+        }
+      ],
+      "record_id": "dev-008",
+      "scan_transforms": [],
+      "seed": 20261027,
+      "source": {
+        "byte_count": 2110,
+        "media_type": "application/pdf",
+        "path": "inputs/59c029dadf49905c8aee7281e8360b0281d0f132cfca32824d87e1a7ad227a6f.pdf",
+        "sha256": "59c029dadf49905c8aee7281e8360b0281d0f132cfca32824d87e1a7ad227a6f"
+      },
+      "source_format": "native_pdf",
+      "split": "development"
+    },
+    {
+      "document_type": "invoice",
+      "family": "dev-a",
+      "observable_labels_sha256": "0ac667849243714abf758f6821af25883f454eb0cf8bf82dd1d4ef23f7e2de1a",
+      "page_count": 2,
+      "previews": [
+        {
+          "byte_count": 64884,
+          "family": "dev-a",
+          "media_type": "image/png",
+          "page_number": 1,
+          "parent_sha256": "d2d923f64d60891f6e244a7ce236a3727aed7ee9eae2eeb71632e8adb8f57ca1",
+          "path": "previews/d2d923f64d60891f6e244a7ce236a3727aed7ee9eae2eeb71632e8adb8f57ca1-1.png",
+          "sha256": "8f2b24e355026368d251aa7661c0321f3612f1d3266a6999f5f871333eef2f7d",
+          "split": "development"
+        },
+        {
+          "byte_count": 68354,
+          "family": "dev-a",
+          "media_type": "image/png",
+          "page_number": 2,
+          "parent_sha256": "d2d923f64d60891f6e244a7ce236a3727aed7ee9eae2eeb71632e8adb8f57ca1",
+          "path": "previews/d2d923f64d60891f6e244a7ce236a3727aed7ee9eae2eeb71632e8adb8f57ca1-2.png",
+          "sha256": "54eb63fbbbb98db919a2e5aab0eb80d0d58d0b5849ff8f99c5142be9735e3405",
+          "split": "development"
+        }
+      ],
+      "record_id": "dev-009",
+      "scan_transforms": [],
+      "seed": 20261028,
+      "source": {
+        "byte_count": 2986,
+        "media_type": "application/pdf",
+        "path": "inputs/d2d923f64d60891f6e244a7ce236a3727aed7ee9eae2eeb71632e8adb8f57ca1.pdf",
+        "sha256": "d2d923f64d60891f6e244a7ce236a3727aed7ee9eae2eeb71632e8adb8f57ca1"
+      },
+      "source_format": "native_pdf",
+      "split": "development"
+    },
+    {
+      "document_type": "invoice",
+      "family": "dev-b",
+      "observable_labels_sha256": "a955f9c6582dcb87652218393f425ef479ff6c200e04942fda16116947717e94",
+      "page_count": 1,
+      "previews": [
+        {
+          "byte_count": 135533,
+          "family": "dev-b",
+          "media_type": "image/png",
+          "page_number": 1,
+          "parent_sha256": "77c4dae1273b71ae5983e6328c869ddacb1d0c349508aae0915ff307abd1409f",
+          "path": "previews/77c4dae1273b71ae5983e6328c869ddacb1d0c349508aae0915ff307abd1409f-1.png",
+          "sha256": "25a51186ee6803ee82e1ce91646a40899b373ec0382cd165a194f1c5f679df70",
+          "split": "development"
+        }
+      ],
+      "record_id": "dev-010",
+      "scan_transforms": [
+        {
+          "dpi": 144,
+          "operation": "rasterize"
+        },
+        {
+          "operation": "grayscale"
+        },
+        {
+          "operation": "gaussian_blur",
+          "radius": 0.3
+        },
+        {
+          "operation": "jpeg_encode",
+          "quality": 90,
+          "subsampling": 0
+        }
+      ],
+      "seed": 20261029,
+      "source": {
+        "byte_count": 103421,
+        "media_type": "image/jpeg",
+        "path": "inputs/77c4dae1273b71ae5983e6328c869ddacb1d0c349508aae0915ff307abd1409f.jpeg",
+        "sha256": "77c4dae1273b71ae5983e6328c869ddacb1d0c349508aae0915ff307abd1409f"
+      },
+      "source_format": "jpeg",
+      "split": "development"
+    },
+    {
+      "document_type": "quotation",
+      "family": "dev-c",
+      "observable_labels_sha256": "9d3fd4c58846ed4ea1c6193d03a5c2d1c3cd8de204ab5edf8a236707f6c7eaf3",
+      "page_count": 1,
+      "previews": [
+        {
+          "byte_count": 78520,
+          "family": "dev-c",
+          "media_type": "image/png",
+          "page_number": 1,
+          "parent_sha256": "99a98f7851d7097b68e208b44d2939e172fb9fff27bdadf56a18197adc4ff640",
+          "path": "previews/99a98f7851d7097b68e208b44d2939e172fb9fff27bdadf56a18197adc4ff640-1.png",
+          "sha256": "d72f4b980bcf87b5f0a37e054a27b9fe4171ca052ea4aca49aba90dcca491b65",
+          "split": "development"
+        }
+      ],
+      "record_id": "dev-011",
+      "scan_transforms": [],
+      "seed": 20261030,
+      "source": {
+        "byte_count": 2112,
+        "media_type": "application/pdf",
+        "path": "inputs/99a98f7851d7097b68e208b44d2939e172fb9fff27bdadf56a18197adc4ff640.pdf",
+        "sha256": "99a98f7851d7097b68e208b44d2939e172fb9fff27bdadf56a18197adc4ff640"
+      },
+      "source_format": "native_pdf",
+      "split": "development"
+    },
+    {
+      "document_type": "invoice",
+      "family": "dev-d",
+      "observable_labels_sha256": "754bdcfa86610e3f47144f4fc1cf4eaade2b9a5a9ff8e53ac1fc6036eb7fc340",
+      "page_count": 1,
+      "previews": [
+        {
+          "byte_count": 76114,
+          "family": "dev-d",
+          "media_type": "image/png",
+          "page_number": 1,
+          "parent_sha256": "da5baf6d3d2e68a32f0004d5d3b75d7953f7a8ef8beb76a1dc4aaa3e044f8426",
+          "path": "previews/da5baf6d3d2e68a32f0004d5d3b75d7953f7a8ef8beb76a1dc4aaa3e044f8426-1.png",
+          "sha256": "a59d5f6d6f50dd982bbd08295742ee15e0542446675cd0cca33948e171839574",
+          "split": "development"
+        }
+      ],
+      "record_id": "dev-012",
+      "scan_transforms": [],
+      "seed": 20261031,
+      "source": {
+        "byte_count": 2121,
+        "media_type": "application/pdf",
+        "path": "inputs/da5baf6d3d2e68a32f0004d5d3b75d7953f7a8ef8beb76a1dc4aaa3e044f8426.pdf",
+        "sha256": "da5baf6d3d2e68a32f0004d5d3b75d7953f7a8ef8beb76a1dc4aaa3e044f8426"
+      },
+      "source_format": "native_pdf",
+      "split": "development"
+    }
+  ],
+  "runtime": {
+    "pillow": "12.3.0",
+    "pypdfium2": "5.14.0",
+    "python": "3.12.14",
+    "reportlab": "4.5.1"
+  },
+  "schema_version": "extract-fixtures-v1",
+  "smoke_record_ids": [
+    "dev-001",
+    "dev-002",
+    "dev-003",
+    "dev-004",
+    "dev-005",
+    "dev-006",
+    "dev-007",
+    "dev-008",
+    "dev-009",
+    "dev-010"
+  ]
+}

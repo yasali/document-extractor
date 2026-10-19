@@ -20,8 +20,8 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: review the bounded T010 development-fixture proposal. T001–T009 are complete; retained verification is 413 tests and Ruff/mypy. T010 is not approved; conceptual understanding remains unassessed.
-- Last prior commit: `8e6ac43` (`feat: implement T009 explicit source-preserving normalization`). T009 review closure and the T010 proposal are committed next; the hash is reported in chat.
+- Next exact step: learner runs the T010 generator and inspects all twelve documents (thirteen pages) against observable labels and overlays. T001–T009 are complete; T010 passes 431 tests and Ruff/mypy, with generation/visual review pending. T011 is not approved; conceptual understanding remains unassessed.
+- Last prior commit: `a8d3258` (`docs: close approved T009 review and propose T010 fixtures`). T010 implementation/evidence is committed next; the hash is reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
@@ -275,3 +275,36 @@
   executable instructions supplied after the generator exists. No fixture code or generation yet.
 - Next exact step: learner approval of the T010 proposal. Independent explanation remains
   unassessed; T009 review approval does not establish extraction quality or fixture correctness.
+
+
+## 2026-10-19 — T010 approved, implemented and technically verified
+
+- Learner explicitly replied `Approve T010`, including its deterministic checks. Mentor implemented
+  the generator, fixed twelve-case TOML, public provenance manifest and tests in their four named
+  paths. Existing dependencies, lock, extraction code/contracts/profiles and thresholds are unchanged.
+- Four development layouts, twelve distinct sources and ten smoke cases span thirteen pages:
+  ten PDFs, one PNG and one JPEG. Independent explicit observable facts supply labels without
+  importing the normalizer/mapper/scorer. An unreadable field has no hidden numeric answer in
+  its source or label. Input filenames are hashes; fixture IDs stay out of document text.
+- Public metadata binds source/preview/label hashes, family/split, seeds, transforms and code/config/
+  runtime identities without answer fields. Private labels/review packs remain local. Existing or
+  partial output cannot be overwritten/adopted; reference mismatch leaves no READY. Label access
+  separation is procedural, not same-user OS isolation. No held-out corpus was accessed/generated.
+- Initial thirteen focused tests passed. Fixed Ruff's long literals/page-loop binding and mypy's
+  manifest-record annotation. A later text-crop check exposed caption contamination of header
+  evidence boxes; increased spacing/moved the table and padded descenders, preserving expected
+  facts. The expanded sixteen-case run passed after this layout fix.
+- Mentor inspected thirteen PDFium-rendered source pages in contact sheets and three detailed
+  native/raster/JPEG overlays. Poppler stalled; the first attempt was interrupted and a direct
+  retry timed out after ten seconds. No independent Poppler success is claimed. Learner all-source
+  label inspection remains a separate pending step.
+- Final delegated checks: 431 tests passed in 11.06s, including eighteen fixture cases; Ruff
+  lint/format passed on twenty files and mypy on ten source files. Public reference hashes match
+  final code/configuration; reference bytes came from a disposable mentor test corpus only.
+- No learner set exists at var/fixtures/extract-initial-v1. Exact generation/open commands are in
+  T010 evidence. Keep T010 unchecked until learner generation, visual inspection and acceptance;
+  independent explanation/extraction quality remain unassessed. T011 is unapproved.
+
+- Final diff cleanup removed a TOML trailing blank line and refreshed only its public configuration
+  identity. Source/preview/label references stayed identical; the full suite passed again (431 in
+  11.06s). Existing Ruff/mypy results remain valid for unchanged Python source/tests.
