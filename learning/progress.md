@@ -20,8 +20,8 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: review the bounded T008 evidence membership/geometry proposal. T001–T007 are complete; retained verification is 269 total tests and Ruff/mypy. T008 is not approved; conceptual understanding remains unassessed.
-- Last prior commit: `adc9914` (`feat: implement T007 safe tracing and version manifests`). T007 review closure and the T008 proposal are committed next; the hash is reported in chat.
+- Next exact step: review the implemented T008 evidence resolver and geometry evidence. T001–T007 are complete; T008 passes 343 total tests and Ruff/mypy, with learner review pending. T009 is not approved; conceptual understanding remains unassessed.
+- Last prior commit: `d64652b` (`docs: close approved T007 review and propose T008 evidence resolver`). T008 implementation/evidence is committed next; the hash is reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
@@ -202,3 +202,26 @@
   evidence.py and test_evidence.py only, plus evidence/learning/status records. No implementation.
 - Next exact step: learner approval of the T008 proposal. No provider, dependency acquisition,
   runtime migration, gold-label change or later task is included.
+
+## 2026-10-19 — T008 approved, implemented and technically verified
+
+- Learner replied `approved` to the bounded T008 proposal, including delegated deterministic
+  checks. Mentor implemented only evidence.py and test_evidence.py plus evidence/status/learning
+  records. Requirements-quality checklists remain read-only and satisfied (16/16 and 32/32).
+- Resolver snapshots trusted source/document/attempt/observation records, resolves exact spans
+  and tokens, and validates model evidence against its supplied unit/call/role/input identity.
+  Context spans cannot reach unprovided words in the rest of a context region. No text is guessed.
+- Geometry transforms every polygon corner with the recorded complete affine map, checks inverse
+  roundtrips and strict bounds, and reconstructs the canonical box. Crop offsets, bottom/top-left
+  frames and cardinal rotations are exercised. Preprocessing provenance is retained, not applied
+  twice. Actual adapter alignment and real overlays remain later verification.
+- Initial execution passed 55 of 56 focused cases. One assertion wrongly required bitwise equality
+  of composed versus sequential floating-point calculations; a 1e-12 numerical comparison now
+  reflects the intended equivalence. Ruff required explicit zip length behavior; paired adjacent
+  slices now use strict=True. No domain bound, protected expectation or source contract changed.
+- Final delegated mentor execution: 343 tests passed in 5.21s (74 evidence cases), Ruff lint and
+  formatting passed on 16 files, strict mypy passed on eight source files. Lock/dependencies and
+  existing source files are unchanged. No provider or runtime database command was run.
+- T008 remains unchecked for learner review. No independent explanation or measured extraction
+  result exists; T009 remains unapproved. Inspect the known wrong-meaning citation test before
+  explaining why geometry and source membership alone cannot prove field correctness.

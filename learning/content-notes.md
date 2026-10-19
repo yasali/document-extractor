@@ -79,3 +79,10 @@ provider readiness or approval to publish a teaching artifact.
 technical evidence; independent explanation remains unassessed. T008 is only proposed. A future
 example can distinguish valid source geometry from evidence that actually supports a field value;
 no geometry implementation or new result exists yet.
+
+2026-10-19 T008 teaching candidate: transforming only two opposite corners can miss the enclosing
+box under an affine shear; transform every vertex and verify the inverse. Supplied context tokens
+also require a narrower text universe than an entire recognized region. Mentor verification passed
+74 synthetic evidence cases and all 343 tests plus Ruff/mypy. A valid citation to 0.00 as a vendor
+name illustrates the remaining semantic gap. Review/independent explanation and real adapter
+overlay evidence remain pending; no extraction-quality or publication claim is supported.

@@ -191,3 +191,21 @@ transform every polygon corner instead of accepting model coordinates. Limit imp
 its named source/test files after approval; preserve all approved contracts and bounds. T008 checks
 are proposed as delegated deterministic pytest/Ruff/mypy execution, without provider or runtime
 migration work. Independent understanding remains unassessed.
+
+## 2026-10-19 — Approved T008 resolves trusted evidence and checks affine geometry
+
+The learner explicitly approved the bounded proposal and its deterministic checks. Build a pure
+resolver over trusted immutable snapshots; storage retrieval and actual file verification remain
+the journal/artifact services' responsibilities. Keep source-only host references separate from
+mapped references requiring an exact successful unit/call and declared role. A context token does
+not grant access to all text in its parent region. Reconstruct exact spans and whitespace rather
+than joining tokens with invented separators or including unselected words.
+
+Use the declared complete source-to-canonical composite once. Preserve metadata/preprocessing
+provenance, transform every corner, verify invertibility/roundtrips and reject invalid bounds
+without clipping. Explicit helper transforms handle source frame, crop and clockwise cardinal
+rotation; actual adapters must record their real transform and pass later overlay inspection.
+Floating-point comparison tolerances apply only to numerical consistency, not coordinate bounds
+or semantic quality gates. Retain the mechanically valid wrong-meaning citation as an explicit
+limit of this service. Mentor checks passed 343 tests and Ruff/mypy. T008 review and independent
+understanding remain pending; no provider, normalization or later-task work is inferred.

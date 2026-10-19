@@ -62,3 +62,9 @@ do not claim independent implementation, diagnosis, provider readiness or extrac
 2026-10-19 T007 closure: learner explicitly approved implementation review after the passing
 checks. This is a completed guided observability task with mentor implementation/verification.
 Independent explanation and real extraction outcomes remain absent. T008 is proposed, not built.
+
+2026-10-19 T008 draft: learner approved scope; mentor implemented trusted span/token resolution,
+model unit/call scope checks and affine geometry with 74 new synthetic checks. All 343 tests and
+Ruff/mypy passed. Tests catch foreign references, unseen context text, invalid transforms and
+boxes while preserving a mechanically valid but semantically wrong citation. Attribute code/checks
+to the mentor; learner review/explanation and real overlay/extraction outcomes remain pending.

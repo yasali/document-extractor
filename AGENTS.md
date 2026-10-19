@@ -16,7 +16,8 @@
   Ruff/mypy. T005 immutable artifacts is complete: 209 unit tests and Ruff/mypy passed,
   and the learner approved its review. T006 journal/migration is complete after learner review
   approval. T007 tracing is complete after learner review approval, with 269 tests and
-  Ruff/mypy passed. T008 evidence membership/geometry is proposed, not approved.
+  Ruff/mypy passed. T008 evidence membership/geometry is approved, implemented and technically
+  verified: 343 tests and Ruff/mypy passed; learner review remains pending. T009 is not approved.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification
@@ -37,6 +38,8 @@
   databases only. Runtime database initialization/migration remains a separate learner-owned step.
 - T007 approval carries forward deterministic pytest/Ruff/mypy delegation and disposable test
   database migrations for tracing checks. No runtime migration or provider acquisition is authorized.
+- T008 approval includes the proposed deterministic evidence and regression checks using the
+  existing .venv. No provider acquisition, runtime migration or later implementation is authorized.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,
