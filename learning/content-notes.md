@@ -67,3 +67,10 @@ of either half, rollback after injected publication failure and immutable retain
 execution passed 239 total tests, including 30 storage cases, plus Ruff/mypy. Learner approved scope;
 final review and independent explanation remain pending. No runtime migration, extraction-quality,
 provider-readiness or publication result is claimed.
+
+2026-10-19: T006 review is approved. T007 teaching candidate: unknown token usage must stay null,
+while a measured zero remains zero. Safe logs can link private observable input/output artifacts
+without duplicating their content. Mentor checks passed 30 tracing cases and 269 total tests plus
+Ruff/mypy, including retained evidence after sink/event failures. T007 review and independent
+explanation remain pending. This is software observability evidence, not real extraction quality,
+provider readiness or approval to publish a teaching artifact.

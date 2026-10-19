@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001–T005 complete. T006 is approved, implemented and technically verified: 239 tests and Ruff/mypy passed; learner review remains pending. T007–T040 await bounded approval; conceptual explanations remain unassessed.
+**Created**: 2026-10-18 · **Status**: T001–T006 complete. T007 is approved, implemented and technically verified: 269 tests and Ruff/mypy passed; learner review remains pending. T008–T040 await bounded approval; conceptual explanations remain unassessed.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement
@@ -65,7 +65,7 @@ Shared prerequisites for every story. Complete all foundation tasks before the n
   - **Learner verification / expected evidence**: Run traversal/symlink/hash-mismatch and interrupted-write tests. Expected: incomplete files cannot be resolved as valid artifacts; an original's content identity survives a filename change.
   - **Learning checkpoint**: Why does atomic file rename not also commit a SQLite transaction?
 
-- [ ] T006 [P] Implement the SQLite attempt journal and baseline migration in `src/extraction_workbench/storage.py`, `alembic.ini`, `migrations/env.py`, `migrations/script.py.mako`, `migrations/versions/0001_extract_journal.py`, `tests/integration/test_storage.py`.
+- [x] T006 [P] Implement the SQLite attempt journal and baseline migration in `src/extraction_workbench/storage.py`, `alembic.ini`, `migrations/env.py`, `migrations/script.py.mako`, `migrations/versions/0001_extract_journal.py`, `tests/integration/test_storage.py`.
   - **Depends on**: T004. **Requirements**: EXT-003, EXT-004, EXT-017, EXT-019; SC-008.
   - **Work / boundary**: Create the data-model Initial persistence schema, FK enforcement per connection, uniqueness and immutable terminal transitions. Use short transactions and an artifact-service interface that tests can fake. Publish candidate manifest and succeeded together only after artifact validation; no approval/revision tables.
   - **Design / alternative**: JSONL alone complicates referential publication; use constrained DB transactions.

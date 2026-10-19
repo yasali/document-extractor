@@ -166,3 +166,18 @@ distributed transaction, recovery or hardware-durability claim. Empty-schema dow
 nonempty downgrade refuses to erase history. The first fixture errors were identity conflicts,
 resolved through canonical source reuse rather than weakening constraints. Final mentor checks
 passed 239 tests and Ruff/mypy. Keep T006 open for learner review and understanding unassessed.
+
+## 2026-10-19 — Close T006 review and implement approved T007 safe tracing
+
+Accept the learner's continuation and subsequent explicit T007 approval. Close T006 review using
+retained passing evidence; carry forward delegated deterministic checks and test-only migrations.
+Choose safe linked events over raw debug dumps. Keep observable content in bounded attempt-scoped
+artifacts and allowlist operational metadata. Preserve null counters instead of inventing zero.
+Require declared applicable version identities and matching call/unit input/model/prompt/schema
+hashes. A declaration does not certify actual asset bytes or provider readiness.
+
+Persist the call before its event and the event before the log sink. Retain committed evidence
+on a downstream failure; report that boundary honestly and add no implicit retries/recovery.
+Require an explicit original monotonic origin when continuing existing event timing. Tests use
+synthetic records and disposable databases; 269 total checks and Ruff/mypy pass. Leave T007 open
+for review and T008 unapproved. Independent learner understanding remains unassessed.

@@ -20,8 +20,8 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: review the implemented T006 journal/migration diff and evidence. T001–T005 are complete; T006 passes 239 total tests and Ruff/mypy, with learner review pending. No runtime migration is needed for review; conceptual understanding remains unassessed.
-- Last prior commit: `ca5a6e7` (`docs: close learner-approved T005 and propose T006 journal`). T006 implementation/evidence is committed next; its hash is reported in chat.
+- Next exact step: review the implemented T007 tracing diff and evidence. T001–T006 are complete; T007 passes 269 total tests and Ruff/mypy, with learner review pending. T008 is not approved; conceptual understanding remains unassessed.
+- Last prior commit: `7e59f4c` (`feat: implement T006 SQLite journal and atomic candidate publication`). T007 implementation/evidence is committed next; its hash is reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
@@ -173,3 +173,21 @@
   these final checks; no rerun needed for docs/status updates. Lock/dependencies remain unchanged.
 - T006 remains unchecked for learner review. Runtime initialization/migration and T007 are separate
   later steps. Implementation/checks are mentor-executed; learner explanation remains unassessed.
+
+## 2026-10-19 — T006 review closed; T007 approved and technically verified
+
+- Learner requested `continue` after T006 and explicitly approved the bounded T007 continuation.
+  Closed T006 review against its retained technical evidence; no storage/migration source changed.
+- Mentor implemented safe linked events, scoped input/output/manifest artifacts, canonical declared
+  version identities and measured monotonic timings. Missing token counters remain null. Model
+  calls retain inspectable identity even without a response; input/version mismatches are rejected.
+- Mentor verification under continuing delegation passed all 269 tests in 4.35s, including 30
+  tracing cases, plus Ruff lint/format and strict mypy on seven source files. Only disposable
+  test databases were migrated. No provider, runtime migration or dependency/lock changes occurred.
+- Initial 23 focused cases passed. Tightened one broad exception assertion after Ruff feedback;
+  split an overlong SQL literal. A new page-membership test first hit the source's one-page limit;
+  correcting its synthetic source to two pages exercises the intended guard. No criterion weakened.
+- Call persistence and event persistence are separate transactions. A later event/sink failure
+  does not erase committed call/event evidence or trigger an automatic retry. See T007 evidence.
+- T007 remains open for learner review. Independent explanation remains unassessed; T008 is not
+  approved. Next exact step: inspect T007 evidence/diff and explain null usage versus measured zero.

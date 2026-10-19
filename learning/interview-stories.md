@@ -52,3 +52,9 @@ verified atomic candidate/success publication, relational ownership and terminal
 disposable databases. All 239 software tests and Ruff/mypy passed. Review/explanation are pending;
 attribute implementation and test execution correctly. This does not demonstrate independent
 learner migration/recovery skill, hardware durability or measured extraction quality.
+
+2026-10-19: Learner approved T006 review. T007 draft story: under bounded learner approval, mentor
+implemented safe linked events, version manifests, monotonic timing and nullable usage with 30
+tracing cases and 269 total passing tests plus Ruff/mypy. Tests preserve a failed call without a
+response and a committed call when its event write fails. Learner review/explanation are pending;
+do not claim independent implementation, diagnosis, provider readiness or extraction performance.
