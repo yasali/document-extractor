@@ -20,8 +20,8 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: review the implemented T007 tracing diff and evidence. T001–T006 are complete; T007 passes 269 total tests and Ruff/mypy, with learner review pending. T008 is not approved; conceptual understanding remains unassessed.
-- Last prior commit: `7e59f4c` (`feat: implement T006 SQLite journal and atomic candidate publication`). T007 implementation/evidence is committed next; its hash is reported in chat.
+- Next exact step: review the bounded T008 evidence membership/geometry proposal. T001–T007 are complete; retained verification is 269 total tests and Ruff/mypy. T008 is not approved; conceptual understanding remains unassessed.
+- Last prior commit: `adc9914` (`feat: implement T007 safe tracing and version manifests`). T007 review closure and the T008 proposal are committed next; the hash is reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
@@ -191,3 +191,14 @@
   does not erase committed call/event evidence or trigger an automatic retry. See T007 evidence.
 - T007 remains open for learner review. Independent explanation remains unassessed; T008 is not
   approved. Next exact step: inspect T007 evidence/diff and explain null usage versus measured zero.
+
+## 2026-10-19 — T007 review approved; T008 proposed
+
+- Learner replied `Approve` to the explicit T007 review request. Closed T007 using the retained
+  269-test/Ruff/mypy evidence from commit adc9914. Code/tests/configuration remain unchanged;
+  no verification rerun or runtime command was needed. Independent explanation remains unassessed.
+- Prepared T008's bounded proposal: trusted evidence IDs/spans and canonical geometry, with wrong-
+  scope, crop, rotation, inverse-transform and invalid-box checks. Proposed source/test paths are
+  evidence.py and test_evidence.py only, plus evidence/learning/status records. No implementation.
+- Next exact step: learner approval of the T008 proposal. No provider, dependency acquisition,
+  runtime migration, gold-label change or later task is included.

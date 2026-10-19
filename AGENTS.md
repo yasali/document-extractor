@@ -15,8 +15,8 @@
   approved settings; mentor checks under explicit learner delegation passed 163 tests and
   Ruff/mypy. T005 immutable artifacts is complete: 209 unit tests and Ruff/mypy passed,
   and the learner approved its review. T006 journal/migration is complete after learner review
-  approval. T007 tracing is approved, implemented and technically verified: 269 tests and
-  Ruff/mypy passed; T007 learner review remains pending. T008 is not approved.
+  approval. T007 tracing is complete after learner review approval, with 269 tests and
+  Ruff/mypy passed. T008 evidence membership/geometry is proposed, not approved.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification

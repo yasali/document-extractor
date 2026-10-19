@@ -74,3 +74,8 @@ without duplicating their content. Mentor checks passed 30 tracing cases and 269
 Ruff/mypy, including retained evidence after sink/event failures. T007 review and independent
 explanation remain pending. This is software observability evidence, not real extraction quality,
 provider readiness or approval to publish a teaching artifact.
+
+2026-10-19: T007 review is now approved. This completes the guided tracing task against retained
+technical evidence; independent explanation remains unassessed. T008 is only proposed. A future
+example can distinguish valid source geometry from evidence that actually supports a field value;
+no geometry implementation or new result exists yet.

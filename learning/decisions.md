@@ -181,3 +181,13 @@ on a downstream failure; report that boundary honestly and add no implicit retri
 Require an explicit original monotonic origin when continuing existing event timing. Tests use
 synthetic records and disposable databases; 269 total checks and Ruff/mypy pass. Leave T007 open
 for review and T008 unapproved. Independent learner understanding remains unassessed.
+
+## 2026-10-19 — Close T007 on review approval; propose T008 separately
+
+Accept `Approve` as the requested T007 implementation-review approval, not an independent
+teach-back or approval of every remaining task. Close against retained 269-test/Ruff/mypy results;
+do not rerun unchanged code. Propose T008 to resolve evidence from trusted saved observations and
+transform every polygon corner instead of accepting model coordinates. Limit implementation to
+its named source/test files after approval; preserve all approved contracts and bounds. T008 checks
+are proposed as delegated deterministic pytest/Ruff/mypy execution, without provider or runtime
+migration work. Independent understanding remains unassessed.

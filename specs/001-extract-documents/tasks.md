@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001–T006 complete. T007 is approved, implemented and technically verified: 269 tests and Ruff/mypy passed; learner review remains pending. T008–T040 await bounded approval; conceptual explanations remain unassessed.
+**Created**: 2026-10-18 · **Status**: T001–T007 complete. Latest retained verification: 269 tests and Ruff/mypy passed. T008–T040 await bounded approval; conceptual explanations remain unassessed.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement
@@ -72,7 +72,7 @@ Shared prerequisites for every story. Complete all foundation tasks before the n
   - **Learner verification / expected evidence**: On a temporary DB, migrate and test FK/uniqueness violations, terminal mutation, failed candidate commit and cross-attempt links. Expected: no visible success without its valid candidate manifest.
   - **Learning checkpoint**: Which invariant needs a DB constraint rather than a UI check?
 
-- [ ] T007 Record safe stage events and version manifests in `src/extraction_workbench/tracing.py`, `tests/unit/test_tracing.py`.
+- [x] T007 Record safe stage events and version manifests in `src/extraction_workbench/tracing.py`, `tests/unit/test_tracing.py`.
   - **Depends on**: T005, T006. **Requirements**: EXT-014, EXT-019, EXT-020, EXT-023; SC-004, SC-006.
   - **Work / boundary**: Connect append-only events and artifacts to attempt/page/unit/call identities. Record applicable code, lock, OCR, model, tokenizer, prompt, schema, normalizer and dataset identities, monotonic durations and nullable usage. Preserve detailed input/output artifacts with controlled access while keeping operational logs free of raw documents, secrets and private reasoning.
   - **Design / alternative**: Raw debug dumps expose unnecessary data; keep safe linked events.
