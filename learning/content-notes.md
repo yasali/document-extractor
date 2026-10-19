@@ -220,3 +220,8 @@ Wrong fields remain scored failures even if the report command exits 0. A discov
 shows why printing an ID is insufficient without coordinated cancellation/state recording.
 55 interface / 778 total tests and static checks pass; this is mentor evidence. No independent
 answer or corpus-quality claim exists, and the learner's implementation review remains pending.
+
+2026-10-19 T017 closure: learner accepted implementation review; the prior pending-review note is
+historical. No independent explanation was supplied. The proposed T018 teaching example will let a
+reviewer select a proposal field and inspect its page/raw text while textual labels distinguish
+extracted from approved. Browser inspection and keyboard acceptance have not occurred yet.

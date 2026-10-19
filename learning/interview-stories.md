@@ -192,3 +192,8 @@ reports preserve wrong fields, failed/unavailable/missing cases and simulated pr
 778 tests plus Ruff/mypy pass under delegation. Attribute implementation/debugging/checks to the
 mentor; learner review/explanation, HTML preview, corpus quality and hard ingress-parser timeout
 remain pending or unestablished. This is a guided engineering story, not unaided learner fluency.
+
+2026-10-19 T017 acceptance: learner approved the bounded implementation review with recorded mentor
+verification. This closes the guided task without claiming independent coding/explanation or fixing
+its retained ingress timeout gap. T018 source/evidence browser work and its route/CSP/packaging
+additions are proposed only; no preview UI or new browser acceptance outcome is established.

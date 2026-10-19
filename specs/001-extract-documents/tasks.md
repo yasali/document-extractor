@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001–T016 complete after learner implementation review approval. T016 verification: 723 tests and Ruff/mypy passed. T017 CLI/local API is approved, implemented and technically verified: 55 interface / 778 total tests and Ruff/mypy passed; learner implementation review remains pending (docs/evidence/extract/T017.md). T017 stays unchecked; T018–T040 await bounded approval. Known scope limits and unassessed understanding remain recorded.
+**Created**: 2026-10-18 · **Status**: T001–T017 complete after learner implementation review approval. T017 verification: 55 interface / 778 total tests and Ruff/mypy passed. T018 source/evidence preview is proposed in docs/evidence/extract/T018.md; T018–T040 await bounded approval. Known scope limits and unassessed understanding remain recorded.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement
@@ -146,7 +146,7 @@ Independent acceptance after prerequisites: ingest a valid native quotation/invo
   - **Learner verification / expected evidence**: Run a native end-to-end case, failed second page, busy owner and failed publication. Expected: no incomplete complete-candidate, no competing attempt and no thread-only claim to stop native code.
   - **Learning checkpoint**: Why must a worker retain lock ownership after abrupt supervisor death?
 
-- [ ] T017 [US1] Expose the shared services through CLI and local API in `src/extraction_workbench/cli.py`, `src/extraction_workbench/api.py`, `tests/integration/test_interfaces.py`. Approved scope additions (2026-10-19): limited lifecycle/cancellation changes in `src/extraction_workbench/pipeline.py` and `src/extraction_workbench/worker.py`, and Uvicorn declaration/resolution in `pyproject.toml` and `uv.lock`; see `docs/evidence/extract/T017.md`.
+- [x] T017 [US1] Expose the shared services through CLI and local API in `src/extraction_workbench/cli.py`, `src/extraction_workbench/api.py`, `tests/integration/test_interfaces.py`. Approved scope additions (2026-10-19): limited lifecycle/cancellation changes in `src/extraction_workbench/pipeline.py` and `src/extraction_workbench/worker.py`, and Uvicorn declaration/resolution in `pyproject.toml` and `uv.lock`; see `docs/evidence/extract/T017.md`.
   - **Depends on**: T011, T016. **Requirements**: EXT-001, EXT-004, EXT-017, EXT-018, EXT-019, EXT-020, EXT-024; SC-005, SC-008.
   - **Work / boundary**: Implement the approved routes and doctor/fixtures/ingest/process/inspect/eval/serve commands, with an initial saved-result evaluation harness using frozen T011. Follow interfaces.md exactly: read-only doctor, 127.0.0.1, validated Host/Origin, write nonce, allowlisted IDs/profiles and responsive status polling. Return typed safe errors and correct exits; compare is added in T034.
   - **Design / alternative**: Duplicating HTTP/CLI logic drifts; share typed services.

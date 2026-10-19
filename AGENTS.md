@@ -31,9 +31,10 @@
   2026-10-19, with 702 tests and Ruff/mypy passed. Its supported layout scope remains explicit.
   T016 serial native pipeline/process supervision is complete after learner implementation review
   approval on 2026-10-19: 723 tests and Ruff/mypy passed, including 21 native/owned-process integration
-  cases. T017 CLI/local API is approved and technically verified on 2026-10-19: 55 interface /
-  778 total tests and Ruff/mypy passed. Learner implementation review is pending; T017 stays
-  unchecked and T018 is unapproved. Scope limits are recorded in docs/evidence/extract/T017.md.
+  cases. T017 CLI/local API is complete after learner implementation review approval on
+  2026-10-19: 55 interface / 778 total tests and Ruff/mypy passed. Its ingress hard-timeout gap
+  and other scope limits remain recorded in docs/evidence/extract/T017.md. T018 source/evidence
+  preview is proposed in docs/evidence/extract/T018.md and is not approved.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification

@@ -470,3 +470,12 @@ unchanged T011. Keep controlled expected-error checks separate from failed extra
 not_assessed quality. Only Uvicorn/Click were added; no schema/provider or recognition policy changed.
 All 778 tests and static checks pass under delegation. Learner review/understanding remains pending.
 Threaded ingress parsing is still an explicit hard-timeout gap; no universal resource claim follows.
+
+## 2026-10-19 — T017 review accepted; T018 proposed
+
+Learner approval closes T017 while retaining the ingress hard-timeout gap, native layout scope
+and unassessed explanation. T018 proposes a source/proposal view with associated evidence, textual
+statuses and keyboard controls. Its original template/static-only paths cannot mount routes,
+permit local assets through the existing restrictive CSP or include assets in built distributions;
+explicitly propose those narrow api.py and pyproject.toml additions before implementation.
+No new dependencies, runtime migration, extraction-policy changes or later milestone controls.

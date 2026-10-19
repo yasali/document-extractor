@@ -20,8 +20,8 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: learner reviews T017 CLI/local API implementation and saved evidence in `../docs/evidence/extract/T017.md`. All 55 interface / 778 total tests and Ruff/mypy passed under delegation; T017 stays unchecked pending implementation review, and T018 is unapproved. Independent understanding remains unassessed.
-- Last implementation commit: `62dc513` (`feat: implement T016 supervised native extraction pipeline`). T016 closure/T017 proposal is commit `8a440f0`. The T017 implementation commit is reported in chat.
+- Next exact step: learner reviews the bounded T018 source/evidence preview proposal in `../docs/evidence/extract/T018.md`, including its explicit route/CSP and asset-packaging additions. T017 is complete after implementation review approval; T018 remains unapproved. Independent understanding remains unassessed.
+- Last implementation commit: `a299e9f` (`feat: expose native extraction through CLI and local API`). The docs-only T017 closure/T018 proposal commit is reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
@@ -564,3 +564,14 @@
 - Known limits: native rules/layout scope unchanged; ingress container inspection is threaded rather
   than a hard-timeout native process. Parent IO and deeper crash/reconciliation limits remain.
   Review/explanation pending; no mastery, real OCR/model, UI, corpus baseline, push or release claim.
+
+## 2026-10-19 — T017 accepted; T018 proposed
+
+- Learner replied `approve` to the T017 implementation handoff. T017 is checked complete with the
+  recorded mentor-run 55 interface / 778 total tests and static results. Its hard ingress-parser
+  timeout gap and other limits remain; no conceptual explanation was provided.
+- Drafted T018 source/proposal preview, pointer/keyboard and inert-content verification, and an
+  isolated browser review setup. Explicit proposed additions cover api.py HTML/assets/CSP wiring
+  and pyproject.toml packaged assets; they are not approved or implemented.
+- No source change, dependency acquisition, application test rerun, runtime initialization, real
+  corpus evaluation or server launch occurred during this docs-only closure. T018 awaits approval.
