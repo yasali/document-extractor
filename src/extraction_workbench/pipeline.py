@@ -10,11 +10,12 @@ import json
 import sys
 import time
 from collections import Counter
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from datetime import UTC, datetime
 from importlib.metadata import version
 from pathlib import Path
+from threading import Event
 from uuid import UUID, uuid4
 
 from sqlalchemy import event, text
@@ -233,6 +234,8 @@ class NativePipeline:
         profile: ProcessingProfile,
         *,
         retry_of_attempt_id: UUID | None = None,
+        on_started: Callable[[Attempt], None] | None = None,
+        cancelled: Event | None = None,
     ) -> PipelineRun:
         try:
             selected = ProcessingProfile.model_validate(profile)
@@ -254,7 +257,13 @@ class NativePipeline:
                     if prior is None or prior.document_id != document_id:
                         raise PipelineError("invalid_retry")
                 return self._process(
-                    owner.descriptor, source, document, selected, retry_of_attempt_id
+                    owner.descriptor,
+                    source,
+                    document,
+                    selected,
+                    retry_of_attempt_id,
+                    on_started,
+                    cancelled,
                 )
         except WorkerError as error:
             raise PipelineError(str(error)) from None
@@ -270,6 +279,8 @@ class NativePipeline:
         document: Document,
         profile: ProcessingProfile,
         retry_of: UUID | None,
+        on_started: Callable[[Attempt], None] | None,
+        cancelled: Event | None,
     ) -> PipelineRun:
         origin = time.monotonic()
         deadline = origin + profile.limits.attempt_deadline_seconds
@@ -291,6 +302,8 @@ class NativePipeline:
                 {**attempt.model_dump(), "state": "running", "started_at": datetime.now(UTC)}
             )
             self.journal.update_attempt(attempt)
+            if on_started is not None:
+                on_started(attempt)
         except Exception:
             raise PipelineError(
                 "publication_outcome_unknown", attempt_id=attempt.attempt_id
@@ -318,6 +331,8 @@ class NativePipeline:
         record_budget = page_budget * source.page_count
 
         def check() -> None:
+            if cancelled is not None and cancelled.is_set():
+                raise WorkerError("attempt_interrupted")
             if time.monotonic() >= deadline:
                 raise WorkerError(
                     "stage_timeout",
@@ -362,6 +377,7 @@ class NativePipeline:
                     configured_limit=allowance,
                     max_input_bytes=max(record_budget, 2 * profile.limits.max_upload_bytes),
                     max_output_bytes=page_budget if page else record_budget,
+                    **({"cancelled": cancelled} if cancelled is not None else {}),
                 )
             except WorkerError as error:
                 if error.receipt is not None:
@@ -647,7 +663,7 @@ class NativePipeline:
                 workers=tuple(receipts),
                 artifacts=tuple(artifacts),
             )
-        except Exception as error:
+        except (Exception, KeyboardInterrupt) as error:
             try:
                 saved = self.journal.get_attempt(attempt.attempt_id)
             except Exception:
@@ -659,13 +675,15 @@ class NativePipeline:
                     "publication_outcome_unknown", attempt_id=attempt.attempt_id
                 ) from None
             code = (
-                str(error)
+                "attempt_interrupted"
+                if isinstance(error, KeyboardInterrupt)
+                else str(error)
                 if isinstance(error, (WorkerError, ArtifactError))
                 else "journal_write_failed"
                 if isinstance(error, JournalError)
                 else "stage_failed"
             )
-            timed_out = time.monotonic() >= deadline
+            timed_out = code != "attempt_interrupted" and time.monotonic() >= deadline
             reason = _failure(
                 "stage_timeout" if timed_out else code,
                 stage,
@@ -715,7 +733,7 @@ class NativePipeline:
             terminal = Attempt.model_validate(
                 {
                     **attempt.model_dump(),
-                    "state": "failed",
+                    "state": "interrupted" if code == "attempt_interrupted" else "failed",
                     "finished_at": datetime.now(UTC),
                     "reason": reason,
                 }

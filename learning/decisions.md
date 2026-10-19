@@ -453,3 +453,20 @@ review statements above are historical; independent explanation remains unassess
 shared CLI/API services, a pipeline attempt-start notification for correct 202 ownership/identity
 semantics, and a minimal Uvicorn server dependency because no ASGI server is installed/locked.
 These additions require T017 approval; no dependency, runtime DB or transport change was made.
+
+## 2026-10-19 — T017 shared services and transport
+
+Learner approved the explicit bounded additions. Reuse one Workbench service layer for CLI/FastAPI,
+with trusted operator paths and browser allowlisted identities/profiles. Use Uvicorn with an owned
+loopback socket, validated Host/Origin and nonce writes. Return 202 only after inherited-lock
+ownership and a durable attempt notification; process native work outside the request event loop.
+Use cooperative foreground SIGINT requests so the existing owned worker can terminate/reap and
+persist interruption rather than leave an announced running record. Preserve T016's unknown-outcome
+semantics rather than overwrite committed success. SHA-256 keys identify frozen saved evidence
+references without changing their contract.
+
+The explicit evaluation bundle verifies saved file/label/profile/source/code identities and calls
+unchanged T011. Keep controlled expected-error checks separate from failed extraction and retain
+not_assessed quality. Only Uvicorn/Click were added; no schema/provider or recognition policy changed.
+All 778 tests and static checks pass under delegation. Learner review/understanding remains pending.
+Threaded ingress parsing is still an explicit hard-timeout gap; no universal resource claim follows.

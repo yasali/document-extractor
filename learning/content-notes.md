@@ -211,3 +211,12 @@ review/prediction/explanation remain pending; no publication authorization.
 provided. Prior pending-review notes are superseded. A future T017 teaching example will distinguish
 HTTP receipt/inspection from extraction outcome and from semantic correctness. Its planned API
 contract checks and saved-result scoring harness are not existing execution or quality evidence.
+
+2026-10-19 T017 teaching candidate: HTTP 201 means a container was received, 202 means a durable
+attempt was accepted under ownership, and 200 on polling means inspection worked. Inspect the
+recorded processing state, complete proposal and field evidence separately; approval is always
+unavailable. An expected fault may pass an error-behavior check while its extraction remains failed.
+Wrong fields remain scored failures even if the report command exits 0. A discovered Ctrl+C race
+shows why printing an ID is insufficient without coordinated cancellation/state recording.
+55 interface / 778 total tests and static checks pass; this is mentor evidence. No independent
+answer or corpus-quality claim exists, and the learner's implementation review remains pending.

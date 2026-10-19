@@ -183,3 +183,12 @@ mentor-run native/fault and static checks. Attribute implementation and verifica
 independent explanation, general-layout reliability and corpus quality remain unassessed. T017
 public interfaces and their server/lifecycle additions are proposed only, with no working CLI/API
 claim or public application launch.
+
+2026-10-19 T017 draft: mentor exposed reviewed local extraction services through CLI/FastAPI and
+added a minimal locked ASGI server, nonce/authority checks and responsive progress inspection.
+Interface tests found a signal race after attempt announcement; cooperative cancellation now lets
+owned-worker cleanup finish and saves interrupted/no-candidate evidence. Separate saved-result
+reports preserve wrong fields, failed/unavailable/missing cases and simulated provenance.
+778 tests plus Ruff/mypy pass under delegation. Attribute implementation/debugging/checks to the
+mentor; learner review/explanation, HTML preview, corpus quality and hard ingress-parser timeout
+remain pending or unestablished. This is a guided engineering story, not unaided learner fluency.

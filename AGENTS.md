@@ -31,7 +31,9 @@
   2026-10-19, with 702 tests and Ruff/mypy passed. Its supported layout scope remains explicit.
   T016 serial native pipeline/process supervision is complete after learner implementation review
   approval on 2026-10-19: 723 tests and Ruff/mypy passed, including 21 native/owned-process integration
-  cases. T017 CLI/local API is proposed in docs/evidence/extract/T017.md and is not approved.
+  cases. T017 CLI/local API is approved and technically verified on 2026-10-19: 55 interface /
+  778 total tests and Ruff/mypy passed. Learner implementation review is pending; T017 stays
+  unchecked and T018 is unapproved. Scope limits are recorded in docs/evidence/extract/T017.md.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification
@@ -80,6 +82,10 @@
   lock/publication fault tests, static checks and migrations of disposable test databases only.
   No existing runtime DB/root or unrelated process may be targeted; no provider acquisition,
   public CLI/API/UI wiring or later implementation is authorized.
+- T017 approval includes the explicit lifecycle/cancellation and Uvicorn dependency additions in
+  its evidence proposal, project-only uv lock/sync, deterministic/interface/regression/static checks,
+  disposable migrations and finite owned-server/worker interruption drills. Existing runtime DBs,
+  fixture corpora, unrelated processes, real corpus evaluation and provider acquisition are excluded.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

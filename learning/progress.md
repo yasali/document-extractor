@@ -20,8 +20,8 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: learner reviews the bounded T017 CLI/local API proposal in `../docs/evidence/extract/T017.md`. T016 is complete after implementation review approval; T017 implementation and its proposed lifecycle/dependency additions await approval. Independent understanding remains unassessed.
-- Last implementation commit: `62dc513` (`feat: implement T016 supervised native extraction pipeline`). The docs-only T016 closure/T017 proposal commit is reported in chat.
+- Next exact step: learner reviews T017 CLI/local API implementation and saved evidence in `../docs/evidence/extract/T017.md`. All 55 interface / 778 total tests and Ruff/mypy passed under delegation; T017 stays unchecked pending implementation review, and T018 is unapproved. Independent understanding remains unassessed.
+- Last implementation commit: `62dc513` (`feat: implement T016 supervised native extraction pipeline`). T016 closure/T017 proposal is commit `8a440f0`. The T017 implementation commit is reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
@@ -543,3 +543,24 @@
   or implemented. Read-only inspection confirmed FastAPI installed and Uvicorn/Hypercorn absent.
 - No application tests rerun, package installation, runtime migration, corpus evaluation or
   server launch in this docs-only closure. Prediction/explanation remains unassessed.
+
+## 2026-10-19 — T017 approved, implemented and technically verified
+
+- Learner approved the bounded proposal including lifecycle/cancellation hooks and Uvicorn setup.
+  Mentor implemented shared services, seven CLI commands, local JSON/image API, scoped artifact
+  inspection and the separate explicit saved-result evaluation harness. HTML preview remains T018.
+- Mentor uv lock/sync added only Uvicorn 0.54.0 and Click 8.5.0; prior package versions were retained.
+  No provider acquisition or existing runtime DB initialization/migration occurred.
+- Delegated verification: 55 interface cases; full fresh suite 778 passed in 39.81s; Ruff passed,
+  35 files formatted, strict mypy passed on 18 source files. Owned server/process checks, test-only
+  migrations and independent synthetic inputs stayed inside disposable storage.
+- A real Ctrl+C race left an announced attempt running; fixed foreground signal handling to request
+  cancellation and persist interrupted state before exit. Actual cancellation/fault readback shows
+  interrupted/failed attempts with zero candidates. Native API receipt preserves printed total
+  999.00 and denies approval. This is a synthetic software/native case, not measured corpus quality.
+- Evidence: `/private/tmp/document-extractor-t017-final-hfc95u0l/review-summary.json`, linked in
+  T017 evidence with hashes/identities. CLI doctor ran read-only. Original development labels/corpus
+  were not read or regenerated; evaluation tests used newly fabricated expectations only.
+- Known limits: native rules/layout scope unchanged; ingress container inspection is threaded rather
+  than a hard-timeout native process. Parent IO and deeper crash/reconciliation limits remain.
+  Review/explanation pending; no mastery, real OCR/model, UI, corpus baseline, push or release claim.

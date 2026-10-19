@@ -17,6 +17,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+from threading import Event
 from typing import Annotated, Literal, Self
 from uuid import UUID
 
@@ -179,6 +180,7 @@ class OwnedWorker:
         configured_limit: float,
         max_input_bytes: int,
         max_output_bytes: int,
+        cancelled: Event | None = None,
     ) -> tuple[Reply, WorkerReceipt]:
         if (
             not math.isfinite(deadline)
@@ -238,6 +240,9 @@ class OwnedWorker:
             terminated = False
             try:
                 while process.poll() is None:
+                    if cancelled is not None and cancelled.is_set():
+                        reason = "attempt_interrupted"
+                        break
                     if os.fstat(outgoing.fileno()).st_size > max_output_bytes:
                         reason = "response_limit_exceeded"
                         break
@@ -278,6 +283,8 @@ class OwnedWorker:
             )
             if count > max_output_bytes:
                 reason = "response_limit_exceeded"
+            if reason == "attempt_interrupted":
+                raise WorkerError(reason, receipt=receipt)
             if reason:
                 raise WorkerError(
                     reason,
