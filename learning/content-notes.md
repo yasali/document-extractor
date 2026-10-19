@@ -146,3 +146,9 @@ alpha must composite onto white to avoid exposing invisible RGB. Sixty-three ada
 541 total tests plus Ruff/mypy passed. Nine calibration sources/ten overlays were generated under
 delegation and verified, with mentor visual QA. Learner acceptance/explanation and real extraction
 quality remain pending; no publication authorization is established.
+
+2026-10-19 T012 closure: learner asked what to inspect, received concrete box/source/rotation/crop
+checks, and approved the native audit and implementation. Retain mentor attribution for code,
+generation and checks, learner attribution for review, and the unassessed explanation gap. T013 is
+proposed only: identical source bytes and distinct upload/document identities are a future teaching
+example. No ingestion, extraction-quality or publication outcome exists yet.

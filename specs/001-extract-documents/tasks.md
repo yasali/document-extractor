@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001–T011 complete. T012 is approved, implemented and technically verified: 541 tests and Ruff/mypy passed; delegated native audit generation/integrity checks passed. Learner ten-overlay acceptance and implementation review remain pending; T012 stays unchecked. T013–T040 await bounded approval; conceptual explanations remain unassessed.
+**Created**: 2026-10-18 · **Status**: T001–T012 complete. T012 has 541 passing tests and Ruff/mypy, verified delegated audit generation and learner ten-overlay/implementation review approval on 2026-10-19. T013 ingestion is proposed separately; T013–T040 await bounded approval. Conceptual explanations remain unassessed.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement
@@ -111,7 +111,7 @@ Shared prerequisites for every story. Complete all foundation tasks before the n
 
 Independent acceptance after prerequisites: ingest a valid native quotation/invoice, retain the original, inspect a complete source-supported proposal and reject declared boundary failures. Native straight-table inspection is the MVP; OCR/model/full-corpus acceptance remains open.
 
-- [ ] T012 [US1] Implement bounded native PDF and image observation in `src/extraction_workbench/adapters/__init__.py`, `src/extraction_workbench/adapters/pdf.py`, `tests/integration/test_pdf_adapter.py`.
+- [x] T012 [US1] Implement bounded native PDF and image observation in `src/extraction_workbench/adapters/__init__.py`, `src/extraction_workbench/adapters/pdf.py`, `tests/integration/test_pdf_adapter.py`.
   - **Depends on**: T005, T008, T009, T010, T011. **Requirements**: EXT-001, EXT-002, EXT-005, EXT-006, EXT-007, EXT-016; SC-001, SC-002.
   - **Work / boundary**: Inspect actual PDF/PNG/JPEG containers, encrypted/corrupt content, image metadata, page counts and render dimensions before large allocation. Extract native characters/words and retain raw/page geometry. Use 200 DPI and configured caps without lowering resolution silently; execution isolation is wired in T016. Before enabling native field mapping, the learner inspects at least ten native overlays (including rotation/crop and multi-page sources) from saved observations; systematic displacement blocks T015. T024 extends this gate to real OCR before those observations enter mapping.
   - **Design / alternative**: Rendering first risks allocation; preflight dimensions and recheck output.

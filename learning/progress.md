@@ -20,8 +20,8 @@
 - Design draft: plan.md, research.md, data-model.md, contracts/interfaces.md and quickstart.md now define a serial local pipeline, strict field/evidence contracts, bounded PDF/OCR/model adapters, SQLite/artifact publication and separate evaluation. Model/OCR compatibility and proposed budgets remain unmeasured until the separately approved learner-run experiments. Drafting is not design approval or working software.
 - Design approval: learner explicitly replied "approved" after the five-document design handoff. Recorded approval dated 2026-10-18 without changing behavioral requirements or claiming provider readiness.
 - Checklist generation: applied speckit-checklist with standard depth for learner review before tasks. Focus is field/evidence meaning, processing/failure bounds and evaluation integrity. New `checklists/design.md` contains 32 traceable unchecked items; no reviewer decision was inferred from prior design approval and no software check was run.
-- Next exact step: learner inspects all ten generated native overlays at http://127.0.0.1:55779/index.html and reviews T012 implementation/evidence. All 541 tests and Ruff/mypy passed; delegated audit generation/integrity checks passed. T012 stays unchecked; T013 is unapproved and understanding remains unassessed.
-- Last prior commit: `f3b9642` (`docs: close T011 review and propose T012 native observation`). T012 implementation/evidence is committed next; the hash is reported in chat.
+- Next exact step: learner reviews the bounded T013 ingestion proposal in `../docs/evidence/extract/T013.md` and approves it before implementation. T001–T012 are complete, including learner native-overlay acceptance. Independent understanding remains unassessed.
+- Last prior commit: `3ac0d2a` (`feat: implement T012 bounded native observation and geometry audit`). T012 closure/T013 proposal are committed next; the hash is reported in chat.
 - Selected runtime configuration: approved design defaults in research R7; not installed or empirically verified.
 - Learning gap: transfer source-evidence and evaluation concepts to field extraction; not assessed.
 
@@ -391,3 +391,17 @@
 - Learner ten-overlay acceptance, implementation review and independent explanation remain pending.
   Keep T012 unchecked and T013 unapproved. No private/held-out labels, extraction baseline,
   runtime migration, publication or push occurred.
+
+## 2026-10-19 — T012 native audit accepted; T013 ingestion proposed
+
+- Learner requested inspection instructions, received the ten-page alignment/source/rotation/crop
+  and page-marker checks, then replied approve. Record acceptance of the native audit and T012
+  implementation review with no discrepancies reported. T012 is checked complete against retained
+  63-adapter/541-total-test, Ruff/mypy and delegated generation/integrity evidence.
+- No source/test/fixture/policy edits or technical reruns were needed. Keep the native calibration
+  gate separate from the later real OCR audit and from independently explained geometry.
+- Prepared T013's bounded stream/container/immutable-source/new-document proposal using existing
+  artifact/journal services. Deterministic tests and disposable test migrations are proposed;
+  runtime DB initialization, processing, UI/CLI and later work remain unapproved.
+- Learner review approval does not establish unaided implementation, provider readiness or measured
+  extraction quality. Next step is T013 proposal approval.

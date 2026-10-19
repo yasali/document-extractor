@@ -22,9 +22,9 @@
   Ruff/mypy passed; delegated local generation and integrity checks are verified. The learner
   accepted the generated all-source visual review on 2026-10-19. T011 scorer v1 is complete
   after learner implementation review approval, with 478 tests and Ruff/mypy passed. T012 native
-  observation is approved, implemented and technically verified: 541 tests and Ruff/mypy passed.
-  Delegated audit generation/integrity checks passed; learner ten-overlay acceptance and
-  implementation review remain pending. T012 stays unchecked; T013 is not approved.
+  observation is complete after learner ten-overlay acceptance and implementation review approval
+  on 2026-10-19, with 541 tests and Ruff/mypy passed. T013 ingestion is proposed in
+  docs/evidence/extract/T013.md and is not approved.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification
@@ -58,7 +58,7 @@
   not extraction quality. No real dataset evaluation, provider acquisition or runtime migration.
 - T012 approval includes deterministic adapter/regression tests and static checks. Learner then
   explicitly delegated meaningful audit-pack generation/opening on 2026-10-19. Mentor generated
-  nine synthetic PDFs/ten native overlays; learner inspection/acceptance remains required.
+  nine synthetic PDFs/ten native overlays; learner accepted their review on 2026-10-19.
   No real OCR/model, runtime migration or later implementation is authorized.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.

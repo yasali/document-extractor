@@ -334,3 +334,14 @@ white-composite alpha to avoid exposing invisible RGB, and verify PNG on a fresh
 inspection. No silent normalization, downsampling, fallback or new policy. All 541 tests and static
 checks pass. Learner delegated audit generation; integrity and mentor QA passed, but human native
 overlay acceptance and independent explanation remain open. T016 worker guarantees remain absent.
+
+## 2026-10-19 — Accept T012 review; preserve source-versus-document identity in T013
+
+Record the learner's approve after explicit native audit instructions as the outstanding ten-overlay
+and implementation acceptance. Close T012 against retained evidence without repeating unchanged
+checks or claiming independent geometry understanding. Propose T013 separately: bounded actual-byte
+streaming, T012 content inspection, verified immutable artifact/source reuse and a fresh document
+per accepted upload. Filename metadata never selects storage paths. Revalidate reused bytes and
+retain storage orphans on failed journal publication; filesystem and SQLite are not one transaction.
+Tests may use disposable migrated databases only after task approval. No runtime initialization,
+processing or later implementation is authorized by T012 review approval.

@@ -125,3 +125,9 @@ software tests plus Ruff/mypy passed. Learner delegated native audit generation;
 nine sources/ten overlays and 50 artifact hashes with pixel-aligned visual QA. Attribute code/checks
 to the mentor. Learner review/explanation, process supervision and real extraction quality remain
 unassessed; this is not independent learner implementation or a completed extraction milestone.
+
+2026-10-19 T012 closure: learner explicitly accepted the native overlay and implementation review
+after concrete inspection guidance. This completes the guided observation task with retained
+software/integrity evidence, without establishing unaided implementation or a geometry explanation.
+T013 ingestion is proposed only; source/document reuse, runtime supervision and real extraction
+results are not yet completed outcomes.
