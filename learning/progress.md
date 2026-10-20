@@ -750,3 +750,10 @@
 - Mentor readback independently matched all 56 file hashes and typed source/page/bitmap/provider/configuration/code/lock records plus inverse/all-corner maps. Viewed all six display overlays and raw/mirrored-source drawings: no visible systematic displacement or clipping. No provider was rerun; no code or protected artifact changed.
 - Actual scope is one synthetic layout transformed six ways with one explicit correction per page; real crop/scale and four-startup-per-page performance are unmeasured. Prior 988 synthetic passes remain separate. Independent explanation unassessed.
 - Opened/queued the gallery through a new owned read-only loopback server at 127.0.0.1:54687 after permitted sandbox-bind retry. Next: learner inspects six cases and accepts/rejects visual/implementation review. T021 unchecked; T022 unapproved. Documentation-only checkpoint; no redundant test run.
+
+
+## 2026-10-20 — T021 accepted; T022 proposal drafted
+
+- Learner explicitly replied Approve T021 after the real six-case pass and gallery handoff. Accept visual/implementation review and close T021. Keep its 988 separate synthetic passes and actual 35.78s six-case result within the recorded one-layout scope. Immutable raw/selected/READY flags and all earlier artifacts remain unchanged.
+- Drafted bounded T022 per-page routing proposal after inspecting current pipeline/supervision/preview contracts. Preserve native diagnostics and the native-only entry path; add an explicit routed entry sharing lifecycle logic. Proposed adapter-path addition carries the existing processing-lock descriptor into the OCR child. Native plus OCR share one page deadline; no automatic orientation winner or provider fallback.
+- Documentation-only closure/proposal checkpoint: no source/test changes or redundant tests; no provider execution/acquisition, generation, migration or runtime mutation. T022 remains unapproved/unimplemented; learner meaningful mixed-page drill stays learner-owned unless delegated. Independent understanding remains unassessed.

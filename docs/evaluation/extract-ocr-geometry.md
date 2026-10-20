@@ -2,8 +2,9 @@
 
 **State, 2026-10-20**: Explicit learner implementation approval received. Standalone
 geometry/trial tooling is implemented. Learner real six-case test passed in 35.78s; mentor
-verified all saved hashes/receipts and inspected the six display overlays. Learner visual/
-implementation review remains pending. T021 stays unchecked. T022 routing is not authorized.
+verified all saved hashes/receipts and inspected the six display overlays. Learner explicitly
+accepted visual/implementation review on 2026-10-20; T021 complete. T022 routing remains a
+separate unapproved proposal.
 This report does not amend frozen labels, scorer semantics or quality thresholds.
 
 ## Coordinate contract
@@ -212,3 +213,12 @@ loopback retry succeeded. No model execution or audit mutation accompanied servi
 learner checks every case's raw/source/display panels, then accepts or rejects T021's visual/
 implementation review. Task remains unchecked and T022 unapproved. No additional test command
 is needed for this review checkpoint.
+
+## Learner review accepted — 2026-10-20
+
+Learner explicitly replied **Approve T021** after the actual run and six-case gallery review
+handoff, accepting the visual/implementation checkpoint. T021 is complete within the measured
+scope above. The original run's pending/unreviewed flags remain unchanged; this dated record
+holds the subsequent acceptance decision. No actual run or repeated checks accompanied closure.
+Independent conceptual explanation remains unassessed. T022's bounded routing proposal requires
+its own implementation approval; later mixed-page/corpus readiness is not inferred here.

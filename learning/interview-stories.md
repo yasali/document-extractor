@@ -349,3 +349,11 @@ worker receipts, exact text, source/display mappings and actual drawings. Attrib
 to learner and tooling/readback to mentor. This supports this one layout's six transformations;
 real crop/scale, corpus accuracy and independent mastery remain unproven. Learner visual/
 implementation review is pending; retain that gate before claiming completed T021.
+
+
+2026-10-20 T021 closure: learner accepted visual/implementation review after actual execution
+and gallery handoff. The defensible account now includes a completed bounded geometry task,
+with mentor implementation/readback and learner execution/acceptance clearly attributed.
+Keep the one-layout/six-transform scope, separate deterministic evidence and all immutable
+artifacts. T022 routing is a drafted proposal only; no mixed-page improvement or independent
+conceptual mastery is established by this approval.

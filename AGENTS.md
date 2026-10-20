@@ -78,9 +78,10 @@
   passed / two real_ocr deselected in 60.08s; Ruff/format/mypy pass. Learner actual six-case
   audit passed in 35.78s; mentor verified 56 file hashes and typed records/source/bitmap/provider
   identities, six successful workers and actual overlays. This measures one synthetic layout
-  transformed six ways, with one explicit correction per page. Learner visual/implementation
-  review remains pending, so T021 stays unchecked and T022 unapproved. See docs/evidence/extract/T019.md,
-  T020.md and T021.md.
+  transformed six ways, with one explicit correction per page. Learner explicitly accepted
+  visual/implementation review on 2026-10-20; T021 complete. T022 is proposed only, unapproved
+  and unimplemented, including an explicit optional OCR processing-lock descriptor addition.
+  See docs/evidence/extract/T019.md, T020.md, T021.md and T022.md.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification
@@ -158,7 +159,8 @@
   native rendering, dependencies/lock and application routing/publication are protected. All
   requested trials share min(60s, profile budget, caller deadline); host image preparation is
   synchronous with surrounding budget checks, not independently preempted. Retain partial
-  receipts and require explicit selection; actual visual acceptance is still required for closure.
+  receipts and require explicit selection. Learner visual/implementation acceptance was received
+  on 2026-10-20; T021 complete within its recorded six-case scope.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

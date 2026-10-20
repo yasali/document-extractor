@@ -384,3 +384,11 @@ Actual raw/source/display boxes align visually in mentor inspection and all file
 joins match. This is one layout under six transformations, not independent layout coverage.
 Learner visual acceptance and independent explanation remain unassessed. Equivalent floating
 composites differed at 1.11e-16 in readback; numerical comparison changes no coordinate bounds.
+
+
+2026-10-20 T021 review accepted: learner explicitly approved the real six-case visual/
+implementation checkpoint. Six transformations of one layout do not establish general
+layout or corpus accuracy. The next proposed routing task distinguishes each page's
+native-text usability from the document's overall text layer; retain both observations
+when OCR is needed. Native acquisition and OCR cannot each receive a fresh page deadline.
+T022 remains proposed only; independent learner explanation is unassessed.

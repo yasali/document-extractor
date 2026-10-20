@@ -695,3 +695,14 @@ unreviewed. One synthetic layout transformed six ways does not establish corpus 
 real crop/scale or four startups within one page. Supply a loopback gallery for learner
 inspection; do not close T021 or start T022 until the required learner review is accepted.
 No new provider execution or implementation change is needed at this checkpoint.
+
+
+## 2026-10-20 — Close accepted T021; propose bounded routed execution
+
+Record explicit learner visual/implementation acceptance without rewriting immutable run
+flags or expanding measured scope. Propose T022 per-page routing with original native
+observations retained, one absolute page budget across both methods and inherited processing
+ownership for the OCR child. Use an explicit routed library entry while retaining the
+NativePipeline native-only behavior/default app path. The necessary optional OCR descriptor
+addition is named for approval. No classification/row fixes, default app selection changes,
+old-test edits or corpus reruns. T022 implementation awaits its separate bounded approval.
