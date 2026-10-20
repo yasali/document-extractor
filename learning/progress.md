@@ -855,3 +855,10 @@
 
 - Learner explicitly approved T024 after the verified baseline summary. Closed the task checkbox and recorded implementation/baseline acceptance. All twelve/ten cases and zero exact successes remain preserved; OCR acquisition is measured and classification remains unresolved.
 - Documentation-only closure; no source/test/provider/runtime/artifact changes or redundant tests. Independent conceptual explanation remains unassessed. Next task is T025 mapping units/schema, requiring a separate bounded proposal and approval.
+
+
+## 2026-10-20 — T025 concrete proposal prepared
+
+- Learner replied approve after T024 closure/next-task identification. Mentor prepared docs/evidence/extract/T025.md with requirements, explicit host declarations/complete coverage, compact span/status schemas, same-universe repair templates, alternatives, allowed/protected files, verification and learning checkpoint.
+- Necessary prompts/*.jinja package-data entry is named explicitly alongside the task-listed files. Both requirements-quality checklists remain reviewed (16/16 and 32/32); prerequisites resolve the active feature and no extension hooks exist.
+- Concrete-scope review precedes source changes. No source/test edit, provider call, dependency operation, runtime migration, dataset/label access or redundant tests. T025 stays unchecked; no model readiness or mastery claim.

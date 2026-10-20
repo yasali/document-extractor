@@ -123,6 +123,12 @@
   accuracy, native recognition repair and full Extract readiness remain unestablished. See docs/evaluation/extract-rules-baseline.md.
   See docs/evidence/extract/T019.md, T020.md, T021.md, T022.md, T023.md and T024.md.
   Conceptual explanations remain unassessed; do not claim mastery.
+- After T024 closure, learner replied approve to the next T025 step. The mentor prepared the
+  concrete implementation boundary in docs/evidence/extract/T025.md, including explicit host
+  unit declarations, compact provider schemas, frozen prompt resources and the necessary
+  pyproject.toml prompts package-data entry. No T025 source/test/provider change or verification
+  run has occurred. Review of this concrete scope and its proposed deterministic delegation
+  precedes implementation. T025 remains unchecked; T026 and later scope are unapproved.
 
 ## Collaboration and verification
 

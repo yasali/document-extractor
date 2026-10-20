@@ -496,3 +496,9 @@ explanation remains unassessed.
 baseline task can document zero successful documents and still provide the required frozen
 comparison evidence. This does not resolve classification or establish field accuracy.
 Independent conceptual explanation remains unassessed.
+
+
+2026-10-20 T025 learning checkpoint proposed: if each failed unit can be replaced by fresh units
+after an answer, a two-call cap per unit can become unbounded retries. Freeze complete source
+ownership and context before inference; a repair keeps the same universe. This explanation is
+mentor-proposed design, not independently demonstrated learner understanding.

@@ -840,3 +840,12 @@ implementation review remains for T024; later work still requires its own bounde
 Learner explicitly approved T024 implementation/baseline review. Mark the task complete while
 preserving all negative reports and recognition gaps. Acceptance of a baseline task does not
 establish extraction readiness or conceptual mastery. No later implementation is authorized.
+
+
+## 2026-10-20 — Make the next mapping-unit boundary concrete
+
+Before T025 source edits, record exact coverage/order/context rules, span-only provider output,
+frozen prompt/schema identity and simulated counting boundaries. Explicit host grouping avoids
+introducing an unreviewed layout classifier. Name the necessary prompt package-data addition
+and deterministic checks in the proposal. Keep T024 observations/results immutable and all
+actual model transport/counting compatibility in T026. Scope review remains pending.

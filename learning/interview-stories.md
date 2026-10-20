@@ -457,3 +457,9 @@ learner final review and independent conceptual explanation remain pending.
 reviewing 0/12 and 0/10 exact successes and measured OCR acquisition. Preserve the distinction
 between completed evaluation work and unresolved product capability. Independent explanation
 remains unassessed; no new execution or improvement is claimed.
+
+
+2026-10-20 T025 proposal: following learner selection of the next step, mentor specified complete
+source coverage and a compact source-span provider boundary before inference. This is design
+work only, with no implementation, provider measurement or independent learner explanation.
+The reviewable scope includes packaged prompt resources and separate compatibility work later.
