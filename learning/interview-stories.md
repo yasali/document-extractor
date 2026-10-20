@@ -305,3 +305,10 @@ tool lookups with regression checks, preserving guards and failed receipts. Attr
 and synthetic verification to mentor. Real retry, OCR correctness and independent learner
 diagnosis remain unmeasured; no improvement/readiness claim. A mid-test source edit was
 correctly rejected, then verified again with frozen source.
+
+
+2026-10-20 T020 second failure: learner's v2 still hit forbidden spawn. Mentor retained both
+receipts and improved safe caller diagnostics rather than claiming the initial fix worked.
+918 deterministic passes verify software behavior while real compatibility remains failed.
+Attribute diagnosis/tooling/tests to mentor and actual probe output to learner; no OCR
+improvement, provider readiness or independent-mastery claim.

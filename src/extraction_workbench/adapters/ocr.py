@@ -24,12 +24,13 @@ import tempfile
 import threading
 import time
 from collections import defaultdict, deque
-from collections.abc import Iterator, Mapping
+from collections.abc import Callable, Iterator, Mapping
 from contextlib import contextmanager
 from dataclasses import dataclass
 from importlib import metadata
 from pathlib import Path
-from typing import Annotated, Any, Final, Literal
+from types import FrameType
+from typing import Annotated, Any, Final, Literal, TypedDict
 from uuid import UUID, uuid4
 
 from PIL import Image, ImageDraw, ImageFont
@@ -290,10 +291,48 @@ def inventory(base: ProcessingProfile, det: Path, rec: Path, output: Path) -> Pr
     return profile
 
 
+class GuardAudit(TypedDict):
+    attempts: int
+    spawn_attempts: int
+    spawn_diagnostic: str | None
+
+
+def _spawn_source(api: str) -> str:
+    """Name a known library source location; never retain argv, paths or frame locals."""
+    roots = {
+        "paddle",
+        "paddleocr",
+        "paddlex",
+        "cpuinfo",
+        "platform",
+        "numpy",
+        "psutil",
+        "modelscope",
+        "huggingface_hub",
+        "aistudio_sdk",
+    }
+    frame: FrameType | None = sys._getframe(1)
+    try:
+        for _ in range(32):
+            if frame is None:
+                break
+            module = frame.f_globals.get("__name__")
+            if (
+                isinstance(module, str)
+                and module.split(".")[0] in roots
+                and all(part.isascii() and part.isidentifier() for part in module.split("."))
+            ):
+                return f"spawn:{api}:{module[:40]}:{frame.f_lineno}"[:64]
+            frame = frame.f_back
+        return f"spawn:{api}:other"
+    finally:
+        del frame
+
+
 @contextmanager
-def network_guard() -> Iterator[dict[str, int]]:
+def network_guard() -> Iterator[GuardAudit]:
     """Python socket guard, used only in the isolated child; not an OS isolation claim."""
-    audit = {"attempts": 0, "spawn_attempts": 0}
+    audit: GuardAudit = {"attempts": 0, "spawn_attempts": 0, "spawn_diagnostic": None}
     targets = (
         (socket, "create_connection"),
         (socket, "getaddrinfo"),
@@ -310,15 +349,21 @@ def network_guard() -> Iterator[dict[str, int]]:
         audit["attempts"] += 1
         raise OCRError("ocr_network_forbidden")
 
-    def forbidden_spawn(*args: Any, **kwargs: Any) -> Any:
-        audit["spawn_attempts"] += 1
-        raise OCRError("ocr_runtime_spawn_forbidden")
+    def spawn_blocker(api: str) -> Callable[..., Any]:
+        def forbidden_spawn(*args: Any, **kwargs: Any) -> Any:
+            audit["spawn_attempts"] += 1
+            diagnostic = _spawn_source(api)
+            if audit["spawn_diagnostic"] is None:
+                audit["spawn_diagnostic"] = diagnostic
+            raise OCRError("ocr_runtime_spawn_forbidden", diagnostic_type=diagnostic)
+
+        return forbidden_spawn
 
     try:
         for owner, name, _ in originals:
             setattr(owner, name, forbidden)
         for owner, name, _ in spawning:
-            setattr(owner, name, forbidden_spawn)
+            setattr(owner, name, spawn_blocker(name))
         yield audit
     finally:
         for owner, name, original in (*originals, *spawning):
@@ -553,7 +598,7 @@ def _infer(bitmap: bytes, profile: ProcessingProfile) -> OCRCapture:
         if audit["attempts"]:
             raise OCRError("ocr_network_forbidden")
         if audit["spawn_attempts"]:
-            raise OCRError("ocr_runtime_spawn_forbidden")
+            raise OCRError("ocr_runtime_spawn_forbidden", diagnostic_type=audit["spawn_diagnostic"])
         if verify_assets(profile.ocr) != assets:
             raise OCRError("ocr_assets_changed")
         return capture
@@ -722,9 +767,13 @@ def _worker(arguments: list[str]) -> int:
         reply = ProbeReply(kind="capture", capture=capture, error_code=None)
     except Exception as error:
         code = error.code if isinstance(error, OCRError) else "ocr_provider_failed"
-        # Class name aids local compatibility diagnosis without leaking provider messages/paths.
+        # Guard diagnostics contain only API and known library module/line, never argv/paths.
+        diagnostic = error.diagnostic_type if isinstance(error, OCRError) else None
         reply = ProbeReply(
-            kind="error", capture=None, error_code=code, diagnostic_type=type(error).__name__[:64]
+            kind="error",
+            capture=None,
+            error_code=code,
+            diagnostic_type=(diagnostic or type(error).__name__)[:64],
         )
     try:
         result = reply.model_dump_json().encode()

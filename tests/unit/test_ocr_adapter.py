@@ -233,6 +233,39 @@ def test_python_network_guard_rejects_requests_and_tracks_attempts():
     assert audit["attempts"] == 1
 
 
+@pytest.mark.parametrize("api", ["Popen", "system", "posix_spawn"])
+def test_spawn_diagnostic_identifies_sdk_source_without_exposing_arguments(api):
+    def perform():
+        if api == "Popen":
+            subprocess.Popen(["private-executable", "private-token"])
+        else:
+            getattr(os, api)("private-shell-or-path")
+
+    namespace = {"__name__": "paddle.base.core", "perform": perform}
+    exec(compile("def request():\n    perform()\n", "synthetic_sdk.py", "exec"), namespace)
+    with ocr.network_guard() as audit:
+        with pytest.raises(ocr.OCRError) as raised:
+            namespace["request"]()
+    diagnostic = f"spawn:{api}:paddle.base.core:2"
+    assert raised.value.code == "ocr_runtime_spawn_forbidden"
+    assert raised.value.diagnostic_type == audit["spawn_diagnostic"] == diagnostic
+    assert "private" not in str(raised.value) + diagnostic
+    assert audit["spawn_attempts"] == 1
+
+
+@pytest.mark.parametrize("module", ["private.site", "paddle.private-secret", "paddle.\u03bb"])
+def test_spawn_diagnostic_omits_unknown_or_non_identifier_source_labels(module):
+    namespace = {"__name__": module, "subprocess": subprocess}
+    exec(
+        compile("def request():\n    subprocess.Popen(['secret'])\n", "private.py", "exec"),
+        namespace,
+    )
+    with ocr.network_guard():
+        with pytest.raises(ocr.OCRError) as raised:
+            namespace["request"]()
+    assert raised.value.diagnostic_type == "spawn:Popen:other"
+
+
 @pytest.mark.parametrize("found", [None, "/independent-test/bin/tool"])
 def test_paddle_import_tool_queries_do_not_spawn_and_restore_on_error(monkeypatch, found):
     original = subprocess.check_output
@@ -298,6 +331,27 @@ class ScriptProbe(ocr.OCRProbe):
 
     def _command(self, arguments):
         return (sys.executable, "-c", self.script, *arguments)
+
+
+def test_worker_reply_preserves_safe_guard_diagnostic(profile, monkeypatch, tmp_path):
+    diagnostic = "spawn:Popen:paddle.base.core:97"
+
+    def blocked(*args):
+        raise ocr.OCRError("ocr_runtime_spawn_forbidden", diagnostic_type=diagnostic)
+
+    monkeypatch.setattr(ocr, "_infer", blocked)
+    monkeypatch.setattr(ocr.resource, "setrlimit", lambda *args: None)
+    request = ocr.ProbeRequest(
+        bitmap_base64=ocr.base64.b64encode(bitmap()).decode(), profile=profile
+    )
+    with (tmp_path / "incoming").open("w+b") as incoming, (tmp_path / "reply").open("w+b") as reply:
+        incoming.write(request.model_dump_json().encode())
+        incoming.seek(0)
+        assert ocr._worker([str(incoming.fileno()), str(reply.fileno()), "262144", "262144"]) == 0
+        reply.seek(0)
+        result = ocr.ProbeReply.model_validate_json(reply.read())
+    assert result.error_code == "ocr_runtime_spawn_forbidden"
+    assert result.diagnostic_type == diagnostic
 
 
 @pytest.mark.parametrize("kind", ["timeout", "crash", "overflow", "invalid_json"])
@@ -442,6 +496,29 @@ def test_import_query_shim_is_removed_before_model_construction(declared, fake_p
         ocr._infer(bitmap(), declared)
 
 
+@pytest.mark.parametrize("swallowed", [False, True])
+def test_spawn_diagnostic_survives_direct_and_swallowed_sdk_requests(
+    declared, fake_provider, swallowed
+):
+    _, modules, _ = fake_provider
+    base = modules["paddleocr"].PaddleOCR
+
+    class Provider(base):
+        def __init__(self, **kwargs):
+            try:
+                subprocess.Popen(["secret-executable", "secret-argument"])
+            except ocr.OCRError:
+                if not swallowed:
+                    raise
+            super().__init__(**kwargs)
+
+    modules["paddleocr"].PaddleOCR = Provider
+    with pytest.raises(ocr.OCRError) as raised:
+        ocr._infer(bitmap(), declared)
+    assert raised.value.code == "ocr_runtime_spawn_forbidden"
+    assert raised.value.diagnostic_type == "spawn:Popen:other"
+
+
 @pytest.mark.parametrize(
     "fault",
     ["implicit_model", "network", "spawn", "swallowed_network", "changed_asset", "empty_response"],
@@ -525,6 +602,22 @@ def test_mocked_compatibility_output_preserves_capture_and_raw_pixel_drawing(
     assert receipt["identities"]["execution"] == "simulated-test-only"
     assert (output / "capture.json").is_file() and (output / "raw-polygons.png").is_file()
     assert receipt["canonical_alignment_verified"] is False
+
+
+def test_failed_probe_saves_guard_source_diagnostic_without_capture(profile, tmp_path, monkeypatch):
+    diagnostic = "spawn:Popen:paddle.base.core:97"
+
+    def blocked(*args, **kwargs):
+        raise ocr.OCRError("ocr_runtime_spawn_forbidden", diagnostic_type=diagnostic)
+
+    monkeypatch.setattr(ocr.OCRProbe, "run", blocked)
+    output = tmp_path / "diagnostic-probe"
+    result = ocr.compatibility_probe(profile, output)
+    saved = ocr.json.loads((output / "READY.json").read_text())
+    assert saved == result
+    assert result["error_code"] == "ocr_runtime_spawn_forbidden"
+    assert result["diagnostic_type"] == diagnostic
+    assert not result["provider_readiness"] and not (output / "capture.json").exists()
 
 
 @pytest.mark.parametrize("value", [0, -1, float("nan"), True])

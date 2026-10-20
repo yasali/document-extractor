@@ -340,3 +340,10 @@ with the controlled worker. Two exact optional tool queries can use process-free
 without permitting executable invocation. Nine new synthetic regressions and 908 total passes
 do not certify the real retry. Source must remain unchanged during identity-bound integration
 tests; one failed verification run demonstrated this before a clean rerun passed.
+
+
+2026-10-20 T020 debugging evidence: the first startup patch did not resolve actual controlled
+compatibility. A generic error code names a policy failure but not its caller. Bounded known
+library module/line diagnostics can improve debugging without logging arguments, paths or
+frame locals and without permitting execution. Their synthetic checks cannot replace the
+next actual measurement. Both failures remain preserved; learner understanding unassessed.

@@ -705,3 +705,10 @@
 - Mentor inspected pinned installed/tagged SDK: import-time which nvcc/ccache probes are definite guard conflicts; generic v1 diagnostics do not identify the exact originating command. Added process-free path lookup for those exact import queries, restoring it before model construction and retaining all spawn/network/model guards.
 - Nine new regressions passed. Initial full run correctly rejected mentor's mid-run source edit (907 passed/1 failed); unchanged-source rerun passed 908 with one real_ocr deselected. Ruff/format/mypy pass. No expectations/protected source were changed.
 - Fresh v2 real check remains learner-run/unobserved. Profile/assets/lock unchanged; no provider switch or readiness claim. T020 unchecked, T021 unapproved. Optional hypothesis opportunity offered; independent understanding unassessed.
+
+
+## 2026-10-20 — T020 v2 still fails; safe caller diagnostics verified
+
+- Learner real v2 test failed in 14.07s with forbidden spawn. Mentor readback: probe 2ebbd78a-4e32-48a6-82df-2da31df0fb23, worker 13.860s/reaped, no capture/readiness. READY SHA-256 3ac89e498233c33881fcf09520bcd6811f3d40d0eedc1db104cbcc0b4e71e49d; v1/v2 preserved. First lookup fix insufficient.
+- Source-only inspection found additional potential spawn paths but generic receipts cannot identify the actual remaining caller. Mentor added safe bounded API/library-module/line labels, preserving them through direct/swallowed errors, worker and READY. No command arguments/full paths or frame locals logged; no further process bypass. Real-test failure output includes the label without changing success checks.
+- Ten new regressions passed; full finalized-source run 918 passed/one real_ocr deselected in 58.02s; Ruff/format/mypy pass. No actual provider run by mentor. Next learner v3 probe will collect the missing actual diagnostic under unchanged controls/models/profile. T020 unchecked, T021 unapproved; no readiness or independent-mastery claim.

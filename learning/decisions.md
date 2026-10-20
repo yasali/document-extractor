@@ -635,3 +635,12 @@ ccache, relax guards or change provider/model/budget/text policies. Source inspe
 these conflicts but does not supply the first receipt's missing command trace. Deterministic
 checks pass; actual compatibility remains open until learner retry and review. Freeze source
 while integration verification checks source identity.
+
+
+## 2026-10-20 — Stop speculative startup fixes; measure the blocked caller
+
+V2 still fails with forbidden spawn. Keep both failed receipts and add bounded API/public
+library source labels before changing behavior again. Do not whitelist additional helpers,
+change models/budgets or infer a specific call from generic OCRError. Preserve direct and
+swallowed diagnostics through the worker/READY/pytest path without storing arguments or
+private paths. Ten new synthetic cases/918 total passes verify diagnostics, not OCR.

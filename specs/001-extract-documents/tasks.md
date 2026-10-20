@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001–T019 complete. T020 tooling/provisioning is verified; earlier actual v1 failed with forbidden SDK spawn and duplicate-output retry stopped before execution. Source-identified import-time tool lookups now run in-process; 62 adapter cases / 908 total passed, one real_ocr deselected, Ruff/mypy. Retain v1; fresh learner v2 compatibility probe and review pending. T020 unchecked; T021–T040 await bounded approval. Frozen T019 failures/native recognition gap remain; no Extract readiness or independent mastery claim.
+**Created**: 2026-10-18 · **Status**: T001–T019 complete. T020 provisioned; actual v1/v2 both failed with forbidden spawn, first startup correction insufficient. Safe caller diagnostics added without relaxing guards; 72 adapter cases / 918 total passed, one real_ocr deselected, Ruff/mypy. Retain both failures; learner v3 diagnostic probe/review pending. T020 unchecked; T021–T040 await bounded approval. Frozen T019 failures/native recognition gap remain; no Extract readiness or independent mastery claim.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement

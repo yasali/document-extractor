@@ -3,8 +3,9 @@
 **State (2026-10-20)**: T020 tooling is implemented; learner lock resolution is observed and reviewed;
 learner installation, five native/provider imports and two archive downloads succeeded. Actual
 archive hashes/members and extracted profile inventory are verified. The first actual probe
-has a retained failed v1 result (ocr_runtime_spawn_forbidden); the startup-lookup fix is
-deterministically verified. Fresh actual probe and learner review remain pending; no OCR readiness.
+and subsequent v2 both failed with ocr_runtime_spawn_forbidden. The startup lookup correction
+was insufficient. Safe API/library-source diagnostics are now verified; fresh diagnostic v3
+and learner review remain pending. No OCR readiness is claimed.
 
 ## Candidate and primary evidence
 
@@ -270,9 +271,9 @@ Ruff/format (40 files) and mypy (20 source files) pass. An initial full run had 
 pipeline_identity_changed failure because the mentor edited source during execution;
 the unchanged-source rerun passed. These are synthetic checks, not actual OCR success.
 
-## Next learner checkpoint: fresh actual probe after correction
+## Second actual probe: startup correction insufficient
 
-The failed v1 directory is preserved unchanged. The v2 destination is absent. Run in **Terminal**:
+The learner executed the following fresh-v2 command; v1 remains preserved:
 
 ```sh
 cd /Users/Yasir.Ali/yasir_docs/document-extractor && \
@@ -281,14 +282,63 @@ EXTRACT_OCR_PROBE_OUTPUT=/Users/Yasir.Ali/yasir_docs/document-extractor/var/t020
 uv run --locked --no-sync pytest -q -m real_ocr tests/real/test_ocr.py
 ```
 
-If compatible under the existing controls, expect 1 passed. Return full output including
-tracebacks. The explicit marker overrides default exclusion. Actual CPU model initialization
-and inference on two independent English lines share the existing 60-second page budget.
-No corpus labels, existing runtime or runtime downloads are requested. Saved READY.json,
-input/profile and capture/raw-polygons when available remain evidence even after a failure.
-Do not delete/reuse either run or change model/budget/text expectations to force success.
-After the result, inspect actual text, polygons and identities before learner task review.
-One synthetic probe cannot establish canonical alignment, corpus accuracy or Extract readiness.
+Learner reported 1 failed in 14.07s, with ocr_runtime_spawn_forbidden at the test's status
+assertion. Actual v2 READY.json independently confirms the same controlled failure:
+
+| Observation | Retained value |
+|---|---|
+| Probe ID | 2ebbd78a-4e32-48a6-82df-2da31df0fb23 |
+| Error / diagnostic | ocr_runtime_spawn_forbidden / OCRError |
+| Readiness / text / regions | false / false / 0 |
+| Worker | elapsed 13.860116958006984s; reaped true; returncode 0; terminated false |
+| READY.json SHA-256 | 3ac89e498233c33881fcf09520bcd6811f3d40d0eedc1db104cbcc0b4e71e49d |
+| Adapter SHA-256 | 2d005d9624f84070e01e4d5ba6b1a5c11216183d0fe570ff987b71a39e5771b9 |
+
+Saved input/profile/lock/code identities match readback; no capture/raw-polygons exists.
+The first patch was insufficient; neither generic receipt names the blocked source. Further
+read-only inspection found other potential import-time subprocess paths, including Paddle's
+[Darwin AVX probes](https://github.com/PaddlePaddle/Paddle/blob/v3.3.1/python/paddle/base/core.py)
+and standard-library platform helpers used by CPU-info imports. These are candidates from
+source, not an observed v2 call trace; no additional bypass is justified by this receipt.
+
+## Safe diagnostic change and verification
+
+All existing guarded process requests remain rejected. A blocked spawn carries a bounded diagnostic
+with the guarded API (Popen/system/posix_spawn) plus a known library module and source line.
+The walker inspects at most 32 frames, checks an explicit public-library root set and ASCII
+identifier module components, and emits at most 64 characters. Unknown sources become other.
+It does not serialize command arguments, shell strings, full paths or frame locals.
+
+Direct failures propagate that source; swallowed attempts retain their first diagnostic so
+the later audit failure remains informative. The worker preserves the safe diagnostic in
+ProbeReply and READY.json. The real pytest assertion now prints error_code and diagnostic_type
+together; its success/accuracy criteria are unchanged. Model files, dependency versions,
+provider guards, expected text, limits and source handling remain unchanged.
+
+Ten new deterministic cases cover three guarded APIs, omitted unknown/malformed module labels,
+direct/swallowed requests, worker reply propagation and failed READY retention. Final checks:
+918 passed / one real_ocr deselected (58.02s), Ruff/format (40 files) and mypy (20 source files)
+pass. No actual provider import/construction/inference was executed by mentor verification.
+This improves diagnosis; the controlled provider incompatibility remains unresolved.
+
+## Next learner checkpoint: fresh probe with caller diagnostics
+
+Both v1 and v2 are preserved unchanged; v3 is absent. Run in **Terminal**:
+
+```sh
+cd /Users/Yasir.Ali/yasir_docs/document-extractor && \
+EXTRACT_OCR_PROFILE=/Users/Yasir.Ali/yasir_docs/document-extractor/var/ocr-paddle-profile-v1.toml \
+EXTRACT_OCR_PROBE_OUTPUT=/Users/Yasir.Ali/yasir_docs/document-extractor/var/t020-real-ocr-probe-v3 \
+uv run --locked --no-sync pytest -q -m real_ocr tests/real/test_ocr.py
+```
+
+Return the complete output. Another failure is possible and should now include the blocked
+API/library source line in the assertion, also retained in READY.json. The actual blocked
+source is still unobserved; do not treat synthetic diagnostic examples as runtime measurements.
+The same existing 60-second page budget and CPU/local models apply. No runtime download or
+existing runtime/corpus input is requested. Do not delete/reuse previous outputs or relax
+guards/models/budgets/expectations to force success. Diagnose the measured caller before
+choosing a bounded correction or an explicitly reviewed provider alternative.
 
 ## Adapter/probe behavior and interpretation
 
@@ -330,13 +380,13 @@ reports, sources, labels and scorer are protected.
 | Gate | Current state |
 |---|---|
 | Candidate metadata/tagged API inspection | Observed; no installation |
-| Deterministic adapter/controller checks | 62 adapter cases; 908 total passed / one real_ocr deselected; simulated provider paths only |
+| Deterministic adapter/controller checks | 72 adapter cases; 918 total passed / one real_ocr deselected; simulated provider paths only |
 | Learner-generated lock and pin review | Observed; 87 packages, 43 additions, no prior-pin changes/removals |
 | Installed optional distributions | Learner sync succeeded; version/editable metadata matches |
 | Native import compatibility | Learner observed all five exact-version imports OK; ccache warning non-blocking |
 | Acquired archive identities/members | Learner downloads and mentor readback verified; two exact hashes retained |
 | Extracted local asset inventory/profile | Learner completed; six file hashes/profile identity verified by mentor |
-| Actual bounded OCR text/polygon probe | v1 failed with forbidden spawn; source-identified startup lookups corrected; fresh v2 pending |
+| Actual bounded OCR text/polygon probe | v1/v2 failed with forbidden spawn; safe caller diagnostic implemented; fresh v3 pending |
 | Learner raw-result/implementation review | Pending |
 | Canonical alignment / mixed-page extraction | Later T021/T022; unverified |
 | Independent learner explanation | Unassessed |

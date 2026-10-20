@@ -61,8 +61,11 @@
   failed at FileExistsError before execution. Preserve v1. Mentor replaced two source-identified
   SDK startup tool queries with in-process path searches, keeping actual subprocess calls
   blocked. Nine new regressions; final 908 passed/one real_ocr deselected and Ruff/mypy pass.
-  Fresh learner v2 probe and review remain pending; no actual OCR success claimed. T020 stays
-  unchecked, T021 unapproved. See docs/evidence/extract/T019.md and T020.md.
+  Learner v2 also failed with forbidden spawn (13.860s worker); the first patch was insufficient.
+  Safe blocked API/library-module/line diagnostics now propagate to worker/READY/pytest without
+  permitting any subprocess. Ten further cases; final 918 passed/one real_ocr deselected,
+  Ruff/mypy pass. Preserve v1/v2; fresh learner diagnostic v3 and review pending. No actual OCR
+  success claimed. T020 stays unchecked, T021 unapproved. See docs/evidence/extract/T019.md and T020.md.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification
