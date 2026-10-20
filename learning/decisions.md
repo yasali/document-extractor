@@ -741,3 +741,14 @@ complete fragment coverage and cross-page evidence. Preserve equal-valued rows a
 An unclear join fails rather than silently dropping text or guessing a row. Keep native-only
 mapping and document-boundary policy intact; T024 owns the later new-method mapping gate.
 The T023 proposal is unapproved and unimplemented.
+
+
+## 2026-10-20 — Approved T023 uses printed framing and preserves old evidence
+
+Implement one bounded pending description fragment with explicit closing/opening source markers
+and a next-page table header/numeric successor. Never join by equal values. Repeated headings
+retain coverage; equal legitimate rows remain distinct. Keep exact per-page field/row references
+and logical row limits. Version new outputs as native rules v2 while accepting saved v1 results.
+42 new / 1,074 total deterministic passes and static checks are mentor-executed contract evidence.
+No old test/expectation, document boundary, normalizer/scorer/label, profile, runtime or OCR/model provider
+changed. T023 awaits learner implementation review; T024 is outside this approval.

@@ -384,3 +384,11 @@ classification failure, not end-to-end invoice extraction or measured corpus imp
 Mentor implemented/verified software and inspected records; learner executed and accepted the
 real drill. T023 row-continuation work is proposed only, with no implementation result or
 independent conceptual mastery to report.
+
+
+2026-10-20 T023 engineering evidence: after bounded learner approval, mentor added source-based
+two-page row assembly and 42 independent saved-native cases, preserving equal items and rejecting
+uncertain joins. Full 1,074 tests plus static checks passed with real OCR excluded. New test setup
+errors were corrected against protected existing contracts; no old expectations were weakened.
+Readback demonstrates two-page description evidence and page-two numeric evidence, not actual
+corpus improvement. Implementation review and independent learner understanding remain pending.

@@ -783,3 +783,11 @@
 - Learner explicitly replied Approve T022 after the real drill and gallery handoff, accepting visual/implementation review. T022 is checked complete; immutable runtime review flags remain unchanged.
 - Keep the 25.04s real routing pass separate from 44 new / 1,032 deterministic passes. Both pages were observed, but classification still failed with no candidate. No corpus gain, default app OCR integration or independent conceptual mastery is claimed.
 - Drafted the bounded T023 saved-native-observation row-continuation proposal. Only mapping.py, a new focused test file and task/evidence/learning records are proposed. Implementation and checks await separate approval; no meaningful runtime, provider or corpus execution is proposed.
+
+
+## 2026-10-20 — Approved T023 implemented; learner review pending
+
+- Learner explicitly approved the bounded T023 proposal. Mentor implemented explicit two-page native row assembly and new independent saved-observation tests only. Rules v2 retains both pages' source anchors, recomputes columns per page, preserves identical items and rejects incomplete/contradictory joins without a partial proposal.
+- Tests first exposed missing continuation behavior and several errors in new fixture assumptions; corrected new fixtures against existing contracts, never existing tests/expectations. Final focused 88 passed in 0.77s (42 new / 46 unchanged), full 1,074 passed / three real_ocr deselected in 91.32s. Ruff/format (44 files)/mypy (21 sources) pass under approved mentor delegation.
+- Concrete readback joins Steel plus coated as one row over pages 1/2, with numeric evidence only from page 2. Missing closing marker yields unresolved_row_boundary and no proposal. Earlier 27 T022 artifact hashes/READY remain unchanged. No actual OCR/model execution, corpus run, runtime change or default-app selection change.
+- Learner reviews docs/evidence/extract/T023.md and accepts/rejects implementation. T023 stays unchecked; T024 unapproved. Optional prediction offered, independent conceptual understanding unassessed.

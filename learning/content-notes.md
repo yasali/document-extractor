@@ -419,3 +419,12 @@ T023 proposal: identical description and amount can describe two real purchased 
 explicit source continuity may join fragments; repeated table headings are coverage-bearing
 context, not duplicate items. Joining must retain each contributing page and exact source span.
 These are mentor explanations; learner independent understanding remains unassessed.
+
+
+2026-10-20 T023 implementation: a row's identity comes from its source anchors and host order,
+not equality of description and amount. A supported Steel/coated join keeps both source pages
+and separate raw spans; numeric fields cite page two alone. Removing the closing marker fails
+with no proposal. A partial row is not evidence that all missing cells should become zero.
+Explicit English framing is a limited recognition heuristic; the 42 new synthetic cases and
+1,074 total passes do not measure corpus accuracy. Learner prediction was invited; independent
+explanation remains unassessed and implementation acceptance is pending.

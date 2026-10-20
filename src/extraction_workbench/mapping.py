@@ -1,6 +1,6 @@
 """Conservative source-backed boundaries and native rules over complete saved observations.
 
-T014 classifies boundaries; T015 proposes native fields/straight-table rows without publication.
+T014 classifies boundaries; T015/T023 propose native fields and explicitly continued table rows.
 The English line grammars and geometric assembly are versioned recognition heuristics, not a
 semantic guarantee. In particular, reference headers can cause false alarms and colliding
 business identifiers can conceal bundles. See docs/evidence/extract/T014.md for the frozen scope.
@@ -425,7 +425,7 @@ def check_document_boundary(
 
 
 # T015 is a separate pure rules stage. The T014 grammar/functions above remain unchanged.
-RULES_VERSION: Final = "extract-native-rules-v1"
+RULES_VERSION: Final = "extract-native-rules-v2"
 CoveragePurpose = Literal["field", "heading", "context", "table_header", "row"]
 _SCALAR_HEADER_ROLES: tuple[Role, ...] = (
     "document_number",
@@ -521,7 +521,7 @@ class RulesProposal(StrictRecord):
 
 
 class RulesMappingResult(StrictRecord):
-    rules_version: Literal["extract-native-rules-v1"]
+    rules_version: Literal["extract-native-rules-v1", "extract-native-rules-v2"]
     configuration_sha256: Sha256
     pipeline_id: Sha256
     source_sha256: Sha256
@@ -664,8 +664,6 @@ def _row_sources(
         if len(destinations) != 1:
             raise RulesMappingError("unresolved_column_boundary", evidence=line.evidence)
         cells[_ROW_ROLES[destinations[0]]].append(resolver.resolve(piece.reference))
-    if not cells["description"] or not any(cells[role] for role in _ROW_ROLES[1:]):
-        raise RulesMappingError("unresolved_row_boundary", evidence=line.evidence)
     if any(len(cells[role]) > 1 for role in _ROW_ROLES[1:]):
         raise RulesMappingError("unsupported_split_value", evidence=line.evidence)
     return {role: tuple(sources) for role, sources in cells.items()}
@@ -680,6 +678,98 @@ def _bound(size: int, maximum: int, name: str, code: str = "original_text_limit_
         raise RulesMappingError(
             code, limit_name=name, configured_limit=maximum, observed_value=size
         )
+
+
+_Cells = dict[Role, tuple[ResolvedEvidence, ...]]
+
+
+@dataclass
+class _RowAssembly:
+    """One pending description-only band, framed explicitly across one page boundary.
+
+    This uses printed structure, never equal values, to join source fragments. Physical bands
+    keep independent coverage; the logical row contains their original references, not a box.
+    """
+
+    maximum: int
+    rows: list[tuple[_Line, _Cells]] = dataclass_field(default_factory=list)
+    pending: tuple[_Line, _Cells] | None = None
+    closed: bool = False
+    opened: bool = False
+    header_seen: bool = False
+
+    def _fail(self, line: _Line | None = None) -> None:
+        refs = self.pending[0].evidence if self.pending is not None else ()
+        if line is not None:
+            refs += tuple(r for r in line.evidence if r not in refs)
+        raise RulesMappingError("unresolved_row_boundary", evidence=refs)
+
+    @property
+    def pending_page(self) -> int:
+        assert self.pending is not None
+        return self.pending[0].evidence[0].page_number
+
+    def table_header(self, line: _Line, page: int) -> None:
+        if self.pending is not None:
+            if page != self.pending_page + 1 or not self.opened or self.header_seen:
+                self._fail(line)
+            self.header_seen = True
+
+    def metadata(self, line: _Line, page: int, role: Role | None) -> None:
+        if self.pending is None:
+            return
+        text = _rule_text(line).lower()
+        framing = role == "document_number" or bool(
+            _HEADING.fullmatch(text) or _PAGE.fullmatch(text)
+        )
+        if page == self.pending_page:
+            if not self.closed:
+                if text != "continued":
+                    self._fail(line)
+                self.closed = True
+            elif not framing:
+                self._fail(line)
+        elif page == self.pending_page + 1:
+            if text == "continued from previous page" and not self.opened and not self.header_seen:
+                self.opened = True
+            elif not framing:
+                self._fail(line)
+        else:
+            self._fail(line)
+
+    def row(self, line: _Line, cells: _Cells, page: int) -> None:
+        numeric = any(cells[role] for role in _ROW_ROLES[1:])
+        if self.pending is not None:
+            if (
+                page != self.pending_page + 1
+                or not self.closed
+                or not self.opened
+                or not self.header_seen
+                or not numeric
+            ):
+                self._fail(line)
+            prior, prior_cells = self.pending
+            cells = {**cells, "description": prior_cells["description"] + cells["description"]}
+            line = _Line(prior.pieces + line.pieces)
+            self.pending = None
+        else:
+            if not cells["description"]:
+                self._fail(line)
+            _bound(len(self.rows) + 1, self.maximum, "max_document_rows", "row_limit_exceeded")
+            if not numeric:
+                self.pending = (line, cells)
+                self.closed = self.opened = self.header_seen = False
+                return
+        self.rows.append((line, cells))
+
+    def end_page(self, page: int) -> None:
+        if self.pending is not None and (page != self.pending_page or not self.closed):
+            self._fail()
+
+    def finish(self) -> list[tuple[_Line, _Cells]]:
+        if self.pending is not None:
+            self._fail()
+        return self.rows
 
 
 @dataclass(frozen=True)
@@ -808,7 +898,7 @@ class RulesMapper:
         occurrences: dict[Role, list[tuple[ResolvedEvidence, ...]]] = {
             role: [] for role in _HEADER_FIELD_ROLES
         }
-        raw_rows: list[tuple[_Line, dict[Role, tuple[ResolvedEvidence, ...]]]] = []
+        assembly = _RowAssembly(limits.max_document_rows)
         try:
             _bound(source.page_count, limits.max_pages, "max_pages", "mapping_limit_exceeded")
             for page in pages:
@@ -846,28 +936,27 @@ class RulesMapper:
                     classified: list[tuple[_Line, CoveragePurpose]]
                     if table:
                         columns = _columns(line, table, resolver, page, token_index)
+                        assembly.table_header(line, page.page_number)
                         classified = [(line, "table_header")]
                     else:
                         metadata = [_metadata(segment) for segment in band.segments]
                         if columns is not None and (
                             any(m is None for m in metadata) or len(band.segments) > 1
                         ):
-                            _bound(
-                                len(raw_rows) + 1,
-                                limits.max_document_rows,
-                                "max_document_rows",
-                                "row_limit_exceeded",
+                            assembly.row(
+                                line, _row_sources(line, columns, resolver), page.page_number
                             )
-                            raw_rows.append((line, _row_sources(line, columns, resolver)))
                             classified = [(line, "row")]
                         else:
                             classified = []
                             for segment, meta in zip(band.segments, metadata, strict=True):
                                 if meta is None:
+                                    assembly.metadata(segment, page.page_number, None)
                                     raise RulesMappingError(
                                         "unsupported_content", evidence=segment.evidence
                                     )
                                 field_role, span, category = meta
+                                assembly.metadata(segment, page.page_number, field_role)
                                 if field_role is not None and span is not None:
                                     selected = _rule_slice(segment, *span, resolver, token_index)
                                     if not selected:
@@ -898,6 +987,8 @@ class RulesMapper:
                                     purpose=purpose,
                                 )
                             )
+                assembly.end_page(page.page_number)
+            raw_rows = assembly.finish()
             if Counter(c.region_id for c in coverage) != Counter(
                 {r.region_id: 1 for p in pages for r in p.regions}
             ):
