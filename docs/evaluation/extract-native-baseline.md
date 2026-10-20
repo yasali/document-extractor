@@ -3,7 +3,8 @@
 **State (2026-10-20)**: Learner executed extraction, independent preparation and both scoring
 commands. Development and smoke reports retain all 12/10 cases and score 0/12 and 0/10 exact
 successes; both exits are 1. Native recognition and scan capability gaps remain. The baseline is
-saved for learner review; no accuracy target or extraction-readiness claim is passed.
+accepted by the learner under `Approve T019` on 2026-10-20; no accuracy target or extraction-readiness
+claim is passed.
 
 ## Inputs and boundaries
 
@@ -141,7 +142,7 @@ persists; native worker supervision does not close it.
 | Semantic evidence support | Unknown; separate human inspection required |
 | Peak memory | Unknown; not measured by this harness |
 | Accuracy or automation gate | Not assessed; no target declared |
-| Learner outcome inspection and explanation | Pending; independent understanding unassessed |
+| Learner outcome review and explanation | Baseline/implementation review accepted on 2026-10-20; independent explanation unassessed |
 
 After execution, explain which observed failures need OCR/layout capability and which are wrong
 field predictions. Successful report generation, complete extraction and correct source-backed
@@ -215,3 +216,13 @@ The OCR path alone will not demonstrate native-recognition repair. No full Extra
 
 Learner baseline/implementation review is the remaining T019 checkpoint; no command is required.
 Independent conceptual explanation remains unassessed. Prior pending-scoring notes are historical.
+
+
+## T019 review accepted — 2026-10-20
+
+Learner explicitly approved this measurement/implementation record. T019 is complete and no
+further baseline command is required. The dev/smoke results, prediction bytes, independent labels,
+scorer and all failures remain unchanged. The nine native recognition failures remain a capability
+gap for separately scoped work; an OCR adapter is not evidence of native classifier repair.
+Independent explanation, semantic support and full Extract readiness remain unestablished.
+The next [T020 proposal](../evidence/extract/T020.md) requires its own implementation approval.

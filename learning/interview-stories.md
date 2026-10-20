@@ -245,3 +245,10 @@ evidence is retained without tuning fixtures or waiving failures. A defensible s
 the difference between passing synthetic checks and failing an actual development corpus. It
 cannot claim readiness, improvement or independent mastery. Learner baseline review remains pending;
 native recognition repair is future separately scoped work, not a completed OCR/model achievement.
+
+
+2026-10-20 T019 acceptance: learner approved the honest all-case baseline with zero exact successes.
+The story includes executed measurements and accepted review, with attribution preserved and no
+readiness/improvement/mastery claim. T020 is only a proposed optional OCR compatibility experiment;
+package metadata is read-only and no OCR run exists. Native classifier failures remain recorded
+for separate scope; future OCR success must not be presented as their repair.

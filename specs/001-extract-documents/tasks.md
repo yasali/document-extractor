@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001–T018 complete. T019 tooling and meaningful learner-run baseline are verified: 55 new tests, 846 passing observations and Ruff/mypy; dev/smoke reports retain 12/10 cases with 0 exact successes and exits 1. Nine native recognition and three scan/image failures remain. T019 stays unchecked pending learner review; T020–T040 await bounded approval. No Extract readiness or independent mastery is claimed.
+**Created**: 2026-10-18 · **Status**: T001–T019 complete. Learner accepted T019 baseline/implementation review on 2026-10-20; frozen dev/smoke results remain 0/12 and 0/10 exact successes. Native recognition and scan capability gaps remain; full Extract readiness and independent mastery are not established. T020 is proposed only, including its compatibility-report addition; T020–T040 await bounded approval.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement
@@ -160,7 +160,7 @@ Independent acceptance after prerequisites: ingest a valid native quotation/invo
   - **Learner verification / expected evidence**: The learner checks pointer and keyboard navigation and native overlay alignment; run escaped-text and view-state checks. Expected: a field's source can be located and proposal status is explicit; these early overlays do not replace the later ten-case audit.
   - **Learning checkpoint**: How does the preview communicate the difference between extracted and approved?
 
-- [ ] T019 [US1] Record the native MVP and first deterministic baseline in `tests/integration/test_native_acceptance.py`, `docs/evaluation/extract-native-baseline.md`. Approved scope additions (2026-10-19): a separate operator driver in `src/extraction_workbench/baseline.py` and focused tests in `tests/unit/test_baseline.py`; see `docs/evidence/extract/T019.md`.
+- [x] T019 [US1] Record the native MVP and first deterministic baseline in `tests/integration/test_native_acceptance.py`, `docs/evaluation/extract-native-baseline.md`. Approved scope additions (2026-10-19): a separate operator driver in `src/extraction_workbench/baseline.py` and focused tests in `tests/unit/test_baseline.py`; see `docs/evidence/extract/T019.md`.
   - **Depends on**: T018. **Requirements**: EXT-001, EXT-008, EXT-012, EXT-014, EXT-018, EXT-021, EXT-023; SC-001, SC-005, SC-006.
   - **Work / boundary**: Run the native MVP on the fixed development subset. Save an initial rules report accounting for all 12 documents and ten smoke cases, including scan failures before OCR availability. Preserve per-case predictions, observations, config/code/scorer hashes, slices and trace links. Do not tune the model or declare the whole milestone complete.
   - **Design / alternative**: Deleting unsupported cases inflates results; retain every intended case.
@@ -171,7 +171,7 @@ Independent acceptance after prerequisites: ingest a valid native quotation/invo
 
 Independent acceptance after US1: inspect a scan and mixed-page PDF with per-page routing, real OCR source overlays and preserved cross-page rows; missing engines fail visibly. The expanded overlay gate and rules baseline precede every model task.
 
-- [ ] T020 [US2] Add the explicitly provisioned local OCR adapter in `pyproject.toml`, `uv.lock`, `src/extraction_workbench/adapters/ocr.py`, `tests/unit/test_ocr_adapter.py`, `tests/real/test_ocr.py`.
+- [ ] T020 [US2] Add the explicitly provisioned local OCR adapter in `pyproject.toml`, `uv.lock`, `src/extraction_workbench/adapters/ocr.py`, `tests/unit/test_ocr_adapter.py`, `tests/real/test_ocr.py`. Proposed addition (unapproved): `docs/evaluation/extract-ocr-compatibility.md`; see `docs/evidence/extract/T020.md`.
   - **Depends on**: T019. **Requirements**: EXT-005, EXT-006, EXT-016, EXT-019; SC-002, SC-004.
   - **Work / boundary**: Add a separately selected optional PaddleOCR dependency/profile path under the native ARM64/Python 3.12 candidate design. The learner installs/provisions assets and runs real_ocr compatibility checks. Tesseract TSV is an explicit separately verified alternative, never an automatic fallback. Record engine/version/model hashes; require local assets and no runtime downloads.
   - **Design / alternative**: Silent OCR fallback changes the experiment; verify an explicit selection.

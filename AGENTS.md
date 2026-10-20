@@ -43,10 +43,12 @@
   unclassifiable_document, three scan/image no_usable_text). Receipt/files/journal readback matches.
   Learner also prepared and scored the independent inputs: dev/smoke reports retain 12/10 cases
   with 0/12 and 0/10 exact-document correctness; both exits are 1, no expected-error waiver.
-  Metadata/predictions/report readback matches. T019 awaits learner baseline/implementation review
-  and stays unchecked; T020 is unapproved. Native recognition remains an unresolved capability gap;
-  this negative baseline does not establish full Extract readiness.
-  See docs/evidence/extract/T018.md and T019.md.
+  Metadata/predictions/report readback matches. T019 is complete after explicit learner
+  baseline/implementation review approval on 2026-10-20. Native recognition remains unresolved;
+  the accepted negative baseline does not establish full Extract readiness. T020 is proposed only,
+  including a tracked OCR compatibility report addition. No OCR implementation, environment change,
+  provisioning or real probe is authorized by T019 closure. See docs/evidence/extract/T019.md and
+  T020.md.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification

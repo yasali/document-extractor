@@ -552,3 +552,13 @@ no expected-error waiver or threshold adjustment. Report undefined precision as 
 semantic support as unknown, and zero unsupported fills in context of zero candidates. T019
 review can accept honest measurement without certifying corpus extraction readiness. Native
 recognition repair requires separate scope; future OCR work alone cannot close that native gap.
+
+
+## 2026-10-20 — Accept T019 evidence; propose optional OCR separately
+
+Learner approved T019's measured baseline/implementation review. Close the checkbox without changing
+its negative results or claiming readiness. Propose T020 as optional local PaddleOCR and bounded
+compatibility tooling, with learner-owned dependency/model provisioning and real probes. Include
+a tracked compatibility report explicitly in allowed scope; keep default native configuration
+unprovisioned. Native recognition remains a separate measured gap. Current official support is
+candidate evidence, not local compatibility; no provider switch or installation is authorized yet.

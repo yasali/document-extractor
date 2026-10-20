@@ -276,3 +276,11 @@ values. Row precision is undefined because no rows were proposed; zero unsupport
 cannot establish useful accuracy. Report generation/input integrity, extraction completion and
 semantic correctness remain separate claims. Learner executed both scoring commands; report review
 and independent explanation remain pending. Preserve native-recognition and scan limitations.
+
+
+2026-10-20 T019 closure: learner accepted the retained baseline and guided implementation review.
+Independent explanation remains unassessed. The next OCR checkpoint separates native ARM64 wheel
+availability, installed imports, verified local model assets, bounded real inference and source
+geometry from business-field correctness. None implies the next. Official documentation can justify
+a candidate experiment; only observed local probes establish its compatibility. The T020 proposal
+keeps asset downloads outside runtime and actual provisioning learner-owned unless delegated.
