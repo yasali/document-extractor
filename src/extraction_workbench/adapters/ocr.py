@@ -1,7 +1,7 @@
 """Standalone, explicitly provisioned Paddle CPU OCR and owned compatibility probe.
 
 No provider import at module load, installation, download, automatic fallback or pipeline wiring.
-Raw polygons refer to the input bitmap; T021 owns canonical geometry composition.
+Raw polygons refer to the input bitmap. Separate aligned records retain complete geometry.
 """
 
 import argparse
@@ -33,7 +33,7 @@ from types import FrameType
 from typing import Annotated, Any, Final, Literal, TypedDict
 from uuid import UUID, uuid4
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 from pydantic import Field
 
 from extraction_workbench.config import (
@@ -43,7 +43,23 @@ from extraction_workbench.config import (
     UnprovisionedOCR,
     load_profile,
 )
-from extraction_workbench.contracts import FiniteNumber, NonnegativeInt, Point, Sha256, StrictRecord
+from extraction_workbench.contracts import (
+    AffineTransform,
+    CanonicalBox,
+    FiniteNumber,
+    NonnegativeInt,
+    PageGeometry,
+    Point,
+    Sha256,
+    StrictRecord,
+)
+from extraction_workbench.evidence import (
+    apply_transform,
+    canonical_box,
+    compose_transforms,
+    exif_pixel_transform,
+    inverse_transform,
+)
 
 VERSIONS = {"paddleocr": "3.4.0", "paddlepaddle": "3.3.1", "paddlex": "3.4.3"}
 MODELS = {"det": "PP-OCRv5_mobile_det", "rec": "en_PP-OCRv5_mobile_rec"}
@@ -677,7 +693,12 @@ class OCRProbe:
         return (sys.executable, "-m", "extraction_workbench.adapters.ocr", "_worker", *arguments)
 
     def run(
-        self, bitmap: bytes, profile: ProcessingProfile, *, cancelled: threading.Event | None = None
+        self,
+        bitmap: bytes,
+        profile: ProcessingProfile,
+        *,
+        cancelled: threading.Event | None = None,
+        deadline: float | None = None,
     ) -> tuple[OCRCapture, ProbeReceipt]:
         origin = time.monotonic()
         try:
@@ -687,6 +708,15 @@ class OCRProbe:
         budget = profile.limits.page_deadline_seconds
         if not math.isfinite(budget) or budget <= 0:
             raise OCRError("ocr_invalid_budget")
+        if deadline is not None and (
+            isinstance(deadline, bool)
+            or not isinstance(deadline, (int, float))
+            or not math.isfinite(deadline)
+        ):
+            raise OCRError("ocr_invalid_budget")
+        deadline = min(origin + budget, deadline) if deadline is not None else origin + budget
+        if time.monotonic() >= deadline:
+            raise OCRError("ocr_timeout")
         if cancelled is not None and cancelled.is_set():
             raise OCRError("ocr_cancelled")
         maximum = profile.limits.provider_response_bytes
@@ -697,7 +727,6 @@ class OCRProbe:
         payload = request.model_dump_json().encode()
         if len(payload) > input_maximum:
             raise OCRError("ocr_request_limit_exceeded")
-        deadline = origin + budget
         if time.monotonic() >= deadline:
             raise OCRError("ocr_timeout")
         with (
@@ -724,6 +753,7 @@ class OCRProbe:
                     "HF_HUB_DISABLE_TELEMETRY": "1",
                 }
             )
+            _check_budget(deadline, cancelled)
             try:
                 process = subprocess.Popen(
                     self._command(arguments),
@@ -815,6 +845,430 @@ class OCRProbe:
             if reply.capture.bitmap_sha256 != sha256(bitmap):
                 raise OCRError("ocr_bitmap_identity_mismatch", receipt=receipt)
             return reply.capture, receipt
+
+
+class OCRInput(StrictRecord):
+    """Trusted host join. Encoded source pixels and rendered pixels are distinct states."""
+
+    source_sha256: Sha256
+    page_number: int = Field(gt=0)
+    input_sha256: Sha256
+    state: Literal["encoded_source", "rendered_bitmap"]
+    geometry: PageGeometry
+
+
+class GeometryStep(StrictRecord):
+    from_frame: str
+    to_frame: str
+    transform: AffineTransform
+
+
+class OCRGeometry(StrictRecord):
+    version: Literal["extract-ocr-geometry-v1"]
+    input: OCRInput
+    exif_applied: int | None
+    crop: tuple[int, int, int, int]
+    scaled_size: tuple[int, int]
+    rotation: int
+    width: int = Field(gt=0)
+    height: int = Field(gt=0)
+    bitmap_sha256: Sha256
+    steps: tuple[GeometryStep, ...]
+    source_to_ocr: AffineTransform
+    ocr_to_source: AffineTransform
+    ocr_to_display: AffineTransform
+
+
+@dataclass(frozen=True)
+class PreparedOCR:
+    bitmap: bytes
+    geometry: OCRGeometry
+
+
+class AlignedRegion(StrictRecord):
+    detector_index: NonnegativeInt
+    source_polygon: Polygon
+    display_polygon: Polygon
+    canonical_bbox: CanonicalBox
+
+
+class AlignedCapture(StrictRecord):
+    """Separate geometric derivation, not semantic correctness or visual certification."""
+
+    geometry: OCRGeometry
+    raw: OCRCapture
+    regions: tuple[AlignedRegion, ...]
+    visual_alignment: Literal["unreviewed"]
+    proposal_only: Literal[True]
+
+
+def _affine(
+    a: float = 1.0, b: float = 0.0, c: float = 0.0, d: float = 1.0, e: float = 0.0, f: float = 0.0
+) -> AffineTransform:
+    return AffineTransform(a=a, b=b, c=c, d=d, e=e, f=f)
+
+
+def _png(image: Image.Image) -> bytes:
+    # Build a fresh image: do not carry original EXIF/ICC/text into an OCR bitmap.
+    clean = Image.new("RGB", image.size)
+    clean.paste(image)
+    stream = io.BytesIO()
+    clean.save(stream, format="PNG")
+    return stream.getvalue()
+
+
+def _check_budget(deadline: float, cancelled: threading.Event | None) -> None:
+    if cancelled is not None and cancelled.is_set():
+        raise OCRError("ocr_cancelled")
+    if time.monotonic() >= deadline:
+        raise OCRError("ocr_timeout")
+
+
+def prepare_ocr(
+    payload: bytes,
+    binding: OCRInput,
+    profile: ProcessingProfile,
+    *,
+    rotation: int,
+    crop: tuple[int, int, int, int] | None = None,
+    size: tuple[int, int] | None = None,
+) -> PreparedOCR:
+    """EXIF exactly once, then explicit crop, resize and clockwise cardinal rotation.
+
+    Crop coordinates are in the normalized/rendered input frame, before scaling.
+    The caller's trial controller accounts for this bounded synchronous preparation.
+    """
+    try:
+        binding = OCRInput.model_validate(binding)
+        profile = ProcessingProfile.model_validate(profile)
+        if type(rotation) is not int or rotation not in (0, 90, 180, 270):
+            raise OCRError("ocr_invalid_rotation")
+        maximum = (
+            profile.limits.max_upload_bytes
+            if binding.state == "encoded_source"
+            else 8 * profile.limits.max_page_pixels + 65536
+        )
+        if len(payload) > maximum:
+            raise OCRError("ocr_bitmap_limit_exceeded")
+        if sha256(payload) != binding.input_sha256:
+            raise OCRError("ocr_bitmap_identity_mismatch")
+        geometry = binding.geometry
+        # Validate the entire declared display extent even when OCR detects no regions.
+        x0g, y0g, x1g, y1g = geometry.crop_box or (
+            0.0,
+            0.0,
+            geometry.source_width,
+            geometry.source_height,
+        )
+        canonical_box(
+            (Point(x=x0g, y=y0g), Point(x=x1g, y=y0g), Point(x=x1g, y=y1g), Point(x=x0g, y=y1g)),
+            geometry,
+        )
+        exif = None
+        with Image.open(io.BytesIO(payload)) as source:
+            profile.limits.require_render_fit(width=source.width, height=source.height)
+            if getattr(source, "n_frames", 1) != 1:
+                raise OCRError("ocr_invalid_bitmap")
+            if binding.state == "encoded_source":
+                if source.format not in ("PNG", "JPEG"):
+                    raise OCRError("ocr_invalid_bitmap")
+                if (
+                    geometry.source_frame != "image_top_left_pixels"
+                    or geometry.crop_box is not None
+                    or (geometry.source_width, geometry.source_height) != source.size
+                    or binding.source_sha256 != binding.input_sha256
+                ):
+                    raise OCRError("ocr_source_geometry_mismatch")
+                exif = source.getexif().get(274, 1)
+                source_to_input, width, height = exif_pixel_transform(
+                    source.width, source.height, exif
+                )
+                expected = compose_transforms((source_to_input, _affine(a=1 / width, d=1 / height)))
+                # Geometry comes from the host display; compare all coefficients, not dimensions.
+                if any(
+                    not math.isclose(
+                        getattr(expected, k),
+                        getattr(geometry.source_to_canonical, k),
+                        rel_tol=1e-12,
+                        abs_tol=1e-12,
+                    )
+                    for k in "abcdef"
+                ):
+                    raise OCRError("ocr_source_geometry_mismatch")
+                with ImageOps.exif_transpose(source) as normalized:
+                    # Match the displayed white page rather than expose hidden RGB under alpha.
+                    if normalized.mode in ("RGBA", "LA") or "transparency" in normalized.info:
+                        with normalized.convert("RGBA") as rgba:
+                            image = Image.new("RGB", rgba.size, "white")
+                            image.paste(rgba, mask=rgba.getchannel("A"))
+                    else:
+                        image = normalized.convert("RGB")
+            else:
+                if source.format != "PNG" or source.mode != "RGB":
+                    raise OCRError("ocr_invalid_bitmap")
+                image = source.copy()  # Pixels already normalized by the trusted renderer.
+                width, height = image.size
+                source_to_input = compose_transforms(
+                    (geometry.source_to_canonical, _affine(a=float(width), d=float(height)))
+                )
+        if (width, height) != (geometry.bitmap_width, geometry.bitmap_height):
+            raise OCRError("ocr_source_geometry_mismatch")
+        crop = (0, 0, width, height) if crop is None else crop
+        if not isinstance(crop, tuple) or len(crop) != 4 or any(type(v) is not int for v in crop):
+            raise OCRError("ocr_invalid_geometry")
+        x0, y0, x1, y1 = crop
+        if not (0 <= x0 < x1 <= width and 0 <= y0 < y1 <= height):
+            raise OCRError("ocr_invalid_geometry")
+        size = (x1 - x0, y1 - y0) if size is None else size
+        if not isinstance(size, tuple) or len(size) != 2 or any(type(v) is not int for v in size):
+            raise OCRError("ocr_invalid_geometry")
+        profile.limits.require_render_fit(width=size[0], height=size[1])
+        image = image.crop(crop).resize(size, Image.Resampling.LANCZOS)
+        turn, out_width, out_height = exif_pixel_transform(
+            *size, {0: 1, 90: 6, 180: 3, 270: 8}[rotation]
+        )
+        if rotation:
+            image = image.transpose(
+                {
+                    90: Image.Transpose.ROTATE_270,
+                    180: Image.Transpose.ROTATE_180,
+                    270: Image.Transpose.ROTATE_90,
+                }[rotation]
+            )
+        steps = (
+            GeometryStep(from_frame="source", to_frame="input-pixels", transform=source_to_input),
+            GeometryStep(
+                from_frame="input-pixels",
+                to_frame="crop-pixels",
+                transform=_affine(e=-float(x0), f=-float(y0)),
+            ),
+            GeometryStep(
+                from_frame="crop-pixels",
+                to_frame="scaled-pixels",
+                transform=_affine(a=size[0] / (x1 - x0), d=size[1] / (y1 - y0)),
+            ),
+            GeometryStep(from_frame="scaled-pixels", to_frame="ocr-pixels", transform=turn),
+        )
+        forward = compose_transforms(tuple(s.transform for s in steps))
+        inverse = inverse_transform(forward)
+        bitmap = _png(image)
+        bitmap_info(bitmap, profile)
+        record = OCRGeometry(
+            version="extract-ocr-geometry-v1",
+            input=binding,
+            exif_applied=exif,
+            crop=crop,
+            scaled_size=size,
+            rotation=rotation,
+            width=out_width,
+            height=out_height,
+            bitmap_sha256=sha256(bitmap),
+            steps=steps,
+            source_to_ocr=forward,
+            ocr_to_source=inverse,
+            ocr_to_display=compose_transforms((inverse, geometry.source_to_canonical)),
+        )
+        return PreparedOCR(bitmap, record)
+    except OCRError:
+        raise
+    except Exception:
+        raise OCRError("ocr_invalid_geometry") from None
+
+
+def align_capture(
+    prepared: PreparedOCR, capture: OCRCapture, profile: ProcessingProfile
+) -> AlignedCapture:
+    """Join raw bitmap identities and map every vertex; reject displacement, never clip."""
+    try:
+        record = OCRGeometry.model_validate(prepared.geometry)
+        capture = OCRCapture.model_validate(capture)
+        width, height = bitmap_info(prepared.bitmap, profile)
+        if (
+            record.bitmap_sha256 != sha256(prepared.bitmap)
+            or capture.bitmap_sha256 != record.bitmap_sha256
+            or (capture.width, capture.height) != (width, height)
+            or (record.width, record.height) != (width, height)
+        ):
+            raise OCRError("ocr_bitmap_identity_mismatch")
+        forward = compose_transforms(tuple(s.transform for s in record.steps))
+        if forward != record.source_to_ocr or inverse_transform(forward) != record.ocr_to_source:
+            raise OCRError("ocr_invalid_geometry")
+        if (
+            compose_transforms((record.ocr_to_source, record.input.geometry.source_to_canonical))
+            != record.ocr_to_display
+        ):
+            raise OCRError("ocr_invalid_geometry")
+        if (
+            len(capture.regions) != len(capture.detector_polygons)
+            or len(capture.regions) > profile.limits.max_page_regions
+            or sum(len(r.text or "") for r in capture.regions) > profile.limits.max_page_characters
+        ):
+            raise OCRError("ocr_observation_limit_exceeded")
+        aligned = []
+        for index, region in enumerate(capture.regions):
+            if region.detector_index != index or region.polygon != capture.detector_polygons[index]:
+                raise OCRError("ocr_region_identity_mismatch")
+            _polygon([(p.x, p.y) for p in region.polygon], width, height)
+            source_points = tuple(apply_transform(record.ocr_to_source, p) for p in region.polygon)
+            box = canonical_box(source_points, record.input.geometry)
+            display = tuple(apply_transform(record.ocr_to_display, p) for p in region.polygon)
+            for raw, point in zip(region.polygon, source_points, strict=True):
+                restored = apply_transform(forward, point)
+                if not (
+                    math.isclose(raw.x, restored.x, rel_tol=1e-9, abs_tol=1e-9)
+                    and math.isclose(raw.y, restored.y, rel_tol=1e-9, abs_tol=1e-9)
+                ):
+                    raise OCRError("ocr_invalid_geometry")
+            aligned.append(
+                AlignedRegion(
+                    detector_index=index,
+                    source_polygon=(
+                        source_points[0],
+                        source_points[1],
+                        source_points[2],
+                        source_points[3],
+                    ),
+                    display_polygon=(display[0], display[1], display[2], display[3]),
+                    canonical_bbox=box,
+                )
+            )
+        return AlignedCapture(
+            geometry=record,
+            raw=capture,
+            regions=tuple(aligned),
+            visual_alignment="unreviewed",
+            proposal_only=True,
+        )
+    except OCRError:
+        raise
+    except (ValueError, TypeError, ArithmeticError):
+        raise OCRError("ocr_invalid_geometry") from None
+
+
+class OCRTrial(StrictRecord):
+    rotation: int
+    status: Literal["succeeded", "failed", "not_started"]
+    geometry: OCRGeometry | None
+    raw: OCRCapture | None
+    aligned: AlignedCapture | None
+    receipt: ProbeReceipt | None
+    error_code: str | None
+    diagnostic_type: str | None
+
+
+class OCRTrials(StrictRecord):
+    input: OCRInput
+    configuration_sha256: Sha256
+    deadline_monotonic: FiniteNumber
+    elapsed_seconds: FiniteNumber
+    status: Literal["complete", "incomplete"]
+    trials: tuple[OCRTrial, ...]
+
+
+def run_trials(
+    payload: bytes,
+    binding: OCRInput,
+    profile: ProcessingProfile,
+    *,
+    rotations: tuple[int, ...],
+    crop: tuple[int, int, int, int] | None = None,
+    size: tuple[int, int] | None = None,
+    deadline: float | None = None,
+    cancelled: threading.Event | None = None,
+    probe: OCRProbe | None = None,
+    prepared_sink: Callable[[PreparedOCR], None] | None = None,
+) -> OCRTrials:
+    """Explicit trials, serial startup, one absolute budget; no best-orientation selection.
+
+    Preparation is pixel-bounded; budget checks surround preparation and alignment;
+    the owned SDK worker enforces the remaining deadline and retains cleanup receipts.
+    Stop on a failure: remaining requested orientations are explicit not-started outcomes.
+    """
+    origin = time.monotonic()
+    profile = ProcessingProfile.model_validate(profile)
+    binding = OCRInput.model_validate(binding)
+    if (
+        not isinstance(rotations, tuple)
+        or not rotations
+        or len(rotations) > profile.limits.orientation_trials
+        or any(type(r) is not int or r not in (0, 90, 180, 270) for r in rotations)
+        or len(set(rotations)) != len(rotations)
+    ):
+        raise OCRError("ocr_invalid_trials")
+    if deadline is not None and (
+        isinstance(deadline, bool)
+        or not isinstance(deadline, (int, float))
+        or not math.isfinite(deadline)
+    ):
+        raise OCRError("ocr_invalid_budget")
+    page_deadline = origin + min(60.0, profile.limits.page_deadline_seconds)
+    deadline = min(page_deadline, deadline) if deadline is not None else page_deadline
+    runner = probe if probe is not None else OCRProbe()
+    outcomes = []
+    stopped: str | None = None
+    for rotation in rotations:
+        prepared = None
+        raw = None
+        aligned = None
+        receipt = None
+        diagnostic = None
+        error_code = stopped
+        status: Literal["succeeded", "failed", "not_started"] = "not_started"
+        if stopped is None:
+            try:
+                _check_budget(deadline, cancelled)
+                prepared = prepare_ocr(
+                    payload, binding, profile, rotation=rotation, crop=crop, size=size
+                )
+                if prepared_sink is not None:
+                    prepared_sink(prepared)
+                _check_budget(deadline, cancelled)
+                raw, receipt = runner.run(
+                    prepared.bitmap, profile, cancelled=cancelled, deadline=deadline
+                )
+                _check_budget(deadline, cancelled)
+                aligned = align_capture(prepared, raw, profile)
+                _check_budget(deadline, cancelled)
+                status = "succeeded"
+            except OCRError as error:
+                error_code, diagnostic = error.code, error.diagnostic_type
+                receipt = error.receipt or receipt
+                stopped = error_code
+                status = "failed"
+        outcomes.append(
+            OCRTrial(
+                rotation=rotation,
+                status=status,
+                geometry=prepared.geometry if prepared else None,
+                raw=raw,
+                aligned=aligned,
+                receipt=receipt,
+                error_code=error_code,
+                diagnostic_type=diagnostic,
+            )
+        )
+    return OCRTrials(
+        input=binding,
+        configuration_sha256=profile.configuration_sha256,
+        deadline_monotonic=deadline,
+        elapsed_seconds=time.monotonic() - origin,
+        status="incomplete" if stopped else "complete",
+        trials=tuple(outcomes),
+    )
+
+
+def select_trial(batch: OCRTrials, rotation: int) -> AlignedCapture:
+    """Host choice is explicit, and an incomplete page cannot masquerade as completion."""
+    batch = OCRTrials.model_validate(batch)
+    if type(rotation) is int and batch.status == "complete":
+        for trial in batch.trials:
+            if (
+                trial.rotation == rotation
+                and trial.status == "succeeded"
+                and trial.aligned is not None
+            ):
+                return trial.aligned
+    raise OCRError("ocr_selection_unavailable")
 
 
 def _worker(arguments: list[str]) -> int:
@@ -946,13 +1400,224 @@ def compatibility_probe(profile: ProcessingProfile, output: Path) -> dict[str, A
     return receipt
 
 
+def _draw_polygons(bitmap: bytes, polygons: tuple[Polygon, ...]) -> bytes:
+    with Image.open(io.BytesIO(bitmap)) as opened:
+        image = opened.convert("RGB")
+    draw = ImageDraw.Draw(image)
+    for polygon in polygons:
+        points = [(p.x, p.y) for p in polygon]
+        draw.line(points + points[:1], fill="red", width=3)
+    return _png(image)
+
+
+def geometry_audit(profile: ProcessingProfile, output: Path) -> dict[str, Any]:
+    """Learner-owned independent six-case run; synthetic known orientation is host input.
+
+    Each case requests one explicitly known correction, never an automatic OCR winner.
+    Real repeated-startup/deadline behavior is separately exercised by owned fake workers.
+    No corpus, gold label or T020 artifact is read. A text check cannot approve geometry.
+    """
+    output = plain(output)
+    output.mkdir(mode=0o700)
+    write_new(output / "profile.toml", profile_bytes(profile))
+    upright = Image.new("RGB", (1200, 600), "white")
+    draw = ImageDraw.Draw(upright)
+    font = ImageFont.load_default(size=48)
+    expected = ("GEOMETRY CASE 021", "TOTAL USD 246.80")
+    draw.text((110, 120), expected[0], font=font, fill="black")
+    draw.text((310, 360), expected[1], font=font, fill="black")
+    cases = []
+    gallery = []
+    definitions = (
+        ("cardinal-0", 0, 1, None),
+        ("cardinal-90", 270, 1, Image.Transpose.ROTATE_270),
+        ("cardinal-180", 180, 1, Image.Transpose.ROTATE_180),
+        ("cardinal-270", 90, 1, Image.Transpose.ROTATE_90),
+        ("exif-2", 0, 2, Image.Transpose.FLIP_LEFT_RIGHT),
+        ("exif-7", 0, 7, Image.Transpose.TRANSVERSE),
+    )
+    for name, rotation, exif, operation in definitions:
+        case_dir = output / name
+        case_dir.mkdir(mode=0o700)
+        image = upright.copy() if operation is None else upright.transpose(operation)
+        stream = io.BytesIO()
+        tag = Image.Exif()
+        tag[274] = exif
+        image.save(stream, format="PNG", exif=tag)
+        source = stream.getvalue()
+        write_new(case_dir / "source.png", source)
+        # Independent display pixels use Pillow's EXIF implementation, not our matrix.
+        with Image.open(io.BytesIO(source)) as opened:
+            display = ImageOps.exif_transpose(opened).convert("RGB")
+        display_bytes = _png(display)
+        write_new(case_dir / "display.png", display_bytes)
+        transform, _, _ = exif_pixel_transform(image.width, image.height, exif)
+        geometry = PageGeometry(
+            source_width=float(image.width),
+            source_height=float(image.height),
+            source_frame="image_top_left_pixels",
+            crop_box=None,
+            rotation=0,
+            bitmap_width=display.width,
+            bitmap_height=display.height,
+            render_dpi=150,
+            source_to_canonical=compose_transforms(
+                (transform, _affine(a=1 / display.width, d=1 / display.height))
+            ),
+            preprocessing_transforms=(transform,),
+            orientation_normalized=exif != 1,
+        )
+        binding = OCRInput(
+            source_sha256=sha256(source),
+            input_sha256=sha256(source),
+            page_number=1,
+            state="encoded_source",
+            geometry=geometry,
+        )
+
+        def retain(prepared: PreparedOCR, destination: Path = case_dir) -> None:
+            try:
+                write_new(destination / "ocr-input.png", prepared.bitmap)
+                write_new(
+                    destination / "geometry.json",
+                    prepared.geometry.model_dump_json(indent=2).encode(),
+                )
+            except OSError:
+                raise OCRError("ocr_audit_write_failed") from None
+
+        batch = run_trials(source, binding, profile, rotations=(rotation,), prepared_sink=retain)
+        write_new(case_dir / "trials.json", batch.model_dump_json(indent=2).encode())
+        trial = batch.trials[0]
+        text_check = False
+        if trial.raw is not None:
+            actual_bitmap = regular_bytes(
+                case_dir / "ocr-input.png", profile.limits.max_upload_bytes
+            )
+            write_new(
+                case_dir / "raw-polygons.png",
+                _draw_polygons(actual_bitmap, trial.raw.detector_polygons),
+            )
+            text = " ".join(
+                " ".join((r.text or "").upper().split())
+                for r in sorted(
+                    (r for r in trial.raw.regions if r.recognition_order is not None),
+                    key=lambda r: r.recognition_order if r.recognition_order is not None else -1,
+                )
+            )
+            text_check = all(phrase in text for phrase in expected)
+        if batch.status == "complete":
+            selected = select_trial(batch, rotation)
+            write_new(case_dir / "selected.json", selected.model_dump_json(indent=2).encode())
+            write_new(
+                case_dir / "source-overlay.png",
+                _draw_polygons(_png(image), tuple(r.source_polygon for r in selected.regions)),
+            )
+            pixels = tuple(
+                tuple(
+                    apply_transform(_affine(a=float(display.width), d=float(display.height)), p)
+                    for p in r.display_polygon
+                )
+                for r in selected.regions
+            )
+            quads = tuple((p[0], p[1], p[2], p[3]) for p in pixels)
+            overlay = _draw_polygons(display_bytes, quads)
+            with Image.open(io.BytesIO(overlay)) as opened:
+                annotated = opened.copy()
+            painter = ImageDraw.Draw(annotated)
+            for region in selected.regions:
+                box = region.canonical_bbox
+                painter.rectangle(
+                    (
+                        box.x0 * display.width,
+                        box.y0 * display.height,
+                        box.x1 * display.width,
+                        box.y1 * display.height,
+                    ),
+                    outline="blue",
+                    width=2,
+                )
+            write_new(case_dir / "display-overlay.png", _png(annotated))
+        passed = batch.status == "complete" and text_check
+        cases.append(
+            {
+                "case": name,
+                "status": "passed" if passed else "failed",
+                "error_code": trial.error_code
+                or (None if text_check else "ocr_audit_text_mismatch"),
+                "requested_rotations": [rotation],
+                "selected_rotation": rotation if batch.status == "complete" else None,
+                "exif": exif,
+                "source_sha256": binding.source_sha256,
+                "page_number": 1,
+                "text_check": text_check,
+                "visual_review": "pending",
+            }
+        )
+        # Names are fixed host constants; no document/provider text is interpolated as HTML.
+        pictures = (
+            ("source-overlay.png", "ocr-input.png", "raw-polygons.png", "display-overlay.png")
+            if batch.status == "complete"
+            else ("source.png", "display.png")
+        )
+        gallery.append(
+            f"<section><h2>{name}: {'passed' if passed else 'failed'}</h2>"
+            + "".join(
+                f'<figure><figcaption>{picture}</figcaption><a href="{name}/{picture}">'
+                f'<img src="{name}/{picture}" alt="{picture}"></a></figure>'
+                for picture in pictures
+            )
+            + "</section>"
+        )
+    html = (
+        '<!doctype html><html lang="en"><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width">'
+        "<title>T021 geometry audit</title><style>body{font:16px system-ui;margin:2rem}"
+        "section{border-top:1px solid #888}"
+        "figure{display:inline-block;width:44%;vertical-align:top}"
+        "img{max-width:100%;max-height:700px}</style>"
+        "<h1>T021 geometry audit — visual review pending</h1>"
+        "<p>Red: mapped polygons. Blue: canonical enclosing boxes. "
+        "Compare source, OCR input, raw polygons and display overlay. "
+        "Click an image for full size. Inspect every text edge for displacement, "
+        "mirroring, crop or missing regions. "
+        "Text and mathematical checks do not approve alignment.</p>" + "".join(gallery) + "</html>"
+    )
+    write_new(output / "index.html", html.encode())
+    receipt = {
+        "version": "extract-ocr-geometry-audit-v1",
+        "audit_id": str(uuid4()),
+        "status": "passed" if all(c["status"] == "passed" for c in cases) else "failed",
+        "cases": cases,
+        "visual_review": "pending",
+        "proposal_only": True,
+        "approval_available": False,
+        "configuration_sha256": profile.configuration_sha256,
+        "code_sha256": sha256(Path(__file__).read_bytes()),
+        "evidence_code_sha256": sha256(
+            (ROOT / "src/extraction_workbench/evidence.py").read_bytes()
+        ),
+        "lock_sha256": sha256((ROOT / "uv.lock").read_bytes()),
+        "scope": (
+            "six independent synthetic pages; explicit known single rotation per page; "
+            "not corpus readiness"
+        ),
+        "files": {
+            str(p.relative_to(output)): sha256(p.read_bytes())
+            for p in sorted(output.rglob("*"))
+            if p.is_file()
+        },
+    }
+    write_new(output / "READY.json", encoded(receipt))
+    return receipt
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv and argv[0] == "_worker":
         return _worker(argv[1:])
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("inventory", "probe"):
+    for name in ("inventory", "probe", "geometry-audit"):
         selected = commands.add_parser(name)
         selected.add_argument("--config", required=True, type=Path)
         selected.add_argument("--output", required=True, type=Path)
@@ -978,7 +1643,11 @@ def main(argv: list[str] | None = None) -> int:
                 )
             )
             return 0
-        receipt = compatibility_probe(profile, output)
+        receipt = (
+            geometry_audit(profile, output)
+            if args.command == "geometry-audit"
+            else compatibility_probe(profile, output)
+        )
         print(json.dumps(receipt, sort_keys=True))
         return 0 if receipt["status"] == "passed" else 1
     except Exception as error:

@@ -73,8 +73,12 @@
   worker (10.253s). Local straight-English compatibility is measured with the recorded startup
   policy; canonical transforms/rotations and corpus behavior remain later scope. Learner explicitly
   replied Approve T020 on 2026-10-20, accepting its visual/implementation review; T020 complete.
-  T021 is a bounded proposal only, unapproved and unimplemented, including its explicit geometry
-  report addition. See docs/evidence/extract/T019.md, T020.md and T021.md.
+  T021 was explicitly approved on 2026-10-20, including its geometry report addition. Standalone
+  EXIF/alignment/cardinal-trial tooling is implemented: 60 new deterministic cases and 988 total
+  passed / two real_ocr deselected in 60.08s; Ruff/format/mypy pass. No actual T021 OCR/audit
+  generation occurred. Learner real six-case execution and visual/implementation review remain
+  pending, so T021 stays unchecked and T022 unapproved. See docs/evidence/extract/T019.md,
+  T020.md and T021.md.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification
@@ -143,7 +147,16 @@
   owned-process/server inspection. No old source/test/scorer/default-profile changes. Dependency
   resolution/sync, model acquisition/inventory and actual OCR checks remain learner-run unless
   explicitly delegated. The lock must be genuinely generated; do not fabricate it or report
-  deselected/mocked providers as readiness. T021 geometry and T022 routing remain later scope.
+  deselected/mocked providers as readiness. T022 routing remains later scope.
+- T021 approval includes standalone EXIF/crop/scale/cardinal alignment, explicit trial control,
+  the geometry report addition, deterministic/static checks and disposable owned-process/socket
+  regression fixtures. Mentor verification ran no real SDK/model. Actual six-case audit input/
+  overlay generation and real inference remain learner-run unless explicitly delegated. Existing
+  provider guards, T020 assets/profile/runs, T019 corpus/scorer/runtime, old tests, contracts,
+  native rendering, dependencies/lock and application routing/publication are protected. All
+  requested trials share min(60s, profile budget, caller deadline); host image preparation is
+  synchronous with surrounding budget checks, not independently preempted. Retain partial
+  receipts and require explicit selection; actual visual acceptance is still required for closure.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

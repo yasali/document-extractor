@@ -333,3 +333,11 @@ unproven; learner implementation review pending.
 compatibility task, with execution/inspection attribution and all failures preserved.
 T021 is only a proposed follow-up for EXIF/rotation/transform correctness. Do not claim
 that geometry, mixed-page extraction, corpus improvement or independent mastery exists yet.
+
+2026-10-20 T021 bounded engineering: learner authorized standalone geometry/trial work;
+mentor implemented and independently checked all-eight EXIF landmarks, affine order/inverse,
+all-corner bounds, explicit selection and a cumulative startup deadline. Final 60 new / 988
+total deterministic tests and static checks passed; preserve the initial sandbox inspection
+failure separately. The real six-case audit and learner visual review have not happened.
+Attribute design/code/tests to mentor and approval to learner. No physical alignment, corpus
+improvement, full readiness or independent learner mastery is established by these checks.

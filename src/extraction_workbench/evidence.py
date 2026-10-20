@@ -159,6 +159,38 @@ def page_transform(
         raise EvidenceError("invalid_geometry") from None
 
 
+def exif_pixel_transform(
+    width: int, height: int, orientation: int
+) -> tuple[AffineTransform, int, int]:
+    """Encoded pixel edges -> EXIF-normalized pixel edges (centers use the same map).
+
+    All eight states include reflections. This describes one actual normalization;
+    callers with already-rendered pixels must use their existing complete display map.
+    """
+    if (
+        type(width) is not int
+        or type(height) is not int
+        or min(width, height) <= 0
+        or type(orientation) is not int
+        or orientation not in range(1, 9)
+    ):
+        raise EvidenceError("invalid_geometry")
+    coefficients = {
+        1: (1, 0, 0, 1, 0, 0),
+        2: (-1, 0, 0, 1, width, 0),
+        3: (-1, 0, 0, -1, width, height),
+        4: (1, 0, 0, -1, 0, height),
+        5: (0, 1, 1, 0, 0, 0),
+        6: (0, 1, -1, 0, height, 0),
+        7: (0, -1, -1, 0, height, width),
+        8: (0, -1, 1, 0, 0, width),
+    }
+    transform = AffineTransform(
+        **dict(zip("abcdef", map(float, coefficients[orientation]), strict=True))
+    )
+    return (transform, height, width) if orientation >= 5 else (transform, width, height)
+
+
 def canonical_box(polygon: tuple[Point, ...], geometry: PageGeometry) -> CanonicalBox:
     """Transform every vertex, check inverse roundtrips, then enclose; never clip."""
     try:

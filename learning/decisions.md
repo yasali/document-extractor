@@ -672,3 +672,15 @@ Propose T021 with existing affine contracts, explicit EXIF-normalized input stat
 operator-recorded cardinal selection from R3. No confidence-based orientation winner or
 new threshold is inferred. Geometry report/six-case audit are proposed for approval;
 T021 implementation and T022 integration remain unauthorized.
+
+## 2026-10-20 — Implement approved T021 with explicit geometry and page budget
+
+After learner approval, use the trusted host's explicit encoded_source/rendered_bitmap state
+and complete display geometry. Retain ordered invertible transforms and every raw vertex;
+do not replay EXIF on rendered pixels, guess orientation or discard low-score/null regions.
+Require an explicit rotation selection from a complete requested-trial batch. One deadline
+is capped at min(60 seconds; profile; caller), including preparation and every SDK startup;
+completed observations survive later failure. Host image work remains synchronous with
+surrounding checks; no hard OS preemption claim. Deterministic verification passed 60 new /
+988 total cases and static checks. Actual six-case execution and learner review remain pending;
+do not close T021 or begin T022 on synthetic evidence. All earlier measurements stay immutable.

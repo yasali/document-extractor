@@ -367,3 +367,11 @@ Learner review is still required; independent explanation remains unassessed.
 The next geometry proposal distinguishes actual OCR pixel coordinates from displayed-page
 coordinates, retaining transforms and explicit orientation provenance. Geometry and bounded
 trial orchestration are not yet implemented. Review acceptance is not independent mastery.
+
+2026-10-20 T021 approved implementation: reflection then rotation has an explicit order;
+all four vertices of a skewed quad are needed before an enclosing box. Already-normalized
+pixels use their complete existing map once. Four requested orientations share one page
+deadline, not four separate budgets; raw observations and failed/not-started trials remain
+diagnostic evidence. Mentor verified 60 new deterministic cases / 988 total plus static checks,
+including owned-worker faults. No actual T021 OCR/audit or learner visual decision yet.
+Guided explanation is offered here; independent learner prediction/explanation is unassessed.
