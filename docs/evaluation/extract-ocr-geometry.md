@@ -1,8 +1,9 @@
 # T021 OCR geometry checkpoint
 
 **State, 2026-10-20**: Explicit learner implementation approval received. Standalone
-geometry/trial tooling is implemented; real six-case execution and visual/implementation
-review remain pending. T021 stays unchecked. T022 routing is not authorized or implemented.
+geometry/trial tooling is implemented. Learner real six-case test passed in 35.78s; mentor
+verified all saved hashes/receipts and inspected the six display overlays. Learner visual/
+implementation review remains pending. T021 stays unchecked. T022 routing is not authorized.
 This report does not amend frozen labels, scorer semantics or quality thresholds.
 
 ## Coordinate contract
@@ -98,7 +99,7 @@ Final unchanged-source regression with that permission: **988 passed, 2 real_ocr
 in 60.08s**. Ruff, formatting (41 files), mypy (20 source files) and diff whitespace checks
 pass. These are mentor-executed delegated checks; no actual OCR SDK ran.
 
-## Six-case real audit: learner execution pending
+## Six-case real audit: learner execution completed
 
 The audit independently draws GEOMETRY CASE 021 and TOTAL USD 246.80 on a 1200x600 page.
 No T010 sources/labels, T019 baseline or T020 input/capture is read. Each page requests one
@@ -132,7 +133,8 @@ Prerequisites verified by mentor read-only inspection, without provider construc
 - Unchanged lock: 45a3dd91fa2c5791c55c8433be92d18d1a9938f1e041483b8d35bfafded8e343.
 - Proposed output root absent; module command help verified with installed Python.
 
-Run in **Terminal**, once, using the existing environment and local assets:
+The learner completed this **Terminal** command using the existing environment and local
+assets. It is retained as execution history; do not rerun into the existing output root:
 
 ```sh
 cd /Users/Yasir.Ali/yasir_docs/document-extractor && \
@@ -149,10 +151,64 @@ the old T020 test. A failed/unavailable provider is a failure, never a skip. Ret
 pytest output. Do not precreate, delete or reuse the output directory; retain failures and
 request a fresh numbered destination for a diagnosed retry.
 
-After execution, inspect all six cases in the generated index. Compare each raw OCR polygon
+Next, inspect all six cases in the generated index. Compare each raw OCR polygon
 with its text, then the source/display overlays; check all four edges for shifted, mirrored,
 cropped, omitted or extra regions. Click full-size images when needed. Boxes on deliberately
 rotated source/display pages should follow that rotation; only the OCR input is corrected.
-Any systematic displacement blocks acceptance. Actual receipts and learner overlay decisions
-will be appended here when observed; neither exists yet. Six synthetic pages do not fulfill
-T024's later ten-overlay/corpus gate. Independent learner explanation remains unassessed.
+Any systematic displacement blocks acceptance. Actual receipts follow; learner overlay
+decisions remain pending. Six synthetic pages do not fulfill T024's later ten-overlay/corpus
+gate. Independent learner explanation remains unassessed.
+
+## Actual audit readback — 2026-10-20
+
+Learner supplied **1 passed in 35.78s**. Mentor independently read the immutable saved artifacts;
+no OCR was rerun. Audit ID **929e5a65-7dc8-452b-841d-2849eec809ff**; READY.json SHA-256
+**c73fbfe9ed9679583e5b763ab29b5f03a7fa72c6e1dd8910a3524e5107d81180**. All 56 declared file
+hashes match, with no extra audit files except READY itself. Typed trial/geometry/selected
+records, source/page/input/capture joins, transforms/inverses and enclosing boxes match.
+Readback's first exact-equality comparison of equivalent floating-point composites differed
+by at most 1.11e-16; numerical comparison resolved that diagnostic without changing code,
+artifacts, coordinate bounds or test expectations. All displayed vertices remain strictly
+within the unit square.
+
+| Case | Selected rotation | Worker seconds | Page seconds | Regions | Actual text |
+|---|---:|---:|---:|---:|---|
+| cardinal-0 | 0 | 19.255235 | 19.273326 | 2 | Both exact lines |
+| cardinal-90 | 270 | 3.213734 | 3.237913 | 2 | Both exact lines |
+| cardinal-180 | 180 | 3.060053 | 3.076355 | 2 | Both exact lines |
+| cardinal-270 | 90 | 3.205701 | 3.217930 | 2 | Both exact lines |
+| exif-2 | 0 | 3.482072 | 3.498070 | 2 | Both exact lines |
+| exif-7 | 0 | 2.944471 | 2.957308 | 2 | Both exact lines |
+
+Each actual worker exited 0, was reaped and was not terminated; each page completed below
+its capped 60-second budget. The exact text is GEOMETRY CASE 021 and TOTAL USD 246.80 in
+recognition order for all six cases. All corrected OCR PNGs share SHA-256
+699dbe2d6d16cb7e7aebd939410e7618e53143bf19da96ffef1fe38b75792d5c.
+This is one synthetic layout under six source transformations, not six independent layout
+families or an accuracy benchmark. There was one explicitly requested correction per page.
+Real crop/scale, all eight EXIF states and four sequential startups per page are not measured
+by this run; those software contracts have their separate deterministic evidence.
+
+Recorded adapter code SHA-256 is
+0d6f6bdf2118802e15d221968d1814c3c57096b666bd5939b333fe486b6964cf,
+evidence code 813fc9757a5f46eaba1a101a59f8c5c5df7dc904b510b9efddac3c93f4b7a641.
+Both match the current source from implementation commit 1d2854d. Profile bytes/configuration,
+lock, six model assets and the recorded PaddleOCR 3.4.0 / PaddlePaddle 3.3.1 / PaddleX 3.4.3
+identities match readback. Python 3.12.14, selected det/rec models and native-arm64-no-x86-avx-v1
+startup policy are retained in captures. Old T020/T019 artifacts remain unchanged.
+
+Mentor visually inspected all six actual display-overlay PNGs, the common raw overlay and
+both mirrored-source overlays. Each polygon/box encloses its corresponding full printed line,
+without visible systematic shift or clipping. Cardinal source/display pages intentionally
+retain their rotation; mirrored encoded sources retain mirrored text while EXIF-normalized
+display pages are upright. This inspection is distinct from learner acceptance and cannot
+certify other source layouts/transforms. Raw canonical_alignment_verified remains false;
+aligned visual_alignment remains unreviewed in the immutable run.
+
+The gallery is `var/t021-ocr-geometry-audit-v1/index.html`. A dedicated mentor-owned read-only
+loopback server exposes this audit root at http://127.0.0.1:54687/index.html for learner review
+(temporary, app browser open queued). Initial sandbox bind was denied; the permitted owned
+loopback retry succeeded. No model execution or audit mutation accompanied serving. Next:
+learner checks every case's raw/source/display panels, then accepts or rejects T021's visual/
+implementation review. Task remains unchecked and T022 unapproved. No additional test command
+is needed for this review checkpoint.

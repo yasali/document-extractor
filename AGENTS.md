@@ -75,9 +75,11 @@
   replied Approve T020 on 2026-10-20, accepting its visual/implementation review; T020 complete.
   T021 was explicitly approved on 2026-10-20, including its geometry report addition. Standalone
   EXIF/alignment/cardinal-trial tooling is implemented: 60 new deterministic cases and 988 total
-  passed / two real_ocr deselected in 60.08s; Ruff/format/mypy pass. No actual T021 OCR/audit
-  generation occurred. Learner real six-case execution and visual/implementation review remain
-  pending, so T021 stays unchecked and T022 unapproved. See docs/evidence/extract/T019.md,
+  passed / two real_ocr deselected in 60.08s; Ruff/format/mypy pass. Learner actual six-case
+  audit passed in 35.78s; mentor verified 56 file hashes and typed records/source/bitmap/provider
+  identities, six successful workers and actual overlays. This measures one synthetic layout
+  transformed six ways, with one explicit correction per page. Learner visual/implementation
+  review remains pending, so T021 stays unchecked and T022 unapproved. See docs/evidence/extract/T019.md,
   T020.md and T021.md.
   Conceptual explanations remain unassessed; do not claim mastery.
 

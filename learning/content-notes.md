@@ -375,3 +375,12 @@ deadline, not four separate budgets; raw observations and failed/not-started tri
 diagnostic evidence. Mentor verified 60 new deterministic cases / 988 total plus static checks,
 including owned-worker faults. No actual T021 OCR/audit or learner visual decision yet.
 Guided explanation is offered here; independent learner prediction/explanation is unassessed.
+
+
+2026-10-20 T021 measured geometry: learner real six-case test passed in 35.78s. Original
+source/display pages intentionally retain cardinal rotation while OCR inputs are corrected;
+EXIF mirrored sources become upright display pages through their one recorded transform.
+Actual raw/source/display boxes align visually in mentor inspection and all file/identity
+joins match. This is one layout under six transformations, not independent layout coverage.
+Learner visual acceptance and independent explanation remain unassessed. Equivalent floating
+composites differed at 1.11e-16 in readback; numerical comparison changes no coordinate bounds.

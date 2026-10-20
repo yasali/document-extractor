@@ -341,3 +341,11 @@ total deterministic tests and static checks passed; preserve the initial sandbox
 failure separately. The real six-case audit and learner visual review have not happened.
 Attribute design/code/tests to mentor and approval to learner. No physical alignment, corpus
 improvement, full readiness or independent learner mastery is established by these checks.
+
+
+2026-10-20 T021 actual measurement: learner ran six transformed synthetic pages in one
+35.78s passing real test. Mentor independently verified all 56 file hashes, six successful
+worker receipts, exact text, source/display mappings and actual drawings. Attribute execution
+to learner and tooling/readback to mentor. This supports this one layout's six transformations;
+real crop/scale, corpus accuracy and independent mastery remain unproven. Learner visual/
+implementation review is pending; retain that gate before claiming completed T021.

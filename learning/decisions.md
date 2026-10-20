@@ -684,3 +684,14 @@ completed observations survive later failure. Host image work remains synchronou
 surrounding checks; no hard OS preemption claim. Deterministic verification passed 60 new /
 988 total cases and static checks. Actual six-case execution and learner review remain pending;
 do not close T021 or begin T022 on synthetic evidence. All earlier measurements stay immutable.
+
+
+## 2026-10-20 — Preserve actual T021 evidence; await learner overlay acceptance
+
+Accept learner's measured 35.78s real six-case pass after independent 56-file/record/worker
+readback. All six have exact text and complete owned workers; mentor overlay inspection
+shows no systematic shift or clipping. Preserve the immutable run and keep its visual flags
+unreviewed. One synthetic layout transformed six ways does not establish corpus coverage,
+real crop/scale or four startups within one page. Supply a loopback gallery for learner
+inspection; do not close T021 or start T022 until the required learner review is accepted.
+No new provider execution or implementation change is needed at this checkpoint.
