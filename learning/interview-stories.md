@@ -267,3 +267,9 @@ resolved/provisioned/run real OCR yet; no OCR readiness, corpus improvement or m
 to the learner and inspection to the mentor. There is still no installed-provider, model or
 real OCR outcome; do not turn dependency resolution into a compatibility/improvement claim.
 Independent understanding remains unassessed.
+
+
+2026-10-20 T020 setup failure: learner reported the mentor's incorrect sync command; mentor
+reproduced the editable-project build rejection and verified a narrow exception using tagged
+policy and offline dry runs. Attribute diagnosis/correction to the mentor and execution evidence
+to the learner. A successful plan is not installation or OCR compatibility.

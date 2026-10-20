@@ -662,3 +662,10 @@
 - Learner executed the no-build lock command: 87 packages resolved in 2.07s. Mentor compared the actual file against b1ee9ab: 43 additions, no prior-pin version changes or removals; all additions have matching local wheel tags. PaddleOCR/PaddlePaddle/PaddleX pins are 3.4.0/3.3.1/3.4.3.
 - Lock SHA-256: 45a3dd91fa2c5791c55c8433be92d18d1a9938f1e041483b8d35bfafded8e343. Resolution is learner execution; metadata comparison is mentor inspection. No optional install/import/model/inference evidence exists yet. Earlier deterministic tests used the preceding environment/lock.
 - Next: learner runs the reviewed locked extra sync with --no-build; installed uv help confirms editable project builds remain allowed. Sync/assets/real probe/review pending, T020 unchecked, T021 unapproved. Independent understanding unassessed; no application changes or repeated tests for this documentation/lock checkpoint.
+
+
+## 2026-10-20 — T020 sync failed; corrected plan verified
+
+- Learner ran the mentor command: uv rejected the editable project under global --no-build after resolving 87 packages. Earlier help-based assurance was incorrect and is superseded by this observed failure.
+- Mentor reproduced the failure with an offline dry run (exit 2), then verified --no-binary-package document-extractor as a project-only exception (exit 0; 44 planned installs and one uninstall). Tagged uv build-policy source confirms the exemption. No downloads/builds/install/provider imports occurred.
+- Next: learner executes corrected sync from the compatibility report; actual installation and all later compatibility gates remain pending. Lock unchanged, T020 unchecked, no independent learner diagnosis or understanding claimed.

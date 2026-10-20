@@ -582,3 +582,11 @@ zero prior-pin changes/removals and matching current-interpreter wheel tags for 
 Proceed to learner-owned --locked --extra ocr-paddle sync with --no-build; installed help confirms
 editable requirements can still build. Resolution/wheel tags cannot certify ABI imports, model
 assets or actual OCR. Keep T020 open until measured compatibility and learner review.
+
+
+## 2026-10-20 — Correct editable-project exception after failed sync
+
+The learner's actual failure supersedes the earlier help-based assertion that --no-build alone
+permits this project install. Keep the global dependency build ban and explicitly exempt only
+document-extractor with --no-binary-package. Tagged uv 0.12.5 policy and paired offline dry runs
+confirm the corrected plan. Actual installation stays learner-owned and unobserved.

@@ -64,17 +64,29 @@ Run in **Terminal**:
 
 ```sh
 cd /Users/Yasir.Ali/yasir_docs/document-extractor
-uv sync --locked --extra ocr-paddle --python 3.12 --no-python-downloads --no-build
+uv sync --locked --extra ocr-paddle --python 3.12 --no-python-downloads --no-build \
+  --no-binary-package document-extractor
 ```
 
 Return the complete output. Expect project-local `.venv` synchronization, the three pinned
 optional distributions and their dependencies. The local editable project may be built.
-Installed uv 0.12.5 `uv help sync` and the [official no-build reference](https://docs.astral.sh/uv/reference/settings/#no-build)
-confirm that --no-build allows editable requirements while refusing operations needing
-source-distribution builds; cached previously built wheels may still be reused. No --upgrade,
---no-editable or unrelated environment target is requested. Keep --no-build on failure and
-return the diagnostic before proceeding. Installation does not establish imports, model
-readiness or working OCR. Do not run inventory or the real probe until their prerequisites exist.
+The original command without the project exception failed during learner execution:
+`document-extractor ... editable+.` was marked --no-build with no binary distribution.
+The installed help's editable wording did not establish successful planning; the earlier
+interpretation was wrong. Mentor reproduced that exact failure with an offline dry run.
+
+The corrected command keeps --no-build and adds --no-binary-package document-extractor.
+The [tagged uv 0.12.5 build-policy source](https://github.com/astral-sh/uv/blob/0.12.5/crates/uv-configuration/src/build_options.rs#L65)
+explicitly exempts a named no-binary package from the global build ban. Thus only the local
+project is allowed to build; dependency source builds remain blocked. Cached previously built
+wheels may still be reused. No --no-editable or --upgrade is requested.
+
+Observed mentor check: same installed uv, project and lock, with --offline --dry-run and a
+new temporary cache. Original command exits 2 with the learner's error; adding only the
+project exception exits 0 and plans 44 installs (43 added packages plus project replacement),
+one uninstall. No environment mutation, downloads, provider import or build was performed.
+This verifies planning only; actual learner installation remains pending. Return the complete
+sync output before native-import checks, assets or the real probe.
 
 ## Remaining learner checkpoints (after prerequisite receipts)
 

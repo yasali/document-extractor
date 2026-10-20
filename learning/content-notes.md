@@ -300,3 +300,10 @@ until learner provisioning. Lock generation, actual assets/inference and explana
 compatibility from installed native imports and working OCR. --no-build still allows editable
 project packaging (verified in installed uv help). Sync, assets and real inference remain pending;
 this is guided execution, with no independent explanation or readiness claim.
+
+
+2026-10-20 correction: the previous --no-build/editable explanation was too strong. Learner
+execution failed on the project distribution. Mentor reproduced it offline and verified the
+project-only --no-binary-package exception against tagged source and a successful dry-run plan.
+Distinguish help wording, resolved installation planning and actual installation. No install or
+real OCR readiness follows from this diagnostic check; understanding remains unassessed.
