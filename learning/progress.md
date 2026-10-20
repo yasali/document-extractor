@@ -798,3 +798,11 @@
 - Learner explicitly replied Approve T023 after commit 3172212 and its verification/review handoff. T023 implementation is accepted and checked complete. The 42 new / 1,074 total deterministic passes and static checks remain mentor verification; conceptual explanation remains unassessed.
 - Prepared the first T024 checkpoint: assemble a hash-bound review pack from existing actual native/OCR/mixed audit records, nominate ten overlays with native/scanned/rotated/multi-page coverage, and collect fresh gate decisions without rewriting historical flags. No implementation or execution is authorized yet.
 - Inspection confirms that RulesMapper rejects OCR observations, baseline.extract uses the native-only service, and line-level OCR header regions cannot supply invented word boxes. OCR mapping/baseline wiring requires a later concrete proposal after the overlay gate. No source/test/runtime/corpus changes or redundant tests in this closure turn.
+
+
+## 2026-10-20 — T024 first checkpoint approved and technically verified
+
+- Learner approved only the audit-first scope. Added one test/operator harness and the evidence review guide; no production or old-test changes. The nine initial helper-absence failures preceded implementation. A later command test exposed verbose stdout; fixed it without weakening existing tests.
+- Mentor delegated checks: 29 focused cases passed in 4.25s; full 1,103 passed / three real_ocr deselected in 108.78s. Ruff/format (45 files)/mypy (21 production sources) pass. Disposable OCR responses are simulated; tests are software evidence.
+- Read-only actual inventory verified original receipts/members, typed records/geometry and all 18 overlays, selecting ten primary entries. Historical native code matches exactly; original evidence and OCR geometry definitions remain compatible, with current full hashes bound to saved actual records. No SDK rerun or permanent collection was generated.
+- Next learner command is in docs/evaluation/extract-evidence-audit.md. Assemble the fresh var/t024-evidence-review-v1 collection and return the concise receipt, then inspect each primary anchor for alignment. All decisions start unreviewed. T024 stays unchecked; later OCR mapping/corpus baseline scope is unapproved. Independent explanation remains unassessed.

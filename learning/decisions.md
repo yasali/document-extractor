@@ -762,3 +762,14 @@ audit bytes and retain historical identities in a new review pack, then record l
 separately. Do not enable OCR mapping before that gate or silently expand native-only batch
 tooling. A subsequent bounded proposal must name the mapping/baseline files it actually needs.
 Ten selected calibration overlays establish their measured alignment scope, not ten layout families.
+
+
+## 2026-10-20 — Approved T024 checkpoint reuses verified calibration evidence
+
+Implement the approved collection as one explicit test/operator harness. Support each original
+receipt format, typed identity/geometry checks and historical code comparison without rerunning
+OCR or changing old flags. Copy only selected PNG/PDF/JSON members into an exclusively created
+new directory, render source text inertly and start every decision unreviewed. Exact primary
+membership, required coverage and no systematic displacement are separate review conditions.
+29 new / 1,103 total tests and static checks pass under mentor delegation. Learner owns permanent
+assembly and visual decisions; neither the pending gate nor future baseline wiring is complete.

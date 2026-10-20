@@ -399,3 +399,11 @@ synthetic passes and source-evidence handoff. Attribute the code/checks to mento
 to learner; conceptual mastery remains unassessed. The next audit-first T024 proposal has no
 implementation result. Existing real calibration sources may support a scoped overlay review,
 while OCR corpus mapping and its retained baseline remain separate, unmeasured work.
+
+
+2026-10-20 T024 first checkpoint: learner approved an audit-first scope; mentor implemented
+receipt/member/identity/geometry validation and an inert review collection with 29 new tests.
+Full 1,103 deterministic passes and static checks support those contracts, with real OCR excluded.
+Read-only saved actual evidence contains 18 overlays / ten primary entries; meaningful collection
+assembly and visual gate acceptance remain learner-owned and pending. No baseline gain, model
+progression, automatic mapping readiness or independent learner mastery is established.

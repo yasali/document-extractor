@@ -94,7 +94,12 @@
   Rules v2 supports explicit two-page row framing, preserves identical items and cross-page
   anchors, and fails unresolved joins without a proposal. Old tests/boundary/scorer/profile/
   runtime/corpus are unchanged. Learner explicitly accepted implementation review on 2026-10-20;
-  T023 complete. T024 has an audit-first proposal only and remains unapproved. These are synthetic contract results, not corpus quality.
+  T023 complete. T024 first audit checkpoint was explicitly approved on 2026-10-20; tooling
+  is implemented in the new test_mixed_acceptance.py harness only. Mentor observed 29 new /
+  1,103 total passes, three real_ocr deselected in 108.78s, and Ruff/format/mypy passing.
+  Read-only actual inventory verifies 18 overlays / ten primary entries from saved T012/T021/
+  T022 packs; no permanent collection generation or new OCR occurred. Learner assembly/review
+  remain pending. T024 stays unchecked; subsequent mapping/baseline wiring is unapproved. These are synthetic contract results, not corpus quality.
   See docs/evidence/extract/T019.md, T020.md, T021.md, T022.md and T023.md.
   Conceptual explanations remain unassessed; do not claim mastery.
 
@@ -196,8 +201,17 @@
   contract file, normalizer, profile/limit, dependency, scorer, corpus, provider, runtime or
   default app selection change is included. Preserve earlier artifacts and labels. No actual
   OCR/model call, meaningful generation/migration, corpus evaluation or T024 work is authorized.
-  The next proposed T024 checkpoint assembles/reviews existing actual overlays only, as specified
-  in docs/evidence/extract/T024.md; later OCR mapping/baseline wiring needs its separate proposal.
+  T023 acceptance does not authorize later work.
+- T024 first-checkpoint approval includes only the new tests/integration/test_mixed_acceptance.py,
+  docs/evaluation/extract-evidence-audit.md and its named evidence/task/learning records. Mentor
+  deterministic/static verification and existing owned disposable process/socket/test DB
+  regressions are delegated; observed 29 new / 1,103 total passes and static checks. Actual
+  permanent collection assembly remains learner-run unless explicitly delegated. Only the
+  three known saved audit packs may be read; preserve their hashes and review flags. No new
+  OCR/model call, source generation, provider acquisition, runtime migration, corpus evaluation,
+  source/old-test/profile/scorer/label change or mapping enablement is included. Ten exact
+  source-bound primary decisions and no systematic displacement are required after generation.
+  T024 remains open; mapping/baseline wiring needs a separate proposal after that visual gate.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

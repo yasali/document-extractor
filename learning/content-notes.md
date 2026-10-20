@@ -435,3 +435,12 @@ This does not assess independent explanation. T024 separates observing alignment
 that evidence gate, enabling OCR mapping and measuring a baseline. A whole OCR line containing
 several table headings cannot yield separate column boxes merely by splitting its text.
 Retain unsupported geometry as a failure; do not manufacture word boxes or tune the frozen scorer.
+
+
+2026-10-20 T024 tooling: a hash-valid saved pack can still have displaced evidence or unsupported
+row mapping. Receipt/typed/transform checks establish identity and software consistency; human
+review checks the printed anchor. Ten primary entries combine six native and four cardinal OCR
+observations, with eight supplementary entries. Related rotations are calibration coverage, not
+independent layout families. Do not copy old visual flags into current acceptance. The 29 new
+contract tests and 1,103 total passes do not measure OCR corpus field accuracy. Optional learner
+explanation remains unassessed; permanent assembly/review are next.
