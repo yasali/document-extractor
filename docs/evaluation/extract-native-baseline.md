@@ -1,10 +1,9 @@
 # Initial native rules baseline
 
-**State (2026-10-20)**: Learner executed native batch `33c9c644-cbd9-4e21-905b-84cffc58baff`.
-All 12 predictions are retained; none succeeded (nine native document-recognition failures and
-three unusable scan/image inputs). Learner also prepared all 12 cases/ten smoke members with
-unchanged predictions. Dev/smoke scoring and learner outcome review remain pending. No field-accuracy
-or improvement threshold is declared passed.
+**State (2026-10-20)**: Learner executed extraction, independent preparation and both scoring
+commands. Development and smoke reports retain all 12/10 cases and score 0/12 and 0/10 exact
+successes; both exits are 1. Native recognition and scan capability gaps remain. The baseline is
+saved for learner review; no accuracy target or extraction-readiness claim is passed.
 
 ## Inputs and boundaries
 
@@ -134,11 +133,11 @@ persists; native worker supervision does not close it.
 | Evidence | Current value |
 |---|---|
 | Native batch identity and exit | `33c9c644-cbd9-4e21-905b-84cffc58baff`; exit 1; execution complete |
-| Development evaluation run/report IDs | Pending |
-| Smoke evaluation run/report IDs | Pending |
+| Development evaluation run/report IDs | Run `56b58dc7-18fa-4682-a397-81f09a60a080`; report `17c7a578-bd29-4d09-bc09-44cb10cafede` |
+| Smoke evaluation run/report IDs | Run `578abcfd-7a9b-4cdb-bf83-39d423a81dac`; report `cae9ac30-c441-4c5e-a218-2af6f38d70fe` |
 | Case coverage and missing predictions | All 12 predictions retained; none omitted; ten smoke members |
 | Native/scanned/family outcomes | 9 native: unclassifiable_document; 3 scan/image: no_usable_text; all four families retained |
-| Field/status/row and exact-document correctness | Pending |
+| Field/status/row and exact-document correctness | Dev: field/status 0/192; row recall 0/24; exact 0/12. Smoke: field/status 0/160; row recall 0/20; exact 0/10. Row precision undefined (0/0). |
 | Semantic evidence support | Unknown; separate human inspection required |
 | Peak memory | Unknown; not measured by this harness |
 | Accuracy or automation gate | Not assessed; no target declared |
@@ -175,3 +174,44 @@ Projection metadata declares nine native, three scanned and zero mixed cases. Da
 contents remain outside the mentor's context; full scoring input checks are the next operator step.
 Run both scoring commands above. Existing extraction failures are expected to produce exit 1
 while retaining reports. Return both JSON receipts; preparation alone is not measured accuracy.
+
+
+## Saved dev/smoke reports — 2026-10-20
+
+Both learner-run reports are verified and ready for review. The command examples above are the
+completed history; their output directories exist and must not be reused for another run.
+
+| Outcome | Development | Smoke |
+|---|---:|---:|
+| Retained cases | 12/12 | 10/10 |
+| Execution / exact successes | 0/12 | 0/10 |
+| Native recognition failures | 9 | 7 |
+| Scan/image no_usable_text failures | 3 | 3 |
+| Field/status correctness | 0/192 | 0/160 |
+| Eligible value correctness | 0/189 | 0/157 |
+| Row recall | 0/24 | 0/20 |
+| Row precision | Undefined (0/0) | Undefined (0/0) |
+| Unsupported fills | 0 | 0 |
+| Eval/scorer exit | 1/1 | 1/1 |
+
+Reports: [development](../../var/t019-native-report-dev-v1/17c7a578-bd29-4d09-bc09-44cb10cafede.json)
+and [smoke](../../var/t019-native-report-smoke-v1/cae9ac30-c441-4c5e-a218-2af6f38d70fe.json).
+These are local ignored evidence files; the saved IDs/hashes in [T019](../evidence/extract/T019.md)
+identify them if the runtime directories are moved. The smoke report selects the original ten
+members from the same predictions, with no second extraction. No cases were omitted or errors waived.
+
+All four family slices remain (dev 3/3/3/3; smoke 3/3/2/2). Native/scanned case counts are dev 9/3
+and smoke 7/3; mixed and simulated slices are empty. All cases retain trace links. The evaluator
+checked its inputs before writing both reports; mentor readback matched receipts, report/manifest/
+prediction hashes and case identity joins without opening independent dataset/label contents.
+
+These zeros principally measure upstream recognition/capability failure: no complete candidate
+exists. Zero unsupported fills therefore does not establish accuracy, and undefined row precision
+is not a perfect rate. Semantic evidence support remains unknown; quality_gate stays not_assessed.
+The synthetic straight-table/browser checks show only their demonstrated supported layout.
+The actual corpus does not establish native extraction readiness. Retain these frozen results;
+classification repair would need a separately scoped follow-up and preserved before/after evidence.
+The OCR path alone will not demonstrate native-recognition repair. No full Extract completion.
+
+Learner baseline/implementation review is the remaining T019 checkpoint; no command is required.
+Independent conceptual explanation remains unassessed. Prior pending-scoring notes are historical.

@@ -41,9 +41,11 @@
   one sandbox-permitted socket-test rerun, plus Ruff/mypy. Learner ran the accepted 12-document
   batch on 2026-10-20: all 12 terminal predictions retained, none succeeded (nine native
   unclassifiable_document, three scan/image no_usable_text). Receipt/files/journal readback matches.
-  Learner also prepared the independent 12-case/ten-smoke scoring input; prediction bytes and
-  metadata joins match. Dev/smoke scoring remain learner-run unless delegated; reports and learner
-  review are pending. T019 stays unchecked; T020 is unapproved.
+  Learner also prepared and scored the independent inputs: dev/smoke reports retain 12/10 cases
+  with 0/12 and 0/10 exact-document correctness; both exits are 1, no expected-error waiver.
+  Metadata/predictions/report readback matches. T019 awaits learner baseline/implementation review
+  and stays unchecked; T020 is unapproved. Native recognition remains an unresolved capability gap;
+  this negative baseline does not establish full Extract readiness.
   See docs/evidence/extract/T018.md and T019.md.
   Conceptual explanations remain unassessed; do not claim mastery.
 

@@ -268,3 +268,11 @@ changing saved predictions. Learner preparation retains the original prediction 
 12/ten memberships. Metadata checks do not prove label correctness or measured extraction quality;
 the separate evaluator must verify and score inputs. Coding context has seen only hashes and
 metadata, not dataset expected values or private labels. Reports and learner explanation are pending.
+
+
+2026-10-20 scored baseline: exact success is 0/12 dev and 0/10 smoke, with every intended failure
+retained. Field/status zeros include upstream failures, not independently observed wrong candidate
+values. Row precision is undefined because no rows were proposed; zero unsupported fills likewise
+cannot establish useful accuracy. Report generation/input integrity, extraction completion and
+semantic correctness remain separate claims. Learner executed both scoring commands; report review
+and independent explanation remain pending. Preserve native-recognition and scan limitations.

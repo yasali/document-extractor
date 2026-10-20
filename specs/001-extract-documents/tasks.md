@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001–T018 complete. T019 tooling is technically verified (55 new tests, 846 passing observations and Ruff/mypy). Learner ran the 12-document native batch: 12 retained failures, no omitted cases; nine native classification failures and three unusable scan/image inputs. Learner label preparation is received with unchanged predictions; dev/smoke scoring and review remain pending; T019 stays unchecked. T020–T040 await bounded approval; known limits and unassessed understanding remain recorded.
+**Created**: 2026-10-18 · **Status**: T001–T018 complete. T019 tooling and meaningful learner-run baseline are verified: 55 new tests, 846 passing observations and Ruff/mypy; dev/smoke reports retain 12/10 cases with 0 exact successes and exits 1. Nine native recognition and three scan/image failures remain. T019 stays unchecked pending learner review; T020–T040 await bounded approval. No Extract readiness or independent mastery is claimed.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement

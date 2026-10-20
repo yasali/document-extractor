@@ -542,3 +542,13 @@ metadata joins and byte-identical predictions in the coding context; leave actua
 label/dataset content checks to the learner-run scorer. Keep expected_errors empty and preserve
 the nine native recognition failures and three unusable scans. Next are separate dev/smoke reports,
 not another extraction run or a label/recognition adjustment. No quality gate has been measured.
+
+
+## 2026-10-20 — Freeze measured all-case baseline; review only remains
+
+Learner dev/smoke reports retain 12/10 cases and score zero exact/execution successes with exits 1.
+Preserve all recognition/capability failures, original predictions and frozen scorer comparisons;
+no expected-error waiver or threshold adjustment. Report undefined precision as 0/0, unknown
+semantic support as unknown, and zero unsupported fills in context of zero candidates. T019
+review can accept honest measurement without certifying corpus extraction readiness. Native
+recognition repair requires separate scope; future OCR work alone cannot close that native gap.

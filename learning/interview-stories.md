@@ -237,3 +237,11 @@ its receipt. Mentor verified metadata and unchanged predictions without importin
 into coding context. All 12 failed extraction outcomes remain available to both upcoming reports.
 No accuracy result or improvement story follows from a prepared dataset. Meaningful scoring,
 learner outcome review and independent explanation remain pending.
+
+
+2026-10-20 measured T019 baseline: learner completed both scoring runs, preserving all 12/10 cases
+and obtaining zero exact successes. Mentor verified report identity/hash/prediction joins; negative
+evidence is retained without tuning fixtures or waiving failures. A defensible story now includes
+the difference between passing synthetic checks and failing an actual development corpus. It
+cannot claim readiness, improvement or independent mastery. Learner baseline review remains pending;
+native recognition repair is future separately scoped work, not a completed OCR/model achievement.
