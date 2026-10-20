@@ -261,3 +261,10 @@ no_usable_text outcomes yielded zero candidates while all 12 predictions remaine
 These are observed technical capability/recognition failures; there are no candidate field values
 to call wrong predictions. Independent scoring must still include every case. Label preparation
 is the separate next operator step. Learner execution is observed; explanation remains unassessed.
+
+
+2026-10-20 preparation checkpoint: independent expectations can be projected for scoring without
+changing saved predictions. Learner preparation retains the original prediction hash and all
+12/ten memberships. Metadata checks do not prove label correctness or measured extraction quality;
+the separate evaluator must verify and score inputs. Coding context has seen only hashes and
+metadata, not dataset expected values or private labels. Reports and learner explanation are pending.

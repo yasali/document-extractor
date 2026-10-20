@@ -41,8 +41,9 @@
   one sandbox-permitted socket-test rerun, plus Ruff/mypy. Learner ran the accepted 12-document
   batch on 2026-10-20: all 12 terminal predictions retained, none succeeded (nine native
   unclassifiable_document, three scan/image no_usable_text). Receipt/files/journal readback matches.
-  Separate development-label preparation/scoring remain learner-run unless delegated; reports and
-  learner review are pending. T019 stays unchecked; T020 is unapproved.
+  Learner also prepared the independent 12-case/ten-smoke scoring input; prediction bytes and
+  metadata joins match. Dev/smoke scoring remain learner-run unless delegated; reports and learner
+  review are pending. T019 stays unchecked; T020 is unapproved.
   See docs/evidence/extract/T018.md and T019.md.
   Conceptual explanations remain unassessed; do not claim mastery.
 

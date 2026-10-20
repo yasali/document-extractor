@@ -533,3 +533,12 @@ usable native text. Match the submitted receipt to hashes and journal metadata w
 private labels. Freeze this result and prepare/score it unchanged; do not tune recognition or
 substitute successful synthetic fixtures before saving the baseline. Label preparation/scoring
 remain learner commands unless delegated; reporting a completed batch is not extraction success.
+
+
+## 2026-10-20 — Prepared inputs preserve the frozen run
+
+Learner completed independent preparation for all 12 cases and ten smoke members. Verify only
+metadata joins and byte-identical predictions in the coding context; leave actual independent
+label/dataset content checks to the learner-run scorer. Keep expected_errors empty and preserve
+the nine native recognition failures and three unusable scans. Next are separate dev/smoke reports,
+not another extraction run or a label/recognition adjustment. No quality gate has been measured.

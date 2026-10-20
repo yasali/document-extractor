@@ -2,8 +2,9 @@
 
 **State (2026-10-20)**: Learner executed native batch `33c9c644-cbd9-4e21-905b-84cffc58baff`.
 All 12 predictions are retained; none succeeded (nine native document-recognition failures and
-three unusable scan/image inputs). Separate label preparation, dev/smoke scoring and learner
-outcome review remain pending. No field-accuracy or improvement threshold is declared passed.
+three unusable scan/image inputs). Learner also prepared all 12 cases/ten smoke members with
+unchanged predictions. Dev/smoke scoring and learner outcome review remain pending. No field-accuracy
+or improvement threshold is declared passed.
 
 ## Inputs and boundaries
 
@@ -93,8 +94,8 @@ override is used to hide native scan/layout limitations. Preserve both READY rec
 
 All these are meaningful evaluation/runtime commands owned by the learner unless explicitly
 delegated. The learner completed the first extraction checkpoint; its output is retained. The
-mentor verified its hashes/outcome metadata/journal with read-only checks and has not read actual
-private labels or run preparation/scoring. T019 remains open pending evaluation and learner review.
+mentor verified its hashes/outcome metadata/journal and prepared metadata with read-only checks;
+preparation is learner-executed. The mentor has not read actual private label contents or run scoring. T019 remains open pending evaluation and learner review.
 
 ## Inspect the retained evidence
 
@@ -161,3 +162,16 @@ before recording this baseline. The next checkpoint is the preparation command a
 READY SHA-256: `6afabfe1efd9e7fbc93d54a161e1ad890f7ff18fb5ddb61c2c21a5219511447f`.
 Predictions SHA-256: `c776e5e46e79843a1d2bea6b54e35364dca6d9d6a93da9bbdc63e21fc4a99611`.
 Detailed identities, slice counts and readback evidence are in [T019](../evidence/extract/T019.md).
+
+
+## Independent preparation checkpoint received — 2026-10-20
+
+The learner's prepared receipt declares 12 cases/ten smoke members and the same batch ID. The
+manifest, projection and unchanged prediction file hashes match saved metadata. Dataset identity
+is `fe97d79454ddc62f42822ccdf131cd46063a4403ccb394adc43d911758d7114c`.
+The original and prepared prediction SHA-256 remains
+`c776e5e46e79843a1d2bea6b54e35364dca6d9d6a93da9bbdc63e21fc4a99611`.
+Projection metadata declares nine native, three scanned and zero mixed cases. Dataset/label
+contents remain outside the mentor's context; full scoring input checks are the next operator step.
+Run both scoring commands above. Existing extraction failures are expected to produce exit 1
+while retaining reports. Return both JSON receipts; preparation alone is not measured accuracy.

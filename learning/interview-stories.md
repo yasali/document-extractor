@@ -230,3 +230,10 @@ three unusable scan/image) and none was omitted. Preserve this negative evidence
 passing synthetic tests; do not claim corpus readiness or an improvement. Label preparation/scoring,
 learner review and independent explanation are pending. The engineering lesson is an honest
 capability boundary, with execution attribution kept distinct from mentor implementation.
+
+
+2026-10-20 T019 preparation: learner executed the independent label-preparation step and supplied
+its receipt. Mentor verified metadata and unchanged predictions without importing expected facts
+into coding context. All 12 failed extraction outcomes remain available to both upcoming reports.
+No accuracy result or improvement story follows from a prepared dataset. Meaningful scoring,
+learner outcome review and independent explanation remain pending.
