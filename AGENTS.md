@@ -98,9 +98,11 @@
   is implemented in the new test_mixed_acceptance.py harness only. Mentor observed 29 new /
   1,103 total passes, three real_ocr deselected in 108.78s, and Ruff/format/mypy passing.
   Read-only actual inventory verifies 18 overlays / ten primary entries from saved T012/T021/
-  T022 packs; no permanent collection generation or new OCR occurred. Learner assembly/review
-  remain pending. T024 stays unchecked; subsequent mapping/baseline wiring is unapproved. These are synthetic contract results, not corpus quality.
-  See docs/evidence/extract/T019.md, T020.md, T021.md, T022.md and T023.md.
+  T022 packs. Learner assembled var/t024-evidence-review-v1: collection hash
+  b984d7e2e56cdaae99ffed51cd591e5429c743890d0e1bcb238504da75031dfb. Mentor verified 88
+  file hashes, 85 exact source-member copies and all typed/history/provenance joins. No new OCR
+  occurred. Ten-entry learner visual review remains pending. T024 stays unchecked; subsequent mapping/baseline wiring is unapproved. These are synthetic contract results, not corpus quality.
+  See docs/evidence/extract/T019.md, T020.md, T021.md, T022.md, T023.md and T024.md.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification
@@ -211,6 +213,8 @@
   OCR/model call, source generation, provider acquisition, runtime migration, corpus evaluation,
   source/old-test/profile/scorer/label change or mapping enablement is included. Ten exact
   source-bound primary decisions and no systematic displacement are required after generation.
+  Learner permanent assembly is now observed and mentor hash/identity readback verified. All
+  ten decisions remain unreviewed; a new owned collection gallery is available at 127.0.0.1:58380.
   T024 remains open; mapping/baseline wiring needs a separate proposal after that visual gate.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.

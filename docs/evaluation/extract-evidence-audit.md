@@ -1,7 +1,7 @@
 # Extract evidence audit — T024 first checkpoint
 
-**Date**: 2026-10-20. **Status**: Tooling implemented; permanent collection and learner gate
-review pending. This document is not a passing overlay gate or an OCR rules baseline.
+**Date**: 2026-10-20. **Status**: Learner permanent assembly complete; mentor hash/identity
+readback verified. Ten-entry learner gate review pending. This document is not a passing overlay gate or an OCR rules baseline.
 
 T023 is complete. The approved T024 checkpoint assembles saved calibration evidence only.
 It changes no production mapper, provider, pipeline, default app, corpus, label or scorer.
@@ -94,3 +94,15 @@ into this gate.
 After gate acceptance, a second T024 proposal will address actual OCR mapping/baseline wiring.
 The frozen 12/10 corpus baseline has not run with OCR; its results remain unknown. No model work
 or extraction-quality claim follows from this review collection.
+
+
+## Observed learner assembly — 2026-10-20
+
+The learner returned the expected 18/10/88 receipt. Mentor verified all collection hashes,
+85 exact copied source members, typed entries/provenance and code-history joins without
+rerunning OCR. Collection hash b984d7e2e56cdaae99ffed51cd591e5429c743890d0e1bcb238504da75031dfb;
+READY hash 1ecb0d35433de045aefb5296699b852d9dc7b3a4447bd7c908ff71ff209d8588.
+
+[Open the T024 gallery](http://127.0.0.1:58380/index.html). Ten Primary entries remain
+unreviewed as shown in the table. No input/collection flag was rewritten. Next: visual
+acceptance or rejected IDs/reasons, then a separate second-checkpoint proposal.

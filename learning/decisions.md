@@ -773,3 +773,12 @@ new directory, render source text inertly and start every decision unreviewed. E
 membership, required coverage and no systematic displacement are separate review conditions.
 29 new / 1,103 total tests and static checks pass under mentor delegation. Learner owns permanent
 assembly and visual decisions; neither the pending gate nor future baseline wiring is complete.
+
+
+## 2026-10-20 — Preserve the assembled review snapshot before visual acceptance
+
+Record learner meaningful collection assembly separately from mentor byte/identity verification.
+All 88 hashes and 85 copied members match; the exact collection binds ten unreviewed primary
+entries. Do not infer visual acceptance from a successful assembly or prior individual audits.
+Serve only the completed collection on a new owned read-only loopback port, preserving old
+flags and sources. Learner visual decisions precede the separate mapping/baseline proposal.

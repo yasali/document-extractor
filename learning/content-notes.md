@@ -444,3 +444,10 @@ observations, with eight supplementary entries. Related rotations are calibratio
 independent layout families. Do not copy old visual flags into current acceptance. The 29 new
 contract tests and 1,103 total passes do not measure OCR corpus field accuracy. Optional learner
 explanation remains unassessed; permanent assembly/review are next.
+
+
+2026-10-20 T024 assembled evidence: learner ran the collector; mentor verified saved bytes and
+identity joins. A manifest hash identifies this precise review snapshot. It does not answer
+whether a box encloses the right printed value. Compare original and overlay for each primary
+anchor, including page and rotation/crop. All ten decisions remain unreviewed; no new OCR or
+corpus result and no independent conceptual understanding is established.

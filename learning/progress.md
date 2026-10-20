@@ -806,3 +806,10 @@
 - Mentor delegated checks: 29 focused cases passed in 4.25s; full 1,103 passed / three real_ocr deselected in 108.78s. Ruff/format (45 files)/mypy (21 production sources) pass. Disposable OCR responses are simulated; tests are software evidence.
 - Read-only actual inventory verified original receipts/members, typed records/geometry and all 18 overlays, selecting ten primary entries. Historical native code matches exactly; original evidence and OCR geometry definitions remain compatible, with current full hashes bound to saved actual records. No SDK rerun or permanent collection was generated.
 - Next learner command is in docs/evaluation/extract-evidence-audit.md. Assemble the fresh var/t024-evidence-review-v1 collection and return the concise receipt, then inspect each primary anchor for alignment. All decisions start unreviewed. T024 stays unchecked; later OCR mapping/corpus baseline scope is unapproved. Independent explanation remains unassessed.
+
+
+## 2026-10-20 — Learner T024 collection assembled; visual gate pending
+
+- Learner supplied the expected 18-overlay / ten-primary / 88-file receipt. Collection b984d7e2e56cdaae99ffed51cd591e5429c743890d0e1bcb238504da75031dfb; READY 1ecb0d35433de045aefb5296699b852d9dc7b3a4447bd7c908ff71ff209d8588.
+- Mentor verified every collection hash, exact membership, 85 source-member byte matches, typed entries and receipt/template/provenance/history joins. Source packs/collection remain unchanged; no OCR rerun or redundant tests.
+- Owned read-only gallery at 127.0.0.1:58380 is queued in the app. Learner inspects each of ten Primary original/overlay pairs: six native 100.00 anchors and four OCR TOTAL USD 246.80 anchors. All decisions remain unreviewed. T024 stays open; later mapping/baseline proposal and conceptual explanation remain pending.
