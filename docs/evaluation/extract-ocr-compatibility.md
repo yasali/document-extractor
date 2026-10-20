@@ -1,8 +1,8 @@
 # Paddle CPU OCR compatibility checkpoint
 
 **State (2026-10-20)**: T020 tooling is implemented; learner lock resolution is observed and reviewed;
-learner installation succeeded and metadata matches the lock. Native imports, model provisioning,
-actual OCR inference and learner review remain pending. No OCR readiness is claimed.
+learner installation and all five native/provider imports succeeded. Model provisioning, actual
+OCR inference and learner review remain pending. No OCR readiness is claimed.
 
 ## Candidate and primary evidence
 
@@ -92,7 +92,7 @@ uninstalled in 16ms; 44 packages installed in 350ms. Mentor metadata readback co
 remaining locked colorama distribution is excluded here by dependency markers. No provider
 module was imported by this readback. Lock hash is unchanged.
 
-## Next learner checkpoint: native imports
+## Completed learner checkpoint: native imports
 
 Run in **Terminal** and return all output, including warnings or tracebacks:
 
@@ -120,12 +120,49 @@ imports libraries only, constructs no OCR engine and requests no model or infere
 PaddleX hoster connectivity check is disabled; Hugging Face is set offline. A failed import
 is a compatibility result to diagnose before asset acquisition; do not upgrade/downgrade
 packages or suppress an ABI error to force success. This checkpoint is learner-run and has
-not been executed by the mentor. It does not certify model loading or OCR accuracy.
+not been executed by the mentor. Learner reported all five exact-version imports OK, ending
+`All 5 OCR imports OK`. Paddle emitted a missing-ccache warning; it did not prevent import.
+PaddleX explicitly reported the hoster check skipped as configured. No ccache installation
+is needed for this completed import check. Successful imports do not certify model loading,
+CPU inference, runtime network/process guards, source alignment or OCR accuracy.
+
+## Next learner checkpoint: acquire the selected model archives
+
+The new ignored destination does not yet exist. Run this complete group in **Terminal**:
+
+```sh
+cd /Users/Yasir.Ali/yasir_docs/document-extractor && \
+mkdir var/ocr-paddle-assets-v1 && \
+curl --fail --location --proto '=https' --proto-redir '=https' \
+  --max-time 120 --max-filesize 6000000 \
+  --output var/ocr-paddle-assets-v1/det.tar \
+  'https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-OCRv5_mobile_det_infer.tar' && \
+curl --fail --location --proto '=https' --proto-redir '=https' \
+  --max-time 120 --max-filesize 10000000 \
+  --output var/ocr-paddle-assets-v1/rec.tar \
+  'https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/en_PP-OCRv5_mobile_rec_infer.tar' && \
+shasum -a 256 var/ocr-paddle-assets-v1/*.tar && \
+wc -c var/ocr-paddle-assets-v1/*.tar
+```
+
+Return the download output, both SHA-256 lines and byte counts. Prior official HEAD observations
+were det 4,935,680 bytes and rec 8,007,680 bytes (total 12,943,360); these are expected sizes,
+not observed downloaded bytes or cryptographic identities. The actual hashes are still unknown.
+Commands allow only HTTPS (including redirects), bound each transfer by time and bytes, and
+stop on the first failure. A fresh mkdir prevents reruns from overwriting existing archives;
+keep partial downloads on error and return the diagnostic rather than deleting or rerunning.
+The mentor has checked installed curl flags and shell syntax without acquiring model bytes.
+
+This step downloads only the two explicitly selected official archives. It neither extracts
+archives nor constructs an OCR engine. After actual receipts, inspect bounded archive members
+and reject links/traversal/nonregular entries before extracting into new det/rec directories.
+Then inventory every extracted file and freeze the operator profile. An observed checksum
+identifies the downloaded bytes; it is not a publisher-signed authenticity claim.
 
 ## Remaining learner checkpoints (after prerequisite receipts)
 
-1. Run the native import checkpoint above before acquiring assets. Lock and installed metadata
-   review are complete; native imports remain unobserved.
+1. Native import checkpoint is learner-observed and complete. Acquire the two archives above
+   and inspect their actual byte/hash receipts before safe extraction or profile inventory.
 2. Acquire the two explicit official archives into a new ignored `var/` root, hash them and safely
    extract into dedicated det/rec directories. Reject links/traversal/nonregular members and
    over-limit archives/expanded inventories. Preserve partial downloads for diagnosis. Asset
@@ -155,7 +192,7 @@ EXTRACT_OCR_PROBE_OUTPUT=/Users/Yasir.Ali/yasir_docs/document-extractor/var/t020
 uv run --locked --no-sync pytest -q -m real_ocr tests/real/test_ocr.py
 ```
 
-Only the native import command is ready at this handoff. The remaining stages require their actual
+Only the model-archive acquisition group is ready at this handoff. The remaining stages require their actual
 prerequisite results and new destinations. They remain learner-run unless explicitly delegated.
 An explicitly requested real check fails when its configuration/provider/assets are missing;
 there is no skip-to-pass behavior, implicit acquisition or hidden Tesseract fallback.
@@ -203,7 +240,7 @@ reports, sources, labels and scorer are protected.
 | Deterministic adapter/controller checks | Recorded in T020 evidence; simulated provider paths only |
 | Learner-generated lock and pin review | Observed; 87 packages, 43 additions, no prior-pin changes/removals |
 | Installed optional distributions | Learner sync succeeded; version/editable metadata matches |
-| Native import compatibility | Pending learner import check |
+| Native import compatibility | Learner observed all five exact-version imports OK; ccache warning non-blocking |
 | Acquired local asset identities/profile | Pending |
 | Actual bounded OCR text/polygon probe | Pending |
 | Learner raw-result/implementation review | Pending |

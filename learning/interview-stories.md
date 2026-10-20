@@ -279,3 +279,9 @@ to the learner. A successful plan is not installation or OCR compatibility.
 installed versions and editable identity. This supports a dependency provisioning story with
 an honest failed-command record. Native imports, model loading and OCR correctness are still
 unmeasured; attribute execution to learner and metadata inspection to mentor.
+
+
+2026-10-20 T020 native imports: learner supplied all five successful import results and retained
+non-blocking diagnostics. This supports local module compatibility only; models, runtime
+guards and actual text/polygon results are still pending. Do not turn guided import execution
+into an inference, corpus-improvement or independent-mastery claim.

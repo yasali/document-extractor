@@ -598,3 +598,11 @@ Learner's corrected sync succeeded and mentor readback matches locked versions p
 project identity. Preserve the earlier failed command. Check native imports before spending
 work on model acquisition: installed metadata cannot establish ABI/module compatibility.
 No provider module imported, no model provisioning or actual OCR outcome at this checkpoint.
+
+
+## 2026-10-20 — Accept imports; proceed to explicit model acquisition
+
+Learner's five exact-version imports succeeded; keep the non-blocking missing-ccache warning
+and do not add an unrelated build tool to silence it. Supply bounded HTTPS downloads of only
+the selected det/English rec archives into a fresh ignored root. Hash actual bytes before
+member validation/extraction and inventory. Do not infer model/runtime compatibility from imports.

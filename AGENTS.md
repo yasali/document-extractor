@@ -52,9 +52,9 @@
   tags exist for every addition. Initial learner sync failed because global --no-build blocked
   the editable project. After mentor reproduced the failure and checked a project-only
   --no-binary-package document-extractor exception, learner sync succeeded (44 installed, one
-  replaced). Installed versions and editable project metadata match the lock. Native imports,
-  model provisioning, real OCR and learner review remain pending. No real OCR or model
-  provisioning occurred. T020 stays unchecked, T021
+  replaced). Installed versions and editable project metadata match the lock. Learner reported
+  all five native/provider imports OK; missing-ccache warning was non-blocking. Model provisioning,
+  real OCR and learner review remain pending. No real OCR or model provisioning occurred. T020 stays unchecked, T021
   unapproved. See docs/evidence/extract/T019.md and T020.md.
   Conceptual explanations remain unassessed; do not claim mastery.
 

@@ -676,3 +676,10 @@
 - Corrected learner sync succeeded: 87 resolved; project built; 30 prepared in 30.14s; one uninstalled; 44 installed. Mentor metadata readback confirms 86 applicable installed lock distributions at exact versions and editable project at the correct path; colorama is excluded by markers. Lock hash unchanged.
 - No provider import or model/inference check ran during mentor inspection. Next learner command loads NumPy/OpenCV/Paddle/PaddleX/PaddleOCR with hoster checks disabled and Hugging Face offline; syntax checked only. Earlier tests did not exercise this new optional environment.
 - Native imports, assets, actual OCR and review remain pending. T020 unchecked, T021 unapproved; guided execution distinguished from independent understanding.
+
+
+## 2026-10-20 — T020 native imports succeeded through learner execution
+
+- Learner reported all five imports OK at the locked versions: NumPy 2.5.4, OpenCV contrib 4.10.0.84, PaddlePaddle 3.3.1, PaddleX 3.4.3 and PaddleOCR 3.4.0. Missing-ccache warning was non-blocking; hoster connectivity check was skipped as configured. Mentor did not execute provider imports.
+- Next: learner downloads two selected official archives into a new ignored root and returns actual hashes/bytes. Mentor checked destination absence, installed curl flags and shell syntax only. No downloaded model bytes or hashes exist yet; safe extraction and profile inventory follow actual acquisition receipts.
+- Model construction/inference, guard compatibility and learner review remain unverified; T020 unchecked, T021 unapproved. Import success is not source alignment or business-field accuracy. Independent understanding unassessed.

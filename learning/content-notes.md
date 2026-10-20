@@ -313,3 +313,10 @@ real OCR readiness follows from this diagnostic check; understanding remains una
 and rebuilt the local editable project. Mentor metadata comparison matches the lock; colorama
 is legitimately inactive here. Next distinction is installed distributions versus successfully
 loaded native libraries. Import check is supplied but unexecuted; model readiness remains unknown.
+
+
+2026-10-20 T020 import evidence: learner loaded all five native/provider modules. A ccache
+warning can coexist with successful import and does not establish a compilation requirement
+for this check. Next evidence is actual model archive bytes/hashes and safe extracted-file
+inventory, then real model construction/inference. Readiness and independent understanding
+remain unestablished; model downloads are still learner-owned and pending.
