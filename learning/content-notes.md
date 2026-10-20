@@ -411,3 +411,11 @@ still reported unclassifiable_document, so the attempt has no complete candidate
 observation success and document extraction success are separate gates. Mentor inspected
 word boxes on page one and line boxes on page two; learner acceptance/explanation is pending.
 This is a single technical routing fixture, with no corpus-quality or mastery claim.
+
+
+2026-10-20 T022 acceptance: learner approved visual/implementation review. Page routing and
+document correctness remain separate; the two-page technical fixture still has no candidate.
+T023 proposal: identical description and amount can describe two real purchased items. Only
+explicit source continuity may join fragments; repeated table headings are coverage-bearing
+context, not duplicate items. Joining must retain each contributing page and exact source span.
+These are mentor explanations; learner independent understanding remains unassessed.

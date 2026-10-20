@@ -86,8 +86,9 @@
   app entry stays native-only. Learner real mixed-page drill passed in 25.04s: native then
   paddleocr pages both observed, exact OCR lines retained, downstream unclassifiable_document/
   no candidate preserved. Mentor verified all 27 file hashes, read-only journal/typed identity
-  joins, four successful reaped workers and both actual overlays. Learner visual/implementation
-  review remains pending; T022 unchecked and T023 unapproved. This is one technical routing
+  joins, four successful reaped workers and both actual overlays. Learner explicitly accepted
+  visual/implementation review on 2026-10-20; T022 complete. T023 is a bounded proposal only,
+  awaiting separate approval. This is one technical routing
   fixture, not successful document extraction or corpus improvement.
   See docs/evidence/extract/T019.md, T020.md, T021.md and T022.md.
   Conceptual explanations remain unassessed; do not claim mastery.
@@ -180,7 +181,9 @@
   native worker/renderer, old tests and default CLI/API/UI selection are protected. The real drill
   checks native then paddleocr page methods; its technical fixture intentionally remains a failed
   unclassifiable_document with no complete candidate. Learner actual execution passed in 25.04s;
-  mentor readback and overlay inspection verified. Learner visual/implementation review is pending.
+  mentor readback and overlay inspection verified. Learner accepted visual/implementation review
+  on 2026-10-20; T022 complete. T023 is proposed in docs/evidence/extract/T023.md only;
+  no T023 implementation or meaningful execution is authorized yet.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

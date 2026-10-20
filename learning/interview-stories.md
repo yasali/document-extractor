@@ -376,3 +376,11 @@ workers and both overlays. The separate unclassifiable_document/no-candidate out
 failed and retained. Attribute tooling/readback to mentor and actual execution to learner;
 visual/implementation acceptance is pending. No corpus gain, automatic app integration or
 independent conceptual mastery is established.
+
+
+2026-10-20 T022 closure: learner accepted the actual mixed-page visual/implementation checkpoint.
+The defensible result is per-page native/OCR observation under shared bounds with retained
+classification failure, not end-to-end invoice extraction or measured corpus improvement.
+Mentor implemented/verified software and inspected records; learner executed and accepted the
+real drill. T023 row-continuation work is proposed only, with no implementation result or
+independent conceptual mastery to report.

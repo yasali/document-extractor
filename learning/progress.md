@@ -776,3 +776,10 @@
 - Mentor verified all 27 saved file hashes and typed source/page/bitmap/provider/token/geometry/result joins, the current manifest and read-only immutable SQLite journal. Four workers exited 0 and were reaped without termination. OCR worker 22.016629s; actual page stages 0.600365s and 22.755295s. READY SHA-256 c1287fb1c69bcd895cab7077aab0cb1c61602b313fe4ff04786cc20a6c44addc; no artifacts/journal changed.
 - Mentor viewed both actual overlays: six native word boxes and two OCR line boxes enclose their text without visible systematic shift/clipping. New owned read-only loopback gallery at 127.0.0.1:55685 is queued in the app. Learner now inspects/accepts or rejects T022 visual/implementation review; task stays unchecked and T023 unapproved.
 - Documentation/readback only after learner execution: no provider rerun, source/test change, acquisition, migration, corpus rerun or redundant tests. Earlier 1032 deterministic passes remain separate. The default app stays native-only; one explicit routed technical fixture does not establish corpus quality or independent mastery.
+
+
+## 2026-10-20 — T022 accepted; T023 proposed only
+
+- Learner explicitly replied Approve T022 after the real drill and gallery handoff, accepting visual/implementation review. T022 is checked complete; immutable runtime review flags remain unchanged.
+- Keep the 25.04s real routing pass separate from 44 new / 1,032 deterministic passes. Both pages were observed, but classification still failed with no candidate. No corpus gain, default app OCR integration or independent conceptual mastery is claimed.
+- Drafted the bounded T023 saved-native-observation row-continuation proposal. Only mapping.py, a new focused test file and task/evidence/learning records are proposed. Implementation and checks await separate approval; no meaningful runtime, provider or corpus execution is proposed.

@@ -730,3 +730,14 @@ with no candidate. Preserve both facts and every original runtime flag/artifact.
 show no displacement; learner visual/implementation acceptance remains required. No provider
 rerun or implementation change is needed for this checkpoint. Do not generalize the explicit
 routed library entry to default app integration or corpus extraction accuracy.
+
+
+## 2026-10-20 — Close T022 and bound T023 to explicit source continuity
+
+Learner accepted T022 visual/implementation review after actual mixed-page execution and mentor
+readback. Record human acceptance here without rewriting frozen run flags or expanding its scope.
+For T023 propose a conservative two-page continuation grammar with explicit source markers,
+complete fragment coverage and cross-page evidence. Preserve equal-valued rows as separate items.
+An unclear join fails rather than silently dropping text or guessing a row. Keep native-only
+mapping and document-boundary policy intact; T024 owns the later new-method mapping gate.
+The T023 proposal is unapproved and unimplemented.
