@@ -752,3 +752,13 @@ and logical row limits. Version new outputs as native rules v2 while accepting s
 42 new / 1,074 total deterministic passes and static checks are mentor-executed contract evidence.
 No old test/expectation, document boundary, normalizer/scorer/label, profile, runtime or OCR/model provider
 changed. T023 awaits learner implementation review; T024 is outside this approval.
+
+
+## 2026-10-20 — Accept T023; stage T024 around its evidence gate
+
+Learner accepted T023 implementation review; close the task without claiming corpus accuracy
+or independent understanding. Propose only the first T024 checkpoint now: reuse verified actual
+audit bytes and retain historical identities in a new review pack, then record learner decisions
+separately. Do not enable OCR mapping before that gate or silently expand native-only batch
+tooling. A subsequent bounded proposal must name the mapping/baseline files it actually needs.
+Ten selected calibration overlays establish their measured alignment scope, not ten layout families.

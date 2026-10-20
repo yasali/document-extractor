@@ -428,3 +428,10 @@ with no proposal. A partial row is not evidence that all missing cells should be
 Explicit English framing is a limited recognition heuristic; the 42 new synthetic cases and
 1,074 total passes do not measure corpus accuracy. Learner prediction was invited; independent
 explanation remains unassessed and implementation acceptance is pending.
+
+
+2026-10-20 T023 acceptance: learner accepted the source-based continuation implementation.
+This does not assess independent explanation. T024 separates observing alignment, accepting
+that evidence gate, enabling OCR mapping and measuring a baseline. A whole OCR line containing
+several table headings cannot yield separate column boxes merely by splitting its text.
+Retain unsupported geometry as a failure; do not manufacture word boxes or tune the frozen scorer.

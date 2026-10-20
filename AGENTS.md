@@ -93,8 +93,8 @@
   cases / 1,074 total passed, three real_ocr deselected in 91.32s; Ruff/format/mypy pass.
   Rules v2 supports explicit two-page row framing, preserves identical items and cross-page
   anchors, and fails unresolved joins without a proposal. Old tests/boundary/scorer/profile/
-  runtime/corpus are unchanged. Learner implementation review remains pending; T023 unchecked,
-  T024 unapproved. These are synthetic contract results, not corpus quality.
+  runtime/corpus are unchanged. Learner explicitly accepted implementation review on 2026-10-20;
+  T023 complete. T024 has an audit-first proposal only and remains unapproved. These are synthetic contract results, not corpus quality.
   See docs/evidence/extract/T019.md, T020.md, T021.md, T022.md and T023.md.
   Conceptual explanations remain unassessed; do not claim mastery.
 
@@ -191,10 +191,13 @@
 - T023 approval includes only mapping.py, the new test_row_continuation.py and its named records;
   deterministic focused/full pytest, Ruff/format/mypy and existing disposable test DB/owned
   process/socket regressions are delegated. Mentor observed 42 new / 1,074 total passes and
-  static checks; learner implementation review remains pending. No old test, boundary policy,
+  static checks; learner explicitly accepted implementation review on 2026-10-20, closing T023.
+  No old test, boundary policy,
   contract file, normalizer, profile/limit, dependency, scorer, corpus, provider, runtime or
   default app selection change is included. Preserve earlier artifacts and labels. No actual
   OCR/model call, meaningful generation/migration, corpus evaluation or T024 work is authorized.
+  The next proposed T024 checkpoint assembles/reviews existing actual overlays only, as specified
+  in docs/evidence/extract/T024.md; later OCR mapping/baseline wiring needs its separate proposal.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

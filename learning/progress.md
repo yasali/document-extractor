@@ -791,3 +791,10 @@
 - Tests first exposed missing continuation behavior and several errors in new fixture assumptions; corrected new fixtures against existing contracts, never existing tests/expectations. Final focused 88 passed in 0.77s (42 new / 46 unchanged), full 1,074 passed / three real_ocr deselected in 91.32s. Ruff/format (44 files)/mypy (21 sources) pass under approved mentor delegation.
 - Concrete readback joins Steel plus coated as one row over pages 1/2, with numeric evidence only from page 2. Missing closing marker yields unresolved_row_boundary and no proposal. Earlier 27 T022 artifact hashes/READY remain unchanged. No actual OCR/model execution, corpus run, runtime change or default-app selection change.
 - Learner reviews docs/evidence/extract/T023.md and accepts/rejects implementation. T023 stays unchecked; T024 unapproved. Optional prediction offered, independent conceptual understanding unassessed.
+
+
+## 2026-10-20 — T023 accepted; T024 audit-first proposal only
+
+- Learner explicitly replied Approve T023 after commit 3172212 and its verification/review handoff. T023 implementation is accepted and checked complete. The 42 new / 1,074 total deterministic passes and static checks remain mentor verification; conceptual explanation remains unassessed.
+- Prepared the first T024 checkpoint: assemble a hash-bound review pack from existing actual native/OCR/mixed audit records, nominate ten overlays with native/scanned/rotated/multi-page coverage, and collect fresh gate decisions without rewriting historical flags. No implementation or execution is authorized yet.
+- Inspection confirms that RulesMapper rejects OCR observations, baseline.extract uses the native-only service, and line-level OCR header regions cannot supply invented word boxes. OCR mapping/baseline wiring requires a later concrete proposal after the overlay gate. No source/test/runtime/corpus changes or redundant tests in this closure turn.
