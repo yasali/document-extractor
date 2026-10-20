@@ -821,3 +821,11 @@
 - Learner then replied approve. Record guided aggregate acceptance of all ten primary overlays and first-checkpoint implementation. No independent per-entry narration or conceptual explanation was supplied.
 - New separate var/t024-overlay-review-v1.json binds collection/READY/template and all ten exact accepted decisions; validator returns accepted. Review hash cb28ac8b0455536f3fe7843c32e99b8fc9c357d775b5cbed5cc431e6174d63d6. Original 88 collection hashes/flags remain unchanged.
 - Drafted docs/evidence/extract/T024-baseline-proposal.md with necessary production/test files, explicit audit enforcement and unchanged 12/10 baseline accounting. It is unapproved/unimplemented. T024 stays open; no source/provider/runtime/corpus/label/scorer operation or redundant tests in this acceptance turn.
+
+
+## 2026-10-20 — T024 audited rules tooling approved and verified
+
+- Learner explicitly approved the baseline proposal. Mentor implemented the production review reader, explicit audited method/worker/pipeline and standalone batch/preparation path within named files. No protected adapter, old test, scorer, label, profile or dependency changes.
+- Delegated mentor verification: 52 focused passed in 12.04s; full 1,155 passed / three real_ocr deselected in 112.97s; Ruff/49-file format/mypy22 pass. Missing-class/keyword and later malformed-attempt/alternate-lock tests exposed defects before correction. Simulated OCR/batch outcomes are software evidence.
+- Production reader revalidated original actual audit/profile and authorization 31488a546382f8b9da28e6a8fc3d35de402ba5ed6f3c0f8c30e98f7688f2935f read-only. No actual OCR, corpus extraction, runtime migration, independent label read/preparation or scoring occurred.
+- Next learner step: first extraction command in docs/evaluation/extract-rules-baseline.md; return receipt before independent preparation and unchanged dev/smoke scoring. Preserve all 12/10 cases and failures. T024 remains open; learner implementation/baseline review and independent explanation remain pending.

@@ -31,6 +31,16 @@ from extraction_workbench.api import (
     safe_error,
 )
 from extraction_workbench.artifacts import ArtifactStore
+from extraction_workbench.audit_gate import (
+    ACCEPTED_REVIEW_SHA256,
+    AuditAuthorization,
+    AuditGateError,
+    audit_documents,
+    audit_identity,
+    load_audit,
+    verify_audit,
+    verify_saved_audit,
+)
 from extraction_workbench.config import ProcessingProfile, load_profile
 from extraction_workbench.contracts import (
     MAX_DOCUMENT_ROWS,
@@ -52,6 +62,7 @@ from extraction_workbench.evaluation import (
     ScoreField,
     ScoreRow,
 )
+from extraction_workbench.pipeline import AuditedRoutedPipeline
 from extraction_workbench.pipeline import _manifest as pipeline_manifest
 from extraction_workbench.storage import journal_engine
 
@@ -239,8 +250,16 @@ def extract(
     *,
     reference: Path = REFERENCE,
     cancelled: threading.Event | None = None,
+    audit: AuditAuthorization | None = None,
 ) -> tuple[dict[str, Any], int]:
     """No label reads. IDs/metadata join outside extraction; only source bytes go to ingest."""
+    documents: dict[str, bytes] = {}
+    if audit is not None:
+        try:
+            verify_audit(audit, profile)
+            documents = audit_documents(audit, profile)
+        except AuditGateError as error:
+            raise BaselineError(str(error)) from None
     if profile.mode != "rules":
         raise BaselineError("rules_profile_required")
     manifest, payload = load_corpus(corpus, reference)
@@ -257,8 +276,14 @@ def extract(
             raise BaselineError("fault_size_mismatch")
         faults[fault["path"]] = data
     identity = code_identity()
-    fallback_manifest = pipeline_manifest(profile, ROOT)
-    output = new_root(output, (corpus,))
+    if audit is None:
+        fallback_manifest = pipeline_manifest(profile, ROOT)
+    else:
+        fallback_manifest = pipeline_manifest(
+            profile, ROOT, pipeline_version=AuditedRoutedPipeline.pipeline_version, audit=audit
+        )
+    inputs = (corpus,) if audit is None else (corpus, Path(audit.collection), Path(audit.review))
+    output = new_root(output, inputs)
     hashes: dict[str, str] = {}
     batch_id = str(uuid4())
     write_file(
@@ -267,6 +292,10 @@ def extract(
     write_file(output, "configuration.json", encoded(profile.model_dump(mode="json")), hashes)
     write_file(output, "versions.json", fallback_manifest.model_dump_json().encode(), hashes)
     write_file(output, "public-manifest.json", payload, hashes)
+    if audit is not None:
+        write_file(output, "audit-authorization.json", audit.model_dump_json().encode(), hashes)
+        for name, data in documents.items():
+            write_file(output, name, data, hashes)
     for name, data in faults.items():
         write_file(output, name, data, hashes)
     engine = journal_engine(output / "journal.sqlite")
@@ -284,6 +313,8 @@ def extract(
     cancelled = cancelled if cancelled is not None else threading.Event()
     exit_code = 0
     with Workbench(output / "journal.sqlite", output / "artifacts", (profile,)) as service:
+        if audit is not None:
+            service.pipeline = AuditedRoutedPipeline(service.journal, service.files, audit=audit)
         for source in sources:
             if cancelled.is_set():
                 outcomes.append({"case_id": source.case_id, "state": "not_executed"})
@@ -425,7 +456,9 @@ def extract(
     receipt = finish(
         output,
         {
-            "version": "extract-native-batch-v1",
+            "version": "extract-native-batch-v1"
+            if audit is None
+            else "extract-audited-rules-batch-v1",
             "batch_id": batch_id,
             "public_manifest_sha256": digest(payload),
             "code_identity": identity,
@@ -443,6 +476,16 @@ def extract(
             "resources": {"peak_memory": None},
             "scorer_version": SCORER_VERSION,
             "scorer_sha256": digest((Path(__file__).parent / "evaluation.py").read_bytes()),
+            **(
+                {}
+                if audit is None
+                else {
+                    "audit_authorization_sha256": audit.authorization_sha256,
+                    "audit_collection_sha256": audit.collection_sha256,
+                    "audit_review_sha256": audit.review_sha256,
+                    "pipeline_id": fallback_manifest.pipeline_id,
+                }
+            ),
         },
         hashes,
     )
@@ -497,7 +540,7 @@ def prepare(
     """Explicit label-reading operator phase. Never invoked from extract/process/HTTP."""
     manifest, payload = load_corpus(corpus, reference)
     ready = json.loads(read_file(run, "READY.json"))
-    if ready["version"] != "extract-native-batch-v1" or (
+    if ready["version"] not in {"extract-native-batch-v1", "extract-audited-rules-batch-v1"} or (
         ready["public_manifest_sha256"] != digest(payload)
         or ready["configuration_sha256"] != profile.configuration_sha256
         or ready["intended_case_count"] != 12
@@ -509,6 +552,33 @@ def prepare(
     for name in ("predictions.json", "source-inputs.json", "configuration.json", "outcomes.json"):
         if name not in ready["files"]:
             raise BaselineError("missing_run_record")
+    audit = None
+    if ready["version"] == "extract-audited-rules-batch-v1":
+        names = (
+            "audit-authorization.json",
+            "audit-review.json",
+            "audit-manifest.json",
+            "audit-collection-ready.json",
+        )
+        if any(name not in ready["files"] for name in names):
+            raise BaselineError("missing_audit_record")
+        try:
+            audit = AuditAuthorization.model_validate_json(
+                read_file(run, "audit-authorization.json")
+            )
+            verify_saved_audit(audit, {name: read_file(run, name) for name in names[1:]}, profile)
+        except (AuditGateError, ValueError):
+            raise BaselineError("audit_snapshot_mismatch") from None
+        if (
+            ready["audit_authorization_sha256"],
+            ready["audit_collection_sha256"],
+            ready["audit_review_sha256"],
+        ) != (audit.authorization_sha256, audit.collection_sha256, audit.review_sha256):
+            raise BaselineError("audit_snapshot_mismatch")
+        if ready["scorer_version"] != SCORER_VERSION or ready["scorer_sha256"] != digest(
+            (Path(__file__).parent / "evaluation.py").read_bytes()
+        ):
+            raise BaselineError("scorer_identity_mismatch")
     sources = source_inputs(manifest)
     if json.loads(read_file(run, "source-inputs.json")) != [
         s.model_dump(mode="json") for s in sources
@@ -522,6 +592,12 @@ def prepare(
     expected_sources = {s.case_id: s.sha256 for s in sources}
     seen = set()
     for prediction in predictions:
+        if audit is not None and (
+            prediction.version_manifest is None
+            or prediction.version_manifest.pipeline_id != ready["pipeline_id"]
+            or audit_identity(audit) not in prediction.version_manifest.identities
+        ):
+            raise BaselineError("audit_prediction_mismatch")
         if prediction.case_id in seen or (
             expected_sources.get(prediction.case_id) != prediction.source_sha256
             or prediction.configuration_sha256 != profile.configuration_sha256
@@ -609,6 +685,15 @@ def prepare(
                     for kind in ("native", "scanned", "mixed")
                 },
                 "access_limit": "procedural development-only; not OS isolation",
+                **(
+                    {}
+                    if audit is None
+                    else {
+                        "audit_authorization_sha256": audit.authorization_sha256,
+                        "audit_review_sha256": audit.review_sha256,
+                        "audit_collection_sha256": audit.collection_sha256,
+                    }
+                ),
             }
         ),
         hashes,
@@ -616,12 +701,15 @@ def prepare(
     return finish(
         output,
         {
-            "version": "extract-native-prepared-v1",
+            "version": "extract-native-prepared-v1"
+            if audit is None
+            else "extract-audited-prepared-v1",
             "batch_id": ready["batch_id"],
             "case_count": len(cases),
             "smoke_case_count": 10,
             "dataset_sha256": dataset.dataset_sha256,
             "quality_gate": "not_assessed",
+            **({} if audit is None else {"audit_authorization_sha256": audit.authorization_sha256}),
         },
         hashes,
     )
@@ -630,13 +718,17 @@ def prepare(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("extract", "prepare"):
+    for name in ("extract", "extract-audited", "prepare"):
         selected = sub.add_parser(name)
         selected.add_argument("--corpus", type=Path, required=True)
         selected.add_argument("--output", type=Path, required=True)
         selected.add_argument("--config", type=Path, required=True)
         if name == "prepare":
             selected.add_argument("--run", type=Path, required=True)
+        if name == "extract-audited":
+            selected.add_argument("--audit-collection", type=Path, required=True)
+            selected.add_argument("--audit-review", type=Path, required=True)
+            selected.add_argument("--review-sha256", default=ACCEPTED_REVIEW_SHA256)
     args = parser.parse_args(argv)
     try:
         output = plain(args.output)
@@ -647,10 +739,23 @@ def main(argv: list[str] | None = None) -> int:
             receipt = prepare(args.corpus, args.run, output, profile)
             exit_code = 0
         else:
+            audit = None
+            if args.command == "extract-audited":
+                audit = load_audit(
+                    args.audit_collection,
+                    args.audit_review,
+                    profile,
+                    expected_review_sha256=args.review_sha256,
+                )
             cancelled = threading.Event()
             previous = signal.signal(signal.SIGINT, lambda *_: cancelled.set())
             try:
-                receipt, exit_code = extract(args.corpus, output, profile, cancelled=cancelled)
+                if audit is None:
+                    receipt, exit_code = extract(args.corpus, output, profile, cancelled=cancelled)
+                else:
+                    receipt, exit_code = extract(
+                        args.corpus, output, profile, cancelled=cancelled, audit=audit
+                    )
             finally:
                 signal.signal(signal.SIGINT, previous)
         print(json.dumps(receipt, sort_keys=True))
@@ -658,7 +763,11 @@ def main(argv: list[str] | None = None) -> int:
     except KeyboardInterrupt:
         return 130
     except Exception as error:
-        code = str(error) if isinstance(error, BaselineError) else "baseline_operation_failed"
+        code = (
+            str(error)
+            if isinstance(error, (BaselineError, AuditGateError))
+            else "baseline_operation_failed"
+        )
         print(json.dumps({"error": code, "quality_gate": "not_assessed"}), file=sys.stderr)
         return 2
 

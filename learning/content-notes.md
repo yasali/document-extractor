@@ -459,3 +459,13 @@ boxes and OCR whole-line boxes. OCR detected TOTAL USD 246.80 as one source regi
 246.80 in text does not provide a tighter measured box or column positions. Learner asked for
 clarification then accepted the ten-entry audit in aggregate. This is guided acceptance; no
 independent explanation or entry-by-entry narration was observed.
+
+
+2026-10-20 audited baseline teaching note: calibration acceptance enables a declared method path;
+it does not make extracted totals or tables correct. An exact text slice 246.80 may cite the
+measured whole OCR line, while that line still provides no measured four-column geometry. Keep
+the two meanings separate in mapper output and failure behavior. Hashes join review/geometry/lock
+and saved predictions; operator-supplied hashes do not cryptographically authenticate a human.
+52 new tests and 1,155 full deterministic passes remain distinct from the pending real twelve/ten
+case measurements. Learner owns the next actual extraction/preparation/scoring checkpoints;
+independent explanation and corpus improvement remain unassessed.

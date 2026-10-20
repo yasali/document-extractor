@@ -31,6 +31,12 @@ from extraction_workbench.adapters.ocr import (
     sha256,
 )
 from extraction_workbench.artifacts import ArtifactError, ArtifactStore
+from extraction_workbench.audit_gate import (
+    AuditAuthorization,
+    AuditGateError,
+    audit_identity,
+    verify_audit,
+)
 from extraction_workbench.config import DeclaredOCR, ProcessingProfile, canonical_sha256
 from extraction_workbench.contracts import (
     SCHEMA_VERSION,
@@ -50,7 +56,12 @@ from extraction_workbench.contracts import (
     VersionManifest,
 )
 from extraction_workbench.evidence import EvidenceResolver
-from extraction_workbench.mapping import BOUNDARY_VERSION, RULES_VERSION, RulesMappingResult
+from extraction_workbench.mapping import (
+    AUDITED_RULES_VERSION,
+    BOUNDARY_VERSION,
+    RULES_VERSION,
+    RulesMappingResult,
+)
 from extraction_workbench.normalization import NORMALIZER_VERSION
 from extraction_workbench.routing import (
     BoundOCRTrials,
@@ -62,7 +73,9 @@ from extraction_workbench.routing import (
 from extraction_workbench.storage import Journal, JournalError
 from extraction_workbench.tracing import TraceRecorder, build_manifest
 from extraction_workbench.worker import (
+    AUDITED_WORKER_VERSION,
     WORKER_VERSION,
+    AuditedRulesRequest,
     ErrorReply,
     NativeReply,
     NativeRequest,
@@ -149,8 +162,19 @@ def _failure(
 
 
 def _manifest(
-    profile: ProcessingProfile, root: Path, *, pipeline_version: str = PIPELINE_VERSION
+    profile: ProcessingProfile,
+    root: Path,
+    *,
+    pipeline_version: str = PIPELINE_VERSION,
+    audit: AuditAuthorization | None = None,
 ) -> VersionManifest:
+    if audit is not None:
+        verify_audit(audit, profile)
+        if (
+            hashlib.sha256((root / "uv.lock").read_bytes()).hexdigest()
+            != dict(audit.components)["uv.lock"]
+        ):
+            raise AuditGateError("audit_lock_mismatch")
     package = Path(__file__).resolve().parent
     code = hashlib.sha256()
     for path in sorted(package.rglob("*.py")):
@@ -160,10 +184,17 @@ def _manifest(
         for name in ("pdfplumber", "pdfminer.six", "pypdfium2", "pillow", "pydantic", "sqlalchemy")
     }
     dependencies["python"] = sys.version.split()[0]
-    identities = (
+    identities: tuple[VersionIdentity, ...] = (
         VersionIdentity(
             component="code",
-            version="/".join((pipeline_version, WORKER_VERSION, RULES_VERSION, BOUNDARY_VERSION)),
+            version="/".join(
+                (
+                    pipeline_version,
+                    AUDITED_WORKER_VERSION if audit is not None else WORKER_VERSION,
+                    AUDITED_RULES_VERSION if audit is not None else RULES_VERSION,
+                    BOUNDARY_VERSION,
+                )
+            ),
             content_sha256=code.hexdigest(),
         ),
         VersionIdentity(
@@ -192,7 +223,9 @@ def _manifest(
             content_sha256=None,
         ),
     )
-    return build_manifest(identities)
+    if audit is not None:
+        identities += (audit_identity(audit),)
+    return build_manifest(identities, use_ocr=audit is not None)
 
 
 @contextmanager
@@ -283,6 +316,7 @@ class NativePipeline:
         except (ValueError, TypeError):
             raise PipelineError("invalid_pipeline_request") from None
         try:
+            self._preflight(selected)
             with OwnershipLock(self.lock_path) as owner:
                 self._interrupt_prior()
                 document = self.journal.get_document(document_id)
@@ -329,9 +363,7 @@ class NativePipeline:
             retry_of_attempt_id=retry_of,
             profile_id=profile.profile_id,
             configuration_sha256=profile.configuration_sha256,
-            version_manifest=_manifest(
-                profile, self.project_root, pipeline_version=self.pipeline_version
-            ),
+            version_manifest=self._version_manifest(profile),
             state="created",
             started_at=None,
             finished_at=None,
@@ -478,6 +510,9 @@ class NativePipeline:
         try:
             trace.emit("attempt", "started")
             artifacts.append(trace.store_manifest(max_bytes=record_budget))
+            review = self._review_record()
+            if review is not None:
+                store(review)
             if source.byte_count > profile.limits.max_upload_bytes:
                 raise WorkerError(
                     "upload_too_large",
@@ -614,14 +649,7 @@ class NativePipeline:
             stage, current_page = "mapping", None
             trace.emit(stage, "started")
             reply = run(
-                RulesRequest(
-                    operation="rules",
-                    source=source,
-                    document=document,
-                    attempt=attempt,
-                    profile=profile,
-                    observations=tuple(pages),
-                ),
+                self._rules_request(source, document, attempt, profile, tuple(pages)),
                 page=False,
             )
             if not isinstance(reply, RulesReply):
@@ -833,6 +861,32 @@ class NativePipeline:
                 workers=tuple(receipts),
                 artifacts=tuple(artifacts),
             )
+
+    def _preflight(self, profile: ProcessingProfile) -> None:
+        pass
+
+    def _version_manifest(self, profile: ProcessingProfile) -> VersionManifest:
+        return _manifest(profile, self.project_root, pipeline_version=self.pipeline_version)
+
+    def _review_record(self) -> bytes | None:
+        return None
+
+    def _rules_request(
+        self,
+        source: SourceObject,
+        document: Document,
+        attempt: Attempt,
+        profile: ProcessingProfile,
+        observations: tuple[PageObservation, ...],
+    ) -> Request:
+        return RulesRequest(
+            operation="rules",
+            source=source,
+            document=document,
+            attempt=attempt,
+            profile=profile,
+            observations=observations,
+        )
 
     def _finish_observation(self, context: _PageContext) -> PageObservation:
         """Original native-only behavior; routed execution explicitly overrides this hook."""
@@ -1070,3 +1124,57 @@ class RoutedPipeline(NativePipeline):
             ) from None
         except OCRError as error:
             raise WorkerError("provider_unavailable") from error
+
+
+class AuditedRoutedPipeline(RoutedPipeline):
+    """Explicit accepted-review entry. Default API/CLI and ungated rules jobs are unchanged."""
+
+    pipeline_version = "extract-audited-routed-pipeline-v1"
+
+    def __init__(
+        self,
+        journal: Journal,
+        files: ArtifactStore,
+        *,
+        audit: AuditAuthorization,
+        worker: OwnedWorker | None = None,
+        ocr_probe: OCRProbe | None = None,
+        project_root: Path | None = None,
+    ) -> None:
+        self.audit = AuditAuthorization.model_validate(audit)
+        super().__init__(
+            journal, files, worker=worker, ocr_probe=ocr_probe, project_root=project_root
+        )
+
+    def _preflight(self, profile: ProcessingProfile) -> None:
+        try:
+            verify_audit(self.audit, profile)
+        except AuditGateError:
+            raise PipelineError("audit_gate_rejected") from None
+
+    def _version_manifest(self, profile: ProcessingProfile) -> VersionManifest:
+        return _manifest(
+            profile, self.project_root, pipeline_version=self.pipeline_version, audit=self.audit
+        )
+
+    def _review_record(self) -> bytes:
+        return self.audit.model_dump_json().encode()
+
+    def _rules_request(
+        self,
+        source: SourceObject,
+        document: Document,
+        attempt: Attempt,
+        profile: ProcessingProfile,
+        observations: tuple[PageObservation, ...],
+    ) -> Request:
+        self._preflight(profile)
+        return AuditedRulesRequest(
+            operation="audited_rules",
+            source=source,
+            document=document,
+            attempt=attempt,
+            profile=profile,
+            observations=observations,
+            audit=self.audit,
+        )

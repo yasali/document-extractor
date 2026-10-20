@@ -422,3 +422,12 @@ hash-bound acceptance and validated all ten decisions without rewriting source f
 this as guided aggregate review, with conceptual mastery unassessed. The subsequent audited
 OCR rules baseline is a concrete proposal only; no corpus improvement or full T024 completion
 is established.
+
+
+2026-10-20 T024 implementation: mentor built an explicit audited OCR rules entry after learner
+approval, reusing owned processing/publication and retaining review/geometry/lock provenance. A
+regression exposed an alternate-root dependency lock mismatch and another exposed invalid trusted
+input ordering; fixed before handoff. 52 new / 1,155 total deterministic passes and static checks
+verify software contracts, with three real_ocr tests excluded. Actual corpus outcome is still
+unknown. Attribute design/code/checks to mentor and bounded approval to learner; meaningful
+extraction, independent scoring, implementation review and conceptual explanation remain pending.

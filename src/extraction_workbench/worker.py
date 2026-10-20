@@ -24,6 +24,7 @@ from uuid import UUID
 from pydantic import Field, TypeAdapter
 
 from extraction_workbench.adapters.pdf import NativeCapture, ObservationError, observe_page
+from extraction_workbench.audit_gate import AuditAuthorization, AuditGateError
 from extraction_workbench.config import ProcessingProfile
 from extraction_workbench.contracts import (
     Attempt,
@@ -33,9 +34,10 @@ from extraction_workbench.contracts import (
     SourceObject,
     StrictRecord,
 )
-from extraction_workbench.mapping import RulesMapper, RulesMappingResult
+from extraction_workbench.mapping import RulesMapper, RulesMappingError, RulesMappingResult
 
 WORKER_VERSION = "extract-owned-worker-v1"
+AUDITED_WORKER_VERSION = "extract-owned-audited-rules-worker-v1"
 
 
 class NativeRequest(StrictRecord):
@@ -55,6 +57,16 @@ class RulesRequest(StrictRecord):
     attempt: Attempt
     profile: ProcessingProfile
     observations: tuple[PageObservation, ...]
+
+
+class AuditedRulesRequest(StrictRecord):
+    operation: Literal["audited_rules"]
+    source: SourceObject
+    document: Document
+    attempt: Attempt
+    profile: ProcessingProfile
+    observations: tuple[PageObservation, ...]
+    audit: AuditAuthorization
 
 
 class NativeReply(StrictRecord):
@@ -90,7 +102,7 @@ class ErrorReply(StrictRecord):
     observed_value: int | None
 
 
-Request = NativeRequest | RulesRequest
+Request = NativeRequest | RulesRequest | AuditedRulesRequest
 Reply = NativeReply | RulesReply | ErrorReply
 # Pydantic accepts discriminated Annotated unions at runtime; its static constructor is narrower.
 _REQUEST: TypeAdapter[Request] = TypeAdapter(Annotated[Request, Field(discriminator="operation")])  # type: ignore[arg-type]
@@ -316,6 +328,14 @@ class OwnedWorker:
 
 
 def _execute(request: Request) -> Reply:
+    if isinstance(request, AuditedRulesRequest):
+        try:
+            audited_result = RulesMapper(request.profile, audit=request.audit).map(
+                request.source, request.document, request.attempt, request.observations
+            )
+        except (AuditGateError, RulesMappingError):
+            raise WorkerError("invalid_worker_request") from None
+        return RulesReply(kind="rules", result=audited_result)
     if isinstance(request, RulesRequest):
         return RulesReply(
             kind="rules",

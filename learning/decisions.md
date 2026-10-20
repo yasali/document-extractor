@@ -792,3 +792,17 @@ review as guided aggregate acceptance after screenshot explanations. Keep indepe
 unassessed. The production mapper still rejects OCR; propose an explicit audited entry/private
 job and versioned batch path before changing that. Preserve whole-line boxes for scalar spans
 and reject unsupported shared-column geometry rather than manufacturing word locations.
+
+
+## 2026-10-20 — Bind the explicit OCR rules baseline to accepted review provenance
+
+Learner approved the bounded second T024 checkpoint. Add a production gate rather than importing
+test harness code; re-read hash-bound decisions and compatible geometry/configuration before
+processing and in the private audited worker. Share existing publication/deadline code through
+narrow hooks rather than copying it. Keep native callers unchanged and identify audited rules
+separately. Use the existing manifest ocr component for the review policy digest, retaining actual
+provider/asset details in saved captures; protected tracing/contracts vocabulary is unchanged.
+Preserve scalar text spans with measured line boxes and fail unsupported columns. New tests caught
+a malformed-attempt exception and substituted-root lock mismatch; fixed both without old-test edits.
+52 new / 1,155 total deterministic passes support contracts only. Meaningful 12/10 learner baseline
+and independent scoring precede closure and model work; no classifier tuning or corpus change.

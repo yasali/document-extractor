@@ -105,8 +105,13 @@
   var/t024-overlay-review-v1.json has hash cb28ac8b0455536f3fe7843c32e99b8fc9c357d775b5cbed5cc431e6174d63d6
   and passes the exact review validator; original collection flags remain unchanged. This is
   guided aggregate acceptance, not independent per-entry narration or conceptual mastery.
-  T024 first checkpoint complete; full T024 stays unchecked. The mapping/baseline proposal in
-  docs/evidence/extract/T024-baseline-proposal.md is unapproved and unimplemented. These are synthetic contract results, not corpus quality.
+  T024 first checkpoint complete. Learner explicitly approved the second baseline checkpoint on
+  2026-10-20. Audit gate, explicit audited mapper/worker/routed pipeline and standalone batch/
+  preparation tooling are implemented: 52 new / 1,155 total deterministic passed, three real_ocr
+  deselected in 112.97s; Ruff/format/mypy pass. Production gate read-only validation accepts the
+  original saved audit/profile. Meaningful 12/10 extraction, independent preparation/scoring and
+  learner implementation/baseline review remain pending; T024 stays unchecked. These synthetic
+  contract results do not measure corpus quality. See docs/evaluation/extract-rules-baseline.md.
   See docs/evidence/extract/T019.md, T020.md, T021.md, T022.md, T023.md and T024.md.
   Conceptual explanations remain unassessed; do not claim mastery.
 
@@ -221,8 +226,16 @@
   Learner permanent assembly is observed and mentor hash/identity readback verified. Learner
   subsequently accepted all ten in aggregate after screenshot guidance; acceptance is a separate
   hash-bound review record, with original collection/template flags preserved. The first audit
-  checkpoint is complete. T024 remains open; its concrete baseline proposal needs separate
-  approval before any mapping/baseline source change or meaningful run.
+  checkpoint is complete. Learner subsequently approved the concrete T024 second-checkpoint
+  proposal. It permits audit_gate.py, bounded audited-method changes in mapping.py, the separate
+  private audited job in worker.py, narrow shared pipeline hooks/explicit audited entry, explicit
+  baseline extraction/preparation selection and three named new test files/records. Deterministic
+  pytest/static checks with owned disposable workers/sockets/test migrations are delegated.
+  No protected old tests, adapters, geometry, routing, contracts, normalizer, dependencies, profiles,
+  labels, scorer or earlier runtime/artifacts may change. Actual corpus extraction, its fresh
+  runtime migration, independent preparation and dev/smoke scoring remain learner-run unless
+  explicitly delegated. T024 stays open pending these results/readback and learner review; no
+  later model work is authorized.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

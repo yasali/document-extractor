@@ -1,0 +1,102 @@
+# Audited native/OCR rules baseline
+
+**State, 2026-10-20**: The learner approved T024's second checkpoint. Tooling is implemented;
+meaningful extraction, independent preparation, dev/smoke scoring and learner review are pending.
+No measured corpus improvement or full Extract readiness is claimed. T024 remains unchecked.
+
+## What this run measures
+
+The explicit `extract-audited` command selects the audited routed pipeline for this invocation.
+It uses native text where usable and the provisioned PaddleOCR profile where required. Mapping
+requires the accepted ten-overlay collection and separate learner decision record. Every batch
+and attempt binds the review policy and hashes. Missing, stale or changed review/geometry/profile
+inputs block this entry. The gate is local operator policy, not a digital signature against a
+filesystem owner who can change trusted inputs.
+
+Rules and layout support remain bounded. A scalar can cite an exact text span inside a whole OCR
+line while retaining that line's measured box. Shared line geometry cannot justify separate table
+columns; it fails explicitly. The existing zero-degree routed trial remains; the rotated audit
+does not provide automatic orientation selection. Recognition and mapping failures remain failures.
+
+Use the unchanged twelve development sources at `var/fixtures/extract-initial-v1`, with their ten
+smoke members. Preserve the T019 negative native baseline, corpus, independent labels, scorer,
+thresholds, profiles and earlier audit/runtime bytes. Extraction reads source bytes without labels.
+Only the separate preparation operator reads development labels; held-out material is excluded.
+
+## Learner checkpoint 1: extract
+
+Run this shell command from the repository. This creates a new dedicated runtime, including its
+private journal migration, and performs real OCR as needed. The output must not already exist.
+
+```sh
+cd /Users/Yasir.Ali/yasir_docs/document-extractor
+uv run --locked --no-sync python -m extraction_workbench.baseline extract-audited \
+  --corpus var/fixtures/extract-initial-v1 \
+  --output var/t024-ocr-rules-baseline-v1 \
+  --config var/ocr-paddle-profile-v1.toml \
+  --audit-collection var/t024-evidence-review-v1 \
+  --audit-review var/t024-overlay-review-v1.json \
+  --review-sha256 cb28ac8b0455536f3fe7843c32e99b8fc9c357d775b5cbed5cc431e6174d63d6
+```
+
+Return the final JSON receipt before continuing. Expected version: `extract-audited-rules-batch-v1`;
+intended count 12; audit collection/review/authorization hashes; predictions and explicit outcomes
+for every intended case. Exit 1 can mean retained processing failures, not a broken receipt. Exit
+130 retains cancellation accounting; exit 2 reports a tool/input failure. Do not delete a partial
+run or retry into the same directory. Preserve unknown/unexecuted cases for inspection.
+
+The learner inspect step compares native/OCR methods, actual retained observations and failure
+codes with successful candidates, if any. A provider observation is not itself a correct invoice.
+Mentor may verify metadata and hash/identity joins without opening actual independent labels.
+
+## Later learner checkpoints: prepare, then score
+
+After extraction readback, prepare the independent inputs in a new directory:
+
+```sh
+uv run --locked --no-sync python -m extraction_workbench.baseline prepare \
+  --corpus var/fixtures/extract-initial-v1 \
+  --run var/t024-ocr-rules-baseline-v1 \
+  --output var/t024-ocr-rules-evaluation-input-v1 \
+  --config var/ocr-paddle-profile-v1.toml
+```
+
+Expected `extract-audited-prepared-v1`, 12 cases and 10 smoke members. This checks frozen audit
+proof and prediction/scorer joins; it does not rerun OCR or newly attest current provider readiness.
+The original live gallery is not needed to validate the saved proof. Preparation alone is not
+an accuracy result. Preserve all independent expected values and original label hashes.
+
+Score the unchanged saved predictions separately, retaining both receipts:
+
+```sh
+uv run --locked --no-sync extract-workbench eval --split dev \
+  --config var/ocr-paddle-profile-v1.toml \
+  --input var/t024-ocr-rules-evaluation-input-v1 \
+  --output var/t024-ocr-rules-report-dev-v1
+```
+
+```sh
+uv run --locked --no-sync extract-workbench eval --split smoke \
+  --config var/ocr-paddle-profile-v1.toml \
+  --input var/t024-ocr-rules-evaluation-input-v1 \
+  --output var/t024-ocr-rules-report-smoke-v1
+```
+
+Expected denominators are 12 and 10, including failures and unpredicted cases. The frozen scorer
+can return 1 for retained execution failures or 3 for unavailable capability. A completed report
+does not imply its values are correct. No expected-error waiver or successful subset is allowed.
+Inspect exact-document correctness, field/status outcomes, rows, unsupported fills and trace links;
+`quality_gate` remains `not_assessed`. Comparison must preserve the original T019 results and
+attribute changes to this separately identified pipeline/profile, without implying classifier repair.
+
+## Verification and remaining evidence
+
+New deterministic checks cover the review gate, explicit mapping method, source spans/line boxes,
+owned worker/publication failures, cancellation, complete batch accounting and frozen preparation
+joins. They use independent disposable sources, simulated OCR and simulated twelve-case outcomes.
+They establish software behavior; actual baseline measurements remain unknown until learner runs.
+See [T024 evidence](../evidence/extract/T024.md) for observed verification and exact identities.
+
+T024 closes after the retained real baseline, metadata readback, independent dev/smoke reports and
+learner review. Model work requires its own later approval. Independent conceptual explanation
+remains unassessed: explain why alignment acceptance and baseline measurement precede model tuning.

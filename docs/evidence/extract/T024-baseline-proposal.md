@@ -1,8 +1,9 @@
 # T024 second checkpoint — Audited OCR rules baseline
 
 **Date**: 2026-10-20
-**Status**: Concrete proposal only; not approved or implemented. The first audit checkpoint is
-accepted. T024 remains open until the retained 12/10 baseline and learner review are observed.
+**Status**: Approved by the learner's explicit **Approve T024** on 2026-10-20 in this proposal's
+context. Bounded implementation is present; meaningful 12/10 baseline and learner review remain
+pending. The first audit checkpoint is accepted. T024 remains open.
 **Requirements**: EXT-005–007, EXT-012, EXT-014, EXT-021–023; SC-002, SC-006.
 **Design**: [Spec](../../../specs/001-extract-documents/spec.md),
 [plan](../../../specs/001-extract-documents/plan.md),
@@ -130,5 +131,16 @@ T024 closes only after the meaningful retained baseline, required readback and l
 Quality/capability failures remain measured failures; a negative baseline is not full Extract
 readiness. Independent explanation remains a separate learning checkpoint.
 
-Reply **Approve T024 baseline** in chat to authorize this bounded implementation and the stated
-deterministic mentor checks. Meaningful execution remains learner-run unless explicitly delegated.
+The original handoff requested **Approve T024 baseline**; the learner's subsequent explicit
+**Approve T024** in this proposal's context supplied that bounded authorization. Meaningful
+execution remains learner-run unless explicitly delegated.
+
+
+## Implementation handoff
+
+Implemented within the named files after the learner's explicit approval. Mentor observed 52 new
+focused passes and 1,155 full deterministic passes / three real_ocr deselected in 112.97s; Ruff,
+format (49 files) and mypy (22 production sources) pass. The production reader accepts the unchanged
+actual saved audit/profile without provider execution. See [T024 evidence](T024.md) for failures,
+fixes, identities and limitations, and [the learner command guide](../../evaluation/extract-rules-baseline.md).
+Meaningful extraction, preparation/scoring and learner review remain pending; T024 stays open.

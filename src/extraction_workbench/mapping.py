@@ -13,6 +13,12 @@ from dataclasses import field as dataclass_field
 from typing import Final, Literal
 from uuid import UUID, uuid5
 
+from extraction_workbench.audit_gate import (
+    AuditAuthorization,
+    AuditGateError,
+    audit_identity,
+    verify_audit,
+)
 from extraction_workbench.config import ProcessingProfile, canonical_sha256
 from extraction_workbench.contracts import (
     Attempt,
@@ -426,6 +432,7 @@ def check_document_boundary(
 
 # T015 is a separate pure rules stage. The T014 grammar/functions above remain unchanged.
 RULES_VERSION: Final = "extract-native-rules-v2"
+AUDITED_RULES_VERSION: Final = "extract-audited-ocr-rules-v1"
 CoveragePurpose = Literal["field", "heading", "context", "table_header", "row"]
 _SCALAR_HEADER_ROLES: tuple[Role, ...] = (
     "document_number",
@@ -521,7 +528,9 @@ class RulesProposal(StrictRecord):
 
 
 class RulesMappingResult(StrictRecord):
-    rules_version: Literal["extract-native-rules-v1", "extract-native-rules-v2"]
+    rules_version: Literal[
+        "extract-native-rules-v1", "extract-native-rules-v2", "extract-audited-ocr-rules-v1"
+    ]
     configuration_sha256: Sha256
     pipeline_id: Sha256
     source_sha256: Sha256
@@ -774,9 +783,10 @@ class _RowAssembly:
 
 @dataclass(frozen=True)
 class RulesMapper:
-    """Frozen rules-profile mapping over trusted snapshots; no I/O, publication or arithmetic."""
+    """Frozen snapshot mapping; audited entry rechecks local review files before mapping."""
 
     profile: ProcessingProfile
+    audit: AuditAuthorization | None = None
     _normalizer: Normalizer = dataclass_field(init=False, repr=False)
 
     def __post_init__(self) -> None:
@@ -790,6 +800,18 @@ class RulesMapper:
             )
         except (ValueError, TypeError):
             raise RulesMappingError("invalid_rules_profile") from None
+        self._check_audit()
+
+    def _check_audit(self) -> None:
+        if self.audit is not None:
+            try:
+                verify_audit(self.audit, self.profile)
+            except AuditGateError:
+                raise RulesMappingError("audit_gate_rejected") from None
+
+    @property
+    def rules_version(self) -> Literal["extract-native-rules-v2", "extract-audited-ocr-rules-v1"]:
+        return AUDITED_RULES_VERSION if self.audit is not None else RULES_VERSION
 
     def _text(
         self,
@@ -832,7 +854,7 @@ class RulesMapper:
             status=status,
             raw_text=raw,
             evidence=refs,
-            normalization_rule=f"{RULES_VERSION}/text-fragments/"
+            normalization_rule=f"{self.rules_version}/text-fragments/"
             f"{canonical_sha256(self.profile.conventions)}/{canonical_sha256(self.profile.limits)}",
         )
         findings = (
@@ -858,6 +880,7 @@ class RulesMapper:
         attempt: Attempt,
         observations: tuple[PageObservation, ...],
     ) -> RulesMappingResult:
+        self._check_audit()
         try:
             source, document, attempt = (
                 SourceObject.model_validate(source),
@@ -870,6 +893,11 @@ class RulesMapper:
         except (ValueError, TypeError):
             raise RulesMappingError("invalid_evidence") from None
         if (
+            self.audit is not None
+            and audit_identity(self.audit) not in attempt.version_manifest.identities
+        ):
+            raise RulesMappingError("audit_manifest_mismatch")
+        if (
             attempt.profile_id != self.profile.profile_id
             or attempt.configuration_sha256 != self.profile.configuration_sha256
         ):
@@ -879,7 +907,7 @@ class RulesMapper:
 
         def finish(proposal: RulesProposal | None, failure: Failure | None) -> RulesMappingResult:
             return RulesMappingResult(
-                rules_version=RULES_VERSION,
+                rules_version=self.rules_version,
                 configuration_sha256=self.profile.configuration_sha256,
                 pipeline_id=attempt.version_manifest.pipeline_id,
                 source_sha256=source.content_sha256,
@@ -902,7 +930,9 @@ class RulesMapper:
         try:
             _bound(source.page_count, limits.max_pages, "max_pages", "mapping_limit_exceeded")
             for page in pages:
-                if page.method != "native":
+                if page.method != "native" and not (
+                    self.audit is not None and page.method == self.profile.ocr.engine == "paddleocr"
+                ):
                     raise RulesMappingError("unsupported_observation_method")
                 _bound(
                     max(len(page.text or ""), sum(len(r.text or "") for r in page.regions)),
@@ -1044,7 +1074,7 @@ class RulesMapper:
                     LineItem.model_validate(
                         dict(
                             row_id=uuid5(
-                                attempt.attempt_id, f"{RULES_VERSION}/{ordinal}/{anchors}"
+                                attempt.attempt_id, f"{self.rules_version}/{ordinal}/{anchors}"
                             ),
                             source_order=ordinal,
                             page_numbers=tuple(sorted({r.page_number for r in line.evidence})),
