@@ -1,0 +1,157 @@
+# Paddle CPU OCR compatibility checkpoint
+
+**State (2026-10-20)**: T020 tooling is implemented; dependency resolution/installation, model
+provisioning, actual OCR inference and learner review remain pending. No OCR readiness is claimed.
+The current project environment contains none of PaddleOCR, PaddlePaddle, PaddleX or NumPy.
+
+## Candidate and primary evidence
+
+The candidate extra is `ocr-paddle`, restricted to Darwin arm64 under the project's Python 3.12:
+
+| Distribution | Selected version | Read-only evidence |
+|---|---|---|
+| PaddleOCR | 3.4.0 | Universal Python wheel; requires PaddleX ocr-core >=3.4,<3.5 |
+| PaddlePaddle | 3.3.1 | CPython 3.12 macOS 11+ ARM64 wheel published |
+| PaddleX ocr-core | 3.4.3 | Compatible declared requirement range; tagged API inspected |
+
+The [PaddleOCR metadata](https://pypi.org/pypi/paddleocr/3.4.0/json),
+[PaddlePaddle metadata](https://pypi.org/pypi/paddlepaddle/3.3.1/json) and
+[PaddleX metadata](https://pypi.org/pypi/paddlex/3.4.3/json) establish published distribution
+properties, not installed compatibility. Only ocr-core is selected; no all/VL/structure extra.
+Exact transitive versions and existing-pin differences await the learner-generated lock.
+
+The published Paddle runtime wheel is
+`paddlepaddle-3.3.1-cp312-cp312-macosx_11_0_arm64.whl`, 104,546,703 bytes, SHA-256
+`d7827d867503b502a881c718e3743d9b91648a62d01f93bcd5ba3d7846de5ab5`.
+The PaddleOCR wheel is 87,786 bytes, SHA-256
+`67b28a98c8ce58668473702fa22a6053d959df1105ec430a578280356b889ba1`.
+These are metadata observations; no wheel was downloaded/imported by the mentor.
+
+Tagged [PaddleOCR API source](https://github.com/PaddlePaddle/PaddleOCR/blob/v3.4.0/paddleocr/_pipelines/ocr.py)
+and [PaddleX pipeline source](https://github.com/PaddlePaddle/PaddleX/blob/v3.4.3/paddlex/inference/pipelines/ocr/pipeline.py)
+were read to select explicit local model names/directories, CPU settings and raw detector and
+recognition results. SDK defaults are not treated as immutable configuration.
+
+The chosen assets are the small detection model `PP-OCRv5_mobile_det` and English recognizer
+`en_PP-OCRv5_mobile_rec`. HEAD requests to their official archives returned HTTP 200:
+
+- [Detection archive](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-OCRv5_mobile_det_infer.tar): 4,935,680 bytes.
+- [English recognition archive](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/en_PP-OCRv5_mobile_rec_infer.tar): 8,007,680 bytes.
+
+Archive/file hashes are **not known yet**; obtain them from actual learner provisioning, retain
+source URLs and exact downloaded bytes, and freeze the complete file inventory. Model directories
+must include inference.json, inference.pdiparams and inference.yml. Hash all other included files
+as well. Never fabricate asset identities from filenames or HEAD metadata. The adapter bounds
+the complete inventory to 256 files/500,000,000 bytes; no silent trimming.
+
+## First learner checkpoint: resolve only
+
+Run this in **Terminal** from the project directory:
+
+```sh
+cd /Users/Yasir.Ali/yasir_docs/document-extractor
+uv lock --python 3.12 --no-python-downloads --no-build
+```
+
+Return its output. The mentor will inspect the generated lock and retained existing pins before
+the install step. No `--upgrade` is requested. `--no-build` prevents source-distribution builds
+during resolution. A wheel/metadata/constraint failure is a recorded stop; do not remove the
+flag, replace Python, install a different provider or change versions to hide the failure.
+
+The existing uv.lock is intentionally unchanged until this learner-owned invocation. The new
+dependency declarations therefore do not yet have a resolved/synchronized environment. Delegated
+deterministic checks use the existing `.venv` directly; no locked-run success is claimed before
+the lock checkpoint. Source importability and mocked checks do not establish optional readiness.
+
+## Remaining learner checkpoints (after prerequisite receipts)
+
+1. Inspect the actual lock: exact candidate versions, ARM64 wheel choices, transitive additions,
+   hashes and any existing-pin changes. Then supply a project-only binary-package sync command;
+   local editable-project packaging is distinct from a third-party native source build. Do not
+   install extra providers or modify unrelated environments.
+2. Acquire the two explicit official archives into a new ignored `var/` root, hash them and safely
+   extract into dedicated det/rec directories. Reject links/traversal/nonregular members and
+   over-limit archives/expanded inventories. Preserve partial downloads for diagnosis. Asset
+   acquisition is a separate operator action, never an effect of OCR construction or inference.
+3. Freeze a declared operator profile with the implemented inventory command. With the prepared
+   directories at the exact new paths below, the subsequent command is:
+
+```sh
+uv run --locked --no-sync python -m extraction_workbench.adapters.ocr inventory \
+  --config configs/extract-rules.toml \
+  --det-dir var/ocr-paddle-assets-v1/det \
+  --rec-dir var/ocr-paddle-assets-v1/rec \
+  --output var/ocr-paddle-profile-v1.toml
+```
+
+This command must wait for dependency/asset receipts. It hashes regular local files, rejects
+unlisted/missing/changed assets and writes a new read-only TOML profile. It does not import a
+provider or acquire anything. `readiness: unverified` is expected. The default rules profile
+remains unchanged and unprovisioned. Existing output profiles are never overwritten.
+
+4. Run the explicit real probe after package and asset verification. The exact selected marker
+   overrides the default `not real_ocr` selection (collection behavior was inspected):
+
+```sh
+EXTRACT_OCR_PROFILE=/Users/Yasir.Ali/yasir_docs/document-extractor/var/ocr-paddle-profile-v1.toml \
+EXTRACT_OCR_PROBE_OUTPUT=/Users/Yasir.Ali/yasir_docs/document-extractor/var/t020-real-ocr-probe-v1 \
+uv run --locked --no-sync pytest -q -m real_ocr tests/real/test_ocr.py
+```
+
+Only the first lock command is ready at this handoff. The remaining stages require their actual
+prerequisite results and new destinations. They remain learner-run unless explicitly delegated.
+An explicitly requested real check fails when its configuration/provider/assets are missing;
+there is no skip-to-pass behavior, implicit acquisition or hidden Tesseract fallback.
+
+## Adapter/probe behavior and interpretation
+
+Provider imports are lazy. Version checks and complete asset hash verification precede provider
+construction. Both named local components run on CPU with orientation classifiers, unwarping,
+HPI and MKL-DNN disabled; recognition score threshold is explicitly 0.0. Preserve raw detector
+polygons and matching recognition text/scores, including unrecognized/empty/low-score regions.
+Duplicate polygons keep distinct detector indices. Reject mismatched responses, invalid geometry,
+nonfinite scores and exceeded observation/response limits without dropping regions.
+
+The actual SDK call runs only inside a newly owned subprocess/group. Its one page budget includes
+asset verification, optional imports, model initialization and inference; cleanup has an additional
+bounded 1.2-second wait allowance. Transport has finite request/response limits and RLIMIT_FSIZE
+also constrains unexpected child writes. A denied cleanup signal is a failed probe with a receipt,
+never a successful readiness result. `reaped` describes the leader, not a universal orphan-reaping
+guarantee. Existing pipelines/workers and unrelated processes are not targeted.
+
+The [pinned model-manager source](https://github.com/PaddlePaddle/PaddleX/blob/v3.4.3/paddlex/inference/utils/official_models.py)
+was inspected for its implicit model lookup. The child disables hoster connectivity checking,
+uses a private PaddleX cache, denies that lookup and uses Python socket/spawn guards throughout
+provider import/construction/inference. Blocked attempts remain failures even if a provider catches
+the immediate exception. This is software enforcement for the pinned Python path, not OS-wide
+network/process isolation. A native library bypass is not certified absent by mocked checks.
+
+The probe renders its own 1200x400 RGB English PNG. It requires both literal phrases
+`INVOICE TEST 2048` and `TOTAL USD 123.45` after uppercasing and whitespace-joining recognized
+text in provider recognition order. This is a small functional compatibility check, not a corpus
+accuracy threshold. It retains the input, frozen profile, raw capture and polygon drawing when
+available, plus READY identities, hashes, platform, observed distribution versions, safe diagnostic
+class and worker outcome. Inspect the actual recognized text and raw pixel boxes in those files.
+
+Canonical source-to-preview alignment stays explicitly unverified. T021 owns EXIF/transforms/
+rotations; T022 owns per-page routing/pipeline publication. No baseline corpus rerun or classifier
+repair is included. T019's nine native recognition failures remain unresolved; its dev/smoke
+reports, sources, labels and scorer are protected.
+
+## Evidence still needed
+
+| Gate | Current state |
+|---|---|
+| Candidate metadata/tagged API inspection | Observed; no installation |
+| Deterministic adapter/controller checks | Recorded in T020 evidence; simulated provider paths only |
+| Learner-generated lock and pin review | Pending |
+| Installed optional distributions/import compatibility | Pending |
+| Acquired local asset identities/profile | Pending |
+| Actual bounded OCR text/polygon probe | Pending |
+| Learner raw-result/implementation review | Pending |
+| Canonical alignment / mixed-page extraction | Later T021/T022; unverified |
+| Independent learner explanation | Unassessed |
+
+T020 stays open until the measured platform outcome and learner review. A failed candidate
+requires an explicit alternative decision; it cannot be relabeled compatible. No full Extract
+readiness, OCR accuracy improvement or native classification repair is established by this tooling.

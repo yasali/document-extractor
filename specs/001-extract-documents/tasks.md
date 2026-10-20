@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001–T019 complete. Learner accepted T019 baseline/implementation review on 2026-10-20; frozen dev/smoke results remain 0/12 and 0/10 exact successes. Native recognition and scan capability gaps remain; full Extract readiness and independent mastery are not established. T020 is proposed only, including its compatibility-report addition; T020–T040 await bounded approval.
+**Created**: 2026-10-18 · **Status**: T001–T019 complete. T020 tooling is approved and implemented: 53 new deterministic tests, 899 total passed/one real_ocr test deselected, Ruff/mypy. Learner lock resolution/sync, local assets, actual OCR compatibility and review remain pending; T020 stays unchecked. T021–T040 await bounded approval. Frozen T019 failures/native recognition gap remain; no Extract readiness or independent mastery claim.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement
@@ -171,7 +171,7 @@ Independent acceptance after prerequisites: ingest a valid native quotation/invo
 
 Independent acceptance after US1: inspect a scan and mixed-page PDF with per-page routing, real OCR source overlays and preserved cross-page rows; missing engines fail visibly. The expanded overlay gate and rules baseline precede every model task.
 
-- [ ] T020 [US2] Add the explicitly provisioned local OCR adapter in `pyproject.toml`, `uv.lock`, `src/extraction_workbench/adapters/ocr.py`, `tests/unit/test_ocr_adapter.py`, `tests/real/test_ocr.py`. Proposed addition (unapproved): `docs/evaluation/extract-ocr-compatibility.md`; see `docs/evidence/extract/T020.md`.
+- [ ] T020 [US2] Add the explicitly provisioned local OCR adapter in `pyproject.toml`, `uv.lock`, `src/extraction_workbench/adapters/ocr.py`, `tests/unit/test_ocr_adapter.py`, `tests/real/test_ocr.py`. Approved addition (2026-10-20): `docs/evaluation/extract-ocr-compatibility.md`; see `docs/evidence/extract/T020.md`.
   - **Depends on**: T019. **Requirements**: EXT-005, EXT-006, EXT-016, EXT-019; SC-002, SC-004.
   - **Work / boundary**: Add a separately selected optional PaddleOCR dependency/profile path under the native ARM64/Python 3.12 candidate design. The learner installs/provisions assets and runs real_ocr compatibility checks. Tesseract TSV is an explicit separately verified alternative, never an automatic fallback. Record engine/version/model hashes; require local assets and no runtime downloads.
   - **Design / alternative**: Silent OCR fallback changes the experiment; verify an explicit selection.

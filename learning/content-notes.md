@@ -284,3 +284,12 @@ availability, installed imports, verified local model assets, bounded real infer
 geometry from business-field correctness. None implies the next. Official documentation can justify
 a candidate experiment; only observed local probes establish its compatibility. The T020 proposal
 keeps asset downloads outside runtime and actual provisioning learner-owned unless delegated.
+
+
+2026-10-20 T020 implementation: explicit local model directories, hashes and versions prevent
+an absent engine from quietly selecting a different experiment. Keep detector regions when
+recognition is empty or low score; confidence is not field correctness. Raw pixel polygons are
+not canonical source alignment. A page deadline must include imports/model setup/inference,
+and denied cleanup must retain a failed outcome even when the leader is reaped. Mocked SDK
+checks and 899 deterministic passes establish software contracts; the one real test is excluded
+until learner provisioning. Lock generation, actual assets/inference and explanation are pending.

@@ -1,0 +1,844 @@
+"""Standalone, explicitly provisioned Paddle CPU OCR and owned compatibility probe.
+
+No provider import at module load, installation, download, automatic fallback or pipeline wiring.
+Raw polygons refer to the input bitmap; T021 owns canonical geometry composition.
+"""
+
+import argparse
+import base64
+import hashlib
+import importlib
+import io
+import json
+import math
+import os
+import platform
+import resource
+import signal
+import socket
+import stat
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+from collections import defaultdict, deque
+from collections.abc import Iterator, Mapping
+from contextlib import contextmanager
+from dataclasses import dataclass
+from importlib import metadata
+from pathlib import Path
+from typing import Annotated, Any, Final, Literal
+from uuid import UUID, uuid4
+
+from PIL import Image, ImageDraw, ImageFont
+from pydantic import Field
+
+from extraction_workbench.config import (
+    DeclaredOCR,
+    LocalAsset,
+    ProcessingProfile,
+    UnprovisionedOCR,
+    load_profile,
+)
+from extraction_workbench.contracts import FiniteNumber, NonnegativeInt, Point, Sha256, StrictRecord
+
+VERSIONS = {"paddleocr": "3.4.0", "paddlepaddle": "3.3.1", "paddlex": "3.4.3"}
+MODELS = {"det": "PP-OCRv5_mobile_det", "rec": "en_PP-OCRv5_mobile_rec"}
+ADAPTER_VERSION: Final = "extract-paddle-raw-v1"
+MAX_ASSET_BYTES = 500_000_000
+MAX_ASSET_FILES = 256
+REQUIRED_FILES = {"inference.json", "inference.pdiparams", "inference.yml"}
+ROOT = Path(__file__).resolve().parents[3]
+Polygon = tuple[Point, Point, Point, Point]
+
+
+class ProbeReceipt(StrictRecord):
+    pid: int
+    returncode: int | None
+    elapsed_seconds: FiniteNumber
+    output_bytes: NonnegativeInt
+    terminated: bool
+    reaped: bool
+
+
+class OCRError(ValueError):
+    def __init__(
+        self, code: str, *, receipt: ProbeReceipt | None = None, diagnostic_type: str | None = None
+    ) -> None:
+        self.code, self.receipt, self.diagnostic_type = code, receipt, diagnostic_type
+        super().__init__(code)
+
+
+class OCRRegion(StrictRecord):
+    detector_index: NonnegativeInt
+    polygon: Polygon
+    text: str | None
+    score: Annotated[FiniteNumber, Field(ge=0, le=1)] | None
+    recognition_order: NonnegativeInt | None
+
+
+class OCRCapture(StrictRecord):
+    capture_id: UUID
+    adapter_version: Literal["extract-paddle-raw-v1"]
+    bitmap_sha256: Sha256
+    width: int = Field(gt=0)
+    height: int = Field(gt=0)
+    coordinate_frame: Literal["input-bitmap-pixels"]
+    detector_polygons: tuple[Polygon, ...]
+    regions: tuple[OCRRegion, ...]
+    identities: dict[str, str]
+    canonical_alignment_verified: Literal[False]
+    proposal_only: Literal[True]
+
+
+class ProbeRequest(StrictRecord):
+    bitmap_base64: str
+    profile: ProcessingProfile
+
+
+class ProbeReply(StrictRecord):
+    kind: Literal["capture", "error"]
+    capture: OCRCapture | None
+    error_code: str | None
+    diagnostic_type: str | None = None
+
+
+@dataclass(frozen=True)
+class VerifiedAssets:
+    det: Path
+    rec: Path
+    assets: tuple[LocalAsset, ...]
+    total_bytes: int
+    manifest_sha256: str
+
+
+def sha256(payload: bytes) -> str:
+    return hashlib.sha256(payload).hexdigest()
+
+
+def encoded(value: Any) -> bytes:
+    return json.dumps(
+        value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False
+    ).encode()
+
+
+def plain(path: Path) -> Path:
+    path = path.absolute()
+    if ".." in path.parts or any(p.is_symlink() for p in (path, *path.parents)):
+        raise OCRError("ocr_unsafe_path")
+    return path
+
+
+def regular_bytes(path: Path, maximum: int) -> bytes:
+    path = plain(path)
+    descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(descriptor, "rb") as stream:
+        if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+            raise OCRError("ocr_invalid_asset")
+        payload = stream.read(maximum + 1)
+    if len(payload) > maximum:
+        raise OCRError("ocr_asset_limit_exceeded")
+    return payload
+
+
+def directory_files(root: Path) -> tuple[Path, ...]:
+    root = plain(root)
+    if not root.is_dir():
+        raise OCRError("ocr_missing_assets")
+    found = []
+    for directory, dirs, files in os.walk(root, followlinks=False):
+        for name in (*dirs, *files):
+            plain(Path(directory) / name)
+        for name in files:
+            found.append(Path(directory) / name)
+            if len(found) > MAX_ASSET_FILES:
+                raise OCRError("ocr_asset_limit_exceeded")
+    return tuple(sorted(found))
+
+
+def verify_assets(settings: UnprovisionedOCR | DeclaredOCR) -> VerifiedAssets:
+    if settings.engine != "paddleocr":
+        raise OCRError("ocr_engine_not_selected")
+    if not isinstance(settings, DeclaredOCR):
+        raise OCRError("ocr_unprovisioned")
+    if settings.runtime_version != VERSIONS["paddlepaddle"]:
+        raise OCRError("ocr_version_mismatch")
+    if len(settings.assets) > MAX_ASSET_FILES:
+        raise OCRError("ocr_asset_limit_exceeded")
+    try:
+        grouped: dict[str, dict[str, LocalAsset]] = {"det": {}, "rec": {}}
+        roots: dict[str, Path] = {}
+        total = 0
+        for asset in settings.assets:
+            component, separator, relative = asset.name.partition("/")
+            if (
+                component not in grouped
+                or not separator
+                or not relative
+                or (Path(relative).is_absolute() or ".." in Path(relative).parts)
+            ):
+                raise OCRError("ocr_invalid_asset")
+            path = plain(Path(asset.path))
+            root = path
+            for _ in Path(relative).parts:
+                root = root.parent
+            if component in roots and roots[component] != root:
+                raise OCRError("ocr_invalid_asset")
+            roots[component] = root
+            payload = regular_bytes(path, MAX_ASSET_BYTES - total)
+            total += len(payload)
+            if not payload or sha256(payload) != asset.sha256:
+                raise OCRError("ocr_asset_hash_mismatch")
+            grouped[component][relative] = asset
+        if len(roots) != 2 or roots["det"] == roots["rec"]:
+            raise OCRError("ocr_missing_assets")
+        for component, entries in grouped.items():
+            if not REQUIRED_FILES <= set(entries):
+                raise OCRError("ocr_missing_assets")
+            actual = {
+                str(p.relative_to(roots[component])) for p in directory_files(roots[component])
+            }
+            if actual != set(entries):
+                raise OCRError("ocr_asset_inventory_mismatch")
+        return VerifiedAssets(
+            roots["det"],
+            roots["rec"],
+            settings.assets,
+            total,
+            sha256(encoded([a.model_dump(mode="json") for a in settings.assets])),
+        )
+    except OCRError:
+        raise
+    except OSError:
+        raise OCRError("ocr_missing_assets") from None
+
+
+def require_versions() -> dict[str, str]:
+    try:
+        actual = {name: metadata.version(name) for name in VERSIONS}
+    except metadata.PackageNotFoundError:
+        raise OCRError("ocr_unavailable") from None
+    if actual != VERSIONS:
+        raise OCRError("ocr_version_mismatch")
+    return actual
+
+
+def _toml(value: Any) -> str:
+    if isinstance(value, str):
+        return json.dumps(value, ensure_ascii=False)
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, (int, float)) and math.isfinite(value):
+        return str(value)
+    if isinstance(value, list):
+        return "[" + ",".join(_toml(item) for item in value) + "]"
+    if isinstance(value, dict):
+        return "{" + ",".join(f"{json.dumps(k)}={_toml(v)}" for k, v in value.items()) + "}"
+    raise OCRError("ocr_invalid_profile")
+
+
+def profile_bytes(profile: ProcessingProfile) -> bytes:
+    return (
+        "\n".join(
+            f"{key} = {_toml(value)}" for key, value in profile.model_dump(mode="json").items()
+        )
+        + "\n"
+    ).encode()
+
+
+def write_new(path: Path, payload: bytes) -> None:
+    path = plain(path)
+    with path.open("xb") as stream:
+        stream.write(payload)
+        stream.flush()
+        os.fsync(stream.fileno())
+    path.chmod(0o400)
+
+
+def inventory(base: ProcessingProfile, det: Path, rec: Path, output: Path) -> ProcessingProfile:
+    if base.mode != "rules" or base.model.provider != "disabled":
+        raise OCRError("ocr_invalid_profile")
+    assets = []
+    total = 0
+    for component, root in (("det", plain(det)), ("rec", plain(rec))):
+        for path in directory_files(root):
+            payload = regular_bytes(path, MAX_ASSET_BYTES - total)
+            total += len(payload)
+            assets.append(
+                LocalAsset(
+                    name=f"{component}/{path.relative_to(root)}",
+                    path=str(path),
+                    sha256=sha256(payload),
+                )
+            )
+    settings = DeclaredOCR(
+        state="declared",
+        engine="paddleocr",
+        language="en",
+        device="cpu",
+        nonlinear_unwarping=False,
+        runtime_version=VERSIONS["paddlepaddle"],
+        assets=tuple(assets),
+    )
+    verify_assets(settings)
+    profile = ProcessingProfile.model_validate(
+        {**base.model_dump(), "profile_id": "extract-paddle-v1", "ocr": settings}
+    )
+    write_new(output, profile_bytes(profile))
+    return profile
+
+
+@contextmanager
+def network_guard() -> Iterator[dict[str, int]]:
+    """Python socket guard, used only in the isolated child; not an OS isolation claim."""
+    audit = {"attempts": 0, "spawn_attempts": 0}
+    targets = (
+        (socket, "create_connection"),
+        (socket, "getaddrinfo"),
+        (socket.socket, "connect"),
+        (socket.socket, "connect_ex"),
+        (socket.socket, "sendto"),
+    )
+    originals = [(owner, name, getattr(owner, name)) for owner, name in targets]
+    spawning = [(subprocess, "Popen", subprocess.Popen), (os, "system", os.system)]
+    if hasattr(os, "posix_spawn"):
+        spawning.append((os, "posix_spawn", os.posix_spawn))
+
+    def forbidden(*args: Any, **kwargs: Any) -> Any:
+        audit["attempts"] += 1
+        raise OCRError("ocr_network_forbidden")
+
+    def forbidden_spawn(*args: Any, **kwargs: Any) -> Any:
+        audit["spawn_attempts"] += 1
+        raise OCRError("ocr_runtime_spawn_forbidden")
+
+    try:
+        for owner, name, _ in originals:
+            setattr(owner, name, forbidden)
+        for owner, name, _ in spawning:
+            setattr(owner, name, forbidden_spawn)
+        yield audit
+    finally:
+        for owner, name, original in (*originals, *spawning):
+            setattr(owner, name, original)
+
+
+def bitmap_info(payload: bytes, profile: ProcessingProfile) -> tuple[int, int]:
+    try:
+        if len(payload) > 8 * profile.limits.max_page_pixels + 65536:
+            raise OCRError("ocr_bitmap_limit_exceeded")
+        with Image.open(io.BytesIO(payload)) as image:
+            width, height = image.size
+            if image.format != "PNG" or image.mode != "RGB" or getattr(image, "n_frames", 1) != 1:
+                raise OCRError("ocr_invalid_bitmap")
+            if width * height > profile.limits.max_page_pixels or (
+                max(width, height) > profile.limits.max_pixel_side
+            ):
+                raise OCRError("ocr_bitmap_limit_exceeded")
+            image.verify()
+        return width, height
+    except OCRError:
+        raise
+    except Exception:
+        raise OCRError("ocr_invalid_bitmap") from None
+
+
+def _list(value: Any) -> list[Any]:
+    if hasattr(value, "tolist"):
+        value = value.tolist()
+    if not isinstance(value, (list, tuple)):
+        raise OCRError("ocr_invalid_response")
+    return list(value)
+
+
+def _number(value: Any) -> float:
+    # The SDK can put NumPy scalar objects inside ordinary Python lists.
+    if hasattr(value, "item"):
+        value = value.item()
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        raise OCRError("ocr_invalid_response")
+    return float(value)
+
+
+def _polygon(value: Any, width: int, height: int) -> Polygon:
+    points = _list(value)
+    if len(points) != 4:
+        raise OCRError("ocr_invalid_geometry")
+    coordinates = []
+    for pair in points:
+        pair = _list(pair)
+        if len(pair) != 2:
+            raise OCRError("ocr_invalid_geometry")
+        x, y = (_number(v) for v in pair)
+        if not (0 <= x <= width and 0 <= y <= height):
+            raise OCRError("ocr_invalid_geometry")
+        coordinates.append(Point(x=float(x), y=float(y)))
+    area = sum(
+        a.x * b.y - b.x * a.y
+        for a, b in zip(coordinates, coordinates[1:] + coordinates[:1], strict=True)
+    )
+    if abs(area) <= 0:
+        raise OCRError("ocr_invalid_geometry")
+    return (coordinates[0], coordinates[1], coordinates[2], coordinates[3])
+
+
+def parse_result(
+    raw: Any, bitmap: bytes, profile: ProcessingProfile, identities: dict[str, str]
+) -> OCRCapture:
+    try:
+        width, height = bitmap_info(bitmap, profile)
+        if not isinstance(raw, Mapping):
+            raise OCRError("ocr_invalid_response")
+        settings = raw["model_settings"]
+        if (
+            settings["use_doc_preprocessor"] is not False
+            or settings["use_textline_orientation"] is not False
+        ):
+            raise OCRError("ocr_unrecorded_transform")
+        detector = _list(raw["dt_polys"])
+        texts, scores, polys = (
+            _list(raw[name]) for name in ("rec_texts", "rec_scores", "rec_polys")
+        )
+        if (
+            len(detector) > profile.limits.max_page_regions
+            or len(texts) > profile.limits.max_page_regions
+        ):
+            raise OCRError("ocr_observation_limit_exceeded")
+        if not len(texts) == len(scores) == len(polys) or any(
+            not isinstance(t, str) for t in texts
+        ):
+            raise OCRError("ocr_invalid_response")
+        if sum(len(t) for t in texts) > profile.limits.max_page_characters:
+            raise OCRError("ocr_observation_limit_exceeded")
+        polygons = tuple(_polygon(poly, width, height) for poly in detector)
+        positions: dict[tuple[tuple[float, float], ...], deque[int]] = defaultdict(deque)
+        for index, poly in enumerate(polygons):
+            positions[tuple((p.x, p.y) for p in poly)].append(index)
+        matched = {}
+        for order, (text, score, poly) in enumerate(zip(texts, scores, polys, strict=True)):
+            polygon = _polygon(poly, width, height)
+            key = tuple((p.x, p.y) for p in polygon)
+            score = _number(score)
+            if not positions[key] or not 0 <= score <= 1:
+                raise OCRError("ocr_invalid_response")
+            matched[positions[key].popleft()] = (text, float(score), order)
+        regions = tuple(
+            OCRRegion(
+                detector_index=i,
+                polygon=poly,
+                text=matched[i][0] if i in matched else None,
+                score=matched[i][1] if i in matched else None,
+                recognition_order=matched[i][2] if i in matched else None,
+            )
+            for i, poly in enumerate(polygons)
+        )
+        return OCRCapture(
+            capture_id=uuid4(),
+            adapter_version=ADAPTER_VERSION,
+            bitmap_sha256=sha256(bitmap),
+            width=width,
+            height=height,
+            coordinate_frame="input-bitmap-pixels",
+            detector_polygons=polygons,
+            regions=regions,
+            identities=identities,
+            canonical_alignment_verified=False,
+            proposal_only=True,
+        )
+    except OCRError:
+        raise
+    except (KeyError, TypeError, ValueError):
+        raise OCRError("ocr_invalid_response") from None
+
+
+def _infer(bitmap: bytes, profile: ProcessingProfile) -> OCRCapture:
+    assets = verify_assets(profile.ocr)
+    versions = require_versions()
+    if (
+        platform.system() != "Darwin"
+        or platform.machine() != "arm64"
+        or sys.version_info[:2] != (3, 12)
+    ):
+        raise OCRError("ocr_platform_incompatible")
+    bitmap_info(bitmap, profile)
+    with network_guard() as audit:
+        # All optional/provider imports happen after absence, asset and version checks.
+        numpy = importlib.import_module("numpy")
+        yaml = importlib.import_module("yaml")
+        for component, root in (("det", assets.det), ("rec", assets.rec)):
+            config = yaml.safe_load(regular_bytes(root / "inference.yml", MAX_ASSET_BYTES))
+            if config["Global"]["model_name"] != MODELS[component]:
+                raise OCRError("ocr_model_mismatch")
+        library = importlib.import_module("paddleocr")
+        models = importlib.import_module("paddlex.inference.utils.official_models")
+        manager = type(models.official_models)
+        original = manager._get_model_local_path
+
+        def no_model_lookup(*args: Any, **kwargs: Any) -> Any:
+            raise OCRError("ocr_implicit_model_forbidden")
+
+        manager._get_model_local_path = no_model_lookup
+        provider = None
+        try:
+            provider = library.PaddleOCR(
+                text_detection_model_name=MODELS["det"],
+                text_detection_model_dir=str(assets.det),
+                text_recognition_model_name=MODELS["rec"],
+                text_recognition_model_dir=str(assets.rec),
+                use_doc_orientation_classify=False,
+                use_doc_unwarping=False,
+                use_textline_orientation=False,
+                text_rec_score_thresh=0.0,
+                device="cpu",
+                enable_hpi=False,
+                enable_mkldnn=False,
+                cpu_threads=2,
+                text_recognition_batch_size=1,
+            )
+            with Image.open(io.BytesIO(bitmap)) as image:
+                # PaddleX consumes BGR, matching its OpenCV image reader.
+                pixels = numpy.array(image)[:, :, ::-1].copy()
+            results = iter(provider.predict_iter(pixels))
+            first = next(results, None)
+            if first is None or next(results, None) is not None:
+                raise OCRError("ocr_invalid_response")
+            identities = {
+                **versions,
+                "adapter": ADAPTER_VERSION,
+                "assets": assets.manifest_sha256,
+                "det_model": MODELS["det"],
+                "rec_model": MODELS["rec"],
+                "python": platform.python_version(),
+            }
+            capture = parse_result(first, bitmap, profile, identities)
+        finally:
+            try:
+                if provider is not None:
+                    provider.close()
+            finally:
+                manager._get_model_local_path = original
+        if audit["attempts"]:
+            raise OCRError("ocr_network_forbidden")
+        if audit["spawn_attempts"]:
+            raise OCRError("ocr_runtime_spawn_forbidden")
+        if verify_assets(profile.ocr) != assets:
+            raise OCRError("ocr_assets_changed")
+        return capture
+
+
+class OCRProbe:
+    """Owns only its new process group; actual provider startup/inference shares one deadline."""
+
+    def _command(self, arguments: tuple[str, ...]) -> tuple[str, ...]:
+        return (sys.executable, "-m", "extraction_workbench.adapters.ocr", "_worker", *arguments)
+
+    def run(
+        self, bitmap: bytes, profile: ProcessingProfile, *, cancelled: threading.Event | None = None
+    ) -> tuple[OCRCapture, ProbeReceipt]:
+        origin = time.monotonic()
+        try:
+            profile = ProcessingProfile.model_validate(profile)
+        except ValueError:
+            raise OCRError("ocr_invalid_profile") from None
+        budget = profile.limits.page_deadline_seconds
+        if not math.isfinite(budget) or budget <= 0:
+            raise OCRError("ocr_invalid_budget")
+        if cancelled is not None and cancelled.is_set():
+            raise OCRError("ocr_cancelled")
+        maximum = profile.limits.provider_response_bytes
+        input_maximum = 12 * profile.limits.max_page_pixels + 1_000_000
+        if len(bitmap) > 8 * profile.limits.max_page_pixels + 65536:
+            raise OCRError("ocr_bitmap_limit_exceeded")
+        request = ProbeRequest(bitmap_base64=base64.b64encode(bitmap).decode(), profile=profile)
+        payload = request.model_dump_json().encode()
+        if len(payload) > input_maximum:
+            raise OCRError("ocr_request_limit_exceeded")
+        deadline = origin + budget
+        if time.monotonic() >= deadline:
+            raise OCRError("ocr_timeout")
+        with (
+            tempfile.TemporaryDirectory(prefix="extract-ocr-probe-") as cache,
+            tempfile.TemporaryFile() as incoming,
+            tempfile.TemporaryFile() as outgoing,
+        ):
+            incoming.write(payload)
+            incoming.flush()
+            incoming.seek(0)
+            arguments = tuple(
+                map(str, (incoming.fileno(), outgoing.fileno(), input_maximum, maximum))
+            )
+            environment = {
+                k: v
+                for k, v in os.environ.items()
+                if k.lower() not in {"http_proxy", "https_proxy", "all_proxy"}
+            }
+            environment.update(
+                {
+                    "PADDLE_PDX_CACHE_HOME": cache,
+                    "PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK": "True",
+                    "HF_HUB_OFFLINE": "1",
+                    "HF_HUB_DISABLE_TELEMETRY": "1",
+                }
+            )
+            try:
+                process = subprocess.Popen(
+                    self._command(arguments),
+                    stdin=subprocess.DEVNULL,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    close_fds=True,
+                    pass_fds=(incoming.fileno(), outgoing.fileno()),
+                    start_new_session=True,
+                    env=environment,
+                )
+            except OSError:
+                raise OCRError("ocr_worker_start_failed") from None
+            reason = None
+            terminated = False
+            try:
+                while process.poll() is None:
+                    if cancelled is not None and cancelled.is_set():
+                        reason = "ocr_cancelled"
+                        break
+                    if os.fstat(outgoing.fileno()).st_size > maximum:
+                        reason = "ocr_response_limit_exceeded"
+                        break
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        reason = "ocr_timeout"
+                        break
+                    try:
+                        process.wait(timeout=min(remaining, 0.05))
+                    except subprocess.TimeoutExpired:
+                        pass
+            finally:
+                if process.poll() is None:
+                    terminated = True
+                # Clean owned helpers as well as the leader, including on abnormal early exit.
+                try:
+                    os.killpg(process.pid, signal.SIGTERM)
+                except ProcessLookupError:
+                    pass
+                except PermissionError:
+                    reason = "ocr_cleanup_failed"
+                try:
+                    process.wait(timeout=0.2)
+                except subprocess.TimeoutExpired:
+                    try:
+                        os.killpg(process.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                    except PermissionError:
+                        reason = "ocr_cleanup_failed"
+                    try:
+                        process.wait(timeout=1)
+                    except subprocess.TimeoutExpired:
+                        reason = "ocr_cleanup_failed"
+                try:
+                    os.killpg(process.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                except PermissionError:
+                    reason = "ocr_cleanup_failed"
+            count = os.fstat(outgoing.fileno()).st_size
+            receipt = ProbeReceipt(
+                pid=process.pid,
+                returncode=process.poll(),
+                elapsed_seconds=time.monotonic() - origin,
+                output_bytes=count,
+                terminated=terminated,
+                reaped=process.returncode is not None,
+            )
+            if count > maximum:
+                reason = "ocr_response_limit_exceeded"
+            if reason:
+                raise OCRError(reason, receipt=receipt)
+            if process.returncode != 0:
+                raise OCRError("ocr_worker_failed", receipt=receipt)
+            outgoing.seek(0)
+            try:
+                reply = ProbeReply.model_validate_json(outgoing.read(maximum + 1))
+            except ValueError:
+                raise OCRError("ocr_invalid_response", receipt=receipt) from None
+            if time.monotonic() >= deadline:
+                raise OCRError("ocr_timeout", receipt=receipt)
+            if reply.kind == "error" and reply.capture is None and reply.error_code:
+                raise OCRError(
+                    reply.error_code, receipt=receipt, diagnostic_type=reply.diagnostic_type
+                )
+            if reply.kind != "capture" or reply.capture is None or reply.error_code is not None:
+                raise OCRError("ocr_invalid_response", receipt=receipt)
+            if reply.capture.bitmap_sha256 != sha256(bitmap):
+                raise OCRError("ocr_bitmap_identity_mismatch", receipt=receipt)
+            return reply.capture, receipt
+
+
+def _worker(arguments: list[str]) -> int:
+    try:
+        incoming, outgoing, maximum_input, maximum_output = map(int, arguments)
+        resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+        # Also constrains unexpected provider writes; a provider needing larger writes fails.
+        resource.setrlimit(resource.RLIMIT_FSIZE, (maximum_output, maximum_output))
+        with os.fdopen(incoming, "rb", closefd=False) as stream:
+            payload = stream.read(maximum_input + 1)
+        if len(payload) > maximum_input:
+            raise OCRError("ocr_request_limit_exceeded")
+        request = ProbeRequest.model_validate_json(payload)
+        bitmap = base64.b64decode(request.bitmap_base64, validate=True)
+        capture = _infer(bitmap, request.profile)
+        reply = ProbeReply(kind="capture", capture=capture, error_code=None)
+    except Exception as error:
+        code = error.code if isinstance(error, OCRError) else "ocr_provider_failed"
+        # Class name aids local compatibility diagnosis without leaking provider messages/paths.
+        reply = ProbeReply(
+            kind="error", capture=None, error_code=code, diagnostic_type=type(error).__name__[:64]
+        )
+    try:
+        result = reply.model_dump_json().encode()
+        if len(result) > maximum_output:
+            result = (
+                ProbeReply(kind="error", capture=None, error_code="ocr_response_limit_exceeded")
+                .model_dump_json()
+                .encode()
+            )
+        with os.fdopen(outgoing, "wb", closefd=False) as stream:
+            stream.write(result)
+            stream.flush()
+        return 0
+    except Exception:
+        return 1
+
+
+def synthetic_bitmap() -> bytes:
+    image = Image.new("RGB", (1200, 400), "white")
+    draw = ImageDraw.Draw(image)
+    font = ImageFont.load_default(size=48)
+    draw.text((60, 70), "INVOICE TEST 2048", font=font, fill="black")
+    draw.text((60, 220), "TOTAL USD 123.45", font=font, fill="black")
+    stream = io.BytesIO()
+    image.save(stream, format="PNG")
+    return stream.getvalue()
+
+
+def compatibility_probe(profile: ProcessingProfile, output: Path) -> dict[str, Any]:
+    output = plain(output)
+    output.mkdir(mode=0o700)  # parent must exist; never reuse a prior or partial probe
+    bitmap = synthetic_bitmap()
+    write_new(output / "input.png", bitmap)
+    write_new(output / "profile.toml", profile_bytes(profile))
+    capture = None
+    worker_receipt = None
+    error_code = None
+    diagnostic_type = None
+    try:
+        capture, worker_receipt = OCRProbe().run(bitmap, profile)
+        write_new(output / "capture.json", capture.model_dump_json(indent=2).encode())
+        with Image.open(io.BytesIO(bitmap)) as image:
+            annotated = image.copy()
+        draw = ImageDraw.Draw(annotated)
+        for region in capture.regions:
+            points = [(p.x, p.y) for p in region.polygon]
+            draw.line(points + points[:1], fill="red", width=2)
+        stream = io.BytesIO()
+        annotated.save(stream, format="PNG")
+        write_new(output / "raw-polygons.png", stream.getvalue())
+        recognized = " ".join(
+            " ".join((r.text or "").upper().split())
+            for r in sorted(
+                (r for r in capture.regions if r.recognition_order is not None),
+                key=lambda r: r.recognition_order if r.recognition_order is not None else -1,
+            )
+        )
+        text_check = all(
+            expected in recognized for expected in ("INVOICE TEST 2048", "TOTAL USD 123.45")
+        )
+        if not text_check:
+            error_code = "ocr_probe_text_mismatch"
+    except OCRError as error:
+        error_code, worker_receipt = error.code, error.receipt
+        diagnostic_type = error.diagnostic_type
+        text_check = False
+    distributions: dict[str, str | None] = {}
+    for name in (*VERSIONS, "numpy", "PyYAML"):
+        try:
+            distributions[name] = metadata.version(name)
+        except metadata.PackageNotFoundError:
+            distributions[name] = None
+    receipt = {
+        "probe_id": str(uuid4()),
+        "status": "passed" if error_code is None else "failed",
+        "error_code": error_code,
+        "diagnostic_type": diagnostic_type,
+        "observed_distributions": distributions,
+        "platform": {
+            "system": platform.system(),
+            "machine": platform.machine(),
+            "python": platform.python_version(),
+        },
+        "provider_readiness": error_code is None,
+        "scope": "independent straight English bitmap only",
+        "text_check": text_check,
+        "region_count": len(capture.regions) if capture else 0,
+        "configuration_sha256": profile.configuration_sha256,
+        "adapter_version": ADAPTER_VERSION,
+        "identities": capture.identities if capture else {},
+        "worker": worker_receipt.model_dump(mode="json") if worker_receipt else None,
+        "canonical_alignment_verified": False,
+        "proposal_only": True,
+        "approval_available": False,
+        "code_sha256": sha256(Path(__file__).read_bytes()),
+        "lock_sha256": sha256((ROOT / "uv.lock").read_bytes()),
+        "files": {p.name: sha256(p.read_bytes()) for p in sorted(output.iterdir()) if p.is_file()},
+        "network_enforcement": (
+            "local paths; Python socket/spawn guards; "
+            "pinned implicit-model lookup denied; not OS isolation"
+        ),
+    }
+    write_new(output / "READY.json", encoded(receipt))
+    return receipt
+
+
+def main(argv: list[str] | None = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == "_worker":
+        return _worker(argv[1:])
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    for name in ("inventory", "probe"):
+        selected = commands.add_parser(name)
+        selected.add_argument("--config", required=True, type=Path)
+        selected.add_argument("--output", required=True, type=Path)
+        if name == "inventory":
+            selected.add_argument("--det-dir", required=True, type=Path)
+            selected.add_argument("--rec-dir", required=True, type=Path)
+    args = parser.parse_args(argv)
+    try:
+        output = plain(args.output)
+        if ROOT / "var" not in output.parents:
+            raise OCRError("ocr_output_must_be_under_project_var")
+        profile = load_profile(args.config)
+        if args.command == "inventory":
+            selected_profile = inventory(profile, args.det_dir, args.rec_dir, output)
+            assert isinstance(selected_profile.ocr, DeclaredOCR)
+            print(
+                json.dumps(
+                    {
+                        "configuration_sha256": selected_profile.configuration_sha256,
+                        "readiness": "unverified",
+                        "assets": len(selected_profile.ocr.assets),
+                    }
+                )
+            )
+            return 0
+        receipt = compatibility_probe(profile, output)
+        print(json.dumps(receipt, sort_keys=True))
+        return 0 if receipt["status"] == "passed" else 1
+    except Exception as error:
+        code = error.code if isinstance(error, OCRError) else "ocr_operation_failed"
+        print(json.dumps({"error_code": code, "provider_readiness": False}), file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

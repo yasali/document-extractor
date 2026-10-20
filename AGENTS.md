@@ -45,10 +45,12 @@
   with 0/12 and 0/10 exact-document correctness; both exits are 1, no expected-error waiver.
   Metadata/predictions/report readback matches. T019 is complete after explicit learner
   baseline/implementation review approval on 2026-10-20. Native recognition remains unresolved;
-  the accepted negative baseline does not establish full Extract readiness. T020 is proposed only,
-  including a tracked OCR compatibility report addition. No OCR implementation, environment change,
-  provisioning or real probe is authorized by T019 closure. See docs/evidence/extract/T019.md and
-  T020.md.
+  the accepted negative baseline does not establish full Extract readiness. T020 was explicitly
+  approved on 2026-10-20 and its optional OCR tooling is implemented: 53 new deterministic cases,
+  899 total passed / one real_ocr test deselected; Ruff/format/mypy pass. Resolution/sync, model
+  provisioning, real OCR and learner review are pending. uv.lock remains unchanged for learner
+  resolution; no optional OCR package/model was installed or run. T020 stays unchecked, T021
+  unapproved. See docs/evidence/extract/T019.md and T020.md.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification
@@ -111,6 +113,13 @@
   was rerun with sandbox permission. Meaningful corpus extraction, its new dedicated runtime and
   label preparation/scoring are learner-run unless explicitly delegated. Preserve every intended
   case; no existing runtime, corpus/label edit, provider acquisition, tuning or later task.
+- T020 approval includes optional dependency declarations/real_ocr selection, standalone adapter,
+  deterministic/fault checks with owned temporary processes, and a tracked compatibility report.
+  Mentor checked official metadata/tagged APIs and ran deterministic tests with permission for
+  owned-process/server inspection. No old source/test/scorer/default-profile changes. Dependency
+  resolution/sync, model acquisition/inventory and actual OCR checks remain learner-run unless
+  explicitly delegated. The lock must be genuinely generated; do not fabricate it or report
+  deselected/mocked providers as readiness. T021 geometry and T022 routing remain later scope.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

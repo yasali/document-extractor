@@ -562,3 +562,14 @@ compatibility tooling, with learner-owned dependency/model provisioning and real
 a tracked compatibility report explicitly in allowed scope; keep default native configuration
 unprovisioned. Native recognition remains a separate measured gap. Current official support is
 candidate evidence, not local compatibility; no provider switch or installation is authorized yet.
+
+
+## 2026-10-20 — Approved optional OCR implemented; keep acquisition explicit
+
+Use the inspected pinned PaddleOCR/PaddlePaddle/PaddleX CPU candidate with local complete asset
+inventory and lazy imports. Keep default native settings, existing worker/pipeline and frozen
+baseline unchanged. The standalone probe owns its process group/deadline and treats denied
+cleanup as failure; Python socket/spawn and implicit-model guards do not claim OS isolation.
+Actual dependency resolution, installation, model acquisition and real check remain learner-run.
+899 deterministic passes and one deselected real test do not close the platform gate. Preserve
+SDK scalar numeric meaning without Boolean coercion or changing field normalization/scoring.

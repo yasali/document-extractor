@@ -252,3 +252,11 @@ The story includes executed measurements and accepted review, with attribution p
 readiness/improvement/mastery claim. T020 is only a proposed optional OCR compatibility experiment;
 package metadata is read-only and no OCR run exists. Native classifier failures remain recorded
 for separate scope; future OCR success must not be presented as their repair.
+
+
+2026-10-20 T020 guided tooling: mentor implemented an optional local OCR boundary and owned probe,
+with 53 new deterministic cases and 899 total passing tests. A lifecycle drill revealed a raw
+PermissionError after leader exit; safe cleanup failure receipts and regression preserve honest
+outcomes. Tagged-source inspection also required NumPy scalar handling without Boolean coercion.
+Attribute implementation/debugging/tests to the mentor. The learner approved scope, but has not
+resolved/provisioned/run real OCR yet; no OCR readiness, corpus improvement or mastery story exists.
