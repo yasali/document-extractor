@@ -728,3 +728,10 @@
 - Mentor viewed actual raw drawing: both red polygons enclose their full corresponding text without visible shift/clipping or extra regions. This is one raw 1200x400 straight-English bitmap under the recorded native-arm64-no-x86-avx-v1 startup policy. Canonical transforms/rotations/corpus behavior remain untested.
 - Prior v1/v2/v3 failures retained; default native profile and T019 baseline unchanged. No code/test changes or redundant tests this checkpoint. Prior 928 deterministic passes and learner real pass are separate runs.
 - Next: learner inspects inline image and exact text/boxes, then accepts/rejects T020 implementation review per working agreement. T020 unchecked, T021 unapproved. Guided execution and mentor validation do not establish independent conceptual understanding.
+
+
+## 2026-10-20 — T020 accepted; T021 proposed only
+
+- Learner explicitly replied Approve T020 after real v4 pass and inline text/polygon review. Close T020, preserving one actual straight-English compatibility result, 928 separate deterministic passes and all prior failures. Independent explanation/mastery remains unassessed.
+- Drafted bounded T021 proposal: normalize EXIF once, compose invertible raw-to-display maps for every polygon vertex, explicit cardinal trials/selection with shared deadline and preserved regions. Proposed addition is a tracked geometry report plus independent six-case real audit; existing source/profile/corpus/receipts protected.
+- T021 remains unapproved/unimplemented. No code, runtime, dependency, provider or test execution at this documentation-only closure/proposal checkpoint. Next: review/approve the T021 proposal in chat before implementation.

@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001–T019 complete. T020 learner actual v4 passed in 10.52s; mentor verified two exact lines/raw boxes and all identities/worker outcome. 82 earlier adapter cases / 928 total deterministic passed, one real_ocr excluded, Ruff/mypy on the same code. V1/v2/v3 failures retained. Local straight-English compatibility measured with the ARM64 startup policy; learner visual/implementation review pending, T020 unchecked. T021–T040 await bounded approval. Frozen T019/native recognition gap remains; no full readiness or independent mastery claim.
+**Created**: 2026-10-18 · **Status**: T001–T019 complete. T020 learner actual v4 passed in 10.52s; mentor verified two exact lines/raw boxes and all identities/worker outcome. 82 earlier adapter cases / 928 total deterministic passed, one real_ocr excluded, Ruff/mypy on the same code. V1/v2/v3 failures retained. Local straight-English compatibility measured with the ARM64 startup policy; learner explicitly approved visual/implementation review on 2026-10-20; T020 complete. T021 bounded proposal drafted (geometry-report addition included), unapproved/unimplemented; T022–T040 await bounded approval. Frozen T019/native recognition gap remains; no full readiness or independent mastery claim.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement
@@ -171,14 +171,14 @@ Independent acceptance after prerequisites: ingest a valid native quotation/invo
 
 Independent acceptance after US1: inspect a scan and mixed-page PDF with per-page routing, real OCR source overlays and preserved cross-page rows; missing engines fail visibly. The expanded overlay gate and rules baseline precede every model task.
 
-- [ ] T020 [US2] Add the explicitly provisioned local OCR adapter in `pyproject.toml`, `uv.lock`, `src/extraction_workbench/adapters/ocr.py`, `tests/unit/test_ocr_adapter.py`, `tests/real/test_ocr.py`. Approved addition (2026-10-20): `docs/evaluation/extract-ocr-compatibility.md`; see `docs/evidence/extract/T020.md`.
+- [x] T020 [US2] Add the explicitly provisioned local OCR adapter in `pyproject.toml`, `uv.lock`, `src/extraction_workbench/adapters/ocr.py`, `tests/unit/test_ocr_adapter.py`, `tests/real/test_ocr.py`. Approved addition (2026-10-20): `docs/evaluation/extract-ocr-compatibility.md`; see `docs/evidence/extract/T020.md`.
   - **Depends on**: T019. **Requirements**: EXT-005, EXT-006, EXT-016, EXT-019; SC-002, SC-004.
   - **Work / boundary**: Add a separately selected optional PaddleOCR dependency/profile path under the native ARM64/Python 3.12 candidate design. The learner installs/provisions assets and runs real_ocr compatibility checks. Tesseract TSV is an explicit separately verified alternative, never an automatic fallback. Record engine/version/model hashes; require local assets and no runtime downloads.
   - **Design / alternative**: Silent OCR fallback changes the experiment; verify an explicit selection.
   - **Learner verification / expected evidence**: Run mock transport/absence tests first, then learner-run real_ocr checks with printed text and boxes. Expected: measured compatibility or an explicit stop; mocked success and official platform support do not establish readiness.
   - **Learning checkpoint**: What evidence would justify switching the chosen OCR provider?
 
-- [ ] T021 [US2] Align OCR, EXIF and rotation evidence in `src/extraction_workbench/adapters/ocr.py`, `src/extraction_workbench/evidence.py`, `tests/integration/test_ocr_geometry.py`.
+- [ ] T021 [US2] Align OCR, EXIF and rotation evidence in `src/extraction_workbench/adapters/ocr.py`, `src/extraction_workbench/evidence.py`, `tests/integration/test_ocr_geometry.py`. Proposal only: `docs/evidence/extract/T021.md`, including proposed `docs/evaluation/extract-ocr-geometry.md` addition; not yet approved.
   - **Depends on**: T020. **Requirements**: EXT-006, EXT-007, EXT-012, EXT-016; SC-002.
   - **Work / boundary**: Normalize EXIF once, retain invertible preprocessing transforms and raw OCR polygons, transform all corners into the displayed page frame. Bound at most four cardinal trials inside one shared page deadline. Preserve low-score/empty-text observed regions as possible unreadable evidence.
   - **Design / alternative**: Discarding transforms prevents diagnosis; retain invertible geometry.

@@ -4,8 +4,9 @@
 printed lines and raw polygons retained. Mentor verified all receipt/code/lock/profile/model/
 bitmap identities and visually inspected the raw drawing. This establishes local compatibility
 for the pinned native ARM64 setup with the recorded startup policy on this straight English
-bitmap only. V1/v2/v3 failures remain preserved. T020 awaits learner visual/implementation
-review; canonical alignment/rotations (T021), mixed-page routing (T022) and corpus quality
+bitmap only. V1/v2/v3 failures remain preserved. Learner explicitly approved T020 visual/
+implementation review on 2026-10-20; T020 complete. Canonical alignment/rotations (T021),
+mixed-page routing (T022) and corpus quality
 remain unverified. 928 earlier deterministic tests/static checks passed on the same code.
 
 ## Candidate and primary evidence
@@ -423,7 +424,7 @@ used existing local assets/controls and the 60-second budget. This measures the 
 its explicit startup compatibility policy, not an unmodified upstream startup under the guard.
 It does not certify OS-wide network/process isolation.
 
-## Next learner checkpoint: inspect raw result and review T020
+## Completed learner checkpoint: inspect raw result and review T020
 
 Open the displayed raw-polygons image (var/t020-real-ocr-probe-v4/raw-polygons.png). Check:
 
@@ -434,7 +435,8 @@ Open the displayed raw-polygons image (var/t020-real-ocr-probe-v4/raw-polygons.p
 The receipt/capture remain inspectable in the same directory. After inspection, learner
 explicitly accepts or rejects the T020 result/implementation review. No more real command
 is required for this checkpoint and no output directory should be overwritten. Under the
-working agreement, T020 stays unchecked until that review; T021 remains unapproved.
+working agreement, learner explicitly replied Approve T020 on 2026-10-20; the review is
+accepted and T020 is complete. T021 remains unapproved.
 Independent explanation remains unassessed. Canonical source-to-preview transforms, EXIF/
 rotation and mixed-page/corpus behavior need their later scoped verification. The default
 rules profile remains unprovisioned and frozen T019 negative corpus results are unchanged.
@@ -486,10 +488,10 @@ reports, sources, labels and scorer are protected.
 | Acquired archive identities/members | Learner downloads and mentor readback verified; two exact hashes retained |
 | Extracted local asset inventory/profile | Learner completed; six file hashes/profile identity verified by mentor |
 | Actual bounded OCR text/polygon probe | v4 learner-run passed; two exact lines/raw regions, joined identities and successful owned worker verified; prior failures retained |
-| Learner raw-result/implementation review | Pending; mentor raw drawing inspected, learner review requested |
+| Learner raw-result/implementation review | Accepted by explicit Approve T020 on 2026-10-20 |
 | Canonical alignment / mixed-page extraction | Later T021/T022; unverified |
 | Independent learner explanation | Unassessed |
 
-T020 stays open for learner review of the measured passing platform outcome. Failed prior
-runs remain failed and retained. No full Extract
+T020 is complete after learner acceptance of the measured passing outcome and raw-result
+review. Failed prior runs remain failed and retained. No full Extract
 readiness, OCR accuracy improvement or native classification repair is established by this tooling.

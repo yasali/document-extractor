@@ -663,3 +663,12 @@ under existing controls/startup policy. Preserve all earlier failures and the su
 Choose the pinned Paddle candidate for this limited compatibility result; no fallback/model
 change is needed. Learner raw-result/implementation review still owns T020 closure; geometry/
 EXIF/rotation, routing and corpus quality require later bounded tasks. No readiness extrapolation.
+
+
+## 2026-10-20 — Close T020 review; propose explicit geometry separately
+
+Accept learner T020 visual/implementation approval without expanding its measured scope.
+Propose T021 with existing affine contracts, explicit EXIF-normalized input state and
+operator-recorded cardinal selection from R3. No confidence-based orientation winner or
+new threshold is inferred. Geometry report/six-case audit are proposed for approval;
+T021 implementation and T022 integration remain unauthorized.

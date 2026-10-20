@@ -361,3 +361,9 @@ raw drawing and reproducible identities. This now supports local engine/model co
 on one straight English image, alongside retained failed startup runs and 928 separate
 synthetic checks. It does not prove coordinate-transform alignment or corpus/field accuracy.
 Learner review is still required; independent explanation remains unassessed.
+
+
+2026-10-20 T020 review accepted: learner approved the passing real raw-polygon result.
+The next geometry proposal distinguishes actual OCR pixel coordinates from displayed-page
+coordinates, retaining transforms and explicit orientation provenance. Geometry and bounded
+trial orchestration are not yet implemented. Review acceptance is not independent mastery.

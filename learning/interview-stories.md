@@ -327,3 +327,9 @@ Mentor verified hashes/worker outcome and inspected the drawing. A defensible st
 one measured local CPU compatibility success with declared startup policy; preserve attribution
 and scope. Corpus improvement, canonical/rotation alignment and independent mastery remain
 unproven; learner implementation review pending.
+
+
+2026-10-20 T020 accepted: learner's explicit visual/implementation review closes the local
+compatibility task, with execution/inspection attribution and all failures preserved.
+T021 is only a proposed follow-up for EXIF/rotation/transform correctness. Do not claim
+that geometry, mixed-page extraction, corpus improvement or independent mastery exists yet.
