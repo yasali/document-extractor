@@ -285,3 +285,9 @@ unmeasured; attribute execution to learner and metadata inspection to mentor.
 non-blocking diagnostics. This supports local module compatibility only; models, runtime
 guards and actual text/polygon results are still pending. Do not turn guided import execution
 into an inference, corpus-improvement or independent-mastery claim.
+
+
+2026-10-20 T020 asset acquisition: learner downloaded the two selected official archives and
+reported hashes/sizes; mentor independently verified byte identities and safe members with
+matching model names. This supports reproducible acquisition, not a successful OCR result.
+Meaningful extraction/inventory remains learner-owned and pending; no mastery claim.

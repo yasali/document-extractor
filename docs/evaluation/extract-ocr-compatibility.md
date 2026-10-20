@@ -1,8 +1,9 @@
 # Paddle CPU OCR compatibility checkpoint
 
 **State (2026-10-20)**: T020 tooling is implemented; learner lock resolution is observed and reviewed;
-learner installation and all five native/provider imports succeeded. Model provisioning, actual
-OCR inference and learner review remain pending. No OCR readiness is claimed.
+learner installation, five native/provider imports and two archive downloads succeeded. Actual
+archive hashes/members are verified; extraction/profile inventory, OCR inference and learner
+review remain pending. No OCR readiness is claimed.
 
 ## Candidate and primary evidence
 
@@ -39,8 +40,8 @@ The chosen assets are the small detection model `PP-OCRv5_mobile_det` and Englis
 - [Detection archive](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-OCRv5_mobile_det_infer.tar): 4,935,680 bytes.
 - [English recognition archive](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/en_PP-OCRv5_mobile_rec_infer.tar): 8,007,680 bytes.
 
-Archive/file hashes are **not known yet**; obtain them from actual learner provisioning, retain
-source URLs and exact downloaded bytes, and freeze the complete file inventory. Model directories
+Actual archive hashes are recorded below from learner downloads and mentor readback; retain
+source URLs and exact downloaded bytes, then freeze the extracted-file inventory. Model directories
 must include inference.json, inference.pdiparams and inference.yml. Hash all other included files
 as well. Never fabricate asset identities from filenames or HEAD metadata. The adapter bounds
 the complete inventory to 256 files/500,000,000 bytes; no silent trimming.
@@ -126,9 +127,9 @@ PaddleX explicitly reported the hoster check skipped as configured. No ccache in
 is needed for this completed import check. Successful imports do not certify model loading,
 CPU inference, runtime network/process guards, source alignment or OCR accuracy.
 
-## Next learner checkpoint: acquire the selected model archives
+## Completed learner checkpoint: acquire the selected model archives
 
-The new ignored destination does not yet exist. Run this complete group in **Terminal**:
+The learner executed this group into the new ignored destination:
 
 ```sh
 cd /Users/Yasir.Ali/yasir_docs/document-extractor && \
@@ -147,7 +148,7 @@ wc -c var/ocr-paddle-assets-v1/*.tar
 
 Return the download output, both SHA-256 lines and byte counts. Prior official HEAD observations
 were det 4,935,680 bytes and rec 8,007,680 bytes (total 12,943,360); these are expected sizes,
-not observed downloaded bytes or cryptographic identities. The actual hashes are still unknown.
+originally unobserved downloaded bytes or cryptographic identities. Actual receipts now follow.
 Commands allow only HTTPS (including redirects), bound each transfer by time and bytes, and
 stop on the first failure. A fresh mkdir prevents reruns from overwriting existing archives;
 keep partial downloads on error and return the diagnostic rather than deleting or rerunning.
@@ -159,14 +160,60 @@ and reject links/traversal/nonregular entries before extracting into new det/rec
 Then inventory every extracted file and freeze the operator profile. An observed checksum
 identifies the downloaded bytes; it is not a publisher-signed authenticity claim.
 
+## Observed archives and member validation — 2026-10-20
+
+| Archive | Actual bytes | Actual SHA-256 |
+|---|---:|---|
+| det.tar | 4,935,680 | 50446e5d01ac2a73d5319c89513281f6578414c888c602f9af13f93feefffc58 |
+| rec.tar | 8,007,680 | e595b4cf2ffad19fbb5a61ba345d63939577a3ab8717b6e5995642590c9101b4 |
+
+Learner supplied download/hash/byte output (total 12,943,360 bytes); mentor independently
+read the same local archives and reproduced both hashes. Each archive contains one expected
+model root directory and exactly inference.json, inference.pdiparams and inference.yml.
+Names are unique and relative with no traversal; no symlinks, hard links, special/sparse
+files or PAX overrides. Both safe-parsed YAML Global.model_name values match the selected
+models. Six regular files expand to 12,917,608 bytes, below the 256-file/500,000,000-byte
+inventory limits. No extraction, inventory or provider call occurred during inspection.
+
+## Next learner checkpoint: extract the verified archives and freeze inventory
+
+The two component directories and output profile are absent. Run in **Terminal**:
+
+```sh
+cd /Users/Yasir.Ali/yasir_docs/document-extractor && \
+printf '%s\n' \
+  '50446e5d01ac2a73d5319c89513281f6578414c888c602f9af13f93feefffc58  var/ocr-paddle-assets-v1/det.tar' \
+  'e595b4cf2ffad19fbb5a61ba345d63939577a3ab8717b6e5995642590c9101b4  var/ocr-paddle-assets-v1/rec.tar' | shasum -a 256 -c - && \
+mkdir var/ocr-paddle-assets-v1/det var/ocr-paddle-assets-v1/rec && \
+tar -xf var/ocr-paddle-assets-v1/det.tar --strip-components 1 -C var/ocr-paddle-assets-v1/det && \
+tar -xf var/ocr-paddle-assets-v1/rec.tar --strip-components 1 -C var/ocr-paddle-assets-v1/rec && \
+uv run --locked --no-sync python -m extraction_workbench.adapters.ocr inventory \
+  --config configs/extract-rules.toml \
+  --det-dir var/ocr-paddle-assets-v1/det \
+  --rec-dir var/ocr-paddle-assets-v1/rec \
+  --output var/ocr-paddle-profile-v1.toml
+```
+
+Expect both archive checks to print OK and inventory to print `assets: 6`,
+`readiness: unverified` and a configuration SHA-256. Return the complete output. Hash checks
+bind extraction to the exact member-validated archives above; a changed hash stops the group.
+Fresh directories prevent overwrites on a rerun, and each later command requires the previous
+step to succeed. Leave partial outputs in place on error and return the diagnostic. The
+archive root is stripped once, placing only the three inspected files in each new component
+directory. Inventory verifies/hashes all files and writes a new read-only operator profile;
+the default rules profile remains unmodified. No engine construction/inference is requested.
+
+Mentor verified checksum command execution, bsdtar member listing/flags, inventory argument
+help and shell syntax only. A sandbox uv cache-access denial during help inspection was
+avoided by using the installed .venv interpreter for help; no permission change or installation
+was needed. Meaningful extraction/inventory remains learner-run and unexecuted.
+
 ## Remaining learner checkpoints (after prerequisite receipts)
 
-1. Native import checkpoint is learner-observed and complete. Acquire the two archives above
-   and inspect their actual byte/hash receipts before safe extraction or profile inventory.
-2. Acquire the two explicit official archives into a new ignored `var/` root, hash them and safely
-   extract into dedicated det/rec directories. Reject links/traversal/nonregular members and
-   over-limit archives/expanded inventories. Preserve partial downloads for diagnosis. Asset
-   acquisition is a separate operator action, never an effect of OCR construction or inference.
+1. Acquisition/hash/member checks are complete. Learner executes the bounded extraction/
+   inventory group above; inspect its profile identity before any actual OCR probe.
+2. Preserve the two acquired archives and their actual identities for future reproduction.
+   Acquisition remains separate from engine construction/inference; no runtime downloads.
 3. Freeze a declared operator profile with the implemented inventory command. With the prepared
    directories at the exact new paths below, the subsequent command is:
 
@@ -192,7 +239,7 @@ EXTRACT_OCR_PROBE_OUTPUT=/Users/Yasir.Ali/yasir_docs/document-extractor/var/t020
 uv run --locked --no-sync pytest -q -m real_ocr tests/real/test_ocr.py
 ```
 
-Only the model-archive acquisition group is ready at this handoff. The remaining stages require their actual
+Only the extraction/profile-inventory group is ready at this handoff. The remaining stages require their actual
 prerequisite results and new destinations. They remain learner-run unless explicitly delegated.
 An explicitly requested real check fails when its configuration/provider/assets are missing;
 there is no skip-to-pass behavior, implicit acquisition or hidden Tesseract fallback.
@@ -241,7 +288,8 @@ reports, sources, labels and scorer are protected.
 | Learner-generated lock and pin review | Observed; 87 packages, 43 additions, no prior-pin changes/removals |
 | Installed optional distributions | Learner sync succeeded; version/editable metadata matches |
 | Native import compatibility | Learner observed all five exact-version imports OK; ccache warning non-blocking |
-| Acquired local asset identities/profile | Pending |
+| Acquired archive identities/members | Learner downloads and mentor readback verified; two exact hashes retained |
+| Extracted local asset inventory/profile | Pending learner execution |
 | Actual bounded OCR text/polygon probe | Pending |
 | Learner raw-result/implementation review | Pending |
 | Canonical alignment / mixed-page extraction | Later T021/T022; unverified |

@@ -683,3 +683,10 @@
 - Learner reported all five imports OK at the locked versions: NumPy 2.5.4, OpenCV contrib 4.10.0.84, PaddlePaddle 3.3.1, PaddleX 3.4.3 and PaddleOCR 3.4.0. Missing-ccache warning was non-blocking; hoster connectivity check was skipped as configured. Mentor did not execute provider imports.
 - Next: learner downloads two selected official archives into a new ignored root and returns actual hashes/bytes. Mentor checked destination absence, installed curl flags and shell syntax only. No downloaded model bytes or hashes exist yet; safe extraction and profile inventory follow actual acquisition receipts.
 - Model construction/inference, guard compatibility and learner review remain unverified; T020 unchecked, T021 unapproved. Import success is not source alignment or business-field accuracy. Independent understanding unassessed.
+
+
+## 2026-10-20 — T020 archives downloaded and inspected
+
+- Learner acquired det/rec archives: 4,935,680 / 8,007,680 bytes. SHA-256 values 50446e5d01ac2a73d5319c89513281f6578414c888c602f9af13f93feefffc58 / e595b4cf2ffad19fbb5a61ba345d63939577a3ab8717b6e5995642590c9101b4 match mentor readback.
+- Mentor inspected safe member paths/types, unique expected three-file sets and both YAML model names: six files, 12,917,608 expanded bytes. No extraction/provider call. Next learner group rechecks hashes, extracts into absent new directories and freezes inventory/profile; shell/checksum/tar-list/help checks only observed.
+- Extraction/profile receipt, actual OCR and review remain pending; T020 unchecked, T021 unapproved. Hashes identify bytes; independent understanding unassessed.

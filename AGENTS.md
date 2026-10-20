@@ -53,8 +53,10 @@
   the editable project. After mentor reproduced the failure and checked a project-only
   --no-binary-package document-extractor exception, learner sync succeeded (44 installed, one
   replaced). Installed versions and editable project metadata match the lock. Learner reported
-  all five native/provider imports OK; missing-ccache warning was non-blocking. Model provisioning,
-  real OCR and learner review remain pending. No real OCR or model provisioning occurred. T020 stays unchecked, T021
+  all five native/provider imports OK; missing-ccache warning was non-blocking. Learner downloaded
+  both selected archives; mentor verified exact hashes and safe members (six files, 12,917,608
+  expanded bytes). Extraction/profile inventory, real OCR and learner review remain pending.
+  No actual OCR or mentor model provisioning occurred. T020 stays unchecked, T021
   unapproved. See docs/evidence/extract/T019.md and T020.md.
   Conceptual explanations remain unassessed; do not claim mastery.
 

@@ -320,3 +320,9 @@ warning can coexist with successful import and does not establish a compilation 
 for this check. Next evidence is actual model archive bytes/hashes and safe extracted-file
 inventory, then real model construction/inference. Readiness and independent understanding
 remain unestablished; model downloads are still learner-owned and pending.
+
+
+2026-10-20 T020 model provenance: learner downloaded 12,943,360 archive bytes; mentor matched
+actual hashes and validated members/model names without extraction. Six files expand to
+12,917,608 bytes. A checksum binds later extraction to inspected bytes; it is not a publisher
+signature or model accuracy check. Profile inventory and actual inference remain pending.

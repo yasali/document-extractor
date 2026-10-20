@@ -606,3 +606,12 @@ Learner's five exact-version imports succeeded; keep the non-blocking missing-cc
 and do not add an unrelated build tool to silence it. Supply bounded HTTPS downloads of only
 the selected det/English rec archives into a fresh ignored root. Hash actual bytes before
 member validation/extraction and inventory. Do not infer model/runtime compatibility from imports.
+
+
+## 2026-10-20 — Accept actual model archives; bind extraction to inspected bytes
+
+Retain learner-downloaded det/rec archives with verified actual hashes and expected sizes.
+Member inspection found only expected directories and six regular required files, within
+limits and with matching model names. Recheck exact hashes before learner extraction into
+new directories and full inventory/profile freezing. Download success does not certify model
+loading or OCR. Preserve archives/partial outputs; do not invent file/profile identities.
