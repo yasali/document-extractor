@@ -870,3 +870,9 @@
 - Mentor delegated checks: 74 focused passed in 0.38s; full 1,229 passed / three real_ocr deselected in 115.18s; Ruff/format51/mypy23 pass. New red tests exposed cross-group citation, counting-identity diagnostics, mutable unit ID and failed-budget acceptance paths; fixed within scope.
 - Cached offline wheel/sdist build and resource-byte comparisons pass. Isolated wheel import renders both prompts with the same unit under simulated counts and existing dependencies. No fresh install, real tokenization/model/OCR, acquisition, meaningful runtime migration or corpus evaluation.
 - T025 remains open for learner implementation review; no further terminal command needed. A repair reuses its frozen universe. T024 classification gap remains; T026 model transport/counting requires separate approval. Independent conceptual explanation unassessed.
+
+
+## 2026-10-20 — T025 learner implementation review accepted
+
+- Learner explicitly approved the verified T025 implementation. Task marked complete; frozen source units, compact span/status schemas and prompt resources remain as verified.
+- Documentation-only closure; no source/test/provider/runtime change or redundant checks. Real model/tokenizer compatibility and transport remain T026, requiring a separate bounded proposal/approval. T024 classification gap and independent conceptual explanation remain unresolved.

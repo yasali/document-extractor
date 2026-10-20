@@ -861,3 +861,10 @@ repair eligibility. Keep full failed input on context/evidence overflow and reco
 74 new / 1,229 full deterministic passes support software contracts. Counter identity and overhead
 are explicit injected inputs awaiting T026 verification, not certified tokenization. Packaged
 prompt resources were checked offline; learner implementation review remains pending.
+
+
+## 2026-10-20 — Accept the verified unit contract before model compatibility
+
+Learner explicitly approved T025 implementation review. Close its task while preserving the
+distinction between simulated contract checks and actual tokenizer/model readiness. Keep T024
+observations and negative reports frozen. T026 needs its own bounded implementation approval.

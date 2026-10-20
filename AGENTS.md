@@ -130,8 +130,8 @@
   files)/mypy (23 sources) passing. Offline sdist/wheel resources match source; isolated wheel
   imports/rendering used simulated counts and existing environment dependencies. No real model,
   tokenizer, OCR, provider acquisition, meaningful runtime migration or corpus evaluation ran.
-  T025 remains unchecked pending learner implementation review. T024 recognition gaps/results
-  stay frozen; no readiness/mastery claim. See docs/evidence/extract/T025.md. T026 and later scope
+  Learner explicitly accepted implementation review on 2026-10-20; T025 complete. T024 recognition
+  gaps/results stay frozen; no readiness/mastery claim. See docs/evidence/extract/T025.md. T026 and later scope
   remain unapproved.
 
 ## Collaboration and verification

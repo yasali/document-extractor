@@ -510,3 +510,8 @@ source identity and text separate. A repair uses the same frozen unit, so it can
 primary source by repartitioning a failure. Actual two-call scheduling remains later work.
 74 new tests and offline resources verify contracts only; real counting/compatibility and
 independent learner explanation remain unassessed.
+
+
+2026-10-20 T025 accepted: complete source coverage and span/shape contracts are verified software
+behavior. Actual model counting/transport compatibility remains a later experiment. Learner
+accepted implementation review; conceptual explanation and full Extract readiness remain unassessed.
