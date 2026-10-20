@@ -782,3 +782,13 @@ All 88 hashes and 85 copied members match; the exact collection binds ten unrevi
 entries. Do not infer visual acceptance from a successful assembly or prior individual audits.
 Serve only the completed collection on a new owned read-only loopback port, preserving old
 flags and sources. Learner visual decisions precede the separate mapping/baseline proposal.
+
+
+## 2026-10-20 — Accept the calibration gate without widening its claim
+
+Interpret the learner's approve in the ten-overlay review context as first-checkpoint acceptance.
+Record ten source-bound decisions separately from immutable collection flags, attributing the
+review as guided aggregate acceptance after screenshot explanations. Keep independent understanding
+unassessed. The production mapper still rejects OCR; propose an explicit audited entry/private
+job and versioned batch path before changing that. Preserve whole-line boxes for scalar spans
+and reject unsupported shared-column geometry rather than manufacturing word locations.

@@ -414,3 +414,11 @@ verified 88 hashes, 85 exact copied members and typed/provenance/history joins. 
 contains 18 overlays with ten predeclared primary entries, still awaiting visual acceptance.
 Attribute assembly to learner and verification to mentor. No fresh OCR run, baseline gain or
 independent learner mastery is established.
+
+
+2026-10-20 T024 audit checkpoint closure: learner accepted the ten calibration overlays after
+screenshot-assisted inspection and explanation of OCR line granularity. Mentor recorded separate
+hash-bound acceptance and validated all ten decisions without rewriting source flags. Attribute
+this as guided aggregate review, with conceptual mastery unassessed. The subsequent audited
+OCR rules baseline is a concrete proposal only; no corpus improvement or full T024 completion
+is established.

@@ -1,7 +1,8 @@
 # Extract evidence audit — T024 first checkpoint
 
-**Date**: 2026-10-20. **Status**: Learner permanent assembly complete; mentor hash/identity
-readback verified. Ten-entry learner gate review pending. This document is not a passing overlay gate or an OCR rules baseline.
+**Date**: 2026-10-20. **Status**: Learner assembly and mentor readback verified; learner accepted
+the ten-entry calibration gate after screenshot-assisted guidance. The T024 audit checkpoint is
+complete. The OCR rules baseline remains unimplemented and unmeasured.
 
 T023 is complete. The approved T024 checkpoint assembles saved calibration evidence only.
 It changes no production mapper, provider, pipeline, default app, corpus, label or scorer.
@@ -23,16 +24,16 @@ or SQLite database. The index displays all 18 overlays and puts the following te
 
 | Primary ID | Method and coverage | Printed anchor | Current T024 decision |
 |---|---|---|---|
-| native-01 | Native, straight | 100.00 | Unreviewed |
-| native-02 | Native, 90 degrees | 100.00 | Unreviewed |
-| native-07 | Native, cropped / 180 degrees | 100.00 | Unreviewed |
-| native-08 | Native, cropped / 270 degrees | 100.00 | Unreviewed |
-| native-09 | Native, two-page source / page 1 | 100.00 | Unreviewed |
-| native-10 | Native, same source / page 2 | 100.00 | Unreviewed |
-| ocr-cardinal-0 | OCR, straight | TOTAL USD 246.80 | Unreviewed |
-| ocr-cardinal-90 | OCR, source rotated 90 / explicit correction 270 | TOTAL USD 246.80 | Unreviewed |
-| ocr-cardinal-180 | OCR, source rotated 180 / explicit correction 180 | TOTAL USD 246.80 | Unreviewed |
-| ocr-cardinal-270 | OCR, source rotated 270 / explicit correction 90 | TOTAL USD 246.80 | Unreviewed |
+| native-01 | Native, straight | 100.00 | Accepted (guided aggregate) |
+| native-02 | Native, 90 degrees | 100.00 | Accepted (guided aggregate) |
+| native-07 | Native, cropped / 180 degrees | 100.00 | Accepted (guided aggregate) |
+| native-08 | Native, cropped / 270 degrees | 100.00 | Accepted (guided aggregate) |
+| native-09 | Native, two-page source / page 1 | 100.00 | Accepted (guided aggregate) |
+| native-10 | Native, same source / page 2 | 100.00 | Accepted (guided aggregate) |
+| ocr-cardinal-0 | OCR, straight | TOTAL USD 246.80 | Accepted (guided aggregate) |
+| ocr-cardinal-90 | OCR, source rotated 90 / explicit correction 270 | TOTAL USD 246.80 | Accepted (guided aggregate) |
+| ocr-cardinal-180 | OCR, source rotated 180 / explicit correction 180 | TOTAL USD 246.80 | Accepted (guided aggregate) |
+| ocr-cardinal-270 | OCR, source rotated 270 / explicit correction 90 | TOTAL USD 246.80 | Accepted (guided aggregate) |
 
 The other eight are supplementary: four native, two mirrored EXIF OCR and the two mixed routing
 pages. They do not replace any primary decision. This is calibration coverage, not ten independent
@@ -106,3 +107,16 @@ READY hash 1ecb0d35433de045aefb5296699b852d9dc7b3a4447bd7c908ff71ff209d8588.
 [Open the T024 gallery](http://127.0.0.1:58380/index.html). Ten Primary entries remain
 unreviewed as shown in the table. No input/collection flag was rewritten. Next: visual
 acceptance or rejected IDs/reasons, then a separate second-checkpoint proposal.
+
+
+## Subsequent gate acceptance — 2026-10-20
+
+Learner replied approve after guided screenshot review and the line-box explanation. Recorded
+ten accepted primary entries in var/t024-overlay-review-v1.json, hash
+cb28ac8b0455536f3fe7843c32e99b8fc9c357d775b5cbed5cc431e6174d63d6; the review validator
+accepts its exact collection/decision joins. The immutable collection and template still say
+unreviewed; this separate dated record captures the subsequent decision.
+
+Acceptance is aggregate and guided; independent per-entry narration and conceptual understanding
+are unassessed. The first checkpoint is complete, while the full T024 task awaits its retained
+12/10 baseline and review. See the [second-checkpoint proposal](../evidence/extract/T024-baseline-proposal.md).

@@ -813,3 +813,11 @@
 - Learner supplied the expected 18-overlay / ten-primary / 88-file receipt. Collection b984d7e2e56cdaae99ffed51cd591e5429c743890d0e1bcb238504da75031dfb; READY 1ecb0d35433de045aefb5296699b852d9dc7b3a4447bd7c908ff71ff209d8588.
 - Mentor verified every collection hash, exact membership, 85 source-member byte matches, typed entries and receipt/template/provenance/history joins. Source packs/collection remain unchanged; no OCR rerun or redundant tests.
 - Owned read-only gallery at 127.0.0.1:58380 is queued in the app. Learner inspects each of ten Primary original/overlay pairs: six native 100.00 anchors and four OCR TOTAL USD 246.80 anchors. All decisions remain unreviewed. T024 stays open; later mapping/baseline proposal and conceptual explanation remain pending.
+
+
+## 2026-10-20 — T024 ten-overlay checkpoint accepted; baseline proposal only
+
+- Learner asked how to inspect stacked originals/overlays, requested guidance for native-01 and ocr-cardinal-0, and asked why OCR encloses the whole TOTAL USD line. Mentor explained actual source-region granularity versus scalar text spans; no word boxes were invented.
+- Learner then replied approve. Record guided aggregate acceptance of all ten primary overlays and first-checkpoint implementation. No independent per-entry narration or conceptual explanation was supplied.
+- New separate var/t024-overlay-review-v1.json binds collection/READY/template and all ten exact accepted decisions; validator returns accepted. Review hash cb28ac8b0455536f3fe7843c32e99b8fc9c357d775b5cbed5cc431e6174d63d6. Original 88 collection hashes/flags remain unchanged.
+- Drafted docs/evidence/extract/T024-baseline-proposal.md with necessary production/test files, explicit audit enforcement and unchanged 12/10 baseline accounting. It is unapproved/unimplemented. T024 stays open; no source/provider/runtime/corpus/label/scorer operation or redundant tests in this acceptance turn.

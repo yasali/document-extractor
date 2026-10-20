@@ -451,3 +451,11 @@ identity joins. A manifest hash identifies this precise review snapshot. It does
 whether a box encloses the right printed value. Compare original and overlay for each primary
 anchor, including page and rotation/crop. All ten decisions remain unreviewed; no new OCR or
 corpus result and no independent conceptual understanding is established.
+
+
+2026-10-20 guided review: the user's browser stacked the images vertically, so the earlier
+left/right instruction did not match that view. The two screenshots show aligned native word
+boxes and OCR whole-line boxes. OCR detected TOTAL USD 246.80 as one source region; selecting
+246.80 in text does not provide a tighter measured box or column positions. Learner asked for
+clarification then accepted the ten-entry audit in aggregate. This is guided acceptance; no
+independent explanation or entry-by-entry narration was observed.
