@@ -222,3 +222,11 @@ actual journal without fabricating a prediction. 55 new tests pass; all 846 regr
 passing observations after the single environment-blocked socket rerun. Attribute implementation
 and checks to the mentor. Learner approved task scope, but meaningful corpus measurements, outcome
 review and independent explanation have not happened; no accuracy-improvement story is established.
+
+
+2026-10-20 first actual T019 run: learner executed the fixed development batch; mentor verified its
+receipt, 57 file hashes and read-only journal metadata. All 12 cases failed (nine native recognition,
+three unusable scan/image) and none was omitted. Preserve this negative evidence alongside the
+passing synthetic tests; do not claim corpus readiness or an improvement. Label preparation/scoring,
+learner review and independent explanation are pending. The engineering lesson is an honest
+capability boundary, with execution attribution kept distinct from mentor implementation.

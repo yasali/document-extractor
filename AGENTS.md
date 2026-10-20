@@ -38,9 +38,11 @@
   13 preview / 791 total tests and Ruff/mypy/JavaScript syntax checks passed; packaged resources
   and mentor browser checks are verified. T019 native-baseline tooling is approved, implemented
   and technically verified: 55 new tests, 846 total passing observations across regression and
-  one sandbox-permitted socket-test rerun, plus Ruff/mypy. Meaningful corpus extraction/runtime
-  creation and separate development-label preparation/scoring remain learner-run unless delegated;
-  results and learner review are pending. T019 stays unchecked; T020 is unapproved.
+  one sandbox-permitted socket-test rerun, plus Ruff/mypy. Learner ran the accepted 12-document
+  batch on 2026-10-20: all 12 terminal predictions retained, none succeeded (nine native
+  unclassifiable_document, three scan/image no_usable_text). Receipt/files/journal readback matches.
+  Separate development-label preparation/scoring remain learner-run unless delegated; reports and
+  learner review are pending. T019 stays unchecked; T020 is unapproved.
   See docs/evidence/extract/T018.md and T019.md.
   Conceptual explanations remain unassessed; do not claim mastery.
 

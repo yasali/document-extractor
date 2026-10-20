@@ -523,3 +523,13 @@ terminal predictions. Independent development-label projection is a separate ope
 never an extraction input. Actual baseline commands remain learner-run unless delegated. The
 single sandbox-blocked existing loopback test was rerun with permission, preserving its assertions.
 All 846 tests have passing observations; no actual corpus measurement or learner review exists yet.
+
+
+## 2026-10-20 — Preserve the first actual all-failure native batch
+
+Learner-run batch 33c9c644-cbd9-4e21-905b-84cffc58baff retained 12 failed predictions and all ten
+smoke members. Nine native inputs failed document recognition; three scan/image inputs lacked
+usable native text. Match the submitted receipt to hashes and journal metadata without reading
+private labels. Freeze this result and prepare/score it unchanged; do not tune recognition or
+substitute successful synthetic fixtures before saving the baseline. Label preparation/scoring
+remain learner commands unless delegated; reporting a completed batch is not extraction success.

@@ -1,8 +1,9 @@
 # Initial native rules baseline
 
-**State (2026-10-20)**: T019 operator tooling and independent synthetic acceptance are implemented.
-The accepted development corpus has **not been run** for this baseline. Run IDs, measured corpus
-accuracy and learner outcome inspection remain pending. No improvement threshold is defined.
+**State (2026-10-20)**: Learner executed native batch `33c9c644-cbd9-4e21-905b-84cffc58baff`.
+All 12 predictions are retained; none succeeded (nine native document-recognition failures and
+three unusable scan/image inputs). Separate label preparation, dev/smoke scoring and learner
+outcome review remain pending. No field-accuracy or improvement threshold is declared passed.
 
 ## Inputs and boundaries
 
@@ -91,8 +92,9 @@ remain scored failures even when a report command completes with exit 0. No `exp
 override is used to hide native scan/layout limitations. Preserve both READY receipts and reports.
 
 All these are meaningful evaluation/runtime commands owned by the learner unless explicitly
-delegated. The mentor has run independent synthetic tests only. T019 remains open until actual
-receipts, outcome inspection and learner review are observed.
+delegated. The learner completed the first extraction checkpoint; its output is retained. The
+mentor verified its hashes/outcome metadata/journal with read-only checks and has not read actual
+private labels or run preparation/scoring. T019 remains open pending evaluation and learner review.
 
 ## Inspect the retained evidence
 
@@ -130,11 +132,11 @@ persists; native worker supervision does not close it.
 
 | Evidence | Current value |
 |---|---|
-| Native batch identity and exit | Pending learner execution |
+| Native batch identity and exit | `33c9c644-cbd9-4e21-905b-84cffc58baff`; exit 1; execution complete |
 | Development evaluation run/report IDs | Pending |
 | Smoke evaluation run/report IDs | Pending |
-| Case coverage and missing predictions | Pending (required denominators: 12 and 10) |
-| Native/scanned/family outcomes | Pending |
+| Case coverage and missing predictions | All 12 predictions retained; none omitted; ten smoke members |
+| Native/scanned/family outcomes | 9 native: unclassifiable_document; 3 scan/image: no_usable_text; all four families retained |
 | Field/status/row and exact-document correctness | Pending |
 | Semantic evidence support | Unknown; separate human inspection required |
 | Peak memory | Unknown; not measured by this harness |
@@ -144,3 +146,18 @@ persists; native worker supervision does not close it.
 After execution, explain which observed failures need OCR/layout capability and which are wrong
 field predictions. Successful report generation, complete extraction and correct source-backed
 fields are distinct claims. The baseline does not close the entire Extract milestone.
+
+
+## First extraction checkpoint received — 2026-10-20
+
+The learner's batch receipt exactly matches saved READY metadata. All 57 recorded file hashes
+match; read-only journal inspection confirms 12 failed attempts and no candidate records. A
+complete batch means every intended case has a retained terminal prediction. It does not mean
+any extraction succeeded. Seven native and all three scan/image failures belong to smoke; the
+two remaining native failures stay in development scoring. Preserve the native recognition gap
+and scan limitations in both reports. Do not fix the rules path or edit independent expectations
+before recording this baseline. The next checkpoint is the preparation command above.
+
+READY SHA-256: `6afabfe1efd9e7fbc93d54a161e1ad890f7ff18fb5ddb61c2c21a5219511447f`.
+Predictions SHA-256: `c776e5e46e79843a1d2bea6b54e35364dca6d9d6a93da9bbdc63e21fc4a99611`.
+Detailed identities, slice counts and readback evidence are in [T019](../evidence/extract/T019.md).

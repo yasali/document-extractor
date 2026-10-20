@@ -253,3 +253,11 @@ receipt can include failed extraction; dev/smoke reports retain every intended c
 and an exception after publication require distinct retained evidence, without made-up terminal
 predictions. Synthetic acceptance tests these contracts and source lookup; it does not measure
 the accepted corpus. Actual outcomes and the learner's explanation remain pending.
+
+
+2026-10-20 actual T019 checkpoint: execution_complete means all intended outcomes were retained,
+not that any document succeeded. Nine native unclassifiable_document outcomes and three scan/image
+no_usable_text outcomes yielded zero candidates while all 12 predictions remained in the batch.
+These are observed technical capability/recognition failures; there are no candidate field values
+to call wrong predictions. Independent scoring must still include every case. Label preparation
+is the separate next operator step. Learner execution is observed; explanation remains unassessed.
