@@ -2,7 +2,7 @@
 
 **State, 2026-10-20**: Learner executed the audited batch; all twelve terminal predictions are
 retained and all failed unclassifiable_document. Thirteen pages were observed (ten native, three
-PaddleOCR); no complete candidate exists. Independent preparation, dev/smoke scoring and learner
+PaddleOCR); no complete candidate exists. Learner independent preparation is verified through saved metadata; dev/smoke scoring and learner
 review remain pending. OCR observation capability is measured; field accuracy and full Extract
 readiness are not established. T024 remains unchecked.
 
@@ -123,3 +123,20 @@ runtime mutation occurred during readback. See [the evidence record](../evidence
 Next learner command is checkpoint 2, prepare, above. Its fresh output directory is absent. Return
 the preparation receipt before running dev/smoke scoring. Keep all twelve/ten report members and
 all failures; no error waiver or classifier tuning. Independent explanation remains unassessed.
+
+
+## Learner preparation observed — 2026-10-20
+
+Checkpoint 2 is complete: extract-audited-prepared-v1 for batch
+2d6cb631-337c-4eb0-95b8-dc78e2033f20 retains twelve cases and ten smoke members.
+READY digest: 89ea12c075cf7c32c0e2ab64c1882efadc0275b0ec2cf89bd888658f34174d96.
+Mentor checked manifest/projection/source-run/audit/scorer joins and unchanged prediction bytes.
+Dataset and all twelve original/projected label digests match the frozen T019 metadata; mentor
+did not open dataset.json or label contents. Inventory is sixteen declared members plus READY.
+This is prepared-input integrity evidence, not scored accuracy or semantic support.
+
+Both report directories are absent. Next run the two eval commands above separately, retaining
+both receipts even when the first exits 1. Twelve known classification failures remain in the
+development report and their ten smoke members remain in smoke; no expected-error waiver exists.
+The commands read saved predictions and independent inputs without another extraction. T024
+remains open pending both measured reports/readback and learner review.

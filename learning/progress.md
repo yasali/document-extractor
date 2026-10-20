@@ -836,3 +836,9 @@
 - Learner batch 2d6cb631-337c-4eb0-95b8-dc78e2033f20 retains all twelve terminal predictions, all failed unclassifiable_document; no candidates or missing outcomes. Thirteen pages observed: ten native and three actual paddleocr. All 28 workers returned 0 and were reaped.
 - Mentor read-only checks match pasted receipt, 61 run hashes, 143 artifact hashes, typed journal/prediction/inspection joins, thirteen routing records, three capture/bitmap/provider joins and twelve mapping failures. Original gate/configuration/scorer identities match. No source/test/provider/runtime/label operation or redundant tests during readback.
 - Three prior no_usable_text cases now have OCR text but still fail classification. Field accuracy is not scored; native recognition remains unresolved. Next learner checkpoint is independent preparation into new var/t024-ocr-rules-evaluation-input-v1, then dev/smoke scoring. T024 and learner review remain open; independent explanation unassessed.
+
+
+## 2026-10-20 — T024 independent preparation observed; scoring next
+
+- Learner prepared twelve cases/ten smoke members. Mentor verified saved metadata/audit/scorer/source-run joins and byte-identical predictions. Dataset and twelve original/projected label digests match T019 metadata; independent dataset/label contents were not opened by mentor.
+- READY 89ea12c075cf7c32c0e2ab64c1882efadc0275b0ec2cf89bd888658f34174d96; sixteen members plus READY. Both report directories are absent. Next learner action: separate dev and smoke eval commands; retain expected exit-1 reports with all cases. T024/review and independent explanation remain pending. No new tests or meaningful execution by mentor.

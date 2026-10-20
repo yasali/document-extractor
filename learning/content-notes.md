@@ -476,3 +476,10 @@ outcomes. Twelve failed classifications and zero candidates can coexist with thi
 pages and 28 successful workers. OCR text on three formerly unread sources measures acquisition,
 not correct invoice fields. Preserve those failures through independent preparation and all-case
 scoring. Learner ran the real batch; mentor readback is verification, not independent mastery.
+
+
+2026-10-20 preparation distinction: a READY receipt with twelve cases proves the preparation
+process completed its contract checks, not that extraction is correct. Metadata joins can show
+the same predictions and declared independent expectations were retained. Scoring is a separate
+learner command; all failed classifications stay in both denominators. Independent conceptual
+explanation remains unassessed.

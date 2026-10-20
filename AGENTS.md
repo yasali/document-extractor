@@ -112,8 +112,11 @@
   original saved audit/profile. Learner ran batch 2d6cb631-337c-4eb0-95b8-dc78e2033f20: all twelve
   terminal predictions retained, all failed unclassifiable_document. Thirteen pages are observed
   (ten native / three paddleocr); all 28 workers returned 0 and were reaped. Mentor read-only
-  receipt/file/artifact/journal/capture joins verified. Independent preparation/scoring and learner
-  implementation/baseline review remain pending; T024 stays unchecked. No field accuracy or full
+  receipt/file/artifact/journal/capture joins verified. Learner independent preparation now retains
+  twelve cases/ten smoke members; metadata joins and unchanged prediction bytes match, with dataset
+  and label digests identical to frozen T019 metadata. Actual label/dataset contents stayed outside
+  mentor context. Dev/smoke scoring and learner implementation/baseline review remain pending;
+  T024 stays unchecked. No field accuracy or full
   readiness claim. See docs/evaluation/extract-rules-baseline.md.
   See docs/evidence/extract/T019.md, T020.md, T021.md, T022.md, T023.md and T024.md.
   Conceptual explanations remain unassessed; do not claim mastery.

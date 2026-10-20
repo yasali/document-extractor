@@ -816,3 +816,11 @@ capability with downstream failure, without changing classifier rules or interpr
 execution as successful extraction. Mentor verified hashes and saved typed/journal/capture joins
 read-only. Independent label preparation remains a separate learner command, followed by frozen
 12/10 scoring. Keep the negative baseline and T024 open pending reports and learner review.
+
+
+## 2026-10-20 — Verify prepared provenance without exposing independent answers
+
+Learner completed preparation. Mentor checks metadata, audit/scorer/source-run joins and unchanged
+prediction bytes while keeping actual independent dataset/labels out of coding context. Declared
+dataset and label digests match T019; this is metadata consistency, not a new label-byte audit or
+scored accuracy. Separate learner dev/smoke commands must retain 12/10 cases and all failures.
