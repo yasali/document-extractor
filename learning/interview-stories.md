@@ -297,3 +297,11 @@ Meaningful extraction/inventory remains learner-owned and pending; no mastery cl
 configuration identity and every file hash against retained archives. This establishes local
 asset provenance. Actual inference and raw-result review remain pending; no OCR quality,
 geometry alignment, improvement or independent-mastery claim follows from inventory alone.
+
+
+2026-10-20 T020 real failure: retained first probe failed with forbidden spawn; learner's retry
+hit preserved output. Mentor inspected SDK startup and implemented process-free optional
+tool lookups with regression checks, preserving guards and failed receipts. Attribute repair
+and synthetic verification to mentor. Real retry, OCR correctness and independent learner
+diagnosis remain unmeasured; no improvement/readiness claim. A mid-test source edit was
+correctly rejected, then verified again with frozen source.

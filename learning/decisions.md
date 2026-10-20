@@ -624,3 +624,14 @@ identity; retain readiness unverified until actual SDK construction/inference/te
 Use the existing explicit real_ocr marker with a fresh output directory and declared 60-second
 shared page limit. Preserve success/failure and raw captures without changing assets, budgets
 or expectations to force success. Default native profile remains unprovisioned.
+
+
+## 2026-10-20 — Preserve failed run; remove import-time helper execution
+
+Keep v1 as evidence and use a fresh v2 destination. The directory error is separate from
+the retained ocr_runtime_spawn_forbidden result. Resolve only pinned import-time which-nvcc
+and which-ccache queries through standard-library path search; do not allow helpers, install
+ccache, relax guards or change provider/model/budget/text policies. Source inspection identifies
+these conflicts but does not supply the first receipt's missing command trace. Deterministic
+checks pass; actual compatibility remains open until learner retry and review. Freeze source
+while integration verification checks source identity.

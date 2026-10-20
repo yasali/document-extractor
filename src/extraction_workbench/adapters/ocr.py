@@ -14,6 +14,7 @@ import math
 import os
 import platform
 import resource
+import shutil
 import signal
 import socket
 import stat
@@ -324,6 +325,36 @@ def network_guard() -> Iterator[dict[str, int]]:
             setattr(owner, name, original)
 
 
+@contextmanager
+def paddle_import_tools() -> Iterator[None]:
+    """Resolve the pinned SDK's optional startup tool queries without executing a helper."""
+    original = subprocess.check_output
+
+    def local_query(*popenargs: Any, **kwargs: Any) -> Any:
+        command = popenargs[0] if len(popenargs) == 1 else None
+        # Paddle 3.3.1 calls these at import even for CPU inference. All other requests
+        # still reach the outer spawn guard. No compiler or ccache is ever executed.
+        if (
+            isinstance(command, list)
+            and len(command) == 2
+            and all(isinstance(part, str) for part in command)
+            and command[0] == "which"
+            and command[1] in {"nvcc", "ccache"}
+            and not (kwargs.keys() - {"stderr"})
+        ):
+            path = shutil.which(command[1])
+            if path is None:
+                raise subprocess.CalledProcessError(1, command)
+            return os.fsencode(path) + b"\n"
+        return original(*popenargs, **kwargs)
+
+    subprocess.check_output = local_query
+    try:
+        yield
+    finally:
+        subprocess.check_output = original
+
+
 def bitmap_info(payload: bytes, profile: ProcessingProfile) -> tuple[int, int]:
     try:
         if len(payload) > 8 * profile.limits.max_page_pixels + 65536:
@@ -470,8 +501,9 @@ def _infer(bitmap: bytes, profile: ProcessingProfile) -> OCRCapture:
             config = yaml.safe_load(regular_bytes(root / "inference.yml", MAX_ASSET_BYTES))
             if config["Global"]["model_name"] != MODELS[component]:
                 raise OCRError("ocr_model_mismatch")
-        library = importlib.import_module("paddleocr")
-        models = importlib.import_module("paddlex.inference.utils.official_models")
+        with paddle_import_tools():
+            library = importlib.import_module("paddleocr")
+            models = importlib.import_module("paddlex.inference.utils.official_models")
         manager = type(models.official_models)
         original = manager._get_model_local_path
 

@@ -233,6 +233,44 @@ def test_python_network_guard_rejects_requests_and_tracks_attempts():
     assert audit["attempts"] == 1
 
 
+@pytest.mark.parametrize("found", [None, "/independent-test/bin/tool"])
+def test_paddle_import_tool_queries_do_not_spawn_and_restore_on_error(monkeypatch, found):
+    original = subprocess.check_output
+    monkeypatch.setattr(ocr.shutil, "which", lambda tool: found)
+    with ocr.network_guard() as audit:
+        with pytest.raises(ValueError, match="controlled import failure"):
+            with ocr.paddle_import_tools():
+                for tool in ("nvcc", "ccache"):
+                    if found:
+                        assert (
+                            subprocess.check_output(["which", tool]) == os.fsencode(found) + b"\n"
+                        )
+                    else:
+                        with pytest.raises(subprocess.CalledProcessError) as raised:
+                            subprocess.check_output(["which", tool], stderr=subprocess.DEVNULL)
+                        assert raised.value.returncode == 1
+                raise ValueError("controlled import failure")
+        assert subprocess.check_output is original
+    assert audit["spawn_attempts"] == 0
+
+
+@pytest.mark.parametrize(
+    ("command", "options"),
+    [
+        (["which", "python"], {}),
+        (["nvcc", "--version"], {}),
+        (["which", "nvcc", "ccache"], {}),
+        (["which", "ccache"], {"shell": True}),
+        ("which ccache", {}),
+    ],
+)
+def test_import_query_shim_does_not_allow_other_process_requests(command, options):
+    with ocr.network_guard() as audit, ocr.paddle_import_tools():
+        with pytest.raises(ocr.OCRError, match="ocr_runtime_spawn_forbidden"):
+            subprocess.check_output(command, **options)
+    assert audit["spawn_attempts"] == 1
+
+
 @pytest.mark.parametrize("changed", [None, "paddleocr", "paddlepaddle", "paddlex"])
 def test_distribution_versions_are_explicit(monkeypatch, changed):
     monkeypatch.setattr(
@@ -369,6 +407,39 @@ def test_simulated_provider_uses_only_local_cpu_components(declared, fake_provid
     assert kwargs["text_recognition_model_name"] == "en_PP-OCRv5_mobile_rec"
     assert calls["pixel_selection"][2].step == -1  # RGB bitmap -> SDK BGR input
     assert calls["closed"] is True and len(capture.regions) == 2
+
+
+def test_sdk_import_can_handle_missing_optional_tools_without_swallowed_spawn_failure(
+    declared, fake_provider, monkeypatch
+):
+    original = ocr.importlib.import_module
+    monkeypatch.setattr(ocr.shutil, "which", lambda tool: None)
+
+    def importing(name):
+        if name == "paddleocr":
+            for tool in ("nvcc", "ccache"):
+                try:
+                    subprocess.check_output(["which", tool], stderr=subprocess.DEVNULL)
+                except subprocess.CalledProcessError:
+                    pass  # The pinned SDK treats optional tools as absent.
+        return original(name)
+
+    monkeypatch.setattr(ocr.importlib, "import_module", importing)
+    assert len(ocr._infer(bitmap(), declared).regions) == 2
+
+
+def test_import_query_shim_is_removed_before_model_construction(declared, fake_provider):
+    _, modules, _ = fake_provider
+    base = modules["paddleocr"].PaddleOCR
+
+    class Provider(base):
+        def __init__(self, **kwargs):
+            subprocess.check_output(["which", "ccache"])
+            super().__init__(**kwargs)
+
+    modules["paddleocr"].PaddleOCR = Provider
+    with pytest.raises(ocr.OCRError, match="ocr_runtime_spawn_forbidden"):
+        ocr._infer(bitmap(), declared)
 
 
 @pytest.mark.parametrize(

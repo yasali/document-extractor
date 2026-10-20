@@ -697,3 +697,11 @@
 - Learner completed archive checks, extraction and six-file inventory. Configuration SHA-256 dc284f2bcdf0fc0fc0b8b561fe9fe1c12b4165f8c2aecb0660fd80fd7e882c82 matches mentor saved-profile readback. Six files total 12,917,608 bytes; each hash independently matches acquired archive members. Profile is read-only 0400; default native profile unchanged/unprovisioned.
 - Profile bytes SHA-256 5ec7e6f0b52a4b6dde0b9b4cbfda64ce326f69a550f25883f528779d0425410c; manifest 77d1ad83ae5be60da418b76a411296635173e9f09f6d024b8dbe28fb4129891c. Mentor inspection ran no provider or model construction.
 - Next: learner explicitly selects one real_ocr pytest compatibility check using this profile and new absent output directory. Shared page budget 60s covers actual imports/model initialization/inference. Outcome, raw-result review and independent understanding remain unobserved; T020 unchecked, T021 unapproved.
+
+
+## 2026-10-20 — T020 retained real failure and startup-lookup correction
+
+- Learner's pasted retry failed before execution because v1 output exists. Readback found preserved earlier real probe b4d24084-c3be-4b2d-b5ae-646555497824: ocr_runtime_spawn_forbidden, no capture, readiness false, 10.757s worker/reaped. Original READY SHA-256 d7f7337a3272aabfc9a5dba9c63b4306b4ae5fe980dbb856fa7a62143ada885a and files remain untouched.
+- Mentor inspected pinned installed/tagged SDK: import-time which nvcc/ccache probes are definite guard conflicts; generic v1 diagnostics do not identify the exact originating command. Added process-free path lookup for those exact import queries, restoring it before model construction and retaining all spawn/network/model guards.
+- Nine new regressions passed. Initial full run correctly rejected mentor's mid-run source edit (907 passed/1 failed); unchanged-source rerun passed 908 with one real_ocr deselected. Ruff/format/mypy pass. No expectations/protected source were changed.
+- Fresh v2 real check remains learner-run/unobserved. Profile/assets/lock unchanged; no provider switch or readiness claim. T020 unchecked, T021 unapproved. Optional hypothesis opportunity offered; independent understanding unassessed.

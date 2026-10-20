@@ -332,3 +332,11 @@ signature or model accuracy check. Profile inventory and actual inference remain
 profile and mentor independently matched hashes to archive members. Declared configuration
 is reproducible but still unverified for inference. Next measurement is actual CPU model
 construction and both English text lines/polygons within the owned-worker budget.
+
+
+2026-10-20 T020 diagnostic distinction: FileExistsError on a retry does not erase the earlier
+real forbidden-spawn failure. Imports can pass outside controls while SDK startup conflicts
+with the controlled worker. Two exact optional tool queries can use process-free path lookup
+without permitting executable invocation. Nine new synthetic regressions and 908 total passes
+do not certify the real retry. Source must remain unchanged during identity-bound integration
+tests; one failed verification run demonstrated this before a clean rerun passed.

@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001–T019 complete. T020 tooling is approved and implemented: 53 new deterministic tests, 899 total passed/one real_ocr test deselected, Ruff/mypy. Learner lock resolution is observed and reviewed (87 packages, 43 additions, no prior-pin changes/removals); initial sync failure retained, corrected learner sync succeeded with matching installed metadata; learner reports five native/provider imports OK; learner model archives downloaded with verified hashes/safe members; learner extraction/profile inventory completed and six file hashes verified; actual OCR compatibility and review remain pending; T020 stays unchecked. T021–T040 await bounded approval. Frozen T019 failures/native recognition gap remain; no Extract readiness or independent mastery claim.
+**Created**: 2026-10-18 · **Status**: T001–T019 complete. T020 tooling/provisioning is verified; earlier actual v1 failed with forbidden SDK spawn and duplicate-output retry stopped before execution. Source-identified import-time tool lookups now run in-process; 62 adapter cases / 908 total passed, one real_ocr deselected, Ruff/mypy. Retain v1; fresh learner v2 compatibility probe and review pending. T020 unchecked; T021–T040 await bounded approval. Frozen T019 failures/native recognition gap remain; no Extract readiness or independent mastery claim.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement

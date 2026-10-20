@@ -2,8 +2,9 @@
 
 **State (2026-10-20)**: T020 tooling is implemented; learner lock resolution is observed and reviewed;
 learner installation, five native/provider imports and two archive downloads succeeded. Actual
-archive hashes/members and extracted profile inventory are verified. Actual OCR inference
-and learner review remain pending. No OCR readiness is claimed.
+archive hashes/members and extracted profile inventory are verified. The first actual probe
+has a retained failed v1 result (ocr_runtime_spawn_forbidden); the startup-lookup fix is
+deterministically verified. Fresh actual probe and learner review remain pending; no OCR readiness.
 
 ## Candidate and primary evidence
 
@@ -225,9 +226,9 @@ English PaddleOCR with runtime 3.3.1. Default configs/extract-rules.toml stays u
 Inventory proves declared local asset identity, not SDK construction or inference. No provider
 was imported or run by mentor readback. The lock SHA-256 remains unchanged.
 
-## Next learner checkpoint: actual bounded OCR compatibility
+## First actual probe: retained failure and guarded lookup correction
 
-The exact output directory is absent. Run in **Terminal**:
+The first handed-off command used this now-preserved output directory:
 
 ```sh
 cd /Users/Yasir.Ali/yasir_docs/document-extractor && \
@@ -236,19 +237,57 @@ EXTRACT_OCR_PROBE_OUTPUT=/Users/Yasir.Ali/yasir_docs/document-extractor/var/t020
 uv run --locked --no-sync pytest -q -m real_ocr tests/real/test_ocr.py
 ```
 
-If compatible under the declared limits, expect `1 passed`. Return complete output including
-warnings or a traceback. The explicit -m real_ocr overrides default exclusion. This is actual
-CPU model loading/inference on a generated independent straight English bitmap; no corpus
-label or existing runtime is consumed. It requires INVOICE TEST 2048 and TOTAL USD 123.45
-with raw detector polygons and preserved recognition results. The owned worker has a shared
-60-second page budget including imports/assets/model initialization/inference, plus bounded
-cleanup. Local model directories and runtime network/spawn guards are enforced as implemented.
+The learner subsequently supplied a pytest failure at output.mkdir: FileExistsError,
+1 failed in 0.96s. That invocation did not reach provider execution. Readback found an
+earlier failed v1 probe, with no capture or raw polygon drawing:
 
-The probe preserves input.png, frozen profile.toml and READY.json; successful captures also
-retain capture.json and raw-polygons.png. Return failures without deleting/reusing output or
-changing models/budgets to force success. The mentor has checked configuration/assets/output
-absence and shell syntax; actual probe execution remains learner-owned and unobserved. After
-the result, inspect text, raw polygons, identities and diagnostics together before task review.
+- Probe ID b4d24084-c3be-4b2d-b5ae-646555497824; status failed, provider_readiness false.
+- error_code ocr_runtime_spawn_forbidden; diagnostic_type OCRError; zero regions, text_check false.
+- Worker elapsed 10.757256624987349s, reaped true, returncode 0 (caught failure), no termination.
+- READY.json SHA-256 d7f7337a3272aabfc9a5dba9c63b4306b4ae5fe980dbb856fa7a62143ada885a.
+- Original adapter SHA-256 48ee38e7371cb4e5a9fa01fe3a1e0d1ded571dc72415ed12cb8364e2a27d79c4.
+
+Receipt input/profile hashes, current lock and earlier code match readback. The first receipt
+retains only the error class, so it does not identify the exact offending subprocess request.
+Installed and tagged Paddle 3.3.1 sources expose two definite import-time conflicts with
+our guard: [module startup](https://github.com/PaddlePaddle/Paddle/blob/v3.3.1/python/paddle/utils/cpp_extension/cpp_extension.py)
+invokes [optional nvcc/ccache discovery](https://github.com/PaddlePaddle/Paddle/blob/v3.3.1/python/paddle/utils/cpp_extension/extension_utils.py)
+using which subprocesses, even for this CPU candidate. Their caught errors still count as
+forbidden spawn attempts. These source-identified paths are corrected; actual retry evidence
+is needed to determine whether any other compatibility issue remains.
+
+Only the two exact list queries [which, nvcc] and [which, ccache], with no extra positional
+arguments and only optional stderr, now use shutil.which in-process during SDK imports.
+Missing tools remain CalledProcessError(1), allowing the SDK's normal optional-tool absence
+handling. No tool is installed or executed. All other requests still reach the spawn guard.
+The patch restores check_output even after import errors and before model construction.
+Network/download/model-lookup guards, deadlines, assets, versions and text checks are unchanged.
+
+Nine added deterministic cases cover found/missing tools, restoration after exceptions,
+other commands/options remaining blocked, swallowed optional-tool absence, and shim removal
+before constructor calls. Final verification: 908 passed / one real_ocr deselected (56.00s),
+Ruff/format (40 files) and mypy (20 source files) pass. An initial full run had one native
+pipeline_identity_changed failure because the mentor edited source during execution;
+the unchanged-source rerun passed. These are synthetic checks, not actual OCR success.
+
+## Next learner checkpoint: fresh actual probe after correction
+
+The failed v1 directory is preserved unchanged. The v2 destination is absent. Run in **Terminal**:
+
+```sh
+cd /Users/Yasir.Ali/yasir_docs/document-extractor && \
+EXTRACT_OCR_PROFILE=/Users/Yasir.Ali/yasir_docs/document-extractor/var/ocr-paddle-profile-v1.toml \
+EXTRACT_OCR_PROBE_OUTPUT=/Users/Yasir.Ali/yasir_docs/document-extractor/var/t020-real-ocr-probe-v2 \
+uv run --locked --no-sync pytest -q -m real_ocr tests/real/test_ocr.py
+```
+
+If compatible under the existing controls, expect 1 passed. Return full output including
+tracebacks. The explicit marker overrides default exclusion. Actual CPU model initialization
+and inference on two independent English lines share the existing 60-second page budget.
+No corpus labels, existing runtime or runtime downloads are requested. Saved READY.json,
+input/profile and capture/raw-polygons when available remain evidence even after a failure.
+Do not delete/reuse either run or change model/budget/text expectations to force success.
+After the result, inspect actual text, polygons and identities before learner task review.
 One synthetic probe cannot establish canonical alignment, corpus accuracy or Extract readiness.
 
 ## Adapter/probe behavior and interpretation
@@ -291,13 +330,13 @@ reports, sources, labels and scorer are protected.
 | Gate | Current state |
 |---|---|
 | Candidate metadata/tagged API inspection | Observed; no installation |
-| Deterministic adapter/controller checks | Recorded in T020 evidence; simulated provider paths only |
+| Deterministic adapter/controller checks | 62 adapter cases; 908 total passed / one real_ocr deselected; simulated provider paths only |
 | Learner-generated lock and pin review | Observed; 87 packages, 43 additions, no prior-pin changes/removals |
 | Installed optional distributions | Learner sync succeeded; version/editable metadata matches |
 | Native import compatibility | Learner observed all five exact-version imports OK; ccache warning non-blocking |
 | Acquired archive identities/members | Learner downloads and mentor readback verified; two exact hashes retained |
 | Extracted local asset inventory/profile | Learner completed; six file hashes/profile identity verified by mentor |
-| Actual bounded OCR text/polygon probe | Pending |
+| Actual bounded OCR text/polygon probe | v1 failed with forbidden spawn; source-identified startup lookups corrected; fresh v2 pending |
 | Learner raw-result/implementation review | Pending |
 | Canonical alignment / mixed-page extraction | Later T021/T022; unverified |
 | Independent learner explanation | Unassessed |
