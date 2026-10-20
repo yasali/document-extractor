@@ -47,9 +47,10 @@
   baseline/implementation review approval on 2026-10-20. Native recognition remains unresolved;
   the accepted negative baseline does not establish full Extract readiness. T020 was explicitly
   approved on 2026-10-20 and its optional OCR tooling is implemented: 53 new deterministic cases,
-  899 total passed / one real_ocr test deselected; Ruff/format/mypy pass. Resolution/sync, model
-  provisioning, real OCR and learner review are pending. uv.lock remains unchanged for learner
-  resolution; no optional OCR package/model was installed or run. T020 stays unchecked, T021
+  899 total passed / one real_ocr test deselected; Ruff/format/mypy pass. Learner generated the
+  reviewed 87-package lock: 43 additions, no existing-pin changes/removals; matching local wheel
+  tags exist for every addition. Sync, model provisioning, real OCR and learner review remain
+  pending; no optional OCR package/model was installed or run. T020 stays unchecked, T021
   unapproved. See docs/evidence/extract/T019.md and T020.md.
   Conceptual explanations remain unassessed; do not claim mastery.
 

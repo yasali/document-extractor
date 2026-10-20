@@ -573,3 +573,12 @@ cleanup as failure; Python socket/spawn and implicit-model guards do not claim O
 Actual dependency resolution, installation, model acquisition and real check remain learner-run.
 899 deterministic passes and one deselected real test do not close the platform gate. Preserve
 SDK scalar numeric meaning without Boolean coercion or changing field normalization/scoring.
+
+
+## 2026-10-20 — Accept actual lock; separate installation and compatibility
+
+Retain the learner-generated 87-package lock unchanged: expected candidate pins, 43 additions,
+zero prior-pin changes/removals and matching current-interpreter wheel tags for all additions.
+Proceed to learner-owned --locked --extra ocr-paddle sync with --no-build; installed help confirms
+editable requirements can still build. Resolution/wheel tags cannot certify ABI imports, model
+assets or actual OCR. Keep T020 open until measured compatibility and learner review.

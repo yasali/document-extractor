@@ -293,3 +293,10 @@ not canonical source alignment. A page deadline must include imports/model setup
 and denied cleanup must retain a failed outcome even when the leader is reaped. Mocked SDK
 checks and 899 deterministic passes establish software contracts; the one real test is excluded
 until learner provisioning. Lock generation, actual assets/inference and explanation are pending.
+
+
+2026-10-20 T020 resolution example: learner generated the actual 87-package lock; mentor verified
+43 additions, unchanged prior versions and matching local wheel tags. Distinguish metadata
+compatibility from installed native imports and working OCR. --no-build still allows editable
+project packaging (verified in installed uv help). Sync, assets and real inference remain pending;
+this is guided execution, with no independent explanation or readiness claim.

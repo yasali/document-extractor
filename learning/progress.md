@@ -655,3 +655,10 @@
 - Mentor read official metadata/tagged APIs and model-archive HEADs only; selected candidate PaddleOCR 3.4.0 / PaddlePaddle 3.3.1 / PaddleX ocr-core 3.4.3. No package/model bytes or runtime providers were acquired/imported. Source inspection exposed NumPy scalar scores; typed unwrapping preserves numeric data and rejects booleans.
 - Verification: 899 passed / one real_ocr test deselected in 54.60s, including 53 new deterministic cases; Ruff/format pass (40 files), mypy passes (20 source files). Initial lifecycle check hit sandbox ps denial; permitted run exposed an escaping cleanup PermissionError. Conservative failure receipt plus regression fixed it; final suite passes without modifying old expectations. Source-only and simulated provider checks are not real OCR readiness.
 - First next command is learner lock resolution with no builds/Python downloads; inspect generated pins before optional sync. Actual models, declared profile, bounded OCR probe and learner review remain pending. T020 unchecked; no T021/T022 or native classifier repair. Independent understanding remains unassessed.
+
+
+## 2026-10-20 — T020 learner lock resolved and reviewed
+
+- Learner executed the no-build lock command: 87 packages resolved in 2.07s. Mentor compared the actual file against b1ee9ab: 43 additions, no prior-pin version changes or removals; all additions have matching local wheel tags. PaddleOCR/PaddlePaddle/PaddleX pins are 3.4.0/3.3.1/3.4.3.
+- Lock SHA-256: 45a3dd91fa2c5791c55c8433be92d18d1a9938f1e041483b8d35bfafded8e343. Resolution is learner execution; metadata comparison is mentor inspection. No optional install/import/model/inference evidence exists yet. Earlier deterministic tests used the preceding environment/lock.
+- Next: learner runs the reviewed locked extra sync with --no-build; installed uv help confirms editable project builds remain allowed. Sync/assets/real probe/review pending, T020 unchecked, T021 unapproved. Independent understanding unassessed; no application changes or repeated tests for this documentation/lock checkpoint.

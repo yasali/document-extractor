@@ -260,3 +260,10 @@ PermissionError after leader exit; safe cleanup failure receipts and regression 
 outcomes. Tagged-source inspection also required NumPy scalar handling without Boolean coercion.
 Attribute implementation/debugging/tests to the mentor. The learner approved scope, but has not
 resolved/provisioned/run real OCR yet; no OCR readiness, corpus improvement or mastery story exists.
+
+
+2026-10-20 T020 checkpoint: learner resolved the optional dependency lock; mentor reviewed
+43 additions and unchanged prior pins with locally compatible wheel tags. Attribute resolution
+to the learner and inspection to the mentor. There is still no installed-provider, model or
+real OCR outcome; do not turn dependency resolution into a compatibility/improvement claim.
+Independent understanding remains unassessed.

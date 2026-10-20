@@ -1,7 +1,7 @@
 # Paddle CPU OCR compatibility checkpoint
 
-**State (2026-10-20)**: T020 tooling is implemented; dependency resolution/installation, model
-provisioning, actual OCR inference and learner review remain pending. No OCR readiness is claimed.
+**State (2026-10-20)**: T020 tooling is implemented; learner lock resolution is observed and reviewed;
+installation, model provisioning, actual OCR inference and learner review remain pending. No OCR readiness is claimed.
 The current project environment contains none of PaddleOCR, PaddlePaddle, PaddleX or NumPy.
 
 ## Candidate and primary evidence
@@ -18,7 +18,8 @@ The [PaddleOCR metadata](https://pypi.org/pypi/paddleocr/3.4.0/json),
 [PaddlePaddle metadata](https://pypi.org/pypi/paddlepaddle/3.3.1/json) and
 [PaddleX metadata](https://pypi.org/pypi/paddlex/3.4.3/json) establish published distribution
 properties, not installed compatibility. Only ocr-core is selected; no all/VL/structure extra.
-Exact transitive versions and existing-pin differences await the learner-generated lock.
+The learner-generated lock now records all 87 packages: 43 additions, no existing-version
+changes and no removals. Candidate pins match the declared extra.
 
 The published Paddle runtime wheel is
 `paddlepaddle-3.3.1-cp312-cp312-macosx_11_0_arm64.whl`, 104,546,703 bytes, SHA-256
@@ -44,31 +45,41 @@ must include inference.json, inference.pdiparams and inference.yml. Hash all oth
 as well. Never fabricate asset identities from filenames or HEAD metadata. The adapter bounds
 the complete inventory to 256 files/500,000,000 bytes; no silent trimming.
 
-## First learner checkpoint: resolve only
+## Completed learner checkpoint: lock resolution
 
-Run this in **Terminal** from the project directory:
+Learner ran `uv lock --python 3.12 --no-python-downloads --no-build` on 2026-10-20:
+87 packages resolved in 2.07s. Mentor compared the actual lock against b1ee9ab: all 44 prior
+package versions retained, 43 added, zero removed. Lock SHA-256:
+`45a3dd91fa2c5791c55c8433be92d18d1a9938f1e041483b8d35bfafded8e343`.
+
+All 43 additions contain a wheel with tags matching the current interpreter via packaging.tags.
+In particular the runtime is CPython 3.12 macOS ARM64, OpenCV uses its macOS ARM64 abi3 wheel,
+and NumPy has CPython 3.12 ARM64 wheels. These are lock metadata observations; package loading
+and native library/NumPy compatibility still require actual checks after installation.
+No package bytes or model assets were downloaded by this inspection.
+
+## Next learner checkpoint: install the reviewed optional extra
+
+Run in **Terminal**:
 
 ```sh
 cd /Users/Yasir.Ali/yasir_docs/document-extractor
-uv lock --python 3.12 --no-python-downloads --no-build
+uv sync --locked --extra ocr-paddle --python 3.12 --no-python-downloads --no-build
 ```
 
-Return its output. The mentor will inspect the generated lock and retained existing pins before
-the install step. No `--upgrade` is requested. `--no-build` prevents source-distribution builds
-during resolution. A wheel/metadata/constraint failure is a recorded stop; do not remove the
-flag, replace Python, install a different provider or change versions to hide the failure.
-
-The existing uv.lock is intentionally unchanged until this learner-owned invocation. The new
-dependency declarations therefore do not yet have a resolved/synchronized environment. Delegated
-deterministic checks use the existing `.venv` directly; no locked-run success is claimed before
-the lock checkpoint. Source importability and mocked checks do not establish optional readiness.
+Return the complete output. Expect project-local `.venv` synchronization, the three pinned
+optional distributions and their dependencies. The local editable project may be built.
+Installed uv 0.12.5 `uv help sync` and the [official no-build reference](https://docs.astral.sh/uv/reference/settings/#no-build)
+confirm that --no-build allows editable requirements while refusing operations needing
+source-distribution builds; cached previously built wheels may still be reused. No --upgrade,
+--no-editable or unrelated environment target is requested. Keep --no-build on failure and
+return the diagnostic before proceeding. Installation does not establish imports, model
+readiness or working OCR. Do not run inventory or the real probe until their prerequisites exist.
 
 ## Remaining learner checkpoints (after prerequisite receipts)
 
-1. Inspect the actual lock: exact candidate versions, ARM64 wheel choices, transitive additions,
-   hashes and any existing-pin changes. Then supply a project-only binary-package sync command;
-   local editable-project packaging is distinct from a third-party native source build. Do not
-   install extra providers or modify unrelated environments.
+1. Inspect the sync receipt and actual installed versions, then check optional native imports
+   before acquiring assets. Lock review is complete; installation/import compatibility is pending.
 2. Acquire the two explicit official archives into a new ignored `var/` root, hash them and safely
    extract into dedicated det/rec directories. Reject links/traversal/nonregular members and
    over-limit archives/expanded inventories. Preserve partial downloads for diagnosis. Asset
@@ -98,7 +109,7 @@ EXTRACT_OCR_PROBE_OUTPUT=/Users/Yasir.Ali/yasir_docs/document-extractor/var/t020
 uv run --locked --no-sync pytest -q -m real_ocr tests/real/test_ocr.py
 ```
 
-Only the first lock command is ready at this handoff. The remaining stages require their actual
+Only the optional sync command is ready at this handoff. The remaining stages require their actual
 prerequisite results and new destinations. They remain learner-run unless explicitly delegated.
 An explicitly requested real check fails when its configuration/provider/assets are missing;
 there is no skip-to-pass behavior, implicit acquisition or hidden Tesseract fallback.
@@ -144,7 +155,7 @@ reports, sources, labels and scorer are protected.
 |---|---|
 | Candidate metadata/tagged API inspection | Observed; no installation |
 | Deterministic adapter/controller checks | Recorded in T020 evidence; simulated provider paths only |
-| Learner-generated lock and pin review | Pending |
+| Learner-generated lock and pin review | Observed; 87 packages, 43 additions, no prior-pin changes/removals |
 | Installed optional distributions/import compatibility | Pending |
 | Acquired local asset identities/profile | Pending |
 | Actual bounded OCR text/polygon probe | Pending |
