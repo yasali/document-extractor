@@ -868,3 +868,13 @@ prompt resources were checked offline; learner implementation review remains pen
 Learner explicitly approved T025 implementation review. Close its task while preserving the
 distinction between simulated contract checks and actual tokenizer/model readiness. Keep T024
 observations and negative reports frozen. T026 needs its own bounded implementation approval.
+
+
+## 2026-10-20 — Propose actual wrapped-input counting before real model readiness
+
+T026 must bind local assets/runtime/model and the exact rendered input, including its wrapper,
+schema and output reserve. Historical passage counts cannot transfer. Propose raw generation
+with a locally rendered pinned template and backend-count agreement checks; unexplained mismatch
+blocks compatibility. Add only the optional pinned tokenizer through genuine learner resolution.
+Changing the lock makes the strict live T024 gate stale; preserve that audit and baseline without
+weakening it. Scope approval and actual provider evidence remain pending.

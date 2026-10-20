@@ -134,6 +134,14 @@
   gaps/results stay frozen; no readiness/mastery claim. See docs/evidence/extract/T025.md. T026 and later scope
   remain unapproved.
 
+- After T025 closure, learner selected the next T026 proposal with approve. The concrete scope
+  is in docs/evidence/extract/T026.md: standalone loopback transport/counting/compatibility,
+  optional tokenizers==0.23.3 and real_model selection, genuine learner lock/sync and real probes.
+  Read-only inspection found all four declared tokenizer assets hash-match and tokenizers absent
+  from this environment; no service contact/inference/install occurred. The new lock would make
+  the live T024 gate stale; preserve accepted audit/baseline bytes and do not weaken or refresh
+  that gate in T026. Concrete-scope review remains pending; no T026 source/test/dependency change.
+
 ## Collaboration and verification
 
 - The mentor drafts code and documentation. Important environment/setup, dependency,

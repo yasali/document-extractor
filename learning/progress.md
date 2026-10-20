@@ -876,3 +876,10 @@
 
 - Learner explicitly approved the verified T025 implementation. Task marked complete; frozen source units, compact span/status schemas and prompt resources remain as verified.
 - Documentation-only closure; no source/test/provider/runtime change or redundant checks. Real model/tokenizer compatibility and transport remain T026, requiring a separate bounded proposal/approval. T024 classification gap and independent conceptual explanation remain unresolved.
+
+
+## 2026-10-20 — T026 concrete proposal prepared
+
+- Learner selected the next proposal after T025 closure. Mentor drafted docs/evidence/extract/T026.md: fixed loopback transport, model/tokenizer/template identity, complete raw wrapped-prompt counting, finite deadline/byte/cancellation protocol and at most eight serial actual probe calls under the existing budgets.
+- Read-only inventory: four declared tokenizer assets match frozen hashes; tokenizers is absent here. Official API/PyPI sources checked; metadata lists the pinned ARM64 wheel. No local service contact, inference, install, dependency/source/test change or redundant tests.
+- Explicit proposal includes optional tokenizer dependency and real_model exclusion, learner-generated lock/diff/sync and real probes. A new lock makes the old live T024 gate stale; retain its historical audit/baseline and strict gate. Concrete-scope review precedes implementation. Independent conceptual explanation unassessed.

@@ -515,3 +515,10 @@ independent learner explanation remain unassessed.
 2026-10-20 T025 accepted: complete source coverage and span/shape contracts are verified software
 behavior. Actual model counting/transport compatibility remains a later experiment. Learner
 accepted implementation review; conceptual explanation and full Extract readiness remain unassessed.
+
+
+2026-10-20 T026 learning prompt: a new extraction schema and 1024-token output reserve change
+what must fit inside 4096 tokens. Count the actual wrapped input and verify backend agreement;
+do not inherit a passage task verdict. A cancelled client does not prove the independently
+running model service stopped computing. These are proposed boundaries; actual compatibility
+and independent learner explanation remain unassessed.

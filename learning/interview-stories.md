@@ -476,3 +476,9 @@ remain pending; no accuracy, classifier repair or real-model readiness is establ
 2026-10-20 T025 closure: learner accepted the bounded implementation after the 74-new/1,229-total
 deterministic and packaging evidence handoff. Attribute implementation/checks to mentor and review
 to learner. No real-provider measurement, accuracy gain or independent explanation is claimed.
+
+
+2026-10-20 T026 proposal: mentor checked four declared local tokenizer asset hashes and official
+API/distribution metadata without inference or installation. Proposed full wrapped-input counting,
+bounded local transport and independent learner compatibility probes. This is design/prerequisite
+evidence, not an operational model result or independent learner understanding.
