@@ -354,3 +354,10 @@ ARM64 permits an architecture-derived negative x86-feature answer without execut
 commands. That derived predicate is not a measured process result; record the policy identity.
 Lazy imports matter: a startup shim must cover explicit runtime loading before construction.
 928 synthetic passes establish code behavior, while actual model compatibility still awaits v4.
+
+
+2026-10-20 T020 actual outcome: learner's v4 real check passed; mentor verified exact text,
+raw drawing and reproducible identities. This now supports local engine/model compatibility
+on one straight English image, alongside retained failed startup runs and 928 separate
+synthetic checks. It does not prove coordinate-transform alignment or corpus/field accuracy.
+Learner review is still required; independent explanation remains unassessed.

@@ -654,3 +654,12 @@ use memory query results, never execute helpers or claim a measured sysctl statu
 APIs before construction and retain guard behavior for changed calls/platforms. Explicitly
 import the runtime during startup because PaddleX defers it. Preserve policy identity in
 captures and every failed run; require learner real v4 evidence before compatibility claims.
+
+
+## 2026-10-20 — Accept measured local compatibility; await learner review
+
+V4 real CPU probe passed with actual two-line OCR/polygons, joined identities and reaped worker
+under existing controls/startup policy. Preserve all earlier failures and the successful run.
+Choose the pinned Paddle candidate for this limited compatibility result; no fallback/model
+change is needed. Learner raw-result/implementation review still owns T020 closure; geometry/
+EXIF/rotation, routing and corpus quality require later bounded tasks. No readiness extrapolation.

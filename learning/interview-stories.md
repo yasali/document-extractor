@@ -319,3 +319,11 @@ Mentor implemented tightly scoped architecture-derived feature queries with no h
 and added a regression for deferred runtime imports. All 928 deterministic tests pass; no
 corrected real inference result exists yet. Attribute diagnosis/correction/tests to mentor,
 actual v3 to learner; retain all three failures and avoid readiness/improvement/mastery claims.
+
+
+2026-10-20 T020 successful measurement: after retained startup failures and mentor corrections,
+learner executed v4 with both exact printed lines recognized and two complete raw boxes.
+Mentor verified hashes/worker outcome and inspected the drawing. A defensible story now includes
+one measured local CPU compatibility success with declared startup policy; preserve attribution
+and scope. Corpus improvement, canonical/rotation alignment and independent mastery remain
+unproven; learner implementation review pending.

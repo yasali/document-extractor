@@ -1,10 +1,12 @@
 # Paddle CPU OCR compatibility checkpoint
 
-**State (2026-10-20)**: Learner provisioning/profile are verified. Actual v1/v2/v3 all failed;
-v3 identifies Paddle base.core's Darwin AVX subprocess check. Exact startup queries now
-receive an architecture-derived no-AVX result only for native Darwin arm64/pinned core imports;
-actual process execution remains blocked. Final deterministic verification: 928 passed / one
-real_ocr excluded, Ruff/mypy. Learner actual v4 and review pending; no OCR readiness claimed.
+**State (2026-10-20)**: Learner actual v4 passed: one real_ocr test in 10.52s, two exact
+printed lines and raw polygons retained. Mentor verified all receipt/code/lock/profile/model/
+bitmap identities and visually inspected the raw drawing. This establishes local compatibility
+for the pinned native ARM64 setup with the recorded startup policy on this straight English
+bitmap only. V1/v2/v3 failures remain preserved. T020 awaits learner visual/implementation
+review; canonical alignment/rotations (T021), mixed-page routing (T022) and corpus quality
+remain unverified. 928 earlier deterministic tests/static checks passed on the same code.
 
 ## Candidate and primary evidence
 
@@ -378,9 +380,9 @@ missing explicit priming; it was fixed and the full suite rerun. No SDK files, m
 dependency versions, guard denial, budgets, text expectations or frozen corpus/scorer changed.
 Actual model compatibility after this correction is still unmeasured.
 
-## Next learner checkpoint: fresh actual verification after measured correction
+## Fourth actual probe: passed under the measured correction
 
-V1/v2/v3 remain preserved unchanged; v4 is absent. Run in **Terminal**:
+Learner executed this command into fresh v4; do not rerun it into the existing output:
 
 ```sh
 cd /Users/Yasir.Ali/yasir_docs/document-extractor && \
@@ -389,12 +391,53 @@ EXTRACT_OCR_PROBE_OUTPUT=/Users/Yasir.Ali/yasir_docs/document-extractor/var/t020
 uv run --locked --no-sync pytest -q -m real_ocr tests/real/test_ocr.py
 ```
 
-Return the complete output. Expected 1 passed only if actual local model/text compatibility
-succeeds under the same controls. Any failure retains its diagnostic; do not delete/reuse
-outputs or change models, budgets or expectations to force success. Same existing 60-second
-page budget, local CPU models and independently generated two-line bitmap; no corpus labels,
-existing runtime or runtime acquisition. After a successful run inspect actual recognized
-text/polygons/identities before learner task review. Synthetic checks alone do not close T020.
+Learner supplied `1 passed in 10.52s`. Mentor read the actual receipt/capture and validated
+the typed result, exact two recognized strings, four retained file hashes, source/lock/profile/
+asset/bitmap joins, bounded successful worker and image dimensions. No provider was rerun
+by the mentor; readback/visual inspection is distinct from learner real execution.
+
+| Observation | Actual value |
+|---|---|
+| Probe ID | 561be268-4158-4327-a79d-6aae9fdb45df |
+| Capture ID | 32a2edea-7b83-43e4-a05f-4179e1d4064b |
+| Status / error / diagnostic | passed / null / null |
+| Provider readiness / text check / regions | true / true / 2 |
+| Worker | elapsed 10.253030166000826s; 1,294 output bytes; reaped true; returncode 0; not terminated |
+| Bitmap / frame | 1200 x 400; input-bitmap-pixels |
+| Adapter code SHA-256 | 9ee6a39643e0db8c34dae5c18a55ebf02b401f126c3c134e311d81d22f512393 |
+| READY.json SHA-256 | 24de2f28ddd6c42ad635d1c1338c4422b35634db6563816e00de88822c7fc773 |
+| capture.json SHA-256 | e919992b3996d523e49ff2d9e0f54062ad25132e38319f165128241dd25af9a1 |
+| raw-polygons.png SHA-256 | 6da8496c8c11cd7a08c075fafaee829ee88d0a0164b5ca72f0d16433ed492a29 |
+
+Recognized text in order is exactly INVOICE TEST 2048 and TOTAL USD 123.45. Provider scores
+are 0.9997925758361816 and 0.994655430316925; these are SDK scores, not accuracy estimates.
+Mentor inspected the 1200x400 drawing: each red quadrilateral encloses its complete printed
+line without visible clipping/displacement. All six actual local asset hashes remain verified;
+manifest 77d1ad83ae5be60da418b76a411296635173e9f09f6d024b8dbe28fb4129891c, canonical
+profile dc284f2bcdf0fc0fc0b8b561fe9fe1c12b4165f8c2aecb0660fd80fd7e882c82.
+
+Identities retain PaddleOCR 3.4.0, PaddlePaddle 3.3.1, PaddleX 3.4.3, Python 3.12.14,
+PP-OCRv5_mobile_det / en_PP-OCRv5_mobile_rec and architecture_policy
+native-arm64-no-x86-avx-v1. The lock matches the pinned 87-package artifact. Worker completion
+used existing local assets/controls and the 60-second budget. This measures the adapter with
+its explicit startup compatibility policy, not an unmodified upstream startup under the guard.
+It does not certify OS-wide network/process isolation.
+
+## Next learner checkpoint: inspect raw result and review T020
+
+Open the displayed raw-polygons image (var/t020-real-ocr-probe-v4/raw-polygons.png). Check:
+
+1. Both displayed lines match the two recognized strings exactly, including 2048 and 123.45.
+2. Each red polygon encloses its entire corresponding text line; no shifted/cropped box or
+   unrelated extra region appears.
+
+The receipt/capture remain inspectable in the same directory. After inspection, learner
+explicitly accepts or rejects the T020 result/implementation review. No more real command
+is required for this checkpoint and no output directory should be overwritten. Under the
+working agreement, T020 stays unchecked until that review; T021 remains unapproved.
+Independent explanation remains unassessed. Canonical source-to-preview transforms, EXIF/
+rotation and mixed-page/corpus behavior need their later scoped verification. The default
+rules profile remains unprovisioned and frozen T019 negative corpus results are unchanged.
 
 ## Adapter/probe behavior and interpretation
 
@@ -442,11 +485,11 @@ reports, sources, labels and scorer are protected.
 | Native import compatibility | Learner observed all five exact-version imports OK; ccache warning non-blocking |
 | Acquired archive identities/members | Learner downloads and mentor readback verified; two exact hashes retained |
 | Extracted local asset inventory/profile | Learner completed; six file hashes/profile identity verified by mentor |
-| Actual bounded OCR text/polygon probe | v1/v2/v3 failed; v3 measured core AVX caller; architecture-derived startup correction verified synthetically; actual v4 pending |
-| Learner raw-result/implementation review | Pending |
+| Actual bounded OCR text/polygon probe | v4 learner-run passed; two exact lines/raw regions, joined identities and successful owned worker verified; prior failures retained |
+| Learner raw-result/implementation review | Pending; mentor raw drawing inspected, learner review requested |
 | Canonical alignment / mixed-page extraction | Later T021/T022; unverified |
 | Independent learner explanation | Unassessed |
 
-T020 stays open until the measured platform outcome and learner review. A failed candidate
-requires an explicit alternative decision; it cannot be relabeled compatible. No full Extract
+T020 stays open for learner review of the measured passing platform outcome. Failed prior
+runs remain failed and retained. No full Extract
 readiness, OCR accuracy improvement or native classification repair is established by this tooling.

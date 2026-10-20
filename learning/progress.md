@@ -720,3 +720,11 @@
 - Mentor mapped that exact installed source to an x86 AVX shell predicate. For native Darwin arm64 only, exact core/import-phase queries now use architecture-derived absent-AVX memory results without helper execution. Other platforms/callers/options/construction requests stay blocked. Successful captures declare the architecture-policy identity.
 - PaddleX may defer runtime import, so explicitly prime Paddle while startup handling is active. The added ordering assertion failed first, then passed; fake Paddle avoids any actual SDK import in deterministic tests. Final finalized-source suite: 928 passed/one real_ocr excluded in 57.71s; ten new cases, Ruff/format/mypy pass.
 - Fresh actual v4 remains learner-owned and unobserved; no inference success claimed. Original assets/profile/lock unchanged. T020 unchecked, T021 unapproved; independent understanding unassessed.
+
+
+## 2026-10-20 — T020 actual v4 passed; learner review pending
+
+- Learner reported 1 real_ocr passed in 10.52s. Mentor independently verified probe 561be268-4158-4327-a79d-6aae9fdb45df, exact INVOICE TEST 2048 / TOTAL USD 123.45, two raw polygons and complete artifact/code/lock/profile/asset/bitmap joins. Worker 10.253s, exit 0/reaped; READY SHA-256 24de2f28ddd6c42ad635d1c1338c4422b35634db6563816e00de88822c7fc773.
+- Mentor viewed actual raw drawing: both red polygons enclose their full corresponding text without visible shift/clipping or extra regions. This is one raw 1200x400 straight-English bitmap under the recorded native-arm64-no-x86-avx-v1 startup policy. Canonical transforms/rotations/corpus behavior remain untested.
+- Prior v1/v2/v3 failures retained; default native profile and T019 baseline unchanged. No code/test changes or redundant tests this checkpoint. Prior 928 deterministic passes and learner real pass are separate runs.
+- Next: learner inspects inline image and exact text/boxes, then accepts/rejects T020 implementation review per working agreement. T020 unchecked, T021 unapproved. Guided execution and mentor validation do not establish independent conceptual understanding.

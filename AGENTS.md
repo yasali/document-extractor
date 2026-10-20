@@ -68,8 +68,11 @@
   Mentor added exact import-only, core-caller-only architecture-derived no-AVX responses for
   native Darwin arm64, with explicit guarded Paddle priming before construction; actual helpers
   remain blocked. Ten further cases; final 928 passed/one real_ocr excluded and Ruff/mypy pass.
-  Preserve v1/v2/v3; actual learner v4 and review pending. No OCR success claimed. T020 stays
-  unchecked, T021 unapproved. See docs/evidence/extract/T019.md and T020.md.
+  Preserve v1/v2/v3. Learner v4 actual test passed (10.52s); mentor verified exact two lines,
+  raw boxes visually, complete receipt/code/lock/profile/asset/bitmap joins and reaped successful
+  worker (10.253s). Local straight-English compatibility is measured with the recorded startup
+  policy; canonical transforms/rotations and corpus behavior remain later scope. Learner visual/
+  implementation review pending; T020 stays unchecked, T021 unapproved. See docs/evidence/extract/T019.md and T020.md.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification

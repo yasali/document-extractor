@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001–T019 complete. T020 provisioned; v1/v2/v3 failed, v3 measured the core AVX subprocess query. Exact native-Darwin-arm64/core/import-only architecture-derived responses and explicit guarded runtime priming added; 82 adapter cases / 928 total passed, one real_ocr excluded, Ruff/mypy. Retain all failures; learner actual v4/review pending. T020 unchecked; T021–T040 await bounded approval. Frozen T019/native recognition gap remains; no readiness or independent mastery claim.
+**Created**: 2026-10-18 · **Status**: T001–T019 complete. T020 learner actual v4 passed in 10.52s; mentor verified two exact lines/raw boxes and all identities/worker outcome. 82 earlier adapter cases / 928 total deterministic passed, one real_ocr excluded, Ruff/mypy on the same code. V1/v2/v3 failures retained. Local straight-English compatibility measured with the ARM64 startup policy; learner visual/implementation review pending, T020 unchecked. T021–T040 await bounded approval. Frozen T019/native recognition gap remains; no full readiness or independent mastery claim.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement
