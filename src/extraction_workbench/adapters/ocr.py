@@ -371,6 +371,68 @@ def network_guard() -> Iterator[GuardAudit]:
 
 
 @contextmanager
+def paddle_arm64_avx() -> Iterator[None]:
+    """Answer the pinned core's x86 AVX queries from native ARM64 architecture, without IO."""
+    if platform.system() != "Darwin" or platform.machine() != "arm64":
+        yield
+        return
+
+    original_pipe, original_spawn = os.popen, subprocess.Popen
+
+    def core_caller() -> bool:
+        frame = sys._getframe(2)
+        try:
+            return frame.f_globals.get("__name__") == "paddle.base.core"
+        finally:
+            del frame
+
+    @dataclass(frozen=True)
+    class AbsentAVXQuery:
+        # This is an in-process query result, not an OS process or worker receipt.
+        returncode: int = 1
+
+        def communicate(self) -> tuple[bytes, bytes]:
+            return b"", b""
+
+    def local_pipe(*args: Any, **kwargs: Any) -> Any:
+        if (
+            len(args) == 1
+            and args[0] == "sysctl machdep.cpu.features | grep -i avx"
+            and not kwargs
+            and core_caller()
+        ):
+            return io.StringIO("")
+        return original_pipe(*args, **kwargs)
+
+    def local_spawn(*args: Any, **kwargs: Any) -> Any:
+        if (
+            len(args) == 1
+            and args[0] == "sysctl machdep.cpu.leaf7_features | grep -i avx"
+            and kwargs.keys() == {"shell", "stdout", "stderr"}
+            and kwargs["shell"] is True
+            and kwargs["stdout"] == subprocess.PIPE
+            and kwargs["stderr"] == subprocess.PIPE
+            and core_caller()
+        ):
+            return AbsentAVXQuery()
+        return original_spawn(*args, **kwargs)
+
+    try:
+        for owner, name, replacement in (
+            (os, "popen", local_pipe),
+            (subprocess, "Popen", local_spawn),
+        ):
+            setattr(owner, name, replacement)
+        yield
+    finally:
+        for owner, name, original in (
+            (os, "popen", original_pipe),
+            (subprocess, "Popen", original_spawn),
+        ):
+            setattr(owner, name, original)
+
+
+@contextmanager
 def paddle_import_tools() -> Iterator[None]:
     """Resolve the pinned SDK's optional startup tool queries without executing a helper."""
     original = subprocess.check_output
@@ -395,7 +457,8 @@ def paddle_import_tools() -> Iterator[None]:
 
     subprocess.check_output = local_query
     try:
-        yield
+        with paddle_arm64_avx():
+            yield
     finally:
         subprocess.check_output = original
 
@@ -547,6 +610,8 @@ def _infer(bitmap: bytes, profile: ProcessingProfile) -> OCRCapture:
             if config["Global"]["model_name"] != MODELS[component]:
                 raise OCRError("ocr_model_mismatch")
         with paddle_import_tools():
+            # PaddleX can defer this import until construction, after startup handling ends.
+            importlib.import_module("paddle")
             library = importlib.import_module("paddleocr")
             models = importlib.import_module("paddlex.inference.utils.official_models")
         manager = type(models.official_models)
@@ -583,6 +648,7 @@ def _infer(bitmap: bytes, profile: ProcessingProfile) -> OCRCapture:
             identities = {
                 **versions,
                 "adapter": ADAPTER_VERSION,
+                "architecture_policy": "native-arm64-no-x86-avx-v1",
                 "assets": assets.manifest_sha256,
                 "det_model": MODELS["det"],
                 "rec_model": MODELS["rec"],

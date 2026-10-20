@@ -304,6 +304,79 @@ def test_import_query_shim_does_not_allow_other_process_requests(command, option
     assert audit["spawn_attempts"] == 1
 
 
+@pytest.fixture
+def arm64_sdk(monkeypatch):
+    monkeypatch.setattr(ocr.platform, "system", lambda: "Darwin")
+    monkeypatch.setattr(ocr.platform, "machine", lambda: "arm64")
+    namespace = {"__name__": "paddle.base.core", "os": os, "subprocess": subprocess}
+    exec(
+        compile(
+            "def pipe(command):\n    return os.popen(command)\n"
+            "def spawn(command, **options):\n    return subprocess.Popen(command, **options)\n"
+            "def has_avx():\n"
+            "    stream = os.popen('sysctl machdep.cpu.features | grep -i avx')\n"
+            "    first = stream.read()\n    stream.close()\n"
+            "    query = subprocess.Popen('sysctl machdep.cpu.leaf7_features | grep -i avx', "
+            "shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)\n"
+            "    out, err = query.communicate()\n"
+            "    return bool(first) or query.returncode == 0, out, err\n",
+            "independent_sdk_queries.py",
+            "exec",
+        ),
+        namespace,
+    )
+    return namespace
+
+
+def test_arm64_avx_queries_are_architecture_derived_without_helpers_and_restore(arm64_sdk):
+    original_pipe, original_spawn = os.popen, subprocess.Popen
+    with ocr.network_guard() as audit:
+        guarded_spawn = subprocess.Popen
+        with pytest.raises(ValueError, match="controlled import failure"):
+            with ocr.paddle_arm64_avx():
+                assert arm64_sdk["has_avx"]() == (False, b"", b"")
+                raise ValueError("controlled import failure")
+        assert subprocess.Popen is guarded_spawn and os.popen is original_pipe
+    assert subprocess.Popen is original_spawn
+    assert audit["spawn_attempts"] == 0
+
+
+@pytest.mark.parametrize(("system", "machine"), [("Darwin", "x86_64"), ("Linux", "arm64")])
+def test_avx_answer_is_not_assumed_for_other_platforms(arm64_sdk, monkeypatch, system, machine):
+    monkeypatch.setattr(ocr.platform, "system", lambda: system)
+    monkeypatch.setattr(ocr.platform, "machine", lambda: machine)
+    with ocr.network_guard() as audit, ocr.paddle_arm64_avx():
+        with pytest.raises(ocr.OCRError, match="ocr_runtime_spawn_forbidden"):
+            arm64_sdk["has_avx"]()
+    assert audit["spawn_attempts"] == 1
+
+
+def test_avx_query_is_not_handled_outside_the_pinned_core_module(arm64_sdk):
+    arm64_sdk["__name__"] = "paddle.unrelated"
+    with ocr.network_guard() as audit, ocr.paddle_arm64_avx():
+        with pytest.raises(ocr.OCRError, match="ocr_runtime_spawn_forbidden"):
+            arm64_sdk["has_avx"]()
+    assert audit["spawn_attempts"] == 1
+
+
+@pytest.mark.parametrize("change", ["shell", "extra_option", "different_command", "extra_command"])
+def test_architecture_query_shim_keeps_changed_shell_requests_blocked(arm64_sdk, change):
+    command = "sysctl machdep.cpu.leaf7_features | grep -i avx"
+    options = {"shell": True, "stdout": subprocess.PIPE, "stderr": subprocess.PIPE}
+    if change == "shell":
+        options["shell"] = False
+    elif change == "extra_option":
+        options["env"] = {}
+    elif change == "different_command":
+        command = "sysctl hw.memsize"
+    else:
+        command += "; echo private-text"
+    with ocr.network_guard() as audit, ocr.paddle_arm64_avx():
+        with pytest.raises(ocr.OCRError, match="ocr_runtime_spawn_forbidden"):
+            arm64_sdk["spawn"](command, **options)
+    assert audit["spawn_attempts"] == 1
+
+
 @pytest.mark.parametrize("changed", [None, "paddleocr", "paddlepaddle", "paddlex"])
 def test_distribution_versions_are_explicit(monkeypatch, changed):
     monkeypatch.setattr(
@@ -424,6 +497,7 @@ def fake_provider(monkeypatch, declared):
             calls["closed"] = True
 
     modules = {
+        "paddle": SimpleNamespace(),
         "numpy": SimpleNamespace(array=lambda image: Pixels()),
         "yaml": SimpleNamespace(
             safe_load=lambda payload: {
@@ -489,6 +563,40 @@ def test_import_query_shim_is_removed_before_model_construction(declared, fake_p
     class Provider(base):
         def __init__(self, **kwargs):
             subprocess.check_output(["which", "ccache"])
+            super().__init__(**kwargs)
+
+    modules["paddleocr"].PaddleOCR = Provider
+    with pytest.raises(ocr.OCRError, match="ocr_runtime_spawn_forbidden"):
+        ocr._infer(bitmap(), declared)
+
+
+def test_sdk_core_avx_import_check_can_finish_on_native_arm64(
+    declared, fake_provider, arm64_sdk, monkeypatch
+):
+    original = ocr.importlib.import_module
+    order = []
+
+    def importing(name):
+        if name == "paddle":
+            order.append(name)
+            assert arm64_sdk["has_avx"]() == (False, b"", b"")
+        elif name == "paddleocr":
+            assert order == ["paddle"]  # PaddleX can otherwise defer the runtime import.
+        return original(name)
+
+    monkeypatch.setattr(ocr.importlib, "import_module", importing)
+    capture = ocr._infer(bitmap(), declared)
+    assert len(capture.regions) == 2
+    assert capture.identities["architecture_policy"] == "native-arm64-no-x86-avx-v1"
+
+
+def test_core_avx_shim_is_removed_before_model_construction(declared, fake_provider, arm64_sdk):
+    _, modules, _ = fake_provider
+    base = modules["paddleocr"].PaddleOCR
+
+    class Provider(base):
+        def __init__(self, **kwargs):
+            arm64_sdk["has_avx"]()
             super().__init__(**kwargs)
 
     modules["paddleocr"].PaddleOCR = Provider

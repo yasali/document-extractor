@@ -347,3 +347,10 @@ compatibility. A generic error code names a policy failure but not its caller. B
 library module/line diagnostics can improve debugging without logging arguments, paths or
 frame locals and without permitting execution. Their synthetic checks cannot replace the
 next actual measurement. Both failures remain preserved; learner understanding unassessed.
+
+
+2026-10-20 T020 measured diagnosis: v3 identifies the core AVX subprocess fallback. Native
+ARM64 permits an architecture-derived negative x86-feature answer without executing shell
+commands. That derived predicate is not a measured process result; record the policy identity.
+Lazy imports matter: a startup shim must cover explicit runtime loading before construction.
+928 synthetic passes establish code behavior, while actual model compatibility still awaits v4.

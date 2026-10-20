@@ -312,3 +312,10 @@ receipts and improved safe caller diagnostics rather than claiming the initial f
 918 deterministic passes verify software behavior while real compatibility remains failed.
 Attribute diagnosis/tooling/tests to mentor and actual probe output to learner; no OCR
 improvement, provider readiness or independent-mastery claim.
+
+
+2026-10-20 T020 measured caller: learner v3 produced the precise AVX source diagnostic.
+Mentor implemented tightly scoped architecture-derived feature queries with no helper execution
+and added a regression for deferred runtime imports. All 928 deterministic tests pass; no
+corrected real inference result exists yet. Attribute diagnosis/correction/tests to mentor,
+actual v3 to learner; retain all three failures and avoid readiness/improvement/mastery claims.

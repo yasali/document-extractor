@@ -1,11 +1,10 @@
 # Paddle CPU OCR compatibility checkpoint
 
-**State (2026-10-20)**: T020 tooling is implemented; learner lock resolution is observed and reviewed;
-learner installation, five native/provider imports and two archive downloads succeeded. Actual
-archive hashes/members and extracted profile inventory are verified. The first actual probe
-and subsequent v2 both failed with ocr_runtime_spawn_forbidden. The startup lookup correction
-was insufficient. Safe API/library-source diagnostics are now verified; fresh diagnostic v3
-and learner review remain pending. No OCR readiness is claimed.
+**State (2026-10-20)**: Learner provisioning/profile are verified. Actual v1/v2/v3 all failed;
+v3 identifies Paddle base.core's Darwin AVX subprocess check. Exact startup queries now
+receive an architecture-derived no-AVX result only for native Darwin arm64/pinned core imports;
+actual process execution remains blocked. Final deterministic verification: 928 passed / one
+real_ocr excluded, Ruff/mypy. Learner actual v4 and review pending; no OCR readiness claimed.
 
 ## Candidate and primary evidence
 
@@ -321,9 +320,9 @@ direct/swallowed requests, worker reply propagation and failed READY retention. 
 pass. No actual provider import/construction/inference was executed by mentor verification.
 This improves diagnosis; the controlled provider incompatibility remains unresolved.
 
-## Next learner checkpoint: fresh probe with caller diagnostics
+## Third actual probe: measured caller
 
-Both v1 and v2 are preserved unchanged; v3 is absent. Run in **Terminal**:
+The learner executed this diagnostic command into fresh v3:
 
 ```sh
 cd /Users/Yasir.Ali/yasir_docs/document-extractor && \
@@ -332,13 +331,70 @@ EXTRACT_OCR_PROBE_OUTPUT=/Users/Yasir.Ali/yasir_docs/document-extractor/var/t020
 uv run --locked --no-sync pytest -q -m real_ocr tests/real/test_ocr.py
 ```
 
-Return the complete output. Another failure is possible and should now include the blocked
-API/library source line in the assertion, also retained in READY.json. The actual blocked
-source is still unobserved; do not treat synthetic diagnostic examples as runtime measurements.
-The same existing 60-second page budget and CPU/local models apply. No runtime download or
-existing runtime/corpus input is requested. Do not delete/reuse previous outputs or relax
-guards/models/budgets/expectations to force success. Diagnose the measured caller before
-choosing a bounded correction or an explicitly reviewed provider alternative.
+Learner reported 1 failed in 2.89s. The diagnostic is now measured rather than inferred:
+`spawn:Popen:paddle.base.core:97`. Local READY readback confirms:
+
+| Observation | Retained value |
+|---|---|
+| Probe ID | 87aaf281-32ce-4ee3-875a-70053eeb43eb |
+| Error / diagnostic | ocr_runtime_spawn_forbidden / spawn:Popen:paddle.base.core:97 |
+| Readiness / text / regions | false / false / 0 |
+| Worker | elapsed 2.6293342910066713s; reaped true; returncode 0; terminated false |
+| READY.json SHA-256 | f29acefa2c41e334aebcf891b9bbf3d0c04c1b1851168a19cb62970133f1fad9 |
+| Adapter SHA-256 | e3cf1bed87073d6cd1384d8e957e12feb738fa7e5d0b243c9e182a407dfa4f74 |
+
+Installed core.py line 97 invokes Popen for the fixed leaf7_features/grep AVX query. Its
+avx_supported function first tries a similar os.popen features/grep query, then the fallback.
+The [tagged Paddle core source](https://github.com/PaddlePaddle/Paddle/blob/v3.3.1/python/paddle/base/core.py)
+confirms both paths; installed line numbers differ from the tagged file. This is now a known
+startup integration defect for the declared worker controls, not a model/text mismatch.
+
+## Native ARM64 startup correction
+
+The [Intel instruction-set documentation](https://www.intel.com/content/www/us/en/support/articles/000005779/processors.html)
+describes AVX in the Intel architecture family. For the already required native Darwin/arm64
+process, x86 AVX absence is derived from architecture, not measured by executing sysctl.
+The shim handles only the exact two pinned core command shapes, with caller module exactly
+paddle.base.core, during the explicit guarded import phase. It does not apply to other
+platforms/callers, changed commands/options or model construction.
+
+The first query returns an empty memory stream; the second returns a small memory query
+result consumed through communicate and returncode=1, meaning no AVX match. It has no PID
+and launches no process; this is not a measured shell/sysctl exit status or worker receipt.
+All other invocations fall through to existing guards. Both API replacements restore on
+exceptions and before constructor execution. Successful captures identify the derived policy
+as `architecture_policy: native-arm64-no-x86-avx-v1`, alongside actual model/runtime identities.
+
+PaddleX can [defer the Paddle import](https://github.com/PaddlePaddle/PaddleX/blob/v3.4.3/paddlex/utils/device.py)
+until device/predictor initialization. The adapter now explicitly imports Paddle inside the
+guarded startup scope before importing PaddleOCR/constructing a model. A regression verifies
+that ordering; fake-provider tests provide a fake Paddle module and import no real SDK.
+
+Ten new cases cover architecture-derived answers/restoration, other platforms/callers, changed
+commands/options, explicit runtime priming and constructor scope. Final finalized-source run:
+928 passed / one real_ocr excluded (57.71s), Ruff/format (40 files) and mypy (20 source files)
+pass. An earlier synthetic run passed before the added lazy-import ordering assertion exposed
+missing explicit priming; it was fixed and the full suite rerun. No SDK files, model/profile,
+dependency versions, guard denial, budgets, text expectations or frozen corpus/scorer changed.
+Actual model compatibility after this correction is still unmeasured.
+
+## Next learner checkpoint: fresh actual verification after measured correction
+
+V1/v2/v3 remain preserved unchanged; v4 is absent. Run in **Terminal**:
+
+```sh
+cd /Users/Yasir.Ali/yasir_docs/document-extractor && \
+EXTRACT_OCR_PROFILE=/Users/Yasir.Ali/yasir_docs/document-extractor/var/ocr-paddle-profile-v1.toml \
+EXTRACT_OCR_PROBE_OUTPUT=/Users/Yasir.Ali/yasir_docs/document-extractor/var/t020-real-ocr-probe-v4 \
+uv run --locked --no-sync pytest -q -m real_ocr tests/real/test_ocr.py
+```
+
+Return the complete output. Expected 1 passed only if actual local model/text compatibility
+succeeds under the same controls. Any failure retains its diagnostic; do not delete/reuse
+outputs or change models, budgets or expectations to force success. Same existing 60-second
+page budget, local CPU models and independently generated two-line bitmap; no corpus labels,
+existing runtime or runtime acquisition. After a successful run inspect actual recognized
+text/polygons/identities before learner task review. Synthetic checks alone do not close T020.
 
 ## Adapter/probe behavior and interpretation
 
@@ -380,13 +436,13 @@ reports, sources, labels and scorer are protected.
 | Gate | Current state |
 |---|---|
 | Candidate metadata/tagged API inspection | Observed; no installation |
-| Deterministic adapter/controller checks | 72 adapter cases; 918 total passed / one real_ocr deselected; simulated provider paths only |
+| Deterministic adapter/controller checks | 82 adapter cases; 928 total passed / one real_ocr deselected; simulated provider paths only |
 | Learner-generated lock and pin review | Observed; 87 packages, 43 additions, no prior-pin changes/removals |
 | Installed optional distributions | Learner sync succeeded; version/editable metadata matches |
 | Native import compatibility | Learner observed all five exact-version imports OK; ccache warning non-blocking |
 | Acquired archive identities/members | Learner downloads and mentor readback verified; two exact hashes retained |
 | Extracted local asset inventory/profile | Learner completed; six file hashes/profile identity verified by mentor |
-| Actual bounded OCR text/polygon probe | v1/v2 failed with forbidden spawn; safe caller diagnostic implemented; fresh v3 pending |
+| Actual bounded OCR text/polygon probe | v1/v2/v3 failed; v3 measured core AVX caller; architecture-derived startup correction verified synthetically; actual v4 pending |
 | Learner raw-result/implementation review | Pending |
 | Canonical alignment / mixed-page extraction | Later T021/T022; unverified |
 | Independent learner explanation | Unassessed |

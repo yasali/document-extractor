@@ -712,3 +712,11 @@
 - Learner real v2 test failed in 14.07s with forbidden spawn. Mentor readback: probe 2ebbd78a-4e32-48a6-82df-2da31df0fb23, worker 13.860s/reaped, no capture/readiness. READY SHA-256 3ac89e498233c33881fcf09520bcd6811f3d40d0eedc1db104cbcc0b4e71e49d; v1/v2 preserved. First lookup fix insufficient.
 - Source-only inspection found additional potential spawn paths but generic receipts cannot identify the actual remaining caller. Mentor added safe bounded API/library-module/line labels, preserving them through direct/swallowed errors, worker and READY. No command arguments/full paths or frame locals logged; no further process bypass. Real-test failure output includes the label without changing success checks.
 - Ten new regressions passed; full finalized-source run 918 passed/one real_ocr deselected in 58.02s; Ruff/format/mypy pass. No actual provider run by mentor. Next learner v3 probe will collect the missing actual diagnostic under unchanged controls/models/profile. T020 unchecked, T021 unapproved; no readiness or independent-mastery claim.
+
+
+## 2026-10-20 — T020 v3 measures AVX caller; architecture-specific correction verified
+
+- Learner v3 failed in 2.89s with measured spawn:Popen:paddle.base.core:97. Readback confirms probe 87aaf281-32ce-4ee3-875a-70053eeb43eb, worker 2.629s/reaped, no text/capture/readiness. READY SHA-256 f29acefa2c41e334aebcf891b9bbf3d0c04c1b1851168a19cb62970133f1fad9. V1/v2/v3 retained.
+- Mentor mapped that exact installed source to an x86 AVX shell predicate. For native Darwin arm64 only, exact core/import-phase queries now use architecture-derived absent-AVX memory results without helper execution. Other platforms/callers/options/construction requests stay blocked. Successful captures declare the architecture-policy identity.
+- PaddleX may defer runtime import, so explicitly prime Paddle while startup handling is active. The added ordering assertion failed first, then passed; fake Paddle avoids any actual SDK import in deterministic tests. Final finalized-source suite: 928 passed/one real_ocr excluded in 57.71s; ten new cases, Ruff/format/mypy pass.
+- Fresh actual v4 remains learner-owned and unobserved; no inference success claimed. Original assets/profile/lock unchanged. T020 unchecked, T021 unapproved; independent understanding unassessed.

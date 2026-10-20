@@ -64,8 +64,12 @@
   Learner v2 also failed with forbidden spawn (13.860s worker); the first patch was insufficient.
   Safe blocked API/library-module/line diagnostics now propagate to worker/READY/pytest without
   permitting any subprocess. Ten further cases; final 918 passed/one real_ocr deselected,
-  Ruff/mypy pass. Preserve v1/v2; fresh learner diagnostic v3 and review pending. No actual OCR
-  success claimed. T020 stays unchecked, T021 unapproved. See docs/evidence/extract/T019.md and T020.md.
+  Ruff/mypy pass. Learner v3 measured spawn:Popen:paddle.base.core:97 (Darwin AVX query).
+  Mentor added exact import-only, core-caller-only architecture-derived no-AVX responses for
+  native Darwin arm64, with explicit guarded Paddle priming before construction; actual helpers
+  remain blocked. Ten further cases; final 928 passed/one real_ocr excluded and Ruff/mypy pass.
+  Preserve v1/v2/v3; actual learner v4 and review pending. No OCR success claimed. T020 stays
+  unchecked, T021 unapproved. See docs/evidence/extract/T019.md and T020.md.
   Conceptual explanations remain unassessed; do not claim mastery.
 
 ## Collaboration and verification

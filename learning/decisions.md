@@ -644,3 +644,13 @@ library source labels before changing behavior again. Do not whitelist additiona
 change models/budgets or infer a specific call from generic OCRError. Preserve direct and
 swallowed diagnostics through the worker/READY/pytest path without storing arguments or
 private paths. Ten new synthetic cases/918 total passes verify diagnostics, not OCR.
+
+
+## 2026-10-20 — Correct the measured ARM64 AVX startup path without execution
+
+V3 now names Paddle base.core line 97, so the correction is bound to an observed caller.
+Derive absence of x86 AVX only on native Darwin arm64 for exact core-module startup queries;
+use memory query results, never execute helpers or claim a measured sysctl status. Restore
+APIs before construction and retain guard behavior for changed calls/platforms. Explicitly
+import the runtime during startup because PaddleX defers it. Preserve policy identity in
+captures and every failed run; require learner real v4 evidence before compatibility claims.
