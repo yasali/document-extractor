@@ -829,3 +829,10 @@
 - Delegated mentor verification: 52 focused passed in 12.04s; full 1,155 passed / three real_ocr deselected in 112.97s; Ruff/49-file format/mypy22 pass. Missing-class/keyword and later malformed-attempt/alternate-lock tests exposed defects before correction. Simulated OCR/batch outcomes are software evidence.
 - Production reader revalidated original actual audit/profile and authorization 31488a546382f8b9da28e6a8fc3d35de402ba5ed6f3c0f8c30e98f7688f2935f read-only. No actual OCR, corpus extraction, runtime migration, independent label read/preparation or scoring occurred.
 - Next learner step: first extraction command in docs/evaluation/extract-rules-baseline.md; return receipt before independent preparation and unchanged dev/smoke scoring. Preserve all 12/10 cases and failures. T024 remains open; learner implementation/baseline review and independent explanation remain pending.
+
+
+## 2026-10-20 — Learner audited batch observed; preparation next
+
+- Learner batch 2d6cb631-337c-4eb0-95b8-dc78e2033f20 retains all twelve terminal predictions, all failed unclassifiable_document; no candidates or missing outcomes. Thirteen pages observed: ten native and three actual paddleocr. All 28 workers returned 0 and were reaped.
+- Mentor read-only checks match pasted receipt, 61 run hashes, 143 artifact hashes, typed journal/prediction/inspection joins, thirteen routing records, three capture/bitmap/provider joins and twelve mapping failures. Original gate/configuration/scorer identities match. No source/test/provider/runtime/label operation or redundant tests during readback.
+- Three prior no_usable_text cases now have OCR text but still fail classification. Field accuracy is not scored; native recognition remains unresolved. Next learner checkpoint is independent preparation into new var/t024-ocr-rules-evaluation-input-v1, then dev/smoke scoring. T024 and learner review remain open; independent explanation unassessed.

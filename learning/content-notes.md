@@ -469,3 +469,10 @@ and saved predictions; operator-supplied hashes do not cryptographically authent
 52 new tests and 1,155 full deterministic passes remain distinct from the pending real twelve/ten
 case measurements. Learner owns the next actual extraction/preparation/scoring checkpoints;
 independent explanation and corpus improvement remain unassessed.
+
+
+2026-10-20 actual baseline example: execution_complete=true means all intended cases received
+outcomes. Twelve failed classifications and zero candidates can coexist with thirteen observed
+pages and 28 successful workers. OCR text on three formerly unread sources measures acquisition,
+not correct invoice fields. Preserve those failures through independent preparation and all-case
+scoring. Learner ran the real batch; mentor readback is verification, not independent mastery.

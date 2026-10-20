@@ -109,9 +109,12 @@
   2026-10-20. Audit gate, explicit audited mapper/worker/routed pipeline and standalone batch/
   preparation tooling are implemented: 52 new / 1,155 total deterministic passed, three real_ocr
   deselected in 112.97s; Ruff/format/mypy pass. Production gate read-only validation accepts the
-  original saved audit/profile. Meaningful 12/10 extraction, independent preparation/scoring and
-  learner implementation/baseline review remain pending; T024 stays unchecked. These synthetic
-  contract results do not measure corpus quality. See docs/evaluation/extract-rules-baseline.md.
+  original saved audit/profile. Learner ran batch 2d6cb631-337c-4eb0-95b8-dc78e2033f20: all twelve
+  terminal predictions retained, all failed unclassifiable_document. Thirteen pages are observed
+  (ten native / three paddleocr); all 28 workers returned 0 and were reaped. Mentor read-only
+  receipt/file/artifact/journal/capture joins verified. Independent preparation/scoring and learner
+  implementation/baseline review remain pending; T024 stays unchecked. No field accuracy or full
+  readiness claim. See docs/evaluation/extract-rules-baseline.md.
   See docs/evidence/extract/T019.md, T020.md, T021.md, T022.md, T023.md and T024.md.
   Conceptual explanations remain unassessed; do not claim mastery.
 

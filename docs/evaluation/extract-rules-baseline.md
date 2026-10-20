@@ -1,8 +1,10 @@
 # Audited native/OCR rules baseline
 
-**State, 2026-10-20**: The learner approved T024's second checkpoint. Tooling is implemented;
-meaningful extraction, independent preparation, dev/smoke scoring and learner review are pending.
-No measured corpus improvement or full Extract readiness is claimed. T024 remains unchecked.
+**State, 2026-10-20**: Learner executed the audited batch; all twelve terminal predictions are
+retained and all failed unclassifiable_document. Thirteen pages were observed (ten native, three
+PaddleOCR); no complete candidate exists. Independent preparation, dev/smoke scoring and learner
+review remain pending. OCR observation capability is measured; field accuracy and full Extract
+readiness are not established. T024 remains unchecked.
 
 ## What this run measures
 
@@ -100,3 +102,24 @@ See [T024 evidence](../evidence/extract/T024.md) for observed verification and e
 T024 closes after the retained real baseline, metadata readback, independent dev/smoke reports and
 learner review. Model work requires its own later approval. Independent conceptual explanation
 remains unassessed: explain why alignment acceptance and baseline measurement precede model tuning.
+
+
+## Learner extraction observed — 2026-10-20
+
+The checkpoint-1 extraction command above is now completed history. Its output directory exists;
+do not reuse it. Batch 2d6cb631-337c-4eb0-95b8-dc78e2033f20 retains all twelve terminal predictions,
+no unpredicted cases and extraction exit 1. All twelve fail unclassifiable_document; no candidate
+exists. Of thirteen pages, ten use native text and three use PaddleOCR (dev-003/004/010). All pages
+are observed; all 28 workers returned 0 and were reaped. OCR therefore improves acquisition over
+T019's three no_usable_text failures, while downstream classification still blocks every case.
+These outcomes do not measure field accuracy or establish semantic evidence correctness.
+
+Mentor read-only verification matched the pasted receipt, 61 hashed run files, 143 journal-linked
+artifact hashes, twelve typed pipeline/prediction/inspection/journal joins, thirteen routing records,
+three actual capture/bitmap/provider/geometry joins and twelve failed audited mapping results.
+Original gate/profile/scorer identities match. No new provider call, label read, migration or
+runtime mutation occurred during readback. See [the evidence record](../evidence/extract/T024.md).
+
+Next learner command is checkpoint 2, prepare, above. Its fresh output directory is absent. Return
+the preparation receipt before running dev/smoke scoring. Keep all twelve/ten report members and
+all failures; no error waiver or classifier tuning. Independent explanation remains unassessed.

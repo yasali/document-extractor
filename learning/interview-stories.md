@@ -431,3 +431,10 @@ input ordering; fixed before handoff. 52 new / 1,155 total deterministic passes 
 verify software contracts, with three real_ocr tests excluded. Actual corpus outcome is still
 unknown. Attribute design/code/checks to mentor and bounded approval to learner; meaningful
 extraction, independent scoring, implementation review and conceptual explanation remain pending.
+
+
+2026-10-20 actual T024 batch: learner executed the audited twelve-source baseline; mentor verified
+61 saved run hashes, 143 artifact hashes and typed capture/prediction/journal joins. OCR acquired
+text on three sources that previously had none, while all twelve still failed classification.
+Distinguish observed pipeline stages from document success. No scored field gain or independent
+conceptual mastery is established; separate preparation/scoring and learner review remain pending.

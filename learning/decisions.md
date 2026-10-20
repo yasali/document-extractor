@@ -806,3 +806,13 @@ Preserve scalar text spans with measured line boxes and fail unsupported columns
 a malformed-attempt exception and substituted-root lock mismatch; fixed both without old-test edits.
 52 new / 1,155 total deterministic passes support contracts only. Meaningful 12/10 learner baseline
 and independent scoring precede closure and model work; no classifier tuning or corpus change.
+
+
+## 2026-10-20 — Retain successful OCR acquisition with failed document classification
+
+Learner actual batch preserves all twelve unclassifiable_document predictions and thirteen observed
+pages; the three OCR pages and all 28 workers completed. Record this as measured acquisition
+capability with downstream failure, without changing classifier rules or interpreting complete
+execution as successful extraction. Mentor verified hashes and saved typed/journal/capture joins
+read-only. Independent label preparation remains a separate learner command, followed by frozen
+12/10 scoring. Keep the negative baseline and T024 open pending reports and learner review.
