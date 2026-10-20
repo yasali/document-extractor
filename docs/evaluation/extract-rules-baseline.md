@@ -2,8 +2,8 @@
 
 **State, 2026-10-20**: Learner executed the audited batch; all twelve terminal predictions are
 retained and all failed unclassifiable_document. Thirteen pages were observed (ten native, three
-PaddleOCR); no complete candidate exists. Learner independent preparation is verified through saved metadata; dev/smoke scoring and learner
-review remain pending. OCR observation capability is measured; field accuracy and full Extract
+PaddleOCR); no complete candidate exists. Learner preparation and dev/smoke scoring are complete and readback verified: exact-document
+correctness is 0/12 and 0/10. Learner baseline/implementation review remains pending. OCR observation capability is measured; field accuracy and full Extract
 readiness are not established. T024 remains unchecked.
 
 ## What this run measures
@@ -140,3 +140,38 @@ both receipts even when the first exits 1. Twelve known classification failures 
 development report and their ten smoke members remain in smoke; no expected-error waiver exists.
 The commands read saved predictions and independent inputs without another extraction. T024
 remains open pending both measured reports/readback and learner review.
+
+
+## Learner dev/smoke scoring observed — 2026-10-20
+
+Both scoring commands above are completed history. Preserve their output directories. Reports
+retain all cases and all failed classifications, with no expected-error waiver. Both operation
+and scorer exit codes are 1.
+
+| Measured outcome | Development | Smoke |
+|---|---:|---:|
+| Retained cases | 12/12 | 10/10 |
+| Exact-document / execution successes | 0/12 | 0/10 |
+| unclassifiable_document failures | 12 | 10 |
+| Field / status correctness | 0/192 | 0/160 |
+| Eligible value correctness | 0/189 | 0/157 |
+| Row recall | 0/24 | 0/20 |
+| Row precision | Undefined (0/0) | Undefined (0/0) |
+| Unsupported fills | 0 | 0 |
+
+Saved reports: development var/t024-ocr-rules-report-dev-v1/1871dfd0-e83c-448e-9085-0288dd802eb4.json;
+smoke var/t024-ocr-rules-report-smoke-v1/80d90372-c485-4fcb-9873-8b21aec58c4d.json.
+See T024 evidence for run/READY/report hashes. All cases retain trace links, original version
+manifests and unchanged predictions; all four family slices remain. Mentor verified report/
+prediction/input-manifest bytes and typed identity joins without opening dataset/label contents.
+
+OCR acquisition improved over T019's three no_usable_text outcomes, but the deterministic mapper
+still fails classification. Both baselines have zero exact-document successes. Zero unsupported
+fills occurs with no complete candidates; it does not establish correct extraction. Row precision
+is undefined, and semantic evidence support remains unknown. quality_gate is not_assessed.
+No model, classifier tuning or new source implementation was run for this readback.
+
+The remaining T024 checkpoint is learner baseline/implementation review; no further terminal
+command is required. Acceptance records this retained measurement, including its failures and
+capability gap. Keep T024 unchecked until review is explicitly observed. Later implementation
+requires a separately scoped approval; independent conceptual explanation remains unassessed.

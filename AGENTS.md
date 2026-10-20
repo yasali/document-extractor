@@ -115,9 +115,11 @@
   receipt/file/artifact/journal/capture joins verified. Learner independent preparation now retains
   twelve cases/ten smoke members; metadata joins and unchanged prediction bytes match, with dataset
   and label digests identical to frozen T019 metadata. Actual label/dataset contents stayed outside
-  mentor context. Dev/smoke scoring and learner implementation/baseline review remain pending;
-  T024 stays unchecked. No field accuracy or full
-  readiness claim. See docs/evaluation/extract-rules-baseline.md.
+  mentor context. Learner dev/smoke scoring now retains all 12/10 cases with 0/12 and 0/10 exact
+  successes, both operation/scorer exits 1 and no expected-error waivers. All failures remain
+  unclassifiable_document. Mentor receipt/report/prediction identity readback verified. T024 stays
+  unchecked pending learner implementation/baseline review. OCR acquisition is measured; field
+  accuracy, native recognition repair and full Extract readiness remain unestablished. See docs/evaluation/extract-rules-baseline.md.
   See docs/evidence/extract/T019.md, T020.md, T021.md, T022.md, T023.md and T024.md.
   Conceptual explanations remain unassessed; do not claim mastery.
 

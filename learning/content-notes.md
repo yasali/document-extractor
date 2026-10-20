@@ -483,3 +483,10 @@ process completed its contract checks, not that extraction is correct. Metadata 
 the same predictions and declared independent expectations were retained. Scoring is a separate
 learner command; all failed classifications stay in both denominators. Independent conceptual
 explanation remains unassessed.
+
+
+2026-10-20 negative result teaching example: all report members remain even when every document
+fails. Both exit-1 reports were saved correctly. Zero unsupported fills with no candidates is
+not evidence of accurate extraction; row precision is undefined at 0/0. Actual OCR acquisition
+improved, but exact-document correctness did not. Learner owns final review; independent
+explanation remains unassessed.

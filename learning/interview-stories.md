@@ -444,3 +444,10 @@ conceptual mastery is established; separate preparation/scoring and learner revi
 provenance and unchanged predictions through metadata, without opening expected field values.
 Twelve/ten cases and unchanged T019 dataset/label digests are retained. Accuracy reports and learner
 review remain pending; no claim of semantic correctness or independent mastery.
+
+
+2026-10-20 T024 measurement: learner extraction/preparation/scoring retained all twelve development
+and ten smoke cases. OCR acquired three formerly unread sources, yet exact-document successes
+remain 0/12 and 0/10 due to classification failures. Mentor verified saved provenance and
+metrics without changing expectations. Explain honest negative results and stage-level capability;
+learner final review and independent conceptual explanation remain pending.

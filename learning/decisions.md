@@ -824,3 +824,12 @@ Learner completed preparation. Mentor checks metadata, audit/scorer/source-run j
 prediction bytes while keeping actual independent dataset/labels out of coding context. Declared
 dataset and label digests match T019; this is metadata consistency, not a new label-byte audit or
 scored accuracy. Separate learner dev/smoke commands must retain 12/10 cases and all failures.
+
+
+## 2026-10-20 — Preserve the measured negative OCR rules baseline
+
+Learner scoring retains 12/10 cases and zero exact successes in both reports, with exit 1 and
+no expected-error waiver. Do not tune classifier/labels/scorer or shrink denominators to improve
+this measurement. Record OCR text acquisition separately from complete extraction success.
+Mentor verifies hashes and report/prediction identities read-only. Only learner baseline/
+implementation review remains for T024; later work still requires its own bounded scope.

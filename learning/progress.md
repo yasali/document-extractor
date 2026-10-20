@@ -842,3 +842,10 @@
 
 - Learner prepared twelve cases/ten smoke members. Mentor verified saved metadata/audit/scorer/source-run joins and byte-identical predictions. Dataset and twelve original/projected label digests match T019 metadata; independent dataset/label contents were not opened by mentor.
 - READY 89ea12c075cf7c32c0e2ab64c1882efadc0275b0ec2cf89bd888658f34174d96; sixteen members plus READY. Both report directories are absent. Next learner action: separate dev and smoke eval commands; retain expected exit-1 reports with all cases. T024/review and independent explanation remain pending. No new tests or meaningful execution by mentor.
+
+
+## 2026-10-20 — T024 dev/smoke scoring observed; review next
+
+- Learner ran both eval commands: all 12/10 cases retained, 0/12 and 0/10 exact successes, both operation/scorer exits 1 and no error waivers. All cases fail unclassifiable_document. Field/status 0/192 and 0/160; row recall 0/24 and 0/20; row precision undefined; zero unsupported fills with no candidates.
+- Mentor verified saved receipts, report/prediction/input-manifest hashes, typed case/prediction/version/source/attempt joins and full family/split membership without opening dataset/label contents. No source/test/provider/runtime mutation or redundant tests.
+- OCR acquisition on three sources is measured, while downstream classification still blocks all cases. T024 awaits learner baseline/implementation review; no more commands needed. Full readiness and independent conceptual explanation remain unestablished.
