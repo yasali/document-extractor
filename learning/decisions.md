@@ -615,3 +615,12 @@ Member inspection found only expected directories and six regular required files
 limits and with matching model names. Recheck exact hashes before learner extraction into
 new directories and full inventory/profile freezing. Download success does not certify model
 loading or OCR. Preserve archives/partial outputs; do not invent file/profile identities.
+
+
+## 2026-10-20 — Accept declared inventory; measure actual OCR next
+
+Learner-created six-file profile matches acquired archive bytes and immutable configuration
+identity; retain readiness unverified until actual SDK construction/inference/text checks run.
+Use the existing explicit real_ocr marker with a fresh output directory and declared 60-second
+shared page limit. Preserve success/failure and raw captures without changing assets, budgets
+or expectations to force success. Default native profile remains unprovisioned.

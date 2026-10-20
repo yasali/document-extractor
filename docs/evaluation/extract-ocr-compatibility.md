@@ -2,8 +2,8 @@
 
 **State (2026-10-20)**: T020 tooling is implemented; learner lock resolution is observed and reviewed;
 learner installation, five native/provider imports and two archive downloads succeeded. Actual
-archive hashes/members are verified; extraction/profile inventory, OCR inference and learner
-review remain pending. No OCR readiness is claimed.
+archive hashes/members and extracted profile inventory are verified. Actual OCR inference
+and learner review remain pending. No OCR readiness is claimed.
 
 ## Candidate and primary evidence
 
@@ -175,9 +175,9 @@ files or PAX overrides. Both safe-parsed YAML Global.model_name values match the
 models. Six regular files expand to 12,917,608 bytes, below the 256-file/500,000,000-byte
 inventory limits. No extraction, inventory or provider call occurred during inspection.
 
-## Next learner checkpoint: extract the verified archives and freeze inventory
+## Completed learner checkpoint: extract the verified archives and freeze inventory
 
-The two component directories and output profile are absent. Run in **Terminal**:
+Learner executed the following group into new directories/profile:
 
 ```sh
 cd /Users/Yasir.Ali/yasir_docs/document-extractor && \
@@ -206,43 +206,50 @@ the default rules profile remains unmodified. No engine construction/inference i
 Mentor verified checksum command execution, bsdtar member listing/flags, inventory argument
 help and shell syntax only. A sandbox uv cache-access denial during help inspection was
 avoided by using the installed .venv interpreter for help; no permission change or installation
-was needed. Meaningful extraction/inventory remains learner-run and unexecuted.
+was needed. Learner subsequently executed the group successfully; observed identities follow.
 
-## Remaining learner checkpoints (after prerequisite receipts)
+## Observed extracted inventory and profile — 2026-10-20
 
-1. Acquisition/hash/member checks are complete. Learner executes the bounded extraction/
-   inventory group above; inspect its profile identity before any actual OCR probe.
-2. Preserve the two acquired archives and their actual identities for future reproduction.
-   Acquisition remains separate from engine construction/inference; no runtime downloads.
-3. Freeze a declared operator profile with the implemented inventory command. With the prepared
-   directories at the exact new paths below, the subsequent command is:
+Learner reported both archive checks OK and inventory `assets: 6`, `readiness: unverified`.
+Mentor loaded the saved profile and independently verified all file hashes against both
+the declared inventory and original archive-member bytes. Combined six files: 12,917,608 bytes.
+Profile file is read-only (0400), profile ID extract-paddle-v1, rules mode, declared CPU
+English PaddleOCR with runtime 3.3.1. Default configs/extract-rules.toml stays unprovisioned.
 
-```sh
-uv run --locked --no-sync python -m extraction_workbench.adapters.ocr inventory \
-  --config configs/extract-rules.toml \
-  --det-dir var/ocr-paddle-assets-v1/det \
-  --rec-dir var/ocr-paddle-assets-v1/rec \
-  --output var/ocr-paddle-profile-v1.toml
-```
+| Identity | Observed SHA-256 |
+|---|---|
+| Canonical configuration | dc284f2bcdf0fc0fc0b8b561fe9fe1c12b4165f8c2aecb0660fd80fd7e882c82 |
+| var/ocr-paddle-profile-v1.toml bytes | 5ec7e6f0b52a4b6dde0b9b4cbfda64ce326f69a550f25883f528779d0425410c |
+| Complete asset manifest | 77d1ad83ae5be60da418b76a411296635173e9f09f6d024b8dbe28fb4129891c |
 
-This command must wait for dependency/asset receipts. It hashes regular local files, rejects
-unlisted/missing/changed assets and writes a new read-only TOML profile. It does not import a
-provider or acquire anything. `readiness: unverified` is expected. The default rules profile
-remains unchanged and unprovisioned. Existing output profiles are never overwritten.
+Inventory proves declared local asset identity, not SDK construction or inference. No provider
+was imported or run by mentor readback. The lock SHA-256 remains unchanged.
 
-4. Run the explicit real probe after package and asset verification. The exact selected marker
-   overrides the default `not real_ocr` selection (collection behavior was inspected):
+## Next learner checkpoint: actual bounded OCR compatibility
+
+The exact output directory is absent. Run in **Terminal**:
 
 ```sh
+cd /Users/Yasir.Ali/yasir_docs/document-extractor && \
 EXTRACT_OCR_PROFILE=/Users/Yasir.Ali/yasir_docs/document-extractor/var/ocr-paddle-profile-v1.toml \
 EXTRACT_OCR_PROBE_OUTPUT=/Users/Yasir.Ali/yasir_docs/document-extractor/var/t020-real-ocr-probe-v1 \
 uv run --locked --no-sync pytest -q -m real_ocr tests/real/test_ocr.py
 ```
 
-Only the extraction/profile-inventory group is ready at this handoff. The remaining stages require their actual
-prerequisite results and new destinations. They remain learner-run unless explicitly delegated.
-An explicitly requested real check fails when its configuration/provider/assets are missing;
-there is no skip-to-pass behavior, implicit acquisition or hidden Tesseract fallback.
+If compatible under the declared limits, expect `1 passed`. Return complete output including
+warnings or a traceback. The explicit -m real_ocr overrides default exclusion. This is actual
+CPU model loading/inference on a generated independent straight English bitmap; no corpus
+label or existing runtime is consumed. It requires INVOICE TEST 2048 and TOTAL USD 123.45
+with raw detector polygons and preserved recognition results. The owned worker has a shared
+60-second page budget including imports/assets/model initialization/inference, plus bounded
+cleanup. Local model directories and runtime network/spawn guards are enforced as implemented.
+
+The probe preserves input.png, frozen profile.toml and READY.json; successful captures also
+retain capture.json and raw-polygons.png. Return failures without deleting/reusing output or
+changing models/budgets to force success. The mentor has checked configuration/assets/output
+absence and shell syntax; actual probe execution remains learner-owned and unobserved. After
+the result, inspect text, raw polygons, identities and diagnostics together before task review.
+One synthetic probe cannot establish canonical alignment, corpus accuracy or Extract readiness.
 
 ## Adapter/probe behavior and interpretation
 
@@ -289,7 +296,7 @@ reports, sources, labels and scorer are protected.
 | Installed optional distributions | Learner sync succeeded; version/editable metadata matches |
 | Native import compatibility | Learner observed all five exact-version imports OK; ccache warning non-blocking |
 | Acquired archive identities/members | Learner downloads and mentor readback verified; two exact hashes retained |
-| Extracted local asset inventory/profile | Pending learner execution |
+| Extracted local asset inventory/profile | Learner completed; six file hashes/profile identity verified by mentor |
 | Actual bounded OCR text/polygon probe | Pending |
 | Learner raw-result/implementation review | Pending |
 | Canonical alignment / mixed-page extraction | Later T021/T022; unverified |

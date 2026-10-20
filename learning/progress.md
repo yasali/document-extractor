@@ -690,3 +690,10 @@
 - Learner acquired det/rec archives: 4,935,680 / 8,007,680 bytes. SHA-256 values 50446e5d01ac2a73d5319c89513281f6578414c888c602f9af13f93feefffc58 / e595b4cf2ffad19fbb5a61ba345d63939577a3ab8717b6e5995642590c9101b4 match mentor readback.
 - Mentor inspected safe member paths/types, unique expected three-file sets and both YAML model names: six files, 12,917,608 expanded bytes. No extraction/provider call. Next learner group rechecks hashes, extracts into absent new directories and freezes inventory/profile; shell/checksum/tar-list/help checks only observed.
 - Extraction/profile receipt, actual OCR and review remain pending; T020 unchecked, T021 unapproved. Hashes identify bytes; independent understanding unassessed.
+
+
+## 2026-10-20 — T020 extracted inventory/profile verified
+
+- Learner completed archive checks, extraction and six-file inventory. Configuration SHA-256 dc284f2bcdf0fc0fc0b8b561fe9fe1c12b4165f8c2aecb0660fd80fd7e882c82 matches mentor saved-profile readback. Six files total 12,917,608 bytes; each hash independently matches acquired archive members. Profile is read-only 0400; default native profile unchanged/unprovisioned.
+- Profile bytes SHA-256 5ec7e6f0b52a4b6dde0b9b4cbfda64ce326f69a550f25883f528779d0425410c; manifest 77d1ad83ae5be60da418b76a411296635173e9f09f6d024b8dbe28fb4129891c. Mentor inspection ran no provider or model construction.
+- Next: learner explicitly selects one real_ocr pytest compatibility check using this profile and new absent output directory. Shared page budget 60s covers actual imports/model initialization/inference. Outcome, raw-result review and independent understanding remain unobserved; T020 unchecked, T021 unapproved.

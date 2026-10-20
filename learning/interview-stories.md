@@ -291,3 +291,9 @@ into an inference, corpus-improvement or independent-mastery claim.
 reported hashes/sizes; mentor independently verified byte identities and safe members with
 matching model names. This supports reproducible acquisition, not a successful OCR result.
 Meaningful extraction/inventory remains learner-owned and pending; no mastery claim.
+
+
+2026-10-20 T020 reproducible assets: learner executed extraction/inventory; mentor verified
+configuration identity and every file hash against retained archives. This establishes local
+asset provenance. Actual inference and raw-result review remain pending; no OCR quality,
+geometry alignment, improvement or independent-mastery claim follows from inventory alone.

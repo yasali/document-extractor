@@ -55,8 +55,9 @@
   replaced). Installed versions and editable project metadata match the lock. Learner reported
   all five native/provider imports OK; missing-ccache warning was non-blocking. Learner downloaded
   both selected archives; mentor verified exact hashes and safe members (six files, 12,917,608
-  expanded bytes). Extraction/profile inventory, real OCR and learner review remain pending.
-  No actual OCR or mentor model provisioning occurred. T020 stays unchecked, T021
+  expanded bytes). Learner extracted/froze six assets; mentor verified profile configuration
+  dc284f2bcdf0fc0fc0b8b561fe9fe1c12b4165f8c2aecb0660fd80fd7e882c82 and all file hashes against
+  acquired archives. Actual OCR and learner review remain pending; no actual OCR occurred. T020 stays unchecked, T021
   unapproved. See docs/evidence/extract/T019.md and T020.md.
   Conceptual explanations remain unassessed; do not claim mastery.
 

@@ -326,3 +326,9 @@ remain unestablished; model downloads are still learner-owned and pending.
 actual hashes and validated members/model names without extraction. Six files expand to
 12,917,608 bytes. A checksum binds later extraction to inspected bytes; it is not a publisher
 signature or model accuracy check. Profile inventory and actual inference remain pending.
+
+
+2026-10-20 T020 inventory distinction: learner froze six exact model files into a read-only
+profile and mentor independently matched hashes to archive members. Declared configuration
+is reproducible but still unverified for inference. Next measurement is actual CPU model
+construction and both English text lines/polygons within the owned-worker budget.
