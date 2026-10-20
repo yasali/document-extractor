@@ -768,3 +768,11 @@
 - Next learner command is in docs/evidence/extract/T022.md: independently generate a mixed two-page technical PDF and new migrated runtime; run actual OCR and retain both page methods/overlays and downstream unclassifiable_document/no candidate. This routing check does not waive classification or establish extraction quality. Real run and learner review pending; T022 unchecked; T023 unapproved; understanding unassessed.
 
 - Final boundary review added a failing 120-versus-60 timeout-report case. Corrected the reported native worker allowance while preserving the existing 60-second enforcement; new case passed in 0.74s. Final source-frozen suite now includes 44 new cases / 1032 total passing. The earlier 1031-pass full run and 43-pass focused run are superseded for final-code verification, not real-provider evidence.
+
+
+## 2026-10-20 — T022 learner real mixed-page drill passed; review pending
+
+- Learner supplied 1 passed in 25.04s. Actual document c447b320-3975-42de-88d5-a18ab7253881 / attempt fc4f4025-2462-48e9-9871-87e2b014d709 has native/observed then paddleocr/observed pages. OCR exactly reads SCANNED SECOND PAGE 022 and TOTAL USD 246.80. The technical document remains failed/unclassifiable_document with no candidate; the routing gate passed separately.
+- Mentor verified all 27 saved file hashes and typed source/page/bitmap/provider/token/geometry/result joins, the current manifest and read-only immutable SQLite journal. Four workers exited 0 and were reaped without termination. OCR worker 22.016629s; actual page stages 0.600365s and 22.755295s. READY SHA-256 c1287fb1c69bcd895cab7077aab0cb1c61602b313fe4ff04786cc20a6c44addc; no artifacts/journal changed.
+- Mentor viewed both actual overlays: six native word boxes and two OCR line boxes enclose their text without visible systematic shift/clipping. New owned read-only loopback gallery at 127.0.0.1:55685 is queued in the app. Learner now inspects/accepts or rejects T022 visual/implementation review; task stays unchecked and T023 unapproved.
+- Documentation/readback only after learner execution: no provider rerun, source/test change, acquisition, migration, corpus rerun or redundant tests. Earlier 1032 deterministic passes remain separate. The default app stays native-only; one explicit routed technical fixture does not establish corpus quality or independent mastery.

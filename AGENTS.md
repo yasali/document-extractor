@@ -83,9 +83,12 @@
   on 2026-10-20 including optional OCR lock-descriptor inheritance. Explicit RoutedPipeline
   and pure per-page routing/adaptation are implemented: 44 new / 1,032 total deterministic
   passed, three real_ocr deselected in 80.24s; Ruff/format/mypy pass. NativePipeline/default
-  app entry stays native-only. Meaningful learner mixed-page execution and visual/implementation
-  review remain pending; T022 unchecked and T023 unapproved. The planned technical drill
-  distinguishes a routing pass from retained downstream unclassifiable_document/no candidate.
+  app entry stays native-only. Learner real mixed-page drill passed in 25.04s: native then
+  paddleocr pages both observed, exact OCR lines retained, downstream unclassifiable_document/
+  no candidate preserved. Mentor verified all 27 file hashes, read-only journal/typed identity
+  joins, four successful reaped workers and both actual overlays. Learner visual/implementation
+  review remains pending; T022 unchecked and T023 unapproved. This is one technical routing
+  fixture, not successful document extraction or corpus improvement.
   See docs/evidence/extract/T019.md, T020.md, T021.md and T022.md.
   Conceptual explanations remain unassessed; do not claim mastery.
 
@@ -176,7 +179,8 @@
   and preserve failures. Existing profiles/models/audits/corpus/runtime/scorer/labels, contracts,
   native worker/renderer, old tests and default CLI/API/UI selection are protected. The real drill
   checks native then paddleocr page methods; its technical fixture intentionally remains a failed
-  unclassifiable_document with no complete candidate. Actual run and learner review are pending.
+  unclassifiable_document with no complete candidate. Learner actual execution passed in 25.04s;
+  mentor readback and overlay inspection verified. Learner visual/implementation review is pending.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

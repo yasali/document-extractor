@@ -367,3 +367,12 @@ proved competing-owner rejection until the owned OCR child ended. Final 44 new /
 deterministic passes and static checks are mentor verification, not real OCR quality. Learner
 actual mixed-page drill and visual/implementation acceptance remain pending; no corpus gain
 or independent mastery claim.
+
+
+2026-10-20 T022 measured integration: learner generated/migrated a fresh runtime and ran
+actual mixed-page processing in a 25.04s passing routing test. Mentor verified all 27 file
+hashes, journal/manifest identity joins, two observed methods, exact OCR text, four successful
+workers and both overlays. The separate unclassifiable_document/no-candidate outcome remains
+failed and retained. Attribute tooling/readback to mentor and actual execution to learner;
+visual/implementation acceptance is pending. No corpus gain, automatic app integration or
+independent conceptual mastery is established.

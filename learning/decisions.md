@@ -719,3 +719,14 @@ append-only intermediate artifacts/events and one terminal page snapshot. Owned 
 and 1032 total deterministic cases pass; actual mixed-page execution and learner acceptance
 remain pending. The planned technical drill records routing success separately from its
 expected downstream classification failure; no corpus denominator or scorer policy changes.
+
+
+## 2026-10-20 — Accept measured page routing without hiding classification failure
+
+Learner actual mixed-page drill passed after generation/new-runtime migration and real OCR.
+Independent readback matches 27 file hashes, typed/journal/manifest joins and four successful
+workers. Native and OCR pages are both observed, while document classification remains failed
+with no candidate. Preserve both facts and every original runtime flag/artifact. Mentor overlays
+show no displacement; learner visual/implementation acceptance remains required. No provider
+rerun or implementation change is needed for this checkpoint. Do not generalize the explicit
+routed library entry to default app integration or corpus extraction accuracy.
