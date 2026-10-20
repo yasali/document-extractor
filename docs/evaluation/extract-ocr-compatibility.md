@@ -1,8 +1,8 @@
 # Paddle CPU OCR compatibility checkpoint
 
 **State (2026-10-20)**: T020 tooling is implemented; learner lock resolution is observed and reviewed;
-installation, model provisioning, actual OCR inference and learner review remain pending. No OCR readiness is claimed.
-The current project environment contains none of PaddleOCR, PaddlePaddle, PaddleX or NumPy.
+learner installation succeeded and metadata matches the lock. Native imports, model provisioning,
+actual OCR inference and learner review remain pending. No OCR readiness is claimed.
 
 ## Candidate and primary evidence
 
@@ -58,7 +58,7 @@ and NumPy has CPython 3.12 ARM64 wheels. These are lock metadata observations; p
 and native library/NumPy compatibility still require actual checks after installation.
 No package bytes or model assets were downloaded by this inspection.
 
-## Next learner checkpoint: install the reviewed optional extra
+## Completed learner checkpoint: install the reviewed optional extra
 
 Run in **Terminal**:
 
@@ -85,13 +85,47 @@ Observed mentor check: same installed uv, project and lock, with --offline --dry
 new temporary cache. Original command exits 2 with the learner's error; adding only the
 project exception exits 0 and plans 44 installs (43 added packages plus project replacement),
 one uninstall. No environment mutation, downloads, provider import or build was performed.
-This verifies planning only; actual learner installation remains pending. Return the complete
-sync output before native-import checks, assets or the real probe.
+That check established planning only. The learner subsequently executed the corrected sync:
+87 packages resolved in 25ms; project built; 30 packages prepared in 30.14s; one package
+uninstalled in 16ms; 44 packages installed in 350ms. Mentor metadata readback confirms all
+86 installed lock distributions match their versions, including the editable project. The
+remaining locked colorama distribution is excluded here by dependency markers. No provider
+module was imported by this readback. Lock hash is unchanged.
+
+## Next learner checkpoint: native imports
+
+Run in **Terminal** and return all output, including warnings or tracebacks:
+
+```sh
+cd /Users/Yasir.Ali/yasir_docs/document-extractor
+PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK=True HF_HUB_OFFLINE=1 \
+uv run --locked --no-sync python - <<'PYIMPORT'
+import importlib
+from importlib.metadata import version
+
+for module, distribution in [
+    ("numpy", "numpy"), ("cv2", "opencv-contrib-python"),
+    ("paddle", "paddlepaddle"), ("paddlex", "paddlex"),
+    ("paddleocr", "paddleocr"),
+]:
+    importlib.import_module(module)
+    print(f"{module}: {version(distribution)} OK", flush=True)
+print("All 5 OCR imports OK", flush=True)
+PYIMPORT
+```
+
+Expected: each of the five modules reports its locked version and OK, followed by
+`All 5 OCR imports OK`. The command uses the installed environment without syncing. It
+imports libraries only, constructs no OCR engine and requests no model or inference. The
+PaddleX hoster connectivity check is disabled; Hugging Face is set offline. A failed import
+is a compatibility result to diagnose before asset acquisition; do not upgrade/downgrade
+packages or suppress an ABI error to force success. This checkpoint is learner-run and has
+not been executed by the mentor. It does not certify model loading or OCR accuracy.
 
 ## Remaining learner checkpoints (after prerequisite receipts)
 
-1. Inspect the sync receipt and actual installed versions, then check optional native imports
-   before acquiring assets. Lock review is complete; installation/import compatibility is pending.
+1. Run the native import checkpoint above before acquiring assets. Lock and installed metadata
+   review are complete; native imports remain unobserved.
 2. Acquire the two explicit official archives into a new ignored `var/` root, hash them and safely
    extract into dedicated det/rec directories. Reject links/traversal/nonregular members and
    over-limit archives/expanded inventories. Preserve partial downloads for diagnosis. Asset
@@ -121,7 +155,7 @@ EXTRACT_OCR_PROBE_OUTPUT=/Users/Yasir.Ali/yasir_docs/document-extractor/var/t020
 uv run --locked --no-sync pytest -q -m real_ocr tests/real/test_ocr.py
 ```
 
-Only the optional sync command is ready at this handoff. The remaining stages require their actual
+Only the native import command is ready at this handoff. The remaining stages require their actual
 prerequisite results and new destinations. They remain learner-run unless explicitly delegated.
 An explicitly requested real check fails when its configuration/provider/assets are missing;
 there is no skip-to-pass behavior, implicit acquisition or hidden Tesseract fallback.
@@ -168,7 +202,8 @@ reports, sources, labels and scorer are protected.
 | Candidate metadata/tagged API inspection | Observed; no installation |
 | Deterministic adapter/controller checks | Recorded in T020 evidence; simulated provider paths only |
 | Learner-generated lock and pin review | Observed; 87 packages, 43 additions, no prior-pin changes/removals |
-| Installed optional distributions/import compatibility | Pending |
+| Installed optional distributions | Learner sync succeeded; version/editable metadata matches |
+| Native import compatibility | Pending learner import check |
 | Acquired local asset identities/profile | Pending |
 | Actual bounded OCR text/polygon probe | Pending |
 | Learner raw-result/implementation review | Pending |

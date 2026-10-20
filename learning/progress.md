@@ -669,3 +669,10 @@
 - Learner ran the mentor command: uv rejected the editable project under global --no-build after resolving 87 packages. Earlier help-based assurance was incorrect and is superseded by this observed failure.
 - Mentor reproduced the failure with an offline dry run (exit 2), then verified --no-binary-package document-extractor as a project-only exception (exit 0; 44 planned installs and one uninstall). Tagged uv build-policy source confirms the exemption. No downloads/builds/install/provider imports occurred.
 - Next: learner executes corrected sync from the compatibility report; actual installation and all later compatibility gates remain pending. Lock unchanged, T020 unchecked, no independent learner diagnosis or understanding claimed.
+
+
+## 2026-10-20 — T020 optional packages installed by learner
+
+- Corrected learner sync succeeded: 87 resolved; project built; 30 prepared in 30.14s; one uninstalled; 44 installed. Mentor metadata readback confirms 86 applicable installed lock distributions at exact versions and editable project at the correct path; colorama is excluded by markers. Lock hash unchanged.
+- No provider import or model/inference check ran during mentor inspection. Next learner command loads NumPy/OpenCV/Paddle/PaddleX/PaddleOCR with hoster checks disabled and Hugging Face offline; syntax checked only. Earlier tests did not exercise this new optional environment.
+- Native imports, assets, actual OCR and review remain pending. T020 unchecked, T021 unapproved; guided execution distinguished from independent understanding.

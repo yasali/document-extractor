@@ -49,11 +49,12 @@
   approved on 2026-10-20 and its optional OCR tooling is implemented: 53 new deterministic cases,
   899 total passed / one real_ocr test deselected; Ruff/format/mypy pass. Learner generated the
   reviewed 87-package lock: 43 additions, no existing-pin changes/removals; matching local wheel
-  tags exist for every addition. Sync, model provisioning, real OCR and learner review remain
-  pending. Initial learner sync failed because global --no-build blocked the editable project;
-  mentor reproduced it offline and verified a dry-run plan with the project-only
-  --no-binary-package document-extractor exception. No optional OCR package/model was installed
-  or run. T020 stays unchecked, T021
+  tags exist for every addition. Initial learner sync failed because global --no-build blocked
+  the editable project. After mentor reproduced the failure and checked a project-only
+  --no-binary-package document-extractor exception, learner sync succeeded (44 installed, one
+  replaced). Installed versions and editable project metadata match the lock. Native imports,
+  model provisioning, real OCR and learner review remain pending. No real OCR or model
+  provisioning occurred. T020 stays unchecked, T021
   unapproved. See docs/evidence/extract/T019.md and T020.md.
   Conceptual explanations remain unassessed; do not claim mastery.
 

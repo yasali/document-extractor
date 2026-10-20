@@ -273,3 +273,9 @@ Independent understanding remains unassessed.
 reproduced the editable-project build rejection and verified a narrow exception using tagged
 policy and offline dry runs. Attribute diagnosis/correction to the mentor and execution evidence
 to the learner. A successful plan is not installation or OCR compatibility.
+
+
+2026-10-20 T020 setup recovery: learner executed corrected sync successfully; mentor verified
+installed versions and editable identity. This supports a dependency provisioning story with
+an honest failed-command record. Native imports, model loading and OCR correctness are still
+unmeasured; attribute execution to learner and metadata inspection to mentor.

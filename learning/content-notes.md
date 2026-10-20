@@ -307,3 +307,9 @@ execution failed on the project distribution. Mentor reproduced it offline and v
 project-only --no-binary-package exception against tagged source and a successful dry-run plan.
 Distinguish help wording, resolved installation planning and actual installation. No install or
 real OCR readiness follows from this diagnostic check; understanding remains unassessed.
+
+
+2026-10-20 T020 installed environment: learner successfully synchronized 43 optional packages
+and rebuilt the local editable project. Mentor metadata comparison matches the lock; colorama
+is legitimately inactive here. Next distinction is installed distributions versus successfully
+loaded native libraries. Import check is supplied but unexecuted; model readiness remains unknown.

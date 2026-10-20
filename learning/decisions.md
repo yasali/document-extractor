@@ -590,3 +590,11 @@ The learner's actual failure supersedes the earlier help-based assertion that --
 permits this project install. Keep the global dependency build ban and explicitly exempt only
 document-extractor with --no-binary-package. Tagged uv 0.12.5 policy and paired offline dry runs
 confirm the corrected plan. Actual installation stays learner-owned and unobserved.
+
+
+## 2026-10-20 — Accept installed metadata; check native imports next
+
+Learner's corrected sync succeeded and mentor readback matches locked versions plus editable
+project identity. Preserve the earlier failed command. Check native imports before spending
+work on model acquisition: installed metadata cannot establish ABI/module compatibility.
+No provider module imported, no model provisioning or actual OCR outcome at this checkpoint.
