@@ -1,7 +1,7 @@
 # Tasks: Extract documents
 
 **Feature**: [spec.md](spec.md) · **Design**: [plan.md](plan.md)
-**Created**: 2026-10-18 · **Status**: T001–T018 complete. Learner accepted T018 visual/implementation review on 2026-10-19 after 13 preview / 791 total tests, static/package and mentor browser verification. T019 native-baseline proposal includes explicit corpus-driver/projection additions in `docs/evidence/extract/T019.md`; implementation and meaningful evaluation remain unapproved. T020–T040 await bounded approval. Known scope limits and unassessed understanding remain recorded.
+**Created**: 2026-10-18 · **Status**: T001–T018 complete. T019 tooling is approved, implemented and technically verified: 55 new tests, 846 passing test observations across regression and one sandbox-permitted socket-test rerun, Ruff/mypy. Meaningful corpus extraction, label preparation/scoring and learner review remain pending; T019 stays unchecked. T020–T040 await bounded approval. Known scope limits and unassessed understanding remain recorded.
 **Inputs**: Approved specification, constitution v1.0.0, plan, research, data model, interfaces and verification guide; learner approval of the 32-item design checklist.
 
 ## Execution agreement
@@ -160,7 +160,7 @@ Independent acceptance after prerequisites: ingest a valid native quotation/invo
   - **Learner verification / expected evidence**: The learner checks pointer and keyboard navigation and native overlay alignment; run escaped-text and view-state checks. Expected: a field's source can be located and proposal status is explicit; these early overlays do not replace the later ten-case audit.
   - **Learning checkpoint**: How does the preview communicate the difference between extracted and approved?
 
-- [ ] T019 [US1] Record the native MVP and first deterministic baseline in `tests/integration/test_native_acceptance.py`, `docs/evaluation/extract-native-baseline.md`. Proposed scope additions (not approved): a separate operator driver in `src/extraction_workbench/baseline.py` and focused tests in `tests/unit/test_baseline.py`; see `docs/evidence/extract/T019.md`.
+- [ ] T019 [US1] Record the native MVP and first deterministic baseline in `tests/integration/test_native_acceptance.py`, `docs/evaluation/extract-native-baseline.md`. Approved scope additions (2026-10-19): a separate operator driver in `src/extraction_workbench/baseline.py` and focused tests in `tests/unit/test_baseline.py`; see `docs/evidence/extract/T019.md`.
   - **Depends on**: T018. **Requirements**: EXT-001, EXT-008, EXT-012, EXT-014, EXT-018, EXT-021, EXT-023; SC-001, SC-005, SC-006.
   - **Work / boundary**: Run the native MVP on the fixed development subset. Save an initial rules report accounting for all 12 documents and ten smoke cases, including scan failures before OCR availability. Preserve per-case predictions, observations, config/code/scorer hashes, slices and trace links. Do not tune the model or declare the whole milestone complete.
   - **Design / alternative**: Deleting unsupported cases inflates results; retain every intended case.

@@ -511,3 +511,15 @@ focused tests rather than adding corpus/label handling to the native mapper or c
 scorer. Driver inputs passed into extraction exclude labels and expected facts; only the separate
 operator scoring preparation may read approved development labels. Meaningful runs and new runtime
 creation remain learner-run unless explicitly delegated. This is a proposal, not authorization.
+
+
+## 2026-10-20 — Approved T019 implemented with separate operator phases
+
+Learner approved the bounded baseline module/test additions. Keep the existing native services,
+fixture generator, normalizer and frozen scorer unchanged. Verify source hashes/READY/membership
+before creating a fresh owned journal; retain all case outcomes and stop at cancellation without
+inventing attempts. Unknown publication outcomes preserve real journal history and omit unverified
+terminal predictions. Independent development-label projection is a separate operator invocation,
+never an extraction input. Actual baseline commands remain learner-run unless delegated. The
+single sandbox-blocked existing loopback test was rerun with permission, preserving its assertions.
+All 846 tests have passing observations; no actual corpus measurement or learner review exists yet.

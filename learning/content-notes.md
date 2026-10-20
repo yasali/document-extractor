@@ -243,3 +243,13 @@ from wrong predicted fields, and both from successful expected-error behavior. P
 cases in denominators. A saved-result scorer is not a corpus runner: first retain actual attempts,
 then project independently generated development labels in a separate operator process. Frozen score
 semantics and unknown semantic-support measurements remain unchanged. No T019 execution has occurred.
+
+
+2026-10-20 T019 implementation: source identity, extraction outcome and expected printed facts have
+separate ownership. The driver serially invokes real native services using source-only inputs;
+its later operator preparation projects independently generated values/statuses without calling
+the normalizer. Keep original/projected label hashes and unchanged predictions. A complete batch
+receipt can include failed extraction; dev/smoke reports retain every intended case. Cancellation
+and an exception after publication require distinct retained evidence, without made-up terminal
+predictions. Synthetic acceptance tests these contracts and source lookup; it does not measure
+the accepted corpus. Actual outcomes and the learner's explanation remain pending.

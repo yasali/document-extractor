@@ -213,3 +213,12 @@ independent explanation, a real baseline and universal layout/accessibility clai
 source/proposal inspection, while credit for implementation and debugging remains with the mentor.
 Independent explanation remains unassessed. T019 proposes an honest all-case native baseline with
 explicit unsupported/scan outcomes; no actual baseline finding or improvement claim exists yet.
+
+
+2026-10-20 T019 guided implementation: mentor built and tested an operator harness separating
+native extraction from independent-label preparation and frozen scoring. Synthetic tests retained
+all cases, including failures and cancellation; a controlled publication uncertainty preserved the
+actual journal without fabricating a prediction. 55 new tests pass; all 846 regression cases have
+passing observations after the single environment-blocked socket rerun. Attribute implementation
+and checks to the mentor. Learner approved task scope, but meaningful corpus measurements, outcome
+review and independent explanation have not happened; no accuracy-improvement story is established.

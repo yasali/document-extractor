@@ -36,8 +36,11 @@
   and other scope limits remain recorded in docs/evidence/extract/T017.md. T018 source/evidence
   preview is complete after learner visual/implementation review approval on 2026-10-19:
   13 preview / 791 total tests and Ruff/mypy/JavaScript syntax checks passed; packaged resources
-  and mentor browser checks are verified. T019 native-baseline scope is proposed only, including
-  a separate corpus driver and development-label projection; no T019 execution is authorized.
+  and mentor browser checks are verified. T019 native-baseline tooling is approved, implemented
+  and technically verified: 55 new tests, 846 total passing observations across regression and
+  one sandbox-permitted socket-test rerun, plus Ruff/mypy. Meaningful corpus extraction/runtime
+  creation and separate development-label preparation/scoring remain learner-run unless delegated;
+  results and learner review are pending. T019 stays unchecked; T020 is unapproved.
   See docs/evidence/extract/T018.md and T019.md.
   Conceptual explanations remain unassessed; do not claim mastery.
 
@@ -96,6 +99,11 @@
   tools and an isolated synthetic loopback/browser review setup. No existing runtime/corpus,
   provider acquisition or later implementation is authorized. Mentor checks do not replace learner
   visual acceptance or an independently supplied explanation.
+- T019 approval includes baseline.py and unit-test additions, deterministic/regression/static
+  checks and migrations of new disposable test databases. Only the blocked owned-socket regression
+  was rerun with sandbox permission. Meaningful corpus extraction, its new dedicated runtime and
+  label preparation/scoring are learner-run unless explicitly delegated. Preserve every intended
+  case; no existing runtime, corpus/label edit, provider acquisition, tuning or later task.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,
