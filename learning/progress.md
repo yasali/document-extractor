@@ -862,3 +862,11 @@
 - Learner replied approve after T024 closure/next-task identification. Mentor prepared docs/evidence/extract/T025.md with requirements, explicit host declarations/complete coverage, compact span/status schemas, same-universe repair templates, alternatives, allowed/protected files, verification and learning checkpoint.
 - Necessary prompts/*.jinja package-data entry is named explicitly alongside the task-listed files. Both requirements-quality checklists remain reviewed (16/16 and 32/32); prerequisites resolve the active feature and no extension hooks exist.
 - Concrete-scope review precedes source changes. No source/test edit, provider call, dependency operation, runtime migration, dataset/label access or redundant tests. T025 stays unchecked; no model readiness or mastery claim.
+
+
+## 2026-10-20 — T025 approved and technically verified
+
+- Learner explicitly approved the concrete scope. Mentor implemented pure frozen coverage/declarations, compact span/status/role parsing and source-bound initial/repair rendering; prompt package data is included. Existing grammar/tests/contracts/pipeline/adapters and actual baseline artifacts are unchanged.
+- Mentor delegated checks: 74 focused passed in 0.38s; full 1,229 passed / three real_ocr deselected in 115.18s; Ruff/format51/mypy23 pass. New red tests exposed cross-group citation, counting-identity diagnostics, mutable unit ID and failed-budget acceptance paths; fixed within scope.
+- Cached offline wheel/sdist build and resource-byte comparisons pass. Isolated wheel import renders both prompts with the same unit under simulated counts and existing dependencies. No fresh install, real tokenization/model/OCR, acquisition, meaningful runtime migration or corpus evaluation.
+- T025 remains open for learner implementation review; no further terminal command needed. A repair reuses its frozen universe. T024 classification gap remains; T026 model transport/counting requires separate approval. Independent conceptual explanation unassessed.

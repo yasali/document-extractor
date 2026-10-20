@@ -33,6 +33,7 @@ from extraction_workbench.contracts import (
     FieldProposal,
     Finding,
     LineItem,
+    MappingUnit,
     MoneyField,
     PageNumber,
     PageObservation,
@@ -45,6 +46,17 @@ from extraction_workbench.contracts import (
 )
 from extraction_workbench.evidence import EvidenceError, EvidenceResolver, ResolvedEvidence
 from extraction_workbench.normalization import NormalizationError, Normalizer, Role
+from extraction_workbench.provider_contracts import (
+    UNIT_POLICY,
+    FrozenEvidence,
+    FrozenUnit,
+    MappingPlan,
+    UnitContent,
+    UnitContractError,
+    UnitDeclaration,
+    encoded,
+    sha,
+)
 
 BOUNDARY_VERSION: Final = "extract-boundary-v1"
 DocumentType = Literal["invoice", "quotation"]
@@ -1126,3 +1138,198 @@ class RulesMapper:
             retryable=False,
         )
         return finish(None, failure)
+
+
+def freeze_mapping_units(
+    source: SourceObject,
+    document: Document,
+    attempt: Attempt,
+    observations: tuple[PageObservation, ...],
+    declarations: tuple[UnitDeclaration, ...],
+    profile: ProcessingProfile,
+) -> MappingPlan:
+    """Freeze host-declared complete groups; no layout inference, call, merge or publication.
+
+    Observed region tuple order is authoritative. A table declaration's groups are indivisible
+    source row groups, supplied before any provider response. No data-dependent repartitioning
+    or token-count estimation happens here; prepare_request records full prompt budget checks.
+    """
+    try:
+        source = SourceObject.model_validate_json(source.model_dump_json())
+        document = Document.model_validate_json(document.model_dump_json())
+        attempt = Attempt.model_validate_json(attempt.model_dump_json())
+        profile = ProcessingProfile.model_validate_json(profile.model_dump_json())
+        if not isinstance(observations, tuple) or not isinstance(declarations, tuple):
+            raise ValueError("snapshot")
+        observations = tuple(
+            PageObservation.model_validate_json(p.model_dump_json()) for p in observations
+        )
+        declarations = tuple(
+            UnitDeclaration.model_validate_json(d.model_dump_json()) for d in declarations
+        )
+        if (
+            profile.mode != "model"
+            or attempt.profile_id != profile.profile_id
+            or attempt.configuration_sha256 != profile.configuration_sha256
+            or attempt.state not in {"created", "running"}
+            or tuple(p.page_number for p in observations) != tuple(range(1, source.page_count + 1))
+            or not declarations
+            or any(p.state != "observed" or not p.regions for p in observations)
+        ):
+            raise ValueError("snapshot")
+        profile.limits.require_source_fit(
+            byte_count=source.byte_count, page_count=source.page_count
+        )
+        resolver = EvidenceResolver(source, document, attempt, observations)
+        region_index = {}
+        token_index = {}
+        region_tokens: dict[UUID, list[TextToken]] = {}
+        order = []
+        token_order: dict[UUID, int] = {}
+        for page in observations:
+            if (
+                len(page.text or "") > profile.limits.max_page_characters
+                or sum(len(r.text or "") for r in page.regions) > profile.limits.max_page_characters
+                or len(page.regions) > profile.limits.max_page_regions
+                or len(page.tokens) > profile.limits.max_page_tokens
+                or page.geometry is None
+            ):
+                raise ValueError("limits")
+            profile.limits.require_render_fit(
+                width=page.geometry.bitmap_width, height=page.geometry.bitmap_height
+            )
+            for token in page.tokens:
+                token_index[token.token_id] = (page, token)
+                token_order[token.token_id] = len(token_order)
+                region_tokens.setdefault(token.region_id, []).append(token)
+            for region in page.regions:
+                assert page.method is not None
+                resolver.resolve(
+                    EvidenceReference(
+                        document_sha256=source.content_sha256,
+                        attempt_id=attempt.attempt_id,
+                        observation_id=page.observation_id,
+                        page_number=page.page_number,
+                        region_id=region.region_id,
+                        token_ids=(),
+                        raw_span=None,
+                        method=page.method,
+                        unit_id=None,
+                        call_id=None,
+                    )
+                )
+                region_index[region.region_id] = (page, region)
+                order.append(region.region_id)
+        assigned = [rid for d in declarations for group in d.groups for rid in group]
+        if (
+            assigned != order
+            or sum(len(d.groups) for d in declarations if d.kind == "table")
+            > profile.limits.max_document_rows
+        ):
+            raise ValueError("coverage")
+        observation_hashes = tuple(canonical_sha256(p) for p in observations)
+        frozen = []
+        for ordinal, d in enumerate(declarations):
+            primary_ids = tuple(rid for group in d.groups for rid in group)
+            if any(region_index[rid][0].page_number != d.primary_page for rid in primary_ids):
+                raise ValueError("page")
+            primary_tokens = tuple(
+                sorted(
+                    (t.token_id for rid in primary_ids for t in region_tokens.get(rid, ())),
+                    key=token_order.__getitem__,
+                )
+            )
+            if (
+                any(tid not in token_index for tid in d.context_token_ids)
+                or set(primary_tokens) & set(d.context_token_ids)
+                or tuple(token_order[tid] for tid in d.context_token_ids)
+                != tuple(sorted(token_order[tid] for tid in d.context_token_ids))
+                or any(
+                    abs(token_index[tid][0].page_number - d.primary_page) > 1
+                    for tid in d.context_token_ids
+                )
+            ):
+                raise ValueError("context")
+            evidence: list[FrozenEvidence] = []
+            for rid in primary_ids:
+                page, region = region_index[rid]
+                tokens = tuple(t.token_id for t in region_tokens.get(rid, ()))
+                evidence.append(
+                    FrozenEvidence(
+                        handle=f"e{len(evidence)}",
+                        primary=True,
+                        observation_id=page.observation_id,
+                        page_number=page.page_number,
+                        region_id=rid,
+                        token_ids=tokens,
+                        start=0 if region.text is not None else None,
+                        end=len(region.text) if region.text is not None else None,
+                        text=region.text,
+                    )
+                )
+            for tid in d.context_token_ids:
+                page, token = token_index[tid]
+                evidence.append(
+                    FrozenEvidence(
+                        handle=f"e{len(evidence)}",
+                        primary=False,
+                        observation_id=page.observation_id,
+                        page_number=page.page_number,
+                        region_id=token.region_id,
+                        token_ids=(tid,),
+                        start=token.raw_span.start,
+                        end=token.raw_span.end,
+                        text=token.text,
+                    )
+                )
+            content = UnitContent(
+                policy=UNIT_POLICY,
+                source_sha256=source.content_sha256,
+                document_id=document.document_id,
+                attempt_id=attempt.attempt_id,
+                configuration_sha256=profile.configuration_sha256,
+                conventions=profile.conventions,
+                observation_sha256=observation_hashes,
+                ordinal=ordinal,
+                declaration=d,
+                evidence=tuple(evidence),
+            )
+            input_hash = canonical_sha256(content)
+            unit = MappingUnit(
+                unit_id=uuid5(attempt.attempt_id, f"{UNIT_POLICY}/{ordinal}/{input_hash}"),
+                attempt_id=attempt.attempt_id,
+                primary_page=d.primary_page,
+                page_numbers=tuple(sorted({e.page_number for e in evidence})),
+                kind=d.kind,
+                expected_roles=d.expected_roles,
+                primary_region_ids=primary_ids,
+                primary_token_ids=primary_tokens,
+                context_token_ids=d.context_token_ids,
+                input_sha256=input_hash,
+                state="pending",
+                error=None,
+            )
+            frozen.append(FrozenUnit(unit=unit, content=content))
+        values = dict(
+            version=UNIT_POLICY,
+            source_sha256=source.content_sha256,
+            document_id=document.document_id,
+            attempt_id=attempt.attempt_id,
+            configuration_sha256=profile.configuration_sha256,
+            observation_sha256=observation_hashes,
+            units=tuple(frozen),
+        )
+        # Serialize nested strict records once, then hash the same portable JSON primitives.
+        payload = {
+            **values,
+            "document_id": str(document.document_id),
+            "attempt_id": str(attempt.attempt_id),
+            "units": [u.model_dump(mode="json") for u in frozen],
+        }
+        return MappingPlan.model_validate_json(
+            encoded({**payload, "manifest_sha256": sha(encoded(payload))})
+        )
+    except UnitContractError:
+        raise
+    except (ValueError, TypeError, AttributeError, KeyError):
+        raise UnitContractError("invalid_unit_plan", kind="invalid_evidence") from None

@@ -463,3 +463,11 @@ remains unassessed; no new execution or improvement is claimed.
 source coverage and a compact source-span provider boundary before inference. This is design
 work only, with no implementation, provider measurement or independent learner explanation.
 The reviewable scope includes packaged prompt resources and separate compatibility work later.
+
+
+2026-10-20 T025 implementation: learner approved a bounded coverage/schema task; mentor built
+immutable source units and compact model proposals with same-universe repair rendering. Regression
+cases found cross-row-group references, mutable unit IDs and acceptance after budget failure;
+fixed before full 1,229-pass handoff. Offline packaged prompts match source. All counters and
+provider proposals here are simulated. Learner implementation review and independent explanation
+remain pending; no accuracy, classifier repair or real-model readiness is established.

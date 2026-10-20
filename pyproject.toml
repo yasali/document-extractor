@@ -48,7 +48,7 @@ include = ["extraction_workbench*"]
 namespaces = false
 
 [tool.setuptools.package-data]
-extraction_workbench = ["templates/*.html", "static/*.css", "static/*.js"]
+extraction_workbench = ["templates/*.html", "static/*.css", "static/*.js", "prompts/*.jinja"]
 
 [tool.ruff]
 target-version = "py312"

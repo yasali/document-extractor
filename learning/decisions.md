@@ -849,3 +849,15 @@ frozen prompt/schema identity and simulated counting boundaries. Explicit host g
 introducing an unreviewed layout classifier. Name the necessary prompt package-data addition
 and deterministic checks in the proposal. Keep T024 observations/results immutable and all
 actual model transport/counting compatibility in T026. Scope review remains pending.
+
+
+## 2026-10-20 — Freeze source ownership before model output exists
+
+After explicit T025 approval, implement a pure freezer of ordered complete host declarations.
+Keep automatic grouping/classifier changes out of this step. Separate trusted identities and
+parent offsets from unit-local handles and text. Close provider fields to roles/statuses/spans;
+reject cross-primary-group citations and invalid spans as evidence errors, preserving shape-only
+repair eligibility. Keep full failed input on context/evidence overflow and record the actual bound.
+74 new / 1,229 full deterministic passes support software contracts. Counter identity and overhead
+are explicit injected inputs awaiting T026 verification, not certified tokenization. Packaged
+prompt resources were checked offline; learner implementation review remains pending.

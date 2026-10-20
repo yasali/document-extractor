@@ -123,12 +123,16 @@
   accuracy, native recognition repair and full Extract readiness remain unestablished. See docs/evaluation/extract-rules-baseline.md.
   See docs/evidence/extract/T019.md, T020.md, T021.md, T022.md, T023.md and T024.md.
   Conceptual explanations remain unassessed; do not claim mastery.
-- After T024 closure, learner replied approve to the next T025 step. The mentor prepared the
-  concrete implementation boundary in docs/evidence/extract/T025.md, including explicit host
-  unit declarations, compact provider schemas, frozen prompt resources and the necessary
-  pyproject.toml prompts package-data entry. No T025 source/test/provider change or verification
-  run has occurred. Review of this concrete scope and its proposed deterministic delegation
-  precedes implementation. T025 remains unchecked; T026 and later scope are unapproved.
+- Learner explicitly approved the concrete T025 proposal on 2026-10-20, including explicit host
+  declarations, compact provider schemas, frozen prompt resources, the pyproject.toml resource
+  entry and deterministic mentor checks. Implemented only the named files; 74 focused / 1,229
+  total deterministic tests passed, three real_ocr deselected in 115.18s, with Ruff/format (51
+  files)/mypy (23 sources) passing. Offline sdist/wheel resources match source; isolated wheel
+  imports/rendering used simulated counts and existing environment dependencies. No real model,
+  tokenizer, OCR, provider acquisition, meaningful runtime migration or corpus evaluation ran.
+  T025 remains unchecked pending learner implementation review. T024 recognition gaps/results
+  stay frozen; no readiness/mastery claim. See docs/evidence/extract/T025.md. T026 and later scope
+  remain unapproved.
 
 ## Collaboration and verification
 
@@ -251,6 +255,15 @@
   runtime migration, independent preparation and dev/smoke scoring remain learner-run unless
   explicitly delegated. All T024 execution/readback checkpoints and explicit learner review are
   now observed; T024 is complete on 2026-10-20. No later implementation or model work is authorized.
+- T025 approval includes additive mapping.py freezing helpers, new provider_contracts.py, two
+  packaged prompt templates, the sole prompts/*.jinja package-data entry, one new test file and
+  named records. Mentor deterministic/static checks, cached-tool offline builds and existing
+  owned disposable process/socket/test DB regressions are delegated. Preserve old rules/boundary
+  grammar, tests, contracts, normalizer, adapters, routing, pipeline/worker, public interfaces,
+  dependencies/lock, profiles and all actual audit/corpus/label/runtime/report artifacts. The
+  freezer consumes explicit complete host declarations; no automatic segmentation/classifier
+  repair or model call is included. Counter/overhead verification and transport remain T026;
+  scheduling/merge/publication remain T027. Independent explanation remains unassessed.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

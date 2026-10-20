@@ -502,3 +502,11 @@ Independent conceptual explanation remains unassessed.
 after an answer, a two-call cap per unit can become unbounded retries. Freeze complete source
 ownership and context before inference; a repair keeps the same universe. This explanation is
 mentor-proposed design, not independently demonstrated learner understanding.
+
+
+2026-10-20 T025 review example: printed `Total: 12.00` can be cited as a supplied handle and
+span 7:12. A model proposal contains no trusted box or normalized monetary value. The host keeps
+source identity and text separate. A repair uses the same frozen unit, so it cannot gain extra
+primary source by repartitioning a failure. Actual two-call scheduling remains later work.
+74 new tests and offline resources verify contracts only; real counting/compatibility and
+independent learner explanation remain unassessed.
