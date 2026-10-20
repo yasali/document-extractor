@@ -79,8 +79,13 @@
   audit passed in 35.78s; mentor verified 56 file hashes and typed records/source/bitmap/provider
   identities, six successful workers and actual overlays. This measures one synthetic layout
   transformed six ways, with one explicit correction per page. Learner explicitly accepted
-  visual/implementation review on 2026-10-20; T021 complete. T022 is proposed only, unapproved
-  and unimplemented, including an explicit optional OCR processing-lock descriptor addition.
+  visual/implementation review on 2026-10-20; T021 complete. T022 was explicitly approved
+  on 2026-10-20 including optional OCR lock-descriptor inheritance. Explicit RoutedPipeline
+  and pure per-page routing/adaptation are implemented: 44 new / 1,032 total deterministic
+  passed, three real_ocr deselected in 80.24s; Ruff/format/mypy pass. NativePipeline/default
+  app entry stays native-only. Meaningful learner mixed-page execution and visual/implementation
+  review remain pending; T022 unchecked and T023 unapproved. The planned technical drill
+  distinguishes a routing pass from retained downstream unclassifiable_document/no candidate.
   See docs/evidence/extract/T019.md, T020.md, T021.md and T022.md.
   Conceptual explanations remain unassessed; do not claim mastery.
 
@@ -150,7 +155,7 @@
   owned-process/server inspection. No old source/test/scorer/default-profile changes. Dependency
   resolution/sync, model acquisition/inventory and actual OCR checks remain learner-run unless
   explicitly delegated. The lock must be genuinely generated; do not fabricate it or report
-  deselected/mocked providers as readiness. T022 routing remains later scope.
+  deselected/mocked providers as readiness. T022 authorization is recorded separately below.
 - T021 approval includes standalone EXIF/crop/scale/cardinal alignment, explicit trial control,
   the geometry report addition, deterministic/static checks and disposable owned-process/socket
   regression fixtures. Mentor verification ran no real SDK/model. Actual six-case audit input/
@@ -161,6 +166,17 @@
   synchronous with surrounding budget checks, not independently preempted. Retain partial
   receipts and require explicit selection. Learner visual/implementation acceptance was received
   on 2026-10-20; T021 complete within its recorded six-case scope.
+- T022 approval includes pure per-page policy/adaptation, an explicit routed library entry sharing
+  native lifecycle/publication, and the optional OCR processing-lock descriptor addition. Delegated
+  deterministic/static checks include only owned disposable process/socket fixtures and test DB
+  migrations. Parent-SIGKILL lock retention and normal timeout/cancel/crash/overflow were verified
+  with scripted workers, not an actual SDK. Intermediate acquisitions remain append-only artifacts/
+  events; protected journal transitions are unchanged. Meaningful mixed source/runtime generation,
+  migration and real OCR remain learner-run unless explicitly delegated; use a new ignored root
+  and preserve failures. Existing profiles/models/audits/corpus/runtime/scorer/labels, contracts,
+  native worker/renderer, old tests and default CLI/API/UI selection are protected. The real drill
+  checks native then paddleocr page methods; its technical fixture intentionally remains a failed
+  unclassifiable_document with no complete candidate. Actual run and learner review are pending.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

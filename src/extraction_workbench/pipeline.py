@@ -12,6 +12,7 @@ import time
 from collections import Counter
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from importlib.metadata import version
 from pathlib import Path
@@ -20,8 +21,17 @@ from uuid import UUID, uuid4
 
 from sqlalchemy import event, text
 
+from extraction_workbench.adapters.ocr import (
+    OCRError,
+    OCRInput,
+    OCRProbe,
+    PreparedOCR,
+    run_trials,
+    select_trial,
+    sha256,
+)
 from extraction_workbench.artifacts import ArtifactError, ArtifactStore
-from extraction_workbench.config import ProcessingProfile, canonical_sha256
+from extraction_workbench.config import DeclaredOCR, ProcessingProfile, canonical_sha256
 from extraction_workbench.contracts import (
     SCHEMA_VERSION,
     Artifact,
@@ -42,6 +52,13 @@ from extraction_workbench.contracts import (
 from extraction_workbench.evidence import EvidenceResolver
 from extraction_workbench.mapping import BOUNDARY_VERSION, RULES_VERSION, RulesMappingResult
 from extraction_workbench.normalization import NORMALIZER_VERSION
+from extraction_workbench.routing import (
+    BoundOCRTrials,
+    RoutingError,
+    RoutingRecord,
+    adapt_ocr,
+    decide_native,
+)
 from extraction_workbench.storage import Journal, JournalError
 from extraction_workbench.tracing import TraceRecorder, build_manifest
 from extraction_workbench.worker import (
@@ -89,6 +106,23 @@ class PipelineRun(StrictRecord):
     artifacts: tuple[Artifact, ...]
 
 
+@dataclass(frozen=True)
+class _PageContext:
+    source: SourceObject
+    attempt: Attempt
+    profile: ProcessingProfile
+    observed: PageObservation
+    native: NativeReply
+    bitmap: bytes
+    deadline: float
+    lock_fd: int
+    cancelled: Event | None
+    diagnostic: Callable[[bytes, str], Artifact]
+    retain: Callable[[PageObservation], None]
+    check: Callable[[], None]
+    receipts: list[WorkerReceipt]
+
+
 def _failure(
     code: str,
     stage: str,
@@ -114,7 +148,9 @@ def _failure(
     )
 
 
-def _manifest(profile: ProcessingProfile, root: Path) -> VersionManifest:
+def _manifest(
+    profile: ProcessingProfile, root: Path, *, pipeline_version: str = PIPELINE_VERSION
+) -> VersionManifest:
     package = Path(__file__).resolve().parent
     code = hashlib.sha256()
     for path in sorted(package.rglob("*.py")):
@@ -127,7 +163,7 @@ def _manifest(profile: ProcessingProfile, root: Path) -> VersionManifest:
     identities = (
         VersionIdentity(
             component="code",
-            version="/".join((PIPELINE_VERSION, WORKER_VERSION, RULES_VERSION, BOUNDARY_VERSION)),
+            version="/".join((pipeline_version, WORKER_VERSION, RULES_VERSION, BOUNDARY_VERSION)),
             content_sha256=code.hexdigest(),
         ),
         VersionIdentity(
@@ -182,6 +218,9 @@ def _publication_guard(journal: Journal, deadline: float, maximum: float) -> Ite
 
 
 class NativePipeline:
+    pipeline_version = PIPELINE_VERSION
+    routed = False
+
     def __init__(
         self,
         journal: Journal,
@@ -290,7 +329,9 @@ class NativePipeline:
             retry_of_attempt_id=retry_of,
             profile_id=profile.profile_id,
             configuration_sha256=profile.configuration_sha256,
-            version_manifest=_manifest(profile, self.project_root),
+            version_manifest=_manifest(
+                profile, self.project_root, pipeline_version=self.pipeline_version
+            ),
             state="created",
             started_at=None,
             finished_at=None,
@@ -357,17 +398,21 @@ class NativePipeline:
             check()
             return artifact
 
-        def run(request: Request, *, page: bool) -> Reply:
+        def run(request: Request, *, page: bool, page_deadline: float | None = None) -> Reply:
             check()
             job_deadline = (
                 min(deadline, time.monotonic() + profile.limits.page_deadline_seconds)
                 if page
                 else deadline
             )
+            if page_deadline is not None:
+                job_deadline = min(job_deadline, page_deadline)
             name = (
                 "attempt_deadline_seconds" if job_deadline == deadline else "page_deadline_seconds"
             )
             allowance = getattr(profile.limits, name)
+            if self.routed and name == "page_deadline_seconds":
+                allowance = min(60.0, allowance)
             try:
                 reply, receipt = self.worker.run(
                     request,
@@ -401,6 +446,34 @@ class NativePipeline:
                     observed_value=reply.observed_value,
                 )
             return reply
+
+        def diagnostic(data: bytes, media: str) -> Artifact:
+            # Bounded failure evidence may be retained after a deadline; never publication.
+            artifact = trace.store_artifact(
+                (data,), kind="trace_diagnostic", media_type=media, max_bytes=record_budget
+            )
+            artifacts.append(artifact)
+            trace.emit(
+                "artifacts",
+                "succeeded",
+                page_number=current_page,
+                artifact_ids=(artifact.artifact_id,),
+            )
+            return artifact
+
+        def retain_page(updated: PageObservation) -> None:
+            index = updated.page_number - 1
+            if (
+                not 0 <= index < len(pages)
+                or updated.observation_id != pages[index].observation_id
+                or updated.attempt_id != attempt.attempt_id
+                or updated.state != "observing"
+            ):
+                raise WorkerError("invalid_worker_response")
+            # Journal permits observing -> observed/failed, never observing -> observing.
+            # Durable append-only artifacts/events retain intermediate acquisitions; write
+            # the final page snapshot once, including on the outer failure path.
+            pages[index] = updated
 
         try:
             trace.emit("attempt", "started")
@@ -449,6 +522,15 @@ class NativePipeline:
                 raise WorkerError("artifact_hash_mismatch")
             for index, page in enumerate(pages):
                 stage, current_page = "observation", page.page_number
+                page_deadline = min(
+                    deadline,
+                    time.monotonic()
+                    + (
+                        min(60.0, profile.limits.page_deadline_seconds)
+                        if self.routed
+                        else profile.limits.page_deadline_seconds
+                    ),
+                )
                 page = PageObservation.model_validate({**page.model_dump(), "state": "observing"})
                 self.journal.save_page(page)
                 pages[index] = page
@@ -464,6 +546,7 @@ class NativePipeline:
                         data_base64=base64.b64encode(original).decode("ascii"),
                     ),
                     page=True,
+                    page_deadline=page_deadline if self.routed else None,
                 )
                 if not isinstance(reply, NativeReply):
                     raise WorkerError("invalid_worker_response")
@@ -480,9 +563,8 @@ class NativePipeline:
                 ):
                     raise WorkerError("invalid_worker_response")
                 capture = store(reply.capture.model_dump_json().encode())
-                preview = store(
-                    base64.b64decode(reply.preview_base64, validate=True), media="image/png"
-                )
+                bitmap = base64.b64decode(reply.preview_base64, validate=True)
+                preview = store(bitmap, media="image/png")
                 observed = PageObservation.model_validate(
                     {
                         **observed.model_dump(),
@@ -494,23 +576,23 @@ class NativePipeline:
                     }
                 )
                 pages[index] = observed
-                policy, signals = profile.routing, observed.routing_signals
-                raw_text = reply.capture.raw_text
-                corrupt = (
-                    "\ufffd" in raw_text
-                    or "(cid:" in raw_text
-                    or any(not c.isprintable() and not c.isspace() for c in raw_text)
+                observed = self._finish_observation(
+                    _PageContext(
+                        source=source,
+                        attempt=attempt,
+                        profile=profile,
+                        observed=observed,
+                        native=reply,
+                        bitmap=bitmap,
+                        deadline=page_deadline,
+                        lock_fd=lock_fd,
+                        cancelled=cancelled,
+                        diagnostic=diagnostic,
+                        retain=retain_page,
+                        check=check,
+                        receipts=receipts,
+                    )
                 )
-                if (
-                    signals is None
-                    or signals.nonspace_characters < policy.minimum_nonwhitespace_characters
-                    or signals.word_count < policy.minimum_words
-                    or signals.printable_ratio < policy.minimum_printable_fraction
-                    or signals.invalid_boxes
-                    or corrupt
-                    or not observed.regions
-                ):
-                    raise WorkerError("no_usable_text")
                 observed = PageObservation.model_validate(
                     {**observed.model_dump(), "state": "observed"}
                 )
@@ -752,6 +834,28 @@ class NativePipeline:
                 artifacts=tuple(artifacts),
             )
 
+    def _finish_observation(self, context: _PageContext) -> PageObservation:
+        """Original native-only behavior; routed execution explicitly overrides this hook."""
+        policy, observed = context.profile.routing, context.observed
+        signals = observed.routing_signals
+        raw_text = context.native.capture.raw_text
+        corrupt = (
+            "\ufffd" in raw_text
+            or "(cid:" in raw_text
+            or any(not c.isprintable() and not c.isspace() for c in raw_text)
+        )
+        if (
+            signals is None
+            or signals.nonspace_characters < policy.minimum_nonwhitespace_characters
+            or signals.word_count < policy.minimum_words
+            or signals.printable_ratio < policy.minimum_printable_fraction
+            or signals.invalid_boxes
+            or corrupt
+            or not observed.regions
+        ):
+            raise WorkerError("no_usable_text")
+        return observed
+
     @staticmethod
     def _units(
         attempt: Attempt, pages: tuple[PageObservation, ...], mapped: RulesMappingResult
@@ -794,3 +898,175 @@ class NativePipeline:
             )
             for p in pages
         )
+
+
+class RoutedPipeline(NativePipeline):
+    """Explicit library entry only. Existing CLI/API keep the native-only pipeline."""
+
+    pipeline_version = "extract-routed-pipeline-v1"
+    routed = True
+
+    def __init__(
+        self,
+        journal: Journal,
+        files: ArtifactStore,
+        *,
+        worker: OwnedWorker | None = None,
+        ocr_probe: OCRProbe | None = None,
+        project_root: Path | None = None,
+    ) -> None:
+        super().__init__(journal, files, worker=worker, project_root=project_root)
+        self.ocr_probe = ocr_probe if ocr_probe is not None else OCRProbe()
+
+    @staticmethod
+    def _page_check(context: _PageContext) -> None:
+        context.check()
+        if time.monotonic() >= context.deadline:
+            allowance = min(60.0, context.profile.limits.page_deadline_seconds)
+            raise WorkerError(
+                "stage_timeout",
+                limit_name="page_deadline_seconds",
+                configured_limit=allowance,
+                observed_value=allowance + max(0.0, time.monotonic() - context.deadline),
+            )
+
+    def _finish_observation(self, context: _PageContext) -> PageObservation:
+        observed, profile = context.observed, context.profile
+
+        def retain(data: bytes, media: str = "application/json") -> None:
+            nonlocal observed
+            artifact = context.diagnostic(data, media)
+            observed = PageObservation.model_validate(
+                {
+                    **observed.model_dump(),
+                    "source_artifact_ids": (*observed.source_artifact_ids, artifact.artifact_id),
+                }
+            )
+            context.retain(observed)
+
+        try:
+            decision = decide_native(observed, context.native.capture.raw_text, profile.routing)
+            record = RoutingRecord(
+                version="extract-routing-v1",
+                source_sha256=context.source.content_sha256,
+                document_id=context.attempt.document_id,
+                attempt_id=context.attempt.attempt_id,
+                observation_id=observed.observation_id,
+                page_number=observed.page_number,
+                configuration_sha256=profile.configuration_sha256,
+                native=observed,
+                decision=decision,
+                configured_engine=profile.ocr.engine,
+            )
+            retain(record.model_dump_json().encode())
+            assert observed.routing_signals is not None
+            observed = PageObservation.model_validate(
+                {
+                    **observed.model_dump(),
+                    "routing_signals": observed.routing_signals.model_copy(
+                        update={
+                            "reason": "native_selected_v1"
+                            if decision.method == "native"
+                            else "ocr_required_v1:" + ",".join(decision.failures)
+                        }
+                    ),
+                }
+            )
+            context.retain(observed)
+            self._page_check(context)
+            if decision.method == "native":
+                return observed
+            assert observed.geometry is not None
+            binding = OCRInput(
+                source_sha256=context.source.content_sha256,
+                page_number=observed.page_number,
+                input_sha256=sha256(context.bitmap),
+                state="rendered_bitmap",
+                geometry=observed.geometry,
+            )
+            batch = None
+            error_code = None
+            diagnostic_type = None
+            if not isinstance(profile.ocr, DeclaredOCR):
+                error_code = "ocr_unprovisioned"
+            else:
+
+                def prepared_sink(prepared: PreparedOCR) -> None:
+                    retain(prepared.bitmap, "image/png")
+
+                batch = run_trials(
+                    context.bitmap,
+                    binding,
+                    profile,
+                    rotations=(0,),
+                    deadline=context.deadline,
+                    cancelled=context.cancelled,
+                    probe=self.ocr_probe,
+                    prepared_sink=prepared_sink,
+                    lock_fd=context.lock_fd,
+                )
+                for trial in batch.trials:
+                    if trial.receipt is not None:
+                        context.receipts.append(
+                            WorkerReceipt.model_validate(trial.receipt.model_dump())
+                        )
+                if batch.status != "complete":
+                    error_code = batch.trials[0].error_code or "ocr_provider_failed"
+                    diagnostic_type = batch.trials[0].diagnostic_type
+            bound = BoundOCRTrials(
+                version="extract-ocr-trials-bound-v1",
+                source_sha256=context.source.content_sha256,
+                document_id=context.attempt.document_id,
+                attempt_id=context.attempt.attempt_id,
+                observation_id=observed.observation_id,
+                page_number=observed.page_number,
+                input=binding,
+                trials=batch,
+                error_code=error_code,
+                diagnostic_type=diagnostic_type,
+            )
+            retain(bound.model_dump_json().encode())
+            if error_code:
+                if error_code == "ocr_cancelled":
+                    raise WorkerError("attempt_interrupted")
+                self._page_check(context)
+                if error_code == "ocr_timeout":
+                    raise WorkerError(
+                        "stage_timeout",
+                        limit_name="page_deadline_seconds",
+                        configured_limit=min(60.0, profile.limits.page_deadline_seconds),
+                        observed_value=min(60.0, profile.limits.page_deadline_seconds),
+                    )
+                if error_code == "ocr_response_limit_exceeded":
+                    receipt = batch.trials[0].receipt if batch is not None else None
+                    raise WorkerError(
+                        "response_limit_exceeded",
+                        limit_name="provider_response_bytes",
+                        configured_limit=profile.limits.provider_response_bytes,
+                        observed_value=(
+                            receipt.output_bytes
+                            if receipt is not None
+                            and receipt.output_bytes > profile.limits.provider_response_bytes
+                            else None
+                        ),
+                    )
+                if error_code in {"ocr_invalid_geometry", "ocr_source_geometry_mismatch"}:
+                    raise WorkerError("invalid_geometry")
+                if error_code in {"ocr_bitmap_identity_mismatch", "ocr_region_identity_mismatch"}:
+                    raise WorkerError("invalid_evidence")
+                raise WorkerError("provider_unavailable")
+            assert batch is not None
+            selected = select_trial(batch, 0)
+            observed = adapt_ocr(observed, selected, binding, profile)
+            context.retain(observed)
+            self._page_check(context)
+            return observed
+        except RoutingError as error:
+            raise WorkerError(
+                error.code,
+                limit_name=error.limit_name,
+                configured_limit=error.configured_limit,
+                observed_value=error.observed_value,
+            ) from None
+        except OCRError as error:
+            raise WorkerError("provider_unavailable") from error

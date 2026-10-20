@@ -6,6 +6,7 @@ Raw polygons refer to the input bitmap. Separate aligned records retain complete
 
 import argparse
 import base64
+import fcntl
 import hashlib
 import importlib
 import io
@@ -686,6 +687,21 @@ def _infer(bitmap: bytes, profile: ProcessingProfile) -> OCRCapture:
         return capture
 
 
+def _require_ocr_lock(descriptor: int) -> None:
+    """Reassert a trusted inherited open-file owner; never unlock or close its descriptor."""
+    try:
+        if type(descriptor) is not int or descriptor < 3:
+            raise OCRError("ocr_invalid_lock")
+        info = os.fstat(descriptor)
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+            raise OCRError("ocr_invalid_lock")
+        fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OCRError:
+        raise
+    except OSError:
+        raise OCRError("ocr_invalid_lock") from None
+
+
 class OCRProbe:
     """Owns only its new process group; actual provider startup/inference shares one deadline."""
 
@@ -699,8 +715,11 @@ class OCRProbe:
         *,
         cancelled: threading.Event | None = None,
         deadline: float | None = None,
+        lock_fd: int | None = None,
     ) -> tuple[OCRCapture, ProbeReceipt]:
         origin = time.monotonic()
+        if lock_fd is not None:
+            _require_ocr_lock(lock_fd)
         try:
             profile = ProcessingProfile.model_validate(profile)
         except ValueError:
@@ -740,6 +759,10 @@ class OCRProbe:
             arguments = tuple(
                 map(str, (incoming.fileno(), outgoing.fileno(), input_maximum, maximum))
             )
+            descriptors: tuple[int, ...] = (incoming.fileno(), outgoing.fileno())
+            if lock_fd is not None:
+                arguments += (str(lock_fd),)
+                descriptors += (lock_fd,)
             environment = {
                 k: v
                 for k, v in os.environ.items()
@@ -761,7 +784,7 @@ class OCRProbe:
                     stdout=subprocess.DEVNULL,
                     stderr=subprocess.DEVNULL,
                     close_fds=True,
-                    pass_fds=(incoming.fileno(), outgoing.fileno()),
+                    pass_fds=descriptors,
                     start_new_session=True,
                     env=environment,
                 )
@@ -1177,6 +1200,7 @@ def run_trials(
     cancelled: threading.Event | None = None,
     probe: OCRProbe | None = None,
     prepared_sink: Callable[[PreparedOCR], None] | None = None,
+    lock_fd: int | None = None,
 ) -> OCRTrials:
     """Explicit trials, serial startup, one absolute budget; no best-orientation selection.
 
@@ -1224,7 +1248,11 @@ def run_trials(
                     prepared_sink(prepared)
                 _check_budget(deadline, cancelled)
                 raw, receipt = runner.run(
-                    prepared.bitmap, profile, cancelled=cancelled, deadline=deadline
+                    prepared.bitmap,
+                    profile,
+                    cancelled=cancelled,
+                    deadline=deadline,
+                    **({"lock_fd": lock_fd} if lock_fd is not None else {}),
                 )
                 _check_budget(deadline, cancelled)
                 aligned = align_capture(prepared, raw, profile)
@@ -1273,7 +1301,11 @@ def select_trial(batch: OCRTrials, rotation: int) -> AlignedCapture:
 
 def _worker(arguments: list[str]) -> int:
     try:
-        incoming, outgoing, maximum_input, maximum_output = map(int, arguments)
+        incoming, outgoing, maximum_input, maximum_output = map(int, arguments[:4])
+        if len(arguments) == 5:
+            _require_ocr_lock(int(arguments[4]))
+        elif len(arguments) != 4:
+            raise OCRError("ocr_invalid_lock")
         resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
         # Also constrains unexpected provider writes; a provider needing larger writes fails.
         resource.setrlimit(resource.RLIMIT_FSIZE, (maximum_output, maximum_output))

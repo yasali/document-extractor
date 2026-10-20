@@ -706,3 +706,16 @@ ownership for the OCR child. Use an explicit routed library entry while retainin
 NativePipeline native-only behavior/default app path. The necessary optional OCR descriptor
 addition is named for approval. No classification/row fixes, default app selection changes,
 old-test edits or corpus reruns. T022 implementation awaits its separate bounded approval.
+
+
+## 2026-10-20 — Approved T022: reuse publication and preserve ownership
+
+Implement an explicit routed library entry over the native pipeline's existing state machine;
+keep the default app/native baseline path unchanged. Record all native-policy failures and
+retain original acquisitions when choosing OCR. Adapt exact source polygons/spans without
+confidence filtering or word-box invention. Share one absolute page deadline and inherit the
+trusted lock descriptor into the OCR child. Preserve journal transition constraints using
+append-only intermediate artifacts/events and one terminal page snapshot. Owned worker faults
+and 1032 total deterministic cases pass; actual mixed-page execution and learner acceptance
+remain pending. The planned technical drill records routing success separately from its
+expected downstream classification failure; no corpus denominator or scorer policy changes.

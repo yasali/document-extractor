@@ -357,3 +357,13 @@ with mentor implementation/readback and learner execution/acceptance clearly att
 Keep the one-layout/six-transform scope, separate deterministic evidence and all immutable
 artifacts. T022 routing is a drafted proposal only; no mixed-page improvement or independent
 conceptual mastery is established by this approval.
+
+
+2026-10-20 T022 engineering checkpoint: learner approved bounded routing; mentor implemented
+per-page policy and explicit routed execution with retained native/OCR evidence, shared
+deadlines and inherited processing ownership. Independent cases exposed an invalid intermediate
+journal rewrite, corrected without changing schema/old expectations. Controlled parent death
+proved competing-owner rejection until the owned OCR child ended. Final 44 new / 1032 total
+deterministic passes and static checks are mentor verification, not real OCR quality. Learner
+actual mixed-page drill and visual/implementation acceptance remain pending; no corpus gain
+or independent mastery claim.

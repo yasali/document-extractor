@@ -392,3 +392,13 @@ layout or corpus accuracy. The next proposed routing task distinguishes each pag
 native-text usability from the document's overall text layer; retain both observations
 when OCR is needed. Native acquisition and OCR cannot each receive a fresh page deadline.
 T022 remains proposed only; independent learner explanation is unassessed.
+
+
+2026-10-20 T022 implementation: a usable first-page text layer says nothing about an image-only
+second page. Versioned native signals decide each page; OCR retains its null/empty/low-score
+regions and exact token spans in source coordinates. Native plus OCR share the page deadline.
+A killed parent must close rather than unlock inherited ownership; the live child still blocks
+a new runner. Journal rows have terminal transitions rather than mutable progress snapshots;
+append-only artifacts/events retain intermediate acquisitions. Mentor's 44 new / 1032 total
+deterministic passes establish these software contracts. Actual mixed-page and independent
+learner explanations remain unobserved; the next drill separates routing from classification.
