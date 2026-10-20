@@ -833,3 +833,10 @@ no expected-error waiver. Do not tune classifier/labels/scorer or shrink denomin
 this measurement. Record OCR text acquisition separately from complete extraction success.
 Mentor verifies hashes and report/prediction identities read-only. Only learner baseline/
 implementation review remains for T024; later work still requires its own bounded scope.
+
+
+## 2026-10-20 — Close the accepted baseline task with its failures intact
+
+Learner explicitly approved T024 implementation/baseline review. Mark the task complete while
+preserving all negative reports and recognition gaps. Acceptance of a baseline task does not
+establish extraction readiness or conceptual mastery. No later implementation is authorized.

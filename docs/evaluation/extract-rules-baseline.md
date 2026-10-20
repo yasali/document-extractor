@@ -3,8 +3,8 @@
 **State, 2026-10-20**: Learner executed the audited batch; all twelve terminal predictions are
 retained and all failed unclassifiable_document. Thirteen pages were observed (ten native, three
 PaddleOCR); no complete candidate exists. Learner preparation and dev/smoke scoring are complete and readback verified: exact-document
-correctness is 0/12 and 0/10. Learner baseline/implementation review remains pending. OCR observation capability is measured; field accuracy and full Extract
-readiness are not established. T024 remains unchecked.
+correctness is 0/12 and 0/10. Learner explicitly accepted baseline/implementation review on 2026-10-20; T024 is complete. OCR observation capability is measured; field accuracy and full Extract
+readiness are not established. The negative baseline is retained.
 
 ## What this run measures
 
@@ -175,3 +175,14 @@ The remaining T024 checkpoint is learner baseline/implementation review; no furt
 command is required. Acceptance records this retained measurement, including its failures and
 capability gap. Keep T024 unchecked until review is explicitly observed. Later implementation
 requires a separately scoped approval; independent conceptual explanation remains unassessed.
+
+
+## T024 review accepted — 2026-10-20
+
+Learner explicitly replied **Approve T024** after review of the verified reports and limitations.
+T024 is complete: the accepted overlay gate, audited rules tooling, real retained observations,
+independent preparation and dev/smoke reports are recorded. No further T024 command is required.
+The 0/12 and 0/10 results, classification failures and acquisition improvement remain unchanged.
+Acceptance establishes completion of this baseline task; field accuracy, native recognition repair
+and full Extract readiness remain unresolved. Independent explanation remains unassessed.
+T025 is the next proposed mapping-unit/schema task and requires its own bounded approval.

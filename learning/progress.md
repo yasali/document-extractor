@@ -849,3 +849,9 @@
 - Learner ran both eval commands: all 12/10 cases retained, 0/12 and 0/10 exact successes, both operation/scorer exits 1 and no error waivers. All cases fail unclassifiable_document. Field/status 0/192 and 0/160; row recall 0/24 and 0/20; row precision undefined; zero unsupported fills with no candidates.
 - Mentor verified saved receipts, report/prediction/input-manifest hashes, typed case/prediction/version/source/attempt joins and full family/split membership without opening dataset/label contents. No source/test/provider/runtime mutation or redundant tests.
 - OCR acquisition on three sources is measured, while downstream classification still blocks all cases. T024 awaits learner baseline/implementation review; no more commands needed. Full readiness and independent conceptual explanation remain unestablished.
+
+
+## 2026-10-20 — T024 learner review accepted; task complete
+
+- Learner explicitly approved T024 after the verified baseline summary. Closed the task checkbox and recorded implementation/baseline acceptance. All twelve/ten cases and zero exact successes remain preserved; OCR acquisition is measured and classification remains unresolved.
+- Documentation-only closure; no source/test/provider/runtime/artifact changes or redundant tests. Independent conceptual explanation remains unassessed. Next task is T025 mapping units/schema, requiring a separate bounded proposal and approval.

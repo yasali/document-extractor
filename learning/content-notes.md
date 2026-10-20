@@ -490,3 +490,9 @@ fails. Both exit-1 reports were saved correctly. Zero unsupported fills with no 
 not evidence of accurate extraction; row precision is undefined at 0/0. Actual OCR acquisition
 improved, but exact-document correctness did not. Learner owns final review; independent
 explanation remains unassessed.
+
+
+2026-10-20 accepted baseline: learner approved T024 with its recorded failures intact. A completed
+baseline task can document zero successful documents and still provide the required frozen
+comparison evidence. This does not resolve classification or establish field accuracy.
+Independent conceptual explanation remains unassessed.

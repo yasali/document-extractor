@@ -117,8 +117,9 @@
   and label digests identical to frozen T019 metadata. Actual label/dataset contents stayed outside
   mentor context. Learner dev/smoke scoring now retains all 12/10 cases with 0/12 and 0/10 exact
   successes, both operation/scorer exits 1 and no expected-error waivers. All failures remain
-  unclassifiable_document. Mentor receipt/report/prediction identity readback verified. T024 stays
-  unchecked pending learner implementation/baseline review. OCR acquisition is measured; field
+  unclassifiable_document. Mentor receipt/report/prediction identity readback verified. Learner
+  explicitly approved implementation/baseline review on 2026-10-20; T024 complete. OCR acquisition
+  is measured; field
   accuracy, native recognition repair and full Extract readiness remain unestablished. See docs/evaluation/extract-rules-baseline.md.
   See docs/evidence/extract/T019.md, T020.md, T021.md, T022.md, T023.md and T024.md.
   Conceptual explanations remain unassessed; do not claim mastery.
@@ -242,8 +243,8 @@
   No protected old tests, adapters, geometry, routing, contracts, normalizer, dependencies, profiles,
   labels, scorer or earlier runtime/artifacts may change. Actual corpus extraction, its fresh
   runtime migration, independent preparation and dev/smoke scoring remain learner-run unless
-  explicitly delegated. T024 stays open pending these results/readback and learner review; no
-  later model work is authorized.
+  explicitly delegated. All T024 execution/readback checkpoints and explicit learner review are
+  now observed; T024 is complete on 2026-10-20. No later implementation or model work is authorized.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,
