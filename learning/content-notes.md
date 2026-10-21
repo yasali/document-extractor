@@ -545,3 +545,8 @@ remain pending; independent conceptual explanation is not inferred.
 retained OCR trio. Distribution metadata can be inspected without loading a native extension.
 A successful sync does not prove native import or real model compatibility. Learner import check
 is next; conceptual explanation remains unassessed.
+
+
+2026-10-21 T026 learner native import passed at 0.23.3. Loading the native library is distinct
+from loading the frozen tokenizer assets and reconciling counted input with the backend. Next
+is metadata-only identity inspection; actual inference compatibility and explanation are pending.

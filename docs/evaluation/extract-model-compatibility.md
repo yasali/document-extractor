@@ -82,7 +82,7 @@ The current historical T024 gate binds lock
 makes that live gate stale. Preserve the accepted audit, predictions, labels and reports. This
 task does not refresh the old review or imply it covers a different dependency environment.
 
-### 2. Install the explicit extras — sync observed; import next
+### 2. Install the explicit extras — sync and native import observed
 
 ```sh
 cd /Users/Yasir.Ali/yasir_docs/document-extractor
@@ -103,7 +103,10 @@ uv run --locked --no-sync python -c 'from importlib.metadata import version; imp
 
 Expected pin: 0.23.3. Installation/import is not a real count or inference measurement.
 
-### 3. After environment review: read-only local identity inspection
+Observed 2026-10-21: learner reported `tokenizers: 0.23.3 import OK`. Native library import
+passed; frozen-asset loading/counting and model metadata have not yet been measured.
+
+### 3. Read-only local identity inspection — current next step
 
 ```sh
 uv run --locked --no-sync python -m extraction_workbench.adapters.ollama inspect --config configs/extract-model.toml

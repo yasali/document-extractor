@@ -903,3 +903,8 @@ its strict live gate; resolution is not installation or model readiness.
 reviewed lock and preserves OCR packages. Keep native import, actual tokenization/backend agreement
 and extraction compatibility as separate required observations. Hand off only the import/version
 check next; no provider operation or readiness claim follows from installation.
+
+
+2026-10-21 T026 native-import checkpoint: accept learner-reported tokenizers 0.23.3 import success.
+Proceed to learner metadata-only identity inspection. Import success does not certify the pinned
+assets/template, local/backend count agreement, schema behavior or extraction quality.

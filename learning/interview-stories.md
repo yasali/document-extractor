@@ -503,3 +503,8 @@ learner understanding. Learner sync/import/identity/probes and implementation re
 selected installed pins and editable-project identity through metadata only. Attribute setup
 execution to learner and readback to mentor. Native import and actual provider compatibility remain
 unmeasured; installation is not extraction accuracy or independent conceptual mastery.
+
+
+2026-10-21 T026 native import evidence: learner ran the command and reported tokenizers 0.23.3
+import OK. Attribute execution to learner; no independent conceptual understanding or actual
+model/counting/extraction readiness follows. Identity inspection and finite probes remain pending.

@@ -157,6 +157,9 @@
   Mentor metadata-only readback matches project/tokenizer/OCR trio/HTTPX/Jinja2/huggingface-hub
   against the unchanged reviewed lock; editable URL matches this repo. Native tokenizer import,
   actual identity/probes and review remain pending. No provider call or native import ran.
+  Learner subsequently reported `tokenizers: 0.23.3 import OK`. Native library import is observed;
+  frozen-asset loading/counting and local model identity remain unmeasured. Next is learner
+  metadata-only inspect; actual probes and review remain pending. Independent explanation unassessed.
 
 ## Collaboration and verification
 

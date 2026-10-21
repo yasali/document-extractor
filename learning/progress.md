@@ -925,3 +925,12 @@
 - No native tokenizer import or model request yet. Next learner step: import tokenizers and print
   0.23.3. Identity inspection, finite actual probes, learner review and independent explanation
   remain pending; T026 open. No source/test change or redundant regression run.
+
+
+## 2026-10-21 — T026 learner native import passed
+
+- Learner output: `tokenizers: 0.23.3 import OK`. Native import is observed through learner
+  execution; frozen-asset loading/counting and local model identity are not yet measured.
+- Next learner step is the standalone metadata-only inspect command with the model profile.
+  No mentor native import/model request, source/test change or redundant tests. Finite actual
+  probes, final learner review and independent explanation remain pending; T026 open.
