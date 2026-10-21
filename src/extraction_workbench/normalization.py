@@ -223,6 +223,16 @@ class Normalizer:
             c.code for c in self.conventions.currencies
         }:
             return None
+        # A supplied normalized value is not source proof. Reproduce extracted currency
+        # from the trusted resolver snippets before allowing it to support money. Explicit
+        # unresolved statuses above remain unresolved even when their text could parse.
+        expected = self.normalize("currency", result.sources)
+        if (
+            result.normalizer_version != NORMALIZER_VERSION
+            or field.model_dump() != expected.field.model_dump()
+            or result.findings != expected.findings
+        ):
+            raise NormalizationError("invalid_normalization_input")
         return field
 
     def normalize(

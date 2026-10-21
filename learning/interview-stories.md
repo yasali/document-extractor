@@ -588,3 +588,15 @@ parent-death helper cleanup and independent explanation remain unverified; final
 simulated verification. The bounded task is complete; 1,405 deterministic passes are software
 evidence. Actual corpus accuracy, parent-death helper ownership and independent learner mastery
 remain unverified. No later task or release was authorized.
+
+
+2026-10-21 T028 implementation: learner authorized uncertainty hardening; mentor used fixed
+source spans and the trusted resolver. Seven failing cases showed that a supplied currency context
+could disagree with source text/provenance. A narrow input check fixes that boundary; original
+normalization rules and unresolved statuses are retained. This is mentor implementation and
+contract verification, not observed corpus accuracy or independent learner mastery. Final review pending.
+
+Verification: 43 new fixed-source cases; 113 normalization and 32 mapping focused passes. The broad
+run passed 1,447 cases with one unchanged owned-helper OS permission failure; its isolated rerun
+passed. Report those separately rather than claiming one green full run. Ruff/format57/mypy24 pass.
+Prior actual proofs and corpus baselines remain unchanged; final learner review is pending.

@@ -627,3 +627,10 @@ remains unresolved even if a selected string parses. Independent learner explana
 2026-10-21 learner acceptance closes T027 implementation review. It does not demonstrate an
 independent explanation of repair eligibility, verify actual corpus behavior or resolve process
 lifecycle limits. Keep those evidence categories separate when describing project progress.
+
+
+2026-10-21 T028: unreadable printing can have an observed region and geometry without tokens or
+a recognized value. Missingness requires complete coverage; zero requires printed evidence. A
+serialized USD assertion is not proof that its source says USD. Rechecking source normalization
+rejects mismatched values/provenance without guessing an interpretation or rounding precision.
+Independent learner explanation remains unassessed; fixed-span checks are contract evidence.

@@ -391,6 +391,20 @@
   mapping, parent-death helper cleanup/lock inheritance, automatic planning or independent mastery.
   Those gaps and prior failures/proofs remain explicit. Closure is documentation-only;
   T028 uncertainty normalization and later implementation require separate approval.
+- Learner approved T028 with Approve after the next separate uncertainty-normalization task was
+  named. Concrete scope is docs/evidence/extract/T028.md. Allowed: normalization.py, new
+  tests/unit/test_uncertainty.py and named records. Mentor deterministic/static and existing
+  owned temporary process/socket/regression checks with disposable migrations are delegated.
+  No provider/tokenizer, corpus/evaluation/runtime operation, dependency/profile/template/scorer
+  change or later task is authorized. Seven fixed-source cases reproduced currency context
+  assertions that could disagree with source text/provenance; a ten-line source fix now checks
+  extracted currency against trusted source normalization. Existing v1 output rules and explicit
+  unresolved statuses remain. Verification: 43 new / 113 total normalization passes, 32 mapping
+  integration passes; broad run 1,447 passed and four real-provider exclusions with one unchanged
+  helper os.killpg PermissionError. Its unchanged isolated rerun passed. These are 1,448 passing
+  observations across runs, not one green full-suite run. Ruff/format57/mypy24 pass; all four
+  actual model proof packs and protected files unchanged. Final learner review remains pending;
+  T028 unchecked, no real mapping/corpus accuracy or independent mastery claim.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

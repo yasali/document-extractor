@@ -1094,3 +1094,24 @@
   and independent explanation remain unverified. Prior failures and actual proofs stay intact.
 - Documentation-only closure; no source/test/provider/environment change or redundant test run.
   T028 uncertainty normalization is next and requires its own approval.
+
+
+## 2026-10-21 — T028 approved; fixed-source uncertainty hardening implemented
+
+- Learner approved the next named task. Mentor recorded its allowed/protected scope before edits
+  and added fixed-source resolver/span uncertainty tests independent of providers or labels.
+- Initial 36 passes / seven failures reproduced a supplied currency-context assertion accepting
+  values/provenance inconsistent with trusted source normalization. A ten-line source check fixes
+  this while preserving explicit unresolved contexts and existing output grammar/scales.
+- Focused 113 normalization / 32 T027 integration checks pass; Ruff/format57/mypy24 pass. Full
+  regression is running. No real provider/tokenizer, corpus/runtime or environment operation.
+- T028 stays unchecked pending verification and final review. T029 and later work unapproved;
+  optional tokenless-evidence checkpoint offered, independent explanation unassessed.
+
+- Final mentor checks: 113 normalization and 32 model-mapping passes; broad run 1,447 passed and
+  four real-provider exclusions with one unchanged helper killpg OS PermissionError in 136.72s.
+  Unchanged isolated cleanup rerun passed. These are 1,448 passing observations across runs;
+  no single green full run is claimed. Ruff/format57/mypy24 pass.
+- All actual model proofs/member hashes and 75 protected tracked paths remain unchanged. No source
+  other than the approved ten-line normalization fix changed. Final learner review next; T028
+  remains unchecked. Actual corpus quality and independent conceptual explanation remain unassessed.

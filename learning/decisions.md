@@ -987,3 +987,10 @@ T030/T031 parent-death ownership limitations remain explicit rather than claimed
 Close the bounded saved-observation mapping/shape-repair/merge task on its recorded deterministic
 evidence. Preserve actual-evaluation and parent-death ownership gaps; do not turn review approval
 into a readiness or mastery claim. No later task is authorized; T028 needs separate scope approval.
+
+
+2026-10-21 T028: learner approved uncertainty normalization. Reproduce any extracted currency
+context from its trusted resolver snippets before money normalization; matching supported values
+and configuration hashes alone do not bind field evidence/raw text/rule. Preserve explicit unresolved
+status rather than promoting readable-looking text. Retain original v1 output grammar/scales and
+protected tests; no model assertion, locale or label supplies missing facts. Actual evaluation stays T029.
