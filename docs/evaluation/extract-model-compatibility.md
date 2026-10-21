@@ -75,14 +75,14 @@ wheels before environment synchronization. Do not use --upgrade or fabricate a l
 Observed 2026-10-21: learner resolved 89 packages; mentor verified two additions, no existing pin
 changes, unchanged active common-package edges on this Mac and the compatible tokenizer wheel.
 httpx2-jsfetch is Emscripten-only. Reviewed lock c041113db29de99789205b725cf5e693a5caff599dbb28276aea4018daea1401.
-Environment synchronization and native import remain pending.
+Learner synchronization subsequently succeeded; native import remains pending.
 
 The current historical T024 gate binds lock
 45a3dd91fa2c5791c55c8433be92d18d1a9938f1e041483b8d35bfafded8e343. Updating it deliberately
 makes that live gate stale. Preserve the accepted audit, predictions, labels and reports. This
 task does not refresh the old review or imply it covers a different dependency environment.
 
-### 2. Install the explicit extras — current next step
+### 2. Install the explicit extras — sync observed; import next
 
 ```sh
 cd /Users/Yasir.Ali/yasir_docs/document-extractor
@@ -91,7 +91,9 @@ uv sync --locked --extra ocr-paddle --extra model-ollama --python 3.12 --no-pyth
 
 The project-only build exception preserves the existing T020 editable-install solution; registry
 dependencies still require wheels. Keeping both extras avoids removing the installed OCR group.
-This command's uv options were checked against local help; no T026 sync has been executed yet.
+Learner sync succeeded on 2026-10-21: tokenizer 0.23.3 installed and editable project rebuilt.
+Mentor metadata readback matches the reviewed pins and confirms the retained OCR trio. This
+installation result does not prove native import or model compatibility.
 
 Then inspect the installed pin and native import:
 

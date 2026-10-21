@@ -915,3 +915,13 @@
 - No sync, actual tokenizer import, model request, source/test change or redundant tests. Next is
   learner explicit-extra sync, then import/version, metadata inspection, actual probes and review.
   T026 remains open; independent explanation remains unassessed.
+
+
+## 2026-10-21 — T026 learner sync succeeded; import next
+
+- Learner sync installed tokenizers 0.23.3 and rebuilt the editable project; 89 resolved, one
+  replaced and two installed. Mentor metadata-only readback matches the reviewed lock for project,
+  tokenizer, OCR trio, HTTPX, Jinja2 and huggingface-hub; editable URL is this repo. Lock unchanged.
+- No native tokenizer import or model request yet. Next learner step: import tokenizers and print
+  0.23.3. Identity inspection, finite actual probes, learner review and independent explanation
+  remain pending; T026 open. No source/test change or redundant regression run.

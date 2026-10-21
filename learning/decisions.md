@@ -897,3 +897,9 @@ pin/removal/retained artifact changes. Evaluate universal dependency markers for
 Emscripten-only jsfetch is inactive; common-package active edges are unchanged on this Mac.
 Proceed to learner explicit-extra sync. Preserve historical audit meaning as the new lock stales
 its strict live gate; resolution is not installation or model readiness.
+
+
+2026-10-21 T026 environment checkpoint: accept learner sync after metadata readback matches the
+reviewed lock and preserves OCR packages. Keep native import, actual tokenization/backend agreement
+and extraction compatibility as separate required observations. Hand off only the import/version
+check next; no provider operation or readiness claim follows from installation.

@@ -153,6 +153,10 @@
   dependency edges are unchanged on Python 3.12/darwin/arm64; tokenizer wheel/tag/hash verified.
   New lock c041113db29de99789205b725cf5e693a5caff599dbb28276aea4018daea1401 stales the old strict T024 live gate;
   preserve historical artifacts. Learner sync/import/identity/actual probes/review remain pending.
+  Learner sync subsequently succeeded: tokenizers 0.23.3 installed and editable project rebuilt.
+  Mentor metadata-only readback matches project/tokenizer/OCR trio/HTTPX/Jinja2/huggingface-hub
+  against the unchanged reviewed lock; editable URL matches this repo. Native tokenizer import,
+  actual identity/probes and review remain pending. No provider call or native import ran.
 
 ## Collaboration and verification
 

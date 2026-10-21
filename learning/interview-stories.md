@@ -497,3 +497,9 @@ platform markers and tokenizer wheel compatibility. No existing pins or artifact
 The Emscripten-only added dependency is inactive on this Mac. This demonstrates a reviewed
 resolution checkpoint, not installed native compatibility, extraction quality or independent
 learner understanding. Learner sync/import/identity/probes and implementation review remain pending.
+
+
+2026-10-21 T026 setup evidence: learner synchronized explicit model/OCR extras; mentor verified
+selected installed pins and editable-project identity through metadata only. Attribute setup
+execution to learner and readback to mentor. Native import and actual provider compatibility remain
+unmeasured; installation is not extraction accuracy or independent conceptual mastery.

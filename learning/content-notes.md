@@ -539,3 +539,9 @@ retained pins/artifacts and compatible tokenizer wheel. A universal lock can con
 Emscripten-only dependency that will not install on macOS. Resolution, platform selection,
 installation, native import and actual model compatibility are separate observations. Sync/probes
 remain pending; independent conceptual explanation is not inferred.
+
+
+2026-10-21 T026 installed metadata matches the reviewed pins, including tokenizer 0.23.3 and the
+retained OCR trio. Distribution metadata can be inspected without loading a native extension.
+A successful sync does not prove native import or real model compatibility. Learner import check
+is next; conceptual explanation remains unassessed.
