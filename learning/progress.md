@@ -1064,3 +1064,23 @@
   all prior runs and unknown backend compute stop remain explicit.
 - Documentation-only closure; no source/test/environment/provider changes or redundant checks.
   Independent conceptual explanation and corpus accuracy remain unassessed.
+
+
+## 2026-10-21 — T027 approved and implemented; verification in progress
+
+- Learner approved the next separate mapping/shape-repair/merge task. Mentor recorded bounded scope
+  before edits and added only the explicit saved-observation stage, trusted merge and new tests.
+- Same frozen units/schema/model and shared remaining deadline bound the optional second call.
+  Valid wrong source selections stay measurable; coverage/evidence failures are not schema repair.
+- Original native/public paths, templates/contracts/lock/profiles, fixtures/scorer/evaluation and
+  all actual provider evidence are protected. All new verification is simulated/disposable.
+- Full regression is running. T027 stays unchecked until verified evidence and final learner review;
+  T028 and later work unapproved. Optional repair-eligibility checkpoint offered; independent
+  explanation unassessed. Real fixed-observation evaluation and deeper lifecycle drills remain later.
+
+- Final mentor verification: 32 new cases; 1,405 total deterministic passes, four real-provider
+  exclusions in 132.35s; Ruff/format56/mypy24 pass. Focused 249-pass/one OS permission failure was
+  followed by an unchanged isolated helper rerun (1 passed in 0.95s) and passing full regression.
+- All four actual T026 proofs/member hashes unchanged; read-only current proof verification passes.
+  No actual provider mapping or corpus operation occurred. Final learner review is next, with
+  parent-death helper ownership and real evaluation limits explicit; T027 remains unchecked.

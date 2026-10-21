@@ -614,3 +614,11 @@ Learner explanation of these distinctions remains unassessed.
 labelled compatibility. It does not establish independent understanding or broader extraction
 accuracy. Preserve the distinction among software tests, the actual synthetic control and later
 corpus evaluation. Learner accepted review; conceptual explanation remains unassessed.
+
+
+2026-10-21 T027: JSON validity and field/source meaning differ. A malformed response can be eligible
+for the one repair; a complete response citing Vendor instead of ACME can pass mechanical contracts
+and still fail an independent semantic expectation. Do not correct that choice from labels.
+Missing rows are coverage failures; they cannot be hidden by publishing a subset as complete.
+Two printed identical rows retain distinct anchors and host IDs. Explicit ambiguity/unreadability
+remains unresolved even if a selected string parses. Independent learner explanation unassessed.

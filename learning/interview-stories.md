@@ -570,3 +570,15 @@ T026 final learner review remains pending.
 labelled compatibility and mentor proof verification. Evidence supports the documented implementation
 and finite control, with prior failures retained. Do not present review acceptance as independent
 mastery, unlabelled success or measured corpus accuracy. No later task implementation was authorized.
+
+
+2026-10-21 T027 implementation: learner authorized bounded model mapping and merge. Mentor drafted
+source-bound orchestration with a two-call ceiling and complete-coverage publication, then added
+simulated integration checks. Tests intentionally retain a mechanically valid wrong source value
+as a measurable semantic error. This is mentor implementation/simulated verification, not actual
+corpus extraction, independent learner coding or demonstrated mastery. Final review remains pending.
+
+Verification update: 32 new integration cases / 1,405 total deterministic passes and static checks
+passed under mentor execution. An existing cleanup test's OS permission failure passed its unchanged
+isolated rerun and final full suite. All actual prior proofs were preserved. Actual corpus behavior,
+parent-death helper cleanup and independent explanation remain unverified; final learner review next.

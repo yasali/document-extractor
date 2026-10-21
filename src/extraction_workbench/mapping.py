@@ -10,7 +10,7 @@ import re
 from collections import Counter
 from dataclasses import dataclass
 from dataclasses import field as dataclass_field
-from typing import Final, Literal
+from typing import Final, Literal, cast
 from uuid import UUID, uuid5
 
 from extraction_workbench.audit_gate import (
@@ -34,6 +34,8 @@ from extraction_workbench.contracts import (
     Finding,
     LineItem,
     MappingUnit,
+    Method,
+    ModelCall,
     MoneyField,
     PageNumber,
     PageObservation,
@@ -51,10 +53,13 @@ from extraction_workbench.provider_contracts import (
     FrozenEvidence,
     FrozenUnit,
     MappingPlan,
+    ProposedField,
     UnitContent,
     UnitContractError,
     UnitDeclaration,
+    UnitResponse,
     encoded,
+    parse_response,
     sha,
 )
 
@@ -1333,3 +1338,245 @@ def freeze_mapping_units(
         raise
     except (ValueError, TypeError, AttributeError, KeyError):
         raise UnitContractError("invalid_unit_plan", kind="invalid_evidence") from None
+
+
+class MappedModelUnit(StrictRecord):
+    frozen: FrozenUnit
+    call: ModelCall
+    response: UnitResponse
+
+
+def merge_model_units(
+    source: SourceObject,
+    document: Document,
+    attempt: Attempt,
+    observations: tuple[PageObservation, ...],
+    plan: MappingPlan,
+    completed: tuple[MappedModelUnit, ...],
+    profile: ProcessingProfile,
+) -> tuple[RulesProposal, tuple[Finding, ...]]:
+    """Merge complete source-bound model proposals; no inference or semantic correction.
+
+    Source snippets retain the existing normalizer's occurrence semantics. Ambiguous/unreadable
+    provider statuses are never promoted to extracted merely because a selected string parses.
+    """
+    rebuilt = freeze_mapping_units(
+        source,
+        document,
+        attempt,
+        observations,
+        tuple(u.content.declaration for u in plan.units),
+        profile,
+    )
+    if rebuilt != plan or tuple(c.frozen for c in completed) != plan.units:
+        raise UnitContractError("incomplete_source_coverage", kind="invalid_evidence")
+    resolver = EvidenceResolver(source, document, attempt, observations)
+    normalizer = Normalizer(profile.conventions, profile.limits)
+    scalar: dict[Role, list[tuple[str, tuple[ResolvedEvidence, ...]]]] = {
+        role: [] for role in (*_SCALAR_HEADER_ROLES, "vendor_name", "currency")
+    }
+    rows: list[tuple[FrozenUnit, int, dict[Role, tuple[str, tuple[ResolvedEvidence, ...]]]]] = []
+    findings: list[Finding] = []
+    kinds = {c.frozen.unit.kind for c in completed}
+    if not {"header", "totals"} <= kinds:
+        raise UnitContractError("incomplete_source_coverage", kind="invalid_evidence")
+    for item in completed:
+        unit, call = item.frozen, item.call
+        if call.error is not None or call.unit_id != unit.unit.unit_id:
+            raise UnitContractError("invalid_evidence", kind="invalid_evidence")
+        parsed = parse_response(
+            encoded(item.response.model_dump(mode="json")).encode(), unit, profile
+        )
+        if unit.unit.kind == "table" and tuple(r.group for r in parsed.rows) != tuple(
+            range(len(unit.content.groups))
+        ):
+            raise UnitContractError("incomplete_source_coverage", kind="invalid_evidence")
+        universe = {e.handle: e for e in unit.content.evidence}
+
+        def resolve(
+            field: ProposedField,
+            universe: dict[str, FrozenEvidence] = universe,
+            unit: FrozenUnit = unit,
+            call: ModelCall = call,
+        ) -> tuple[str, tuple[ResolvedEvidence, ...]]:
+            # Only parsed provider records enter this conversion.
+            refs = []
+            for span in field.spans:
+                e = universe[span.id]
+                page = next(p for p in observations if p.observation_id == e.observation_id)
+                assert page.method is not None
+                assert span.start is None or span.end is not None
+                reference = EvidenceReference(
+                    document_sha256=source.content_sha256,
+                    attempt_id=attempt.attempt_id,
+                    observation_id=e.observation_id,
+                    page_number=e.page_number,
+                    region_id=e.region_id,
+                    token_ids=(),
+                    raw_span=None
+                    if span.start is None
+                    else RawSpan(start=span.start, end=cast(int, span.end)),
+                    method=page.method,
+                    unit_id=unit.unit.unit_id,
+                    call_id=call.call_id,
+                )
+                refs.append(
+                    resolver.resolve_model(
+                        reference,
+                        unit=unit.unit.model_copy(update={"state": "mapped"}),
+                        call=call,
+                        role=field.role,
+                    )
+                )
+            return field.status, tuple(refs)
+
+        for field in parsed.fields:
+            scalar[field.role].append(resolve(field))
+        for row in parsed.rows:
+            rows.append((unit, row.group, {field.role: resolve(field) for field in row.fields}))
+
+    def normalize(
+        role: Role,
+        occurrences: list[tuple[str, tuple[ResolvedEvidence, ...]]],
+        currency: object = None,
+    ) -> FieldProposal:
+        from extraction_workbench.normalization import NormalizationResult
+
+        assert currency is None or isinstance(currency, NormalizationResult)
+        sources = tuple(s for _, refs in occurrences for s in refs)
+        if role in {"vendor_name", "description"} and sources:
+            # One provider field may quote several ordered text fragments. Different fields
+            # remain separate occurrences; no row/value similarity is used to join them.
+            raw = "\n".join(s.raw_text or "" for s in sources) or None
+            _bound(
+                len(raw or ""), profile.limits.max_raw_text_characters, "max_raw_text_characters"
+            )
+            values = []
+            unreadable = any(status == "unreadable" for status, _ in occurrences)
+            for _, refs in occurrences:
+                if refs:
+                    parts = [
+                        normalizer.normalize(role, (s,), unreadable=_corrupt((s,))).field
+                        for s in refs
+                    ]
+                    unreadable |= any(f.status == "unreadable" for f in parts)
+                    values.append(" ".join(f.value or "" for f in parts))
+            status: Literal["unreadable", "ambiguous", "extracted"] = (
+                "unreadable"
+                if unreadable
+                else "ambiguous"
+                if (any(s == "ambiguous" for s, _ in occurrences) or len(set(values)) != 1)
+                else "extracted"
+            )
+            if status == "extracted":
+                _bound(
+                    max(len(raw or ""), len(values[0])),
+                    profile.limits.max_vendor_characters
+                    if role == "vendor_name"
+                    else profile.limits.max_description_characters,
+                    "max_vendor_characters"
+                    if role == "vendor_name"
+                    else "max_description_characters",
+                )
+            field_type = VendorField if role == "vendor_name" else DescriptionField
+            field: FieldProposal = field_type(
+                value=values[0] if status == "extracted" else None,
+                status=status,
+                raw_text=raw,
+                evidence=tuple(s.reference for s in sources),
+                normalization_rule=f"extract-model-merge-v1/text-fragments/{profile.configuration_sha256}",
+            )
+            if status != "extracted":
+                findings.append(
+                    Finding(
+                        code="source_unreadable" if unreadable else "source_ambiguous",
+                        severity="warning",
+                        field_paths=(role,),
+                        page_numbers=tuple(sorted({r.page_number for r in field.evidence})),
+                        evidence=field.evidence,
+                        explanation="Observed model-selected text remains unresolved.",
+                    )
+                )
+            return field
+        result = normalizer.normalize(
+            role,
+            sources,
+            coverage_complete=True,
+            unreadable=any(status == "unreadable" for status, _ in occurrences),
+            currency=currency,
+        )
+        findings.extend(result.findings)
+        field = result.field
+        if any(status == "ambiguous" for status, _ in occurrences) and field.status == "extracted":
+            field = type(field).model_validate(
+                {**field.model_dump(), "value": None, "status": "ambiguous"}
+            )
+            findings.append(
+                Finding(
+                    code="source_ambiguous",
+                    severity="warning",
+                    field_paths=(role,),
+                    page_numbers=tuple(sorted({r.page_number for r in field.evidence})),
+                    evidence=field.evidence,
+                    explanation="The source proposal remains explicitly ambiguous.",
+                )
+            )
+        return field
+
+    # Currency controls supported monetary scales. Normalize it before any money fields.
+    currency_field = normalize("currency", scalar["currency"])
+    currency_sources = tuple(s for _, refs in scalar["currency"] for s in refs)
+    currency_result = normalizer.normalize("currency", currency_sources, coverage_complete=True)
+    currency_result = currency_result.model_copy(update={"field": currency_field})
+    fields: dict[str, FieldProposal] = {"currency": currency_field}
+    for role, occurrences in scalar.items():
+        if role != "currency":
+            fields[role] = normalize(
+                role, occurrences, currency_result if role in _MONEY_ROLES else None
+            )
+    items = []
+    for ordinal, (unit, group, values) in enumerate(rows):
+        row_evidence = {e.region_id: e for e in unit.content.evidence}
+        anchors = tuple(
+            EvidenceReference(
+                document_sha256=source.content_sha256,
+                attempt_id=attempt.attempt_id,
+                observation_id=row_evidence[rid].observation_id,
+                page_number=row_evidence[rid].page_number,
+                region_id=rid,
+                token_ids=(),
+                raw_span=None,
+                method=cast(
+                    Method,
+                    next(
+                        p.method
+                        for p in observations
+                        if p.observation_id == row_evidence[rid].observation_id
+                    ),
+                ),
+                unit_id=None,
+                call_id=None,
+            )
+            for rid in unit.content.groups[group]
+        )
+        row_fields = {
+            role: normalize(role, [occurrence], currency_result if role in _MONEY_ROLES else None)
+            for role, occurrence in values.items()
+        }
+        refs = anchors + tuple(ref for field in row_fields.values() for ref in field.evidence)
+        items.append(
+            LineItem.model_validate(
+                dict(
+                    row_id=uuid5(
+                        attempt.attempt_id, f"extract-model-merge-v1/{unit.unit.unit_id}/{group}"
+                    ),
+                    source_order=ordinal,
+                    page_numbers=tuple(sorted({r.page_number for r in refs})),
+                    evidence=anchors,
+                    **{role: field.model_dump() for role, field in row_fields.items()},
+                )
+            )
+        )
+    return RulesProposal.model_validate(
+        dict(line_items=tuple(items), **{r: f.model_dump() for r, f in fields.items()})
+    ), tuple(findings)

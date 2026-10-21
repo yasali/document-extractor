@@ -371,6 +371,20 @@
   unlabelled extraction failure, all prior results and unknown backend compute stop remain.
   No corpus/general readiness or independent mastery claim. Closure is documentation-only;
   T027 and later implementation require separate approval.
+- Learner approved T027 with Approve immediately after the next separate mapping/repair/merge
+  task was named. Concrete scope is docs/evidence/extract/T027.md. Allowed implementation is
+  additive mapping.py/pipeline.py, new tests/integration/test_model_mapping.py and named records;
+  model provider/contracts/templates/profiles/lock, old tests/fixtures/evaluations and public
+  interfaces remain protected. Deterministic/static checks and existing owned temporary
+  helper/socket/regression checks with disposable migrations are delegated. No actual provider,
+  acquisition, runtime/corpus operation or later task is included. Tooling is technically verified:
+  32 new / 1,405 total deterministic passes, four real-provider exclusions in 132.35s;
+  Ruff/format56/mypy24 pass. One focused owned-helper OS permission failure passed its unchanged
+  isolated rerun and final full regression. All four actual model proof packs remain unchanged;
+  final learner review remains required. The explicit stage consumes complete saved observations
+  and host declarations; it does not select layouts automatically or certify corpus accuracy.
+  Parent-death model-helper lock inheritance is unverified/not added; T030/T031 remain later scope.
+  T027 stays unchecked pending learner review; no independent mastery or actual model mapping claim.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

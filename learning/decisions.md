@@ -972,3 +972,12 @@ T026 final learner review remains required; no T027 authorization is inferred.
 Approve T026. Close the bounded tooling/labelled compatibility task without relabelling the
 unlabelled failure or corpus readiness. Preserve source-revision proof and unknown backend
 compute-stop status. T027 requires separate approval; documentation-only closure adds no runtime work.
+
+
+2026-10-21 T027 approved: implement explicit library mapping on complete saved observations and
+trusted declarations, with quotes-v3 and bound compatibility readback. Preserve one initial call
+plus one reproducible syntax/schema repair, never semantic/coverage/evidence retries. Retain all
+source/call artifacts, normalize trusted references and merge only complete coverage before existing
+transactional publication. No automatic planner, native fallback or default public route is added.
+Caller-provided text fragments are one occurrence; repeated unit proposals are distinct occurrences.
+T030/T031 parent-death ownership limitations remain explicit rather than claimed as verified.

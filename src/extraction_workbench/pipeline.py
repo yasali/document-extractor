@@ -7,6 +7,7 @@ The operator supplies an already migrated journal and existing private artifact 
 import base64
 import hashlib
 import json
+import math
 import sys
 import time
 from collections import Counter
@@ -17,6 +18,7 @@ from datetime import UTC, datetime
 from importlib.metadata import version
 from pathlib import Path
 from threading import Event
+from typing import Any, Literal, cast
 from uuid import UUID, uuid4
 
 from sqlalchemy import event, text
@@ -29,6 +31,16 @@ from extraction_workbench.adapters.ocr import (
     run_trials,
     select_trial,
     sha256,
+)
+from extraction_workbench.adapters.ollama import (
+    GenerationResult,
+    ModelError,
+    ModelIdentity,
+    ModelProbe,
+    PreparedCall,
+    ProbeSourceRevision,
+    checked_response,
+    verify_compatibility,
 )
 from extraction_workbench.artifacts import ArtifactError, ArtifactStore
 from extraction_workbench.audit_gate import (
@@ -48,10 +60,12 @@ from extraction_workbench.contracts import (
     Document,
     Failure,
     MappingUnit,
+    ModelCall,
     PageObservation,
     PageOutcome,
     SourceObject,
     StrictRecord,
+    Usage,
     VersionIdentity,
     VersionManifest,
 )
@@ -60,9 +74,23 @@ from extraction_workbench.mapping import (
     AUDITED_RULES_VERSION,
     BOUNDARY_VERSION,
     RULES_VERSION,
+    MappedModelUnit,
+    RulesMappingError,
     RulesMappingResult,
+    check_document_boundary,
+    freeze_mapping_units,
+    merge_model_units,
 )
-from extraction_workbench.normalization import NORMALIZER_VERSION
+from extraction_workbench.normalization import NORMALIZER_VERSION, NormalizationError
+from extraction_workbench.provider_contracts import (
+    QuotedResponse,
+    UnitContractError,
+    UnitDeclaration,
+    anchor_quotes,
+    encoded,
+    prompt_template,
+    sha,
+)
 from extraction_workbench.routing import (
     BoundOCRTrials,
     RoutingError,
@@ -1178,3 +1206,577 @@ class AuditedRoutedPipeline(RoutedPipeline):
             observations=observations,
             audit=self.audit,
         )
+
+
+class ModelMappingStage:
+    """Explicit saved-observation mapping entry; never selected by public CLI/API.
+
+    The caller owns acquisition and supplies an already running, correctly versioned attempt.
+    This stage freezes declarations, maps, merges and publishes or records a terminal failure.
+    Real-provider acquisition/execution is never implicit in construction or manifest creation.
+    """
+
+    pipeline_version = "extract-model-mapping-v1"
+
+    def __init__(
+        self,
+        journal: Journal,
+        files: ArtifactStore,
+        *,
+        compatibility_root: Path,
+        compatibility_source_revision: ProbeSourceRevision,
+        identity: ModelIdentity,
+        probe: ModelProbe | None = None,
+    ) -> None:
+        self.journal, self.files = journal, files
+        self.project_root = Path(__file__).resolve().parents[2]
+        database = journal.engine.url.database
+        if database is None:
+            raise PipelineError("invalid_pipeline_storage")
+        path = Path(database).resolve(strict=True)
+        self.lock_path = path.with_name(path.name + ".processing.lock")
+        self.compatibility_root = compatibility_root
+        self.compatibility_source_revision = compatibility_source_revision
+        self.identity = ModelIdentity.model_validate_json(identity.model_dump_json())
+        self.probe = probe if probe is not None else ModelProbe()
+
+    def version_manifest(self, profile: ProcessingProfile) -> VersionManifest:
+        """Bind the new mapping implementation and fixed provider policy before observations."""
+        base = _manifest(profile, self.project_root, pipeline_version=self.pipeline_version)
+        identities = tuple(v for v in base.identities if v.component not in {"manifest", "schema"})
+        package = Path(__file__).resolve().parent
+        return build_manifest(
+            identities
+            + (
+                VersionIdentity(
+                    component="model",
+                    version=self.identity.model_tag,
+                    content_sha256=self.identity.model_digest,
+                ),
+                VersionIdentity(
+                    component="tokenizer",
+                    version="extract-local-counting-v1",
+                    content_sha256=self.identity.counting_sha256,
+                ),
+                VersionIdentity(
+                    component="prompt",
+                    version="quotes-v3",
+                    content_sha256=sha(
+                        prompt_template("quotes-v3", "initial")
+                        + prompt_template("quotes-v3", "repair")
+                    ),
+                ),
+                VersionIdentity(
+                    component="schema",
+                    version="extract-model-quote-and-host-v1",
+                    content_sha256=sha(
+                        (package / "contracts.py").read_bytes()
+                        + (package / "provider_contracts.py").read_bytes()
+                    ),
+                ),
+            ),
+            mode="model",
+        )
+
+    def _compatibility(self, profile: ProcessingProfile) -> None:
+        verify_compatibility(
+            self.compatibility_root,
+            profile,
+            self.identity,
+            prompt_revision="quotes-v3",
+            source_revision=self.compatibility_source_revision,
+        )
+
+    def run(
+        self,
+        source: SourceObject,
+        document: Document,
+        attempt: Attempt,
+        observations: tuple[PageObservation, ...],
+        declarations: tuple[UnitDeclaration, ...],
+        profile: ProcessingProfile,
+        *,
+        deadline: float,
+        cancelled: Event | None = None,
+    ) -> PipelineRun:
+        # Do not reset an existing unit history or create a new call budget by rerunning a stage.
+        if (
+            not isinstance(deadline, (int, float))
+            or isinstance(deadline, bool)
+            or not math.isfinite(deadline)
+            or deadline > time.monotonic() + profile.limits.attempt_deadline_seconds
+            or attempt.state != "running"
+            or self.journal.get_attempt(attempt.attempt_id) != attempt
+            or self.journal.get_source(source.content_sha256) != source
+            or self.journal.get_document(document.document_id) != document
+        ):
+            raise PipelineError("invalid_model_mapping_request")
+        with OwnershipLock(self.lock_path):
+            with self.journal.engine.connect() as connection:
+                count: int = connection.execute(
+                    text("SELECT count(*) FROM mapping_units WHERE attempt_id=:id"),
+                    {"id": str(attempt.attempt_id)},
+                ).scalar_one()
+                records: list[str] = list(
+                    connection.execute(
+                        text(
+                            "SELECT record FROM page_observations "
+                            "WHERE attempt_id=:id ORDER BY page_number"
+                        ),
+                        {"id": str(attempt.attempt_id)},
+                    ).scalars()
+                )
+                saved = tuple(PageObservation.model_validate_json(raw) for raw in records)
+            if (
+                count
+                or saved != observations
+                or attempt.version_manifest != self.version_manifest(profile)
+            ):
+                raise PipelineError("invalid_model_mapping_request")
+            self._compatibility(profile)
+            self.files.read_bytes(
+                source.artifact_id,
+                lookup=self.journal.get_artifact,
+                max_bytes=profile.limits.max_upload_bytes,
+            )
+            # The caller propagates its monotonic deadline; saved elapsed acquisition time
+            # additionally prevents treating an old running attempt as a fresh full allowance.
+            assert attempt.started_at is not None
+            elapsed = max(0.0, (datetime.now(UTC) - attempt.started_at).total_seconds())
+            deadline = min(
+                deadline,
+                time.monotonic() + max(0.0, profile.limits.attempt_deadline_seconds - elapsed),
+            )
+            return self._run_mapping(
+                source, document, attempt, observations, declarations, profile, deadline, cancelled
+            )
+
+    def _run_mapping(
+        self,
+        source: SourceObject,
+        document: Document,
+        attempt: Attempt,
+        observations: tuple[PageObservation, ...],
+        declarations: tuple[UnitDeclaration, ...],
+        profile: ProcessingProfile,
+        deadline: float,
+        cancelled: Event | None,
+    ) -> PipelineRun:
+        artifacts: list[Artifact] = []
+        receipts: list[WorkerReceipt] = []
+        calls: list[ModelCall] = []
+        completed: list[MappedModelUnit] = []
+        units: list[MappingUnit] = []
+        active: MappingUnit | None = None
+        trace = TraceRecorder(self.journal, self.files, attempt.attempt_id)
+        # Bound JSON transport diagnostics separately from original-source/page limits.
+        budget = (
+            12 * profile.limits.provider_response_bytes
+            + 2048
+            * (
+                profile.limits.max_page_characters
+                + profile.limits.max_page_regions
+                + profile.limits.max_page_tokens
+            )
+            * source.page_count
+        )
+
+        def check() -> None:
+            if cancelled is not None and cancelled.is_set():
+                raise ModelError("model_cancelled")
+            if time.monotonic() >= deadline:
+                raise ModelError("stage_timeout")
+
+        def failure(code: str) -> Failure:
+            return Failure(
+                code=code,
+                message="Model mapping failed; inspect its retained diagnostics.",
+                stage="mapping",
+                document_id=document.document_id,
+                attempt_id=attempt.attempt_id,
+                page_number=active.primary_page if active else None,
+                unit_id=active.unit_id if active else None,
+                limit_name="attempt_deadline_seconds" if code == "stage_timeout" else None,
+                configured_limit=profile.limits.attempt_deadline_seconds
+                if code == "stage_timeout"
+                else None,
+                observed_value=None,
+                retryable=False,
+            )
+
+        def store(data: bytes, kind: str = "trace_diagnostic") -> Artifact:
+            # Failure diagnostics must still be retained when the execution deadline expires.
+            artifact = self.files.put(
+                (data,), kind=kind, media_type="application/json", max_bytes=budget
+            )
+            self.journal.register_artifact(
+                artifact,
+                attempt.attempt_id,
+                verify=lambda _: self.files.read_bytes(
+                    artifact.artifact_id, lookup=lambda _: artifact, max_bytes=budget
+                ),
+            )
+            artifacts.append(artifact)
+            return artifact
+
+        try:
+            check()
+            boundary = check_document_boundary(source, document, attempt, observations)
+            store(boundary.model_dump_json().encode())
+            if boundary.failure:
+                raise ModelError(boundary.failure.code)
+            plan = freeze_mapping_units(
+                source, document, attempt, observations, declarations, profile
+            )
+            if not {"header", "totals"} <= {u.unit.kind for u in plan.units}:
+                raise ModelError("incomplete_source_coverage")
+            store(plan.model_dump_json().encode())
+            for frozen in plan.units:
+                self.journal.save_unit(frozen.unit)
+                units.append(frozen.unit)
+            trace.emit("mapping", "started")
+            for index, frozen in enumerate(plan.units):
+                check()
+                active = frozen.unit.model_copy(update={"state": "mapping"})
+                self.journal.save_unit(active)
+                prior = None
+                repair_kind: Literal["syntax", "schema"] | None = None
+                for number in (1, 2):
+                    check()
+                    call_deadline = min(
+                        deadline, time.monotonic() + profile.limits.model_call_seconds
+                    )
+                    raw: dict[str, Any]
+                    worker_error = None
+                    try:
+                        raw = self.probe.run_unit(
+                            profile,
+                            frozen,
+                            expected_identity=self.identity,
+                            repair_output=prior,
+                            repair_kind=repair_kind,
+                            deadline=call_deadline,
+                            cancelled=cancelled,
+                            prompt_revision="quotes-v3",
+                        )
+                    except ModelError as error:
+                        worker_error = error.code
+                        raw = dict(
+                            error_code=error.code,
+                            events=error.events,
+                            receipt=error.receipt.model_dump(mode="json")
+                            if error.receipt
+                            else None,
+                        )
+                    diagnostic = store(encoded(raw).encode(), "model_response")
+                    if raw.get("receipt") is not None:
+                        receipt = WorkerReceipt.model_validate(raw["receipt"])
+                        receipts.append(receipt)
+                        if not receipt.reaped or (worker_error is None and receipt.returncode != 0):
+                            raise ModelError("invalid_model_worker_reply")
+                    else:
+                        raise ModelError(worker_error or "invalid_model_worker_reply")
+                    events = raw.get("events")
+                    if (
+                        not isinstance(events, list)
+                        or not events
+                        or events[0].get("event") != "prepared"
+                    ):
+                        raise ModelError(worker_error or "invalid_model_worker_reply")
+                    prepared = PreparedCall.model_validate_json(encoded(events[0]["call"]))
+                    if (
+                        prepared.identity != self.identity
+                        or prepared.prepared.unit != frozen
+                        or prepared.prompt_revision != "quotes-v3"
+                        or prepared.prepared.phase != ("initial" if number == 1 else "repair")
+                    ):
+                        raise ModelError("invalid_model_worker_reply")
+                    request = store(prepared.model_dump_json().encode(), "model_request")
+                    result = None
+                    response = None
+                    code = worker_error
+                    kind: (
+                        Literal["syntax", "schema", "invalid_evidence", "semantic", "truncated"]
+                        | None
+                    ) = None
+                    if worker_error is None:
+                        payload = raw["result"]
+                        if not isinstance(payload, dict) or payload.get(
+                            "call"
+                        ) != prepared.model_dump(mode="json"):
+                            raise ModelError("invalid_model_worker_reply")
+                        result = GenerationResult.model_validate_json(
+                            encoded(payload["generation"])
+                        )
+                        if result.request_sha256 != prepared.request_sha256:
+                            raise ModelError("invalid_model_worker_reply")
+                        code = result.error_code
+                        if (result.status == "passed") != (code is None):
+                            raise ModelError("invalid_model_worker_reply")
+                        if (
+                            result.wire_base64 is not None
+                            and sha(base64.b64decode(result.wire_base64, validate=True))
+                            != result.wire_sha256
+                        ):
+                            raise ModelError("invalid_model_worker_reply")
+                        if result.status == "passed":
+                            if (
+                                result.wire_base64 is None
+                                or not result.wire_complete
+                                or result.done_reason != "stop"
+                                or result.usage.input_tokens != prepared.backend_expected_tokens
+                                or result.usage.output_tokens is None
+                                or result.usage.output_tokens
+                                >= profile.limits.output_reserve_tokens
+                            ):
+                                code = "model_incompatible"
+                            else:
+                                checked_response(prepared, result, profile)
+                                assert result.response is not None
+                                response = anchor_quotes(
+                                    result.response.encode(), frozen, profile
+                                ).proposal
+                                if frozen.unit.kind == "table" and tuple(
+                                    r.group for r in response.rows
+                                ) != tuple(range(len(frozen.content.groups))):
+                                    code = "incomplete_source_coverage"
+                        else:
+                            if result.validation_error_kind not in {
+                                None,
+                                "syntax",
+                                "schema",
+                                "invalid_evidence",
+                                "semantic",
+                                "truncated",
+                            }:
+                                raise ModelError("invalid_model_worker_reply")
+                            kind = cast(
+                                Literal[
+                                    "syntax", "schema", "invalid_evidence", "semantic", "truncated"
+                                ]
+                                | None,
+                                result.validation_error_kind,
+                            )
+                            # Reproduce shape failure; coverage errors cannot be repaired.
+                            if (
+                                kind in {"syntax", "schema"}
+                                and code == "invalid_model_output"
+                                and result.response is not None
+                            ):
+                                try:
+                                    anchor_quotes(result.response.encode(), frozen, profile)
+                                except UnitContractError as error:
+                                    if error.kind != kind:
+                                        code = "invalid_model_worker_reply"
+                                        kind = None
+                                    elif kind == "schema":
+                                        try:
+                                            QuotedResponse.model_validate_json(result.response)
+                                        except ValueError:
+                                            pass
+                                        else:
+                                            code = "incomplete_source_coverage"
+                                            kind = None
+                                else:
+                                    code = "invalid_model_worker_reply"
+                                    kind = None
+                    if time.monotonic() >= call_deadline:
+                        code = "stage_timeout" if time.monotonic() >= deadline else "model_timeout"
+                        kind = None
+                    if cancelled is not None and cancelled.is_set():
+                        code = "model_cancelled"
+                        kind = None
+                    call = ModelCall(
+                        call_id=uuid4(),
+                        unit_id=active.unit_id,
+                        call_number=number,
+                        unit_input_sha256=active.input_sha256,
+                        model_sha256=self.identity.model_digest,
+                        prompt_sha256=prepared.prepared.prompt_sha256,
+                        schema_sha256=prepared.prepared.schema_sha256,
+                        request_artifact_id=request.artifact_id,
+                        response_artifact_id=diagnostic.artifact_id,
+                        usage=result.usage
+                        if result
+                        else Usage(input_tokens=None, output_tokens=None),
+                        duration=result.elapsed_seconds if result else receipts[-1].elapsed_seconds,
+                        finish_reason=result.done_reason if result else None,
+                        error=failure(code).model_copy(update={"stage": "model"}) if code else None,
+                        validation_error_kind=kind,
+                    )
+                    self.journal.record_call(call)
+                    calls.append(call)
+                    trace.emit(
+                        "model",
+                        "failed" if code else "succeeded",
+                        page_number=active.primary_page,
+                        unit_id=active.unit_id,
+                        call_id=call.call_id,
+                        error=call.error,
+                        artifact_ids=(request.artifact_id, diagnostic.artifact_id),
+                        usage=call.usage,
+                    )
+                    if code is None:
+                        assert response is not None
+                        completed.append(
+                            MappedModelUnit(frozen=frozen, call=call, response=response)
+                        )
+                        break
+                    if (
+                        number == 1
+                        and code == "invalid_model_output"
+                        and kind in {"syntax", "schema"}
+                        and profile.limits.shape_repairs_per_unit == 1
+                        and result is not None
+                        and result.wire_complete
+                        and result.done_reason == "stop"
+                        and result.usage.input_tokens == prepared.backend_expected_tokens
+                        and result.usage.output_tokens is not None
+                        and result.usage.output_tokens < profile.limits.output_reserve_tokens
+                    ):
+                        assert result.response is not None
+                        prior = result.response.encode()
+                        repair_kind = cast(Literal["syntax", "schema"], kind)
+                    else:
+                        raise ModelError(code)
+                active = active.model_copy(update={"state": "mapped"})
+                units[index] = active
+                self.journal.save_unit(active)
+            check()
+            proposal, findings = merge_model_units(
+                source, document, attempt, observations, plan, tuple(completed), profile
+            )
+            candidate = CandidateExtraction.model_validate(
+                dict(
+                    **proposal.model_dump(),
+                    schema_version=SCHEMA_VERSION,
+                    document_id=document.document_id,
+                    attempt_id=attempt.attempt_id,
+                    extraction_id=uuid4(),
+                    pipeline_id=attempt.version_manifest.pipeline_id,
+                    document_type=boundary.document_type,
+                    document_type_evidence=tuple(
+                        ref
+                        for anchor in boundary.anchors
+                        if anchor.kind in {"identity", "type"}
+                        for ref in anchor.evidence
+                    ),
+                    page_outcomes=tuple(
+                        PageOutcome(
+                            observation_id=p.observation_id,
+                            attempt_id=p.attempt_id,
+                            page_number=p.page_number,
+                            state="observed",
+                            method=p.method,
+                            error=None,
+                        )
+                        for p in observations
+                    ),
+                    findings=findings,
+                    processing_outcome="complete",
+                    proposal_only=True,
+                )
+            )
+            self._compatibility(profile)
+            check()
+            trace.emit("mapping", "succeeded")
+            trace.emit("candidate", "started")
+            artifact = store(candidate.model_dump_json().encode(), "candidate")
+            terminal = attempt.model_copy(
+                update={"state": "succeeded", "finished_at": datetime.now(UTC)}
+            )
+            envelope = CandidateEnvelope(
+                source=source,
+                document=document,
+                attempt=terminal,
+                observations=observations,
+                units=tuple(units),
+                model_calls=tuple(calls),
+                mode="model",
+                currency_policy=profile.currency_policy,
+                candidate=candidate,
+                candidate_record=Candidate(
+                    candidate_id=candidate.extraction_id,
+                    attempt_id=attempt.attempt_id,
+                    schema_version="extract-v1",
+                    candidate_artifact_id=artifact.artifact_id,
+                    proposal_only=True,
+                ),
+            )
+            with _publication_guard(
+                self.journal, deadline, profile.limits.attempt_deadline_seconds
+            ):
+                self.journal.publish(
+                    envelope,
+                    artifact,
+                    verify=lambda a: self.files.read_bytes(
+                        a.artifact_id, lookup=self.journal.get_artifact, max_bytes=budget
+                    ),
+                )
+            trace.emit("candidate", "succeeded", artifact_ids=(artifact.artifact_id,))
+            trace.emit("attempt", "succeeded")
+            return PipelineRun(
+                attempt=terminal,
+                candidate=candidate,
+                observations=observations,
+                workers=tuple(receipts),
+                artifacts=tuple(artifacts),
+            )
+        except (Exception, KeyboardInterrupt) as error:
+            current = self.journal.get_attempt(attempt.attempt_id)
+            if current is None or current.state != "running":
+                raise PipelineError(
+                    "publication_outcome_unknown", attempt_id=attempt.attempt_id
+                ) from None
+            code = (
+                "model_cancelled"
+                if isinstance(error, KeyboardInterrupt)
+                else error.code
+                if isinstance(error, ModelError)
+                else str(error)
+                if isinstance(error, (UnitContractError, NormalizationError, RulesMappingError))
+                else "stage_failed"
+            )
+            reason = failure(code)
+            if isinstance(error, (NormalizationError, RulesMappingError)):
+                reason = reason.model_copy(
+                    update={
+                        "limit_name": error.limit_name,
+                        "configured_limit": error.configured_limit,
+                        "observed_value": error.observed_value,
+                    }
+                )
+            try:
+                store(
+                    encoded({"error_code": code, "diagnostic_type": type(error).__name__}).encode()
+                )
+                trace.emit(
+                    "mapping",
+                    "failed",
+                    error=reason,
+                    page_number=active.primary_page if active else None,
+                    unit_id=active.unit_id if active else None,
+                )
+                if active is not None and active.state == "mapping":
+                    self.journal.save_unit(
+                        active.model_copy(update={"state": "failed", "error": reason})
+                    )
+                terminal = attempt.model_copy(
+                    update={
+                        "state": "interrupted" if code == "model_cancelled" else "failed",
+                        "finished_at": datetime.now(UTC),
+                        "reason": reason,
+                    }
+                )
+                self.journal.update_attempt(terminal)
+            except Exception:
+                raise PipelineError(
+                    "publication_outcome_unknown", attempt_id=attempt.attempt_id
+                ) from None
+            return PipelineRun(
+                attempt=terminal,
+                candidate=None,
+                observations=observations,
+                workers=tuple(receipts),
+                artifacts=tuple(artifacts),
+            )
