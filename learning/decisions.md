@@ -1140,3 +1140,18 @@ verification. Repeat the live controlled checks and read saved journals/receipts
 do not insist the learner rerun delegated work or ask for duplicate acceptance. Distinguish mentor
 verification from independent learner explanation. Close T032 and present T033's concrete allowed/
 protected scope separately; prior task acceptance does not approve all later implementation.
+
+
+2026-10-21 implement the approved T033 preflight gap within cli.py: check the public native-only
+mode and required package metadata before opening storage. Missing capability returns the existing
+safe code/exit3, preserving explicit unavailable versus failed processing. Do not turn installed
+metadata or matching asset hashes into provider readiness. Preserve API/provider/scorer contracts
+and existing native behavior. Use genuine subprocess outcomes and an inert owned cancellation
+helper for the bounded saved drill, separate from real provider/corpus quality.
+
+
+2026-10-21 accept final T0331,649-case deterministic regression and87 focused/static checks as
+software evidence. Do not repeat passing checks without a new concern. Hand off the explicitly
+bounded permanent CLI outcome drill in a fresh directory; its own expected failures are preserved
+as outcomes, not corpus-quality waivers. Keep task open until meaningful execution/readback and
+final learner review or explicit delegation. No later task/provider work is authorized.

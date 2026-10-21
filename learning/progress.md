@@ -1353,3 +1353,27 @@
   Closed T032 without source/test changes or redundant regression. Understanding unassessed.
 -32/40 Extract tasks closed; eight remain. Next exact step: review bounded T033 CLI exit/capability
   proposal. No T033 implementation or provider/corpus operation is authorized yet.
+
+
+## 2026-10-21 — T033 approved and implemented; final regression pending
+
+- Added32 controlled CLI cases and a15-command saved synthetic outcome drill. Four red preflight
+  cases reproduced runtime opening before missing-native/unsupported-model rejection. cli.py now
+  returns3/provider_unavailable before runtime access; stale serve help also corrected.
+-32 new passes21.20s;87 focused passes30.07s; Ruff/format65/mypy25 pass. Final full regression
+  pending. Actual controlled SIGINT retains an interrupted attempt and reaped inert owned worker.
+- Meaningful saved-drill execution/readback/final review remains learner-owned unless delegated.
+  New var/t033-cli-outcomes-v1 path confirmed absent. No OCR/model/corpus or existing runtime
+  operation; later tasks unapproved. Independent explanation remains unassessed.
+
+
+## 2026-10-21 — T033 final checks pass; meaningful command handed off
+
+- Full deterministic regression1,649 passed/four real-provider exclusions207.87s, plus87 focused
+  and static65/25 checks. No final code/support edits afterward. Mentor read-only temporary pack
+  verification confirms35 members/all15 exits/current hashes and three retained attempt states.
+- Supplied one learner Terminal block for --drill at new var/t033-cli-outcomes-v1. It runs finite
+  genuine CLI commands on a new synthetic runtime, with an intentional owned-helper SIGINT.
+  This permanent execution is not yet observed; no provider acquisition or real OCR/model call.
+- T033 unchecked for meaningful execution/readback/final review. Later tasks unapproved;
+  independent explanation remains unassessed. No additional deterministic checks are needed now.

@@ -777,3 +777,18 @@ Tab continues to a source selector and Refresh retains incomplete history withou
 script/URL/instruction content stays literal in the controlled native case.19 artifact hashes and
 two original attempts verify after browser actions. These are mentor-observed checks under explicit
 learner delegation; independent conceptual explanation and general external validity stay unassessed.
+
+
+2026-10-21 T033 controls distinguish process failure from successful inspection of its retained
+failure. They also reproduce why capability prerequisites belong before runtime construction:
+otherwise unavailable dependencies can produce a misleading storage/operation failure.32 new/87
+focused checks and static checks pass after the narrow CLI fix; full regression is pending.
+Source-backed proposal completeness, command completion, correct fields and approval remain separate.
+No independent learner explanation or actual OCR/model readiness is inferred.
+
+
+2026-10-21 T033 final regression passes1,649 cases with four actual-provider exclusions. The saved
+software matrix checks0/1/2/3/4/130 while retaining separate succeeded/failed/interrupted attempts.
+Its overall pass reflects expected command semantics, not success of every extraction.35 member
+hashes/current source identity verify in the mentor disposable run; permanent learner run and
+independent explanation remain pending. No scorer/corpus or model-quality conclusion follows.

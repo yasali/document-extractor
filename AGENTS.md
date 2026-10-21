@@ -624,3 +624,18 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   Owned server/tab cleaned up; no source/test/provider changes at closure. T032 complete with
   prior verification limits intact. This is mentor verification under delegation, not independent
   learner understanding. T033 proposal is in T033.md; implementation remains unapproved.
+
+- Learner approved concrete T033 scope on2026-10-21, including deterministic/static/disposable
+  CLI/owned-process checks.32 new cases and saved15-case drill support implemented. cli.py only
+  production edits add native-package/public-mode prerequisite checks before runtime open and
+  correct stale serve help.87 focused passes plus Ruff/format65/mypy25 pass; four initial red
+  preflight cases remain recorded. Final regression and meaningful learner drill/readback/final
+  review pending; T033 unchecked. No provider/public-mode wiring, old-test/scorer/schema/profile/
+  dependency change, real OCR/model or existing runtime operation. T034 onward unapproved.
+
+- T033 final deterministic regression passes1,649 cases/four real-provider exclusions in207.87s,
+  plus87 focused and Ruff/format65/mypy25 checks. Final code/support unchanged afterward. Mentor
+  temporary pack readback verifies35 members/15 actual exits/current CLI-support-lock hashes and
+  succeeded/failed/interrupted journals; it is not learner meaningful execution. Exact new-path
+  learner command is in T033.md. T033 remains open for that execution/readback/final review unless
+  explicitly delegated. No permanent pack generated, actual OCR/model or corpus operation by mentor.

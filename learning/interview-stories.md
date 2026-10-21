@@ -737,3 +737,17 @@ matched. Mentor repeated the live controls, verified saved state and cleaned up 
 T032 closes with1,617 deterministic passes and bounded browser evidence; prior failures remain.
 Attribute the review to mentor under delegation, not learner independent testing or mastery. Next
 T033 is a separate concrete proposal for CLI failure/capability semantics, with no implementation.
+
+
+2026-10-21 learner approved T033. Mentor wrote CLI outcome controls and reproduced four missing/
+unsupported-capability preflight cases reaching storage too early. Fixed cli.py only to report
+safe exit3 before runtime access, then verified32 new/87 focused cases and static checks. Owned
+SIGINT interruption and successful reads of failed attempts are retained. Full regression and
+learner meaningful drill/review pending; attribution stays mentor implementation under delegation.
+
+
+2026-10-21 T033 implementation verification is complete:1,649 full/87 focused passes and static
+checks. Mentor verified the disposable saved matrix and retained source/history identities. The
+learner has one meaningful new-runtime drill to execute; this is still pending, not delegated by
+scope approval alone. Keep authorship/testing attribution accurate and make no independent learner
+mastery, actual-provider readiness or corpus-quality claim from these contract checks.

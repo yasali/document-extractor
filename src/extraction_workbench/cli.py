@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     from extraction_workbench.config import ProcessingProfile
 
 ROOT = Path(__file__).resolve().parents[2]
+NATIVE_DISTRIBUTIONS = ("pdfplumber", "pypdfium2", "pillow")
 
 
 def doctor_report(profile: ProcessingProfile | None = None) -> dict[str, Any]:
@@ -61,7 +62,7 @@ def doctor_report(profile: ProcessingProfile | None = None) -> dict[str, Any]:
     return {
         "versions": versions,
         "native": {
-            "installed": all(versions[n] for n in ("pdfplumber", "pypdfium2", "pillow")),
+            "installed": all(versions[n] for n in NATIVE_DISTRIBUTIONS),
             "scope": "native rules only; per-page eligibility still required",
         },
         "ocr": {"available": False, "compatibility": "unverified"},
@@ -100,9 +101,7 @@ def _parser() -> argparse.ArgumentParser:
     evaluate.add_argument("--config", type=Path, required=True)
     evaluate.add_argument("--input", type=Path, required=True)
     evaluate.add_argument("--output", type=Path, required=True)
-    serve = commands.add_parser(
-        "serve", help="Start loopback JSON API; HTML preview arrives in T018"
-    )
+    serve = commands.add_parser("serve", help="Start the loopback JSON API and HTML preview")
     serve.add_argument("--port", type=int, default=8001)
     serve.add_argument("--config", type=Path, default=ROOT / "configs/extract-rules.toml")
     for command in (ingest, process, inspect, serve):
@@ -161,6 +160,17 @@ def _execute(args: argparse.Namespace) -> int:
         if hasattr(args, "config")
         else load_profile(ROOT / "configs/extract-rules.toml")
     )
+    if args.command == "process":
+        # The public command supports native rules only. Check its declared prerequisites
+        # before opening runtime storage; package presence is not a compatibility proof.
+        if profile.mode != "rules":
+            raise fail("provider_unavailable", exit_code=3)
+        try:
+            installed = all(importlib.metadata.version(name) for name in NATIVE_DISTRIBUTIONS)
+        except importlib.metadata.PackageNotFoundError:
+            installed = False
+        if not installed:
+            raise fail("provider_unavailable", exit_code=3)
     with Workbench(args.database, args.artifacts, (profile,)) as service:
         if args.command == "ingest":
             with args.file.open("rb") as stream:
