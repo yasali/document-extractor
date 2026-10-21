@@ -44,20 +44,24 @@ from extraction_workbench.provider_contracts import (
     FrozenUnit,
     PreparedRequest,
     PromptRevision,
+    QuoteAnchoring,
+    QuotedResponse,
     UnitContractError,
     UnitDeclaration,
     UnitKind,
+    anchor_quotes,
     compact_schema,
     encoded,
     parse_response,
     prepare_request,
     prompt_template,
+    provider_schema,
     sha,
 )
 from extraction_workbench.worker import WorkerReceipt
 
 ADAPTER_VERSION: Final = "extract-local-model-v1"
-COMPATIBILITY_VERSION = "extract-model-compatibility-v2"
+COMPATIBILITY_VERSION = "extract-model-compatibility-v3"
 ROOT = Path(__file__).resolve().parents[3]
 MAX_ASSET_BYTES = 50_000_000
 MAX_HELPER_BYTES = 2_000_000
@@ -251,19 +255,23 @@ class PreparedCall(StrictRecord):
             or self.prepared.unit.content.configuration_sha256 != self.identity.configuration_sha256
             or self.prepared.template_sha256
             != sha(prompt_template(self.prompt_revision, self.prepared.phase))
+            or self.prepared.schema_sha256
+            != sha(encoded(provider_schema(self.prepared.unit, self.prompt_revision)))
         ):
             raise ValueError("model_request_mismatch")
         return self
 
 
-def request_body(profile: ProcessingProfile, prompt: str, kind: UnitKind) -> dict[str, Any]:
+def request_body(
+    profile: ProcessingProfile, prompt: str, unit: FrozenUnit, revision: PromptRevision = "v1"
+) -> dict[str, Any]:
     return dict(
         model=selected(profile).model_tag,
         prompt=prompt,
         raw=True,
         stream=True,
         think=False,
-        format=compact_schema(kind),
+        format=provider_schema(unit, revision),
         options=dict(
             num_ctx=profile.limits.context_tokens,
             num_predict=profile.limits.output_reserve_tokens,
@@ -320,7 +328,7 @@ def prepare_call(
         )
         if prepared.failure is not None:
             raise ModelError("context_budget_exceeded")
-        body = request_body(profile, prompt, unit.unit.kind)
+        body = request_body(profile, prompt, unit, prompt_revision)
         return PreparedCall(
             prompt_revision=prompt_revision,
             prepared=prepared,
@@ -339,6 +347,7 @@ def prepare_call(
 
 
 class GenerationResult(StrictRecord):
+    anchoring: QuoteAnchoring | None = None
     status: Literal["passed", "failed"]
     error_code: str | None
     validation_error_kind: str | None
@@ -351,6 +360,16 @@ class GenerationResult(StrictRecord):
     observed_wire_bytes: int = Field(ge=0)
     wire_complete: bool
     elapsed_seconds: float = Field(ge=0)
+
+    @model_validator(mode="after")
+    def bound_anchoring(self) -> Self:
+        if self.anchoring is not None and (
+            self.status != "passed"
+            or self.response is None
+            or self.anchoring.raw_response_sha256 != sha(self.response)
+        ):
+            raise ValueError("quote_anchor_response_mismatch")
+        return self
 
 
 def remaining(profile: ProcessingProfile, deadline: float) -> httpx.Timeout:
@@ -487,7 +506,9 @@ class ModelTransport:
             call = PreparedCall.model_validate_json(call.model_dump_json())
             if (
                 call.body
-                != request_body(self.profile, call.body["prompt"], call.prepared.unit.unit.kind)
+                != request_body(
+                    self.profile, call.body["prompt"], call.prepared.unit, call.prompt_revision
+                )
                 or call.identity.configuration_sha256 != self.profile.configuration_sha256
             ):
                 raise ValueError("body")
@@ -509,6 +530,7 @@ class ModelTransport:
         kind = None
         reason = None
         private = False
+        anchoring = None
         complete = False
         observed = 0
         try:
@@ -583,7 +605,10 @@ class ModelTransport:
                 or usage.input_tokens != call.backend_expected_tokens
             ):
                 raise ModelError("model_incompatible")
-            parse_response("".join(parts).encode(), call.prepared.unit, self.profile)
+            if call.prompt_revision == "quotes-v3":
+                anchoring = anchor_quotes("".join(parts).encode(), call.prepared.unit, self.profile)
+            else:
+                parse_response("".join(parts).encode(), call.prepared.unit, self.profile)
         except UnitContractError as error:
             code = str(error)
             kind = error.kind
@@ -596,6 +621,7 @@ class ModelTransport:
         except (ValueError, TypeError, UnicodeError, RecursionError):
             code = "model_protocol_error"
         return GenerationResult(
+            anchoring=anchoring,
             status="passed" if code is None else "failed",
             error_code=code,
             validation_error_kind=kind,
@@ -1132,9 +1158,17 @@ def implementation_identity() -> dict[str, Any]:
                 "repair-v1.jinja",
                 "extract-offsets-v2.jinja",
                 "repair-offsets-v2.jinja",
+                "extract-quotes-v3.jinja",
+                "repair-quotes-v3.jinja",
             )
         },
         schemas={kind: sha(encoded(compact_schema(kind))) for kind in UNIT_KINDS},
+        quote_contract=dict(
+            policy="extract-quote-anchors-v1",
+            base_schema_sha256=sha(encoded(QuotedResponse.model_json_schema())),
+            handle_enum="complete-supplied-unit-universe",
+            matching="exact-unique-overlapping-codepoints",
+        ),
     )
 
 
@@ -1265,11 +1299,7 @@ def verify_compatibility(
                     != generation.wire_sha256
                 ):
                     raise ValueError("generation")
-                parse_response(
-                    generation.response.encode() if generation.response is not None else b"",
-                    unit,
-                    profile,
-                )
+                checked_response(call, generation, profile)
                 if name in {"header", "table", "totals", "repair"}:
                     check_literals(unit, generation)
                 if call.prepared.phase != ("repair" if name == "repair" else "initial"):
@@ -1298,6 +1328,21 @@ def verify_compatibility(
         raise ModelError("compatibility_record_mismatch") from None
 
 
+def checked_response(
+    call: PreparedCall, result: GenerationResult, profile: ProcessingProfile
+) -> None:
+    if result.status != "passed" or result.response is None:
+        raise ModelError(result.error_code or "model_incompatible")
+    if call.prompt_revision == "quotes-v3":
+        expected = anchor_quotes(result.response.encode(), call.prepared.unit, profile)
+        if result.anchoring != expected:
+            raise ModelError("invalid_evidence")
+    else:
+        if result.anchoring is not None:
+            raise ModelError("invalid_evidence")
+        parse_response(result.response.encode(), call.prepared.unit, profile)
+
+
 def check_literals(unit: FrozenUnit, result: GenerationResult) -> None:
     if result.status != "passed" or result.response is None:
         raise ModelError(result.error_code or "model_incompatible")
@@ -1307,7 +1352,12 @@ def check_literals(unit: FrozenUnit, result: GenerationResult) -> None:
         "table": (("Bolt", "2", "3.00", "6.00"), ("Bolt", "2", "3.00", "6.00")),
         "totals": (("6.00", "0.00", "6.00"),),
     }[unit.unit.kind]
-    response = strict_json(result.response)
+    if result.anchoring is not None:
+        if result.anchoring.unit_input_sha256 != unit.unit.input_sha256:
+            raise ModelError("invalid_evidence")
+        response = result.anchoring.proposal.model_dump(mode="json")
+    else:
+        response = strict_json(result.response)
     rows = (
         [r["fields"] for r in response["rows"]]
         if unit.unit.kind == "table"
@@ -1454,6 +1504,7 @@ def compatibility_probe(
                     or generation.status != "passed"
                 ):
                     raise ModelError(generation.error_code or "model_incompatible")
+                checked_response(call, generation, profile)
                 if name in {"header", "table", "totals", "repair"}:
                     check_literals(unit, generation)
                 outcomes.append(
@@ -1554,7 +1605,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("command", choices=("inspect", "probe"))
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--output", type=Path)
-    parser.add_argument("--prompt-revision", choices=("v1", "offsets-v2"), default="v1")
+    parser.add_argument(
+        "--prompt-revision", choices=("v1", "offsets-v2", "quotes-v3"), default="v1"
+    )
     args = parser.parse_args(args_list)
     try:
         profile = load_profile(args.config)

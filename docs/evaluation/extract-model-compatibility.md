@@ -1,7 +1,7 @@
 # Extraction model compatibility — T026
 
 Tooling status: implemented; actual v1 failed header spans and actual offsets-v2 failed foreign
-evidence handles. Both are preserved; the candidate remains incompatible.
+evidence handles. Both are preserved; quotes-v3 actual compatibility remains unverified.
 The deterministic tests use simulated counters/responses and disposable owned processes. They
 do not establish service availability, extraction accuracy or full Extract readiness. T026 stays
 open until the learner's actual probe results and implementation review are observed.
@@ -238,7 +238,52 @@ Unicode/header/table/totals/repair/cancellation remain unmeasured. Preserve both
 runs and all original/revised templates/expectations. T026 is incompatible/open; T027 cannot
 proceed. No further generation is authorized under the completed prompt-only experiment.
 
-A separate [quote-anchor contract experiment](../evidence/extract/T026.md#proposed-next-extension-quote-anchor-contract-experiment--not-yet-approved)
-is drafted for review: select a permitted handle and literal quote; host code derives offsets only
-for one exact match, retaining raw output and semantic checks. It requires approval of its named
-design/contract changes before implementation; no new inference command exists yet.
+A separate [quote-anchor contract experiment](../evidence/extract/T026.md#quote-anchor-contract-experiment--approved)
+was subsequently explicitly approved: select a permitted handle and literal quote; host code
+derives offsets only for one exact match, retaining raw output and semantic checks. The amendment
+and tooling implement that scoped contract; next execution is the learner probe below.
+
+
+## Approved quotes-v3 experiment — next learner probe after tooling verification
+
+The explicit quotes-v3 revision has a separate raw JSON schema: ordered role/status/quotes fields
+and table group/fields rows. Each quote has required id and nullable text; the actual unit's full
+handle universe is an enum. No numeric spans, coordinates, normalized values or new handles are
+allowed. The host independently validates shape/membership and matches a non-null quote exactly
+once within its named source string, including overlapping-occurrence detection. It does not trim,
+normalize, use fuzzy matching or pick the first match. Missing has no references; null quotes are
+limited to unreadable/ambiguous region references under the unchanged host semantics.
+
+Raw provider JSON stays in generation.response; successful host offsets/proposal have a separate
+generation.anchoring record with anchoring policy, unit-input hash, raw-response hash and proposal
+hash. Saved readback recomputes anchoring from the original response and frozen source. A unique
+substring can still be the wrong semantic value; unchanged independent literal/role checks remain.
+Receipts now use extract-model-compatibility-v3 and bind the selected dynamic schema plus all six
+template hashes. V1/offsets-v2 bytes/defaults and both negative actual runs remain preserved.
+
+Model/runtime/profile, units/fixtures, expectations/scorer, dependency lock, context/output/byte/
+time limits and the eight-request maximum are unchanged. Added schema enums/instructions and the
+same-universe repair prior are included in complete wrapped counts. No default application model
+wiring or T027 publication is included, and mentor checks use no real tokenizer or model.
+
+After the committed deterministic results are handed off, run this once in the terminal:
+
+```sh
+cd /Users/Yasir.Ali/yasir_docs/document-extractor
+EXTRACT_MODEL_PROFILE=/Users/Yasir.Ali/yasir_docs/document-extractor/configs/extract-model.toml \
+EXTRACT_MODEL_PROMPT_REVISION=quotes-v3 \
+EXTRACT_MODEL_PROBE_OUTPUT=/Users/Yasir.Ali/yasir_docs/document-extractor/var/t026-real-model-probe-v3 \
+uv run --locked --no-sync pytest -q -m real_model tests/real/test_model.py
+```
+
+The v3 directory was checked absent and parent exists; leave creation to the probe. Send the full
+result for saved raw/host/hash/count/source/finish/repair/cancellation readback. Preserve failures;
+this experiment may also fail. It is not an automatic retry or reinterpretation of v1/v2.
+
+
+Quotes-v3 tooling verification (2026-10-21): 49 new cases (38 anchoring, 11 transport), 204 focused
+passes in 9.11s, 1,359 total deterministic passes / four real-provider exclusions in 114.85s;
+Ruff/format55/strict mypy24 pass. Both prior READY/member hashes and four existing templates stay
+unchanged. New template hashes and design/contract evidence are recorded in
+[T026](../evidence/extract/T026.md#2026-10-21--approved-quotes-v3-design-and-tooling-technically-verified).
+These are simulated software-contract checks; actual quotes-v3 behavior remains unmeasured.

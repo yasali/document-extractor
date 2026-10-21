@@ -186,6 +186,14 @@
   No retry or protected source/schema/expectation change. T026 remains incompatible/open;
   quotes-v3 contract/unique-host-anchor design experiment is proposed only in T026.md and needs
   separate approval. No T027 or provider acquisition is authorized.
+  Learner then explicitly approved the named quote-anchor experiment. Mentor first amended
+  plan/research/data-model/interfaces, then implemented explicit quotes-v3: strict raw quotes and
+  complete handle enums, exact unique host anchoring, unchanged span/status parser, separate raw/
+  host proposal hashes and recomputed proof readback. 49 new / 1,359 total deterministic cases
+  pass (four real-provider exclusions, 114.85s), 204 focused pass, Ruff/format55/mypy24 pass.
+  Both actual failures/all members, old templates/defaults, model/profile/limits/lock, host schemas
+  and app wiring stay unchanged. Fresh v3 actual learner probe/readback/review remain pending;
+  no actual model/native tokenizer ran in mentor checks. T026 unchecked; T027 unapproved.
 
 ## Collaboration and verification
 
@@ -329,6 +337,11 @@
   proof checks, named transport/real-test changes, documentation and deterministic mentor checks.
   V1 templates/old T025 tests/actual failures, all schemas/expectations/profile/budgets/lock and
   default application remain protected. New actual probe is learner-run unless delegated.
+- The separate approved quotes-v3 extension permits the named design amendments, new quote
+  schema/exact host anchoring and explicit revision in provider_contracts/standalone adapter, two
+  new templates, new anchor/transport tests, explicit real-test selection and evidence records.
+  It preserves all old raw/host schemas/parser/defaults/templates/tests/failures and all evaluation,
+  profile/model/budget/lock/runtime/default application boundaries. Actual v3 is learner-run.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

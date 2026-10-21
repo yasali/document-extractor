@@ -995,3 +995,19 @@
 - Concrete quotes-v3 extension drafted in T026.md: dynamic allowed-handle enum, literal quote,
   unique exact host anchoring, preserved raw output/host result, unchanged semantic gates and finite
   limits. Requires explicit design/implementation approval before protected contract changes.
+
+
+## 2026-10-21 — Quote-anchor design/implementation approved and verified
+
+- Learner approved the named T026 quote-anchor experiment. Mentor amended plan/research/data-model/
+  interfaces first, then added strict quotes-v3/raw schemas, complete handle enums and unique exact
+  host anchoring feeding the unchanged original span parser. Raw response and host proposal stay
+  separate and hash-bound; readback recomputes anchors. V1 remains default; old templates and both
+  real failed runs are unchanged. No dependency/model/profile/fixture/limit/app wiring changes.
+- 49 new cases (38 anchoring, 11 transport); 204 focused passed in 9.11s; 1,359 full deterministic
+  passed / four real-provider exclusions in 114.85s; Ruff/format55/strict mypy24 pass. No native
+  tokenizer load or model request ran under mentor checks. Matching a wrong field still fails
+  independent semantics; exact location is not semantic certification.
+- Next learner command selects quotes-v3 and fresh var/t026-real-model-probe-v3 for one finite
+  actual probe. Counts/enum/quote/field/repair/cancel measurements, readback and final review remain
+  pending. T026 open, T027 unapproved, independent explanation unassessed.

@@ -578,3 +578,11 @@ correctly rejects them. Even its first in-bounds response still selects wrong te
 exact quote plus allowed handle, with host offsets only for one exact occurrence. Mechanical
 anchoring can still select the wrong semantic field; semantic checks remain necessary. No learner
 independent explanation or actual quote-contract result is claimed.
+
+
+2026-10-21 quotes-v3: a model quote selects a substring; deterministic code checks exact unique
+occurrence, including overlaps, before constructing offsets. No fuzzy/trim/normalization or first
+match choice. Unicode code-point positions preserve decoded source characters. Required null text
+remains region evidence only for uncertain statuses. A quote can be unique and still name the wrong
+semantic field, which independent literal/role checks reject. 49 new cases verify mechanics and
+trace/revision contracts; actual model compatibility and independent learner explanation are pending.

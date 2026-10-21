@@ -142,3 +142,27 @@ rules/native paths remain independently testable where their required capabiliti
 - Provider calls, finite bounds and interrupted diagnostics: EXT-014–020, SC-004, SC-008.
 - Separate fixtures/eval/compare contracts: EXT-021–023, SC-006, SC-007.
 - Absent approval/export/recovery and proposal-only responses: EXT-024, SC-005, SC-008.
+
+
+## Approved T026 versioned quote provider experiment (2026-10-21)
+
+Only the standalone explicit quotes-v3 variant uses the new raw shape. Default v1/offsets-v2
+numeric-span contracts and all public CLI/API/application interfaces remain unchanged.
+
+Quotes-v3 returns required top-level fields/rows, ordered role/status/quotes fields and table group/
+fields rows. Each quote has required id and nullable text; it supplies no start/end, coordinates,
+value or approval. The actual supplied handle universe is encoded as an id enum in the per-unit
+schema and independently checked by the host. Missing has no references; null text is limited to
+unreadable/ambiguous region references. Non-null text must have one exact occurrence in its handle;
+unknown handles, empty/absent/multiple matches and forbidden keys fail explicitly.
+
+The host constructs half-open offsets, applies the existing span/status/membership checks and
+retains a separately hash-bound anchored proposal beside unchanged raw output. A successful
+location match is not semantic certification. All existing independent probe literal/role checks,
+full-input/output/deadline limits, same-unit shape-only repair and serial eight-request cap remain.
+No semantic repair or provider fallback is introduced. Saved proofs bind selected raw schema,
+revision, raw output, anchor-policy/unit/proposal identities and current code/lock/model/tokenizer.
+
+Learner real_model execution uses explicit quotes-v3 and fresh output only after committed tooling
+and deterministic verification. Missing capability or failed mapping remains unavailable, with
+both prior negative runs preserved. This amendment does not authorize T027/default model mapping.

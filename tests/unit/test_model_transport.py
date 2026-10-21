@@ -499,6 +499,16 @@ class FakeProbe:
         response = valid_response(call)
         if len(self.calls) > 3:
             response["response"] = literal_response(unit)
+        if call.prompt_revision == "quotes-v3":
+            body = json.loads(response["response"])
+            sources = {e.handle: e.text for e in unit.content.evidence}
+            for fields in [body["fields"], *(r["fields"] for r in body["rows"])]:
+                for field in fields:
+                    field["quotes"] = [
+                        dict(id=s["id"], text=sources[s["id"]][s["start"] : s["end"]])
+                        for s in field.pop("spans")
+                    ]
+            response["response"] = encoded(body)
         transport, _ = service(
             p, generation=lambda _: httpx.Response(200, content=encoded(response).encode() + b"\n")
         )
@@ -984,7 +994,7 @@ def test_offset_examples_are_unrelated_to_probe_answers_and_use_character_indice
             assert answer not in text
 
 
-@pytest.mark.parametrize("revision", ["v1", "offsets-v2"])
+@pytest.mark.parametrize("revision", ["v1", "offsets-v2", "quotes-v3"])
 def test_cli_revision_is_explicit_and_default_is_v1(tmp_path, monkeypatch, capsys, revision):
     import extraction_workbench.adapters.ollama as mod
 
@@ -1036,3 +1046,153 @@ def test_revised_probe_stops_on_semantic_failure_and_retains_revision(tmp_path):
     assert receipt["prompt_revision"] == "offsets-v2"
     assert len(json.loads((output / "outcomes.json").read_bytes())) == 4
     assert not (output / "repair-origin.json").exists()
+
+
+def test_quote_request_schema_full_count_and_same_universe_repair():
+    from extraction_workbench.provider_contracts import prompt_template, quote_schema
+
+    p, unit, identity = call_fixture()
+    call = prepare_call(unit, p, FakeTokenizer(), identity, prompt_revision="quotes-v3")
+    repair = prepare_call(
+        unit,
+        p,
+        FakeTokenizer(),
+        identity,
+        prompt_revision="quotes-v3",
+        repair_output=b"{",
+        repair_kind="syntax",
+    )
+    assert call.body["format"] == quote_schema(unit)
+    assert call.prepared.schema_sha256 == sha(encoded(call.body["format"]))
+    assert call.sent_prompt_tokens == FakeTokenizer().count(call.body["prompt"])
+    assert (
+        call.prepared.unit == repair.prepared.unit and call.body["format"] == repair.body["format"]
+    )
+    assert call.prepared.template_sha256 == sha(prompt_template("quotes-v3", "initial"))
+    assert repair.prepared.template_sha256 == sha(prompt_template("quotes-v3", "repair"))
+    assert call.prepared.output_reserve_tokens == 1024
+    assert quote_schema(unit)["$defs"]["QuotedSpan"]["properties"]["id"]["enum"] == [
+        e.handle for e in unit.content.evidence
+    ]
+
+
+def test_quote_probe_records_raw_and_host_results_with_hash_bound_readback(tmp_path):
+    p = profile()
+    fake = FakeProbe()
+    output = tmp_path / "quotes"
+    receipt = compatibility_probe(p, output, probe=fake, prompt_revision="quotes-v3")
+    assert receipt["status"] == "passed", receipt["error_code"]
+    assert receipt["prompt_revision"] == "quotes-v3" and receipt["generation_requests"] == 8
+    result = json.loads((output / "header.json").read_bytes())["result"]
+    generation = result["generation"]
+    raw = json.loads(generation["response"])
+    anchored = generation["anchoring"]
+    assert "quotes" in raw["fields"][0] and "spans" not in raw["fields"][0]
+    assert "spans" in anchored["proposal"]["fields"][0]
+    assert anchored["raw_response_sha256"] == sha(generation["response"])
+    assert (
+        anchored["unit_input_sha256"] == result["call"]["prepared"]["unit"]["unit"]["input_sha256"]
+    )
+    assert verify_compatibility(output, p, fake.identity, prompt_revision="quotes-v3") == receipt
+    with pytest.raises(ModelError):
+        verify_compatibility(output, p, fake.identity, prompt_revision="offsets-v2")
+
+
+@pytest.mark.parametrize("fault", ["foreign", "absent", "repeated", "numeric"])
+def test_quote_response_rejections_are_retained_without_anchoring(fault):
+    p, _, identity = call_fixture()
+    unit = probe_unit(
+        "header",
+        p,
+        "bad-quote",
+        texts=("Code ZX-8 / ZX-8" if fault == "repeated" else "Code ZX-8",),
+    )
+    call = prepare_call(unit, p, FakeTokenizer(), identity, prompt_revision="quotes-v3")
+    fields = [dict(role=r, status="missing", quotes=[]) for r in unit.unit.expected_roles]
+    quote = dict(
+        id="s0" if fault == "foreign" else "e0", text="ABSENT" if fault == "absent" else "ZX-8"
+    )
+    if fault == "numeric":
+        quote["start"] = 0
+    fields[0] = dict(role=fields[0]["role"], status="extracted", quotes=[quote])
+    value = valid_response(call)
+    value["response"] = encoded(dict(fields=fields, rows=[]))
+    transport, _ = service(
+        p, generation=lambda _: httpx.Response(200, content=encoded(value).encode())
+    )
+    with ModelTransport(p, transport=transport) as client:
+        result = client.generate(call, deadline=time.monotonic() + 5)
+    assert result.status == "failed" and result.anchoring is None
+    assert result.error_code == (
+        "invalid_model_output" if fault == "numeric" else "invalid_evidence"
+    )
+    assert result.response == value["response"]
+
+
+def test_quotes_full_context_and_evidence_limits_include_dynamic_schema():
+    p, _, identity = call_fixture()
+    checks = boundary_checks(p, FakeTokenizer(), identity, prompt_revision="quotes-v3")
+    assert [(c["safe_count"], c["rejected_count"]) for c in checks["checks"]] == [
+        (2000, 2001),
+        (4096, 4097),
+    ]
+
+
+def test_quote_anchor_tampering_is_recomputed_from_raw_and_source(tmp_path):
+    p = profile()
+    fake = FakeProbe()
+    output = tmp_path / "quotes"
+    receipt = compatibility_probe(p, output, probe=fake, prompt_revision="quotes-v3")
+    assert receipt["status"] == "passed"
+    path = output / "calibration-ascii.json"
+    result = json.loads(path.read_bytes())
+    anchored = result["result"]["generation"]["anchoring"]
+    anchored["unit_input_sha256"] = "f" * 64
+    data = encoded(result).encode()
+    path.chmod(0o600)
+    path.write_bytes(data)
+    receipt["files"][path.name] = sha(data)
+    ready = output / "READY.json"
+    ready.chmod(0o600)
+    ready.write_text(encoded(receipt))
+    with pytest.raises(ModelError, match="compatibility_record_mismatch"):
+        verify_compatibility(output, p, fake.identity, prompt_revision="quotes-v3")
+
+
+def test_unique_quote_location_does_not_certify_field_meaning():
+    p, _, identity = call_fixture()
+    unit = probe_unit("header", p, "wrong-quote-role")
+    call = prepare_call(unit, p, FakeTokenizer(), identity, prompt_revision="quotes-v3")
+    body = dict(
+        fields=[
+            dict(role=r, status="extracted", quotes=[dict(id=f"e{n}", text=text)])
+            for n, (r, text) in enumerate(
+                zip(ROLES["header"], ("Vendor", "INV-26", "2026-10-21", "USD"), strict=True)
+            )
+        ],
+        rows=[],
+    )
+    value = valid_response(call)
+    value["response"] = encoded(body)
+    transport, _ = service(
+        p, generation=lambda _: httpx.Response(200, content=encoded(value).encode())
+    )
+    with ModelTransport(p, transport=transport) as client:
+        result = client.generate(call, deadline=time.monotonic() + 5)
+    assert result.status == "passed" and result.anchoring.proposal.fields[0].spans[0].start == 0
+    with pytest.raises(ModelError, match="model_incompatible"):
+        check_literals(unit, result)
+
+
+def test_quote_body_schema_cannot_be_replaced_with_legacy_schema():
+    from extraction_workbench.provider_contracts import compact_schema
+
+    p, unit, identity = call_fixture()
+    call = prepare_call(unit, p, FakeTokenizer(), identity, prompt_revision="quotes-v3")
+    body = {**call.body, "format": compact_schema(unit.unit.kind)}
+    forged = call.model_copy(update={"body": body, "request_sha256": sha(encoded(body))})
+    transport, seen = service(p)
+    with ModelTransport(p, transport=transport) as client:
+        with pytest.raises(ModelError):
+            client.generate(forged, deadline=time.monotonic() + 5)
+    assert not seen

@@ -24,7 +24,9 @@ def test_provisioned_local_extraction_model():
     )
     profile = load_profile(Path(profile_path))
     revision = os.environ.get("EXTRACT_MODEL_PROMPT_REVISION", "v1")
-    assert revision in {"v1", "offsets-v2"}, "Select an explicit supported prompt revision."
+    assert revision in {"v1", "offsets-v2", "quotes-v3"}, (
+        "Select an explicit supported prompt revision."
+    )
     prompt_revision = cast(PromptRevision, revision)
     receipt = compatibility_probe(profile, Path(output), prompt_revision=prompt_revision)
     assert receipt["status"] == "passed", receipt["error_code"]

@@ -36,7 +36,7 @@ from extraction_workbench.normalization import Role
 
 UNIT_POLICY: Final = "extract-mapping-units-v1"
 UnitKind = Literal["header", "table", "totals"]
-PromptRevision = Literal["v1", "offsets-v2"]
+PromptRevision = Literal["v1", "offsets-v2", "quotes-v3"]
 ROLES: dict[str, tuple[Role, ...]] = {
     "header": ("vendor_name", "document_number", "document_date", "currency"),
     "table": ("description", "quantity", "unit_price", "printed_line_total"),
@@ -348,6 +348,113 @@ def parse_response(payload: bytes, unit: FrozenUnit, profile: ProcessingProfile)
     return response
 
 
+class QuotedSpan(StrictRecord):
+    id: Annotated[str, Field(min_length=1, max_length=128)]
+    text: Annotated[str | None, Field(max_length=MAX_PAGE_CHARACTERS)]
+
+
+class QuotedField(StrictRecord):
+    role: Role
+    status: Literal["extracted", "missing", "unreadable", "ambiguous"]
+    quotes: Annotated[tuple[QuotedSpan, ...], Field(max_length=MAX_PAGE_REGIONS)]
+
+
+class QuotedRow(StrictRecord):
+    group: Annotated[int, Field(ge=0)]
+    fields: Annotated[tuple[QuotedField, ...], Field(max_length=4)]
+
+
+class QuotedResponse(StrictRecord):
+    fields: Annotated[tuple[QuotedField, ...], Field(max_length=7)]
+    rows: Annotated[tuple[QuotedRow, ...], Field(max_length=MAX_DOCUMENT_ROWS)]
+
+
+def quote_schema(unit: FrozenUnit) -> dict[str, Any]:
+    unit = FrozenUnit.model_validate_json(unit.model_dump_json())
+    schema = QuotedResponse.model_json_schema()
+    schema["$defs"]["QuotedSpan"]["properties"]["id"]["enum"] = [
+        e.handle for e in unit.content.evidence
+    ]
+    schema["$defs"]["QuotedField"]["properties"]["role"]["enum"] = list(ROLES[unit.unit.kind])
+    if unit.unit.kind == "table":
+        schema["properties"]["fields"]["maxItems"] = 0
+        schema["properties"]["rows"]["minItems"] = 1
+    else:
+        schema["properties"]["rows"]["maxItems"] = 0
+        for bound in ("minItems", "maxItems"):
+            schema["properties"]["fields"][bound] = len(ROLES[unit.unit.kind])
+    return schema
+
+
+def provider_schema(unit: FrozenUnit, revision: PromptRevision = "v1") -> dict[str, Any]:
+    prompt_template(revision, "initial")
+    return quote_schema(unit) if revision == "quotes-v3" else compact_schema(unit.unit.kind)
+
+
+class QuoteAnchoring(StrictRecord):
+    policy: Literal["extract-quote-anchors-v1"]
+    unit_input_sha256: Sha256
+    raw_response_sha256: Sha256
+    proposal_sha256: Sha256
+    proposal: UnitResponse
+
+    @model_validator(mode="after")
+    def bound_proposal(self) -> Self:
+        if self.proposal_sha256 != sha(encoded(self.proposal.model_dump(mode="json"))):
+            raise ValueError("quote_anchor_hash_mismatch")
+        return self
+
+
+def anchor_quotes(payload: bytes, unit: FrozenUnit, profile: ProcessingProfile) -> QuoteAnchoring:
+    """Resolve unique literal quotes; never choose, trim, normalize or invent a match."""
+    unit = _checked(unit, profile)
+    if unit.unit.state not in {"pending", "mapping"}:
+        raise UnitContractError("unit_not_mappable")
+    if not isinstance(payload, bytes) or len(payload) > profile.limits.provider_response_bytes:
+        raise UnitContractError("response_limit_exceeded", kind="truncated")
+    try:
+        decoded = _decode(payload)
+    except (ValueError, UnicodeError, RecursionError):
+        raise UnitContractError("invalid_model_output", kind="syntax") from None
+    try:
+        raw = QuotedResponse.model_validate_json(encoded(decoded))
+    except (ValueError, TypeError, RecursionError):
+        raise UnitContractError("invalid_model_output", kind="schema") from None
+    universe = {e.handle: e for e in unit.content.evidence}
+
+    def field(value: QuotedField) -> ProposedField:
+        spans = []
+        for quote in value.quotes:
+            _evidence(quote.id in universe)
+            if quote.text is None:
+                start = end = None
+            else:
+                source = universe[quote.id].text
+                _evidence(source is not None and bool(quote.text.strip()))
+                assert source is not None
+                start = source.find(quote.text)
+                _evidence(start >= 0 and source.find(quote.text, start + 1) == -1)
+                end = start + len(quote.text)
+            spans.append(ProposedSpan(id=quote.id, start=start, end=end))
+        return ProposedField(role=value.role, status=value.status, spans=tuple(spans))
+
+    proposal = UnitResponse(
+        fields=tuple(field(f) for f in raw.fields),
+        rows=tuple(
+            ProposedRow(group=r.group, fields=tuple(field(f) for f in r.fields)) for r in raw.rows
+        ),
+    )
+    # Original status, role/group coverage, duplicate and source bounds remain authoritative.
+    proposal = parse_response(encoded(proposal.model_dump(mode="json")).encode(), unit, profile)
+    return QuoteAnchoring(
+        policy="extract-quote-anchors-v1",
+        unit_input_sha256=unit.unit.input_sha256,
+        raw_response_sha256=sha(payload),
+        proposal_sha256=sha(encoded(proposal.model_dump(mode="json"))),
+        proposal=proposal,
+    )
+
+
 class PreparedRequest(StrictRecord):
     unit: FrozenUnit
     phase: Literal["initial", "repair"]
@@ -365,10 +472,15 @@ class PreparedRequest(StrictRecord):
 
     @model_validator(mode="after")
     def bound_rendering(self) -> Self:
+        revision: PromptRevision = (
+            "quotes-v3"
+            if self.template_sha256 == sha(prompt_template("quotes-v3", self.phase))
+            else "v1"
+        )
         if (
             self.prompt_sha256 != sha(self.prompt)
             or self.evidence_sha256 != sha(encoded(self.unit.content.provider_data()))
-            or self.schema_sha256 != sha(encoded(compact_schema(self.unit.unit.kind)))
+            or self.schema_sha256 != sha(encoded(provider_schema(self.unit, revision)))
             or (self.failure is None) != (self.unit.unit.state != "failed")
             or self.failure != self.unit.unit.error
         ):
@@ -377,7 +489,7 @@ class PreparedRequest(StrictRecord):
 
 
 def prompt_template(revision: PromptRevision, phase: Literal["initial", "repair"]) -> bytes:
-    if not isinstance(revision, str) or revision not in {"v1", "offsets-v2"}:
+    if not isinstance(revision, str) or revision not in {"v1", "offsets-v2", "quotes-v3"}:
         raise UnitContractError("invalid_prompt_revision")
     if phase not in {"initial", "repair"}:
         raise UnitContractError("invalid_prompt_revision")
@@ -414,7 +526,7 @@ def prepare_request(
     phase: Literal["initial", "repair"] = "initial" if repair_output is None else "repair"
     template = prompt_template(prompt_revision, phase)
     evidence = encoded(unit.content.provider_data())
-    schema = encoded(compact_schema(unit.unit.kind))
+    schema = encoded(provider_schema(unit, prompt_revision))
     prior = encoded(
         None if repair_output is None else repair_output.decode("utf-8", errors="replace")
     )

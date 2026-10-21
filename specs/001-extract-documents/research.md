@@ -234,3 +234,25 @@ Empirical gates are future implementation evidence, not research claims: environ
 real OCR, new model-schema compatibility, ten overlays, timeout/cleanup checks, baseline reports and
 access-control verification. Failure of a gate stops the affected task and prompts diagnosis before
 changing a provider, budget, label, policy or supported scope.
+
+
+## R11 — Approved quotes-v3 experiment after mechanical reference failures (2026-10-21)
+
+**Observed evidence**: learner actual v1 returned wrong header offsets with matching token counts;
+explicit offsets-v2 still selected wrong text and then invented s-handles absent from its e-handle
+universe. Both failures and their code/lock/request/wire identities are preserved in T026 evidence.
+No general model-quality or prompt-improvement claim follows from these small synthetic probes.
+
+**Approved decision**: add one explicit new provider variant: finite allowed-handle enums and exact
+printed quotes, with offsets derived by trusted host code only for a unique exact substring match.
+Count the actual dynamic schema, preserve raw and anchored artifacts separately, and reapply the
+existing host span parser and independent semantic checks. Reject non-unique/absent matches rather
+than selecting an occurrence, normalizing text or remapping handles. All resource/repair limits,
+units/model/fixtures/literals and default v1 behavior remain unchanged.
+
+**Alternative**: a different model would need its own provisioning/identity experiment and would
+still require mechanical/semantic checks. The current experiment isolates the provider contract
+change without new dependencies or acquisition. It may also fail; stop and preserve its result.
+
+**Gate**: deterministic source matching/enum/trace/budget/revision checks, then one learner real
+quotes-v3 probe into fresh output. This approval does not authorize pipeline wiring or T027.

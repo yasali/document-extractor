@@ -258,3 +258,32 @@ row IDs to align predictions. Unmatched expected/predicted rows are false negati
 per-field measures on the declared matched/unmatched denominator and exact-document correctness
 only when all required fields/rows/statuses match. Record this matcher before tuning; do not alter
 it silently after failures. Semantic evidence support is a distinct inspected measure.
+
+
+## Approved T026 raw quote contract — quotes-v3 (2026-10-21)
+
+The existing FrozenUnit, host ProposedSpan/ProposedField/UnitResponse, field statuses and candidate
+contracts remain unchanged. V1/offsets-v2 retain their original numeric-span raw responses.
+Explicit quotes-v3 has separate strict raw quote/field/row/response records: id is a supplied handle,
+text is a required nullable exact printed substring; fields have role/status/quotes, table rows
+retain group and fields, and the top-level fields/rows keys remain required. Additional keys are
+forbidden. Raw text/collections and output envelope use the existing finite caps.
+
+The provider schema restricts ids with a dynamic enum covering the complete supplied evidence
+universe. The host independently checks membership, status/reference presence, duplicate references,
+role/group/order/coverage and table primary-region ownership. Missing has no quotes; extracted
+requires non-null non-whitespace text; unreadable/ambiguous may cite a region with text=null.
+For any non-null quote, require exactly one case/whitespace/punctuation/Unicode-preserving match
+inside that handle's text. Zero or multiple matches (including overlaps) fail invalid_evidence.
+No fuzzy match, trim, normalization, first occurrence choice or handle substitution is allowed.
+
+Construct host start/end using decoded string/code-point positions and validate the anchored
+proposal with the unchanged original span parser. The raw model response is retained separately
+from a host anchoring record: policy version, unit input hash, raw-response hash, anchored-proposal
+hash and the strict host proposal. Recompute/validate that record during saved proof readback;
+unknown/failed/private-reasoning responses do not gain a successful anchor record.
+
+Prompt revision and per-unit raw schema/template hashes identify quotes-v3. Complete counting
+includes its dynamic enums and any repair prior. Shape repair retains the same frozen universe;
+foreign/absent/non-unique or semantically wrong references are not eligible semantic repairs.
+Mechanically unique evidence may still be wrong for a role, so semantic evaluation stays separate.

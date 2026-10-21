@@ -267,3 +267,30 @@ No constitution violation or special exception is proposed. The child supervisor
 journal are justified by bounded native processing and retained attempts. Distributed jobs,
 LangGraph, agents in the product, vector search and approval infrastructure are excluded. If any
 future task needs those additions, bring a separate requirement and alternative for review.
+
+
+## Approved T026 amendment — quotes-v3 provider boundary (2026-10-21)
+
+Learner explicitly approved the concrete quote-anchor experiment in docs/evidence/extract/T026.md
+following two preserved incompatible offset-producing model runs. Requirements and default pipeline
+are unchanged; this amendment applies only to the standalone explicit quotes-v3 experiment.
+
+Retain original v1/offsets-v2 templates and numeric-span provider schemas. For quotes-v3 only,
+use a separate strict raw response with role/status and quotes (required id/text keys; text nullable).
+Build allowed id enums from every handle actually supplied in the unchanged frozen unit. A model
+provides no authoritative offsets, geometry or normalized value. The host resolves a non-null quote
+only when it occurs exactly once within its named source string, preserving all characters.
+Reject foreign handles, absent/empty/non-unique matches and extra numeric/coordinate keys. Region
+references with null text remain limited to unreadable/ambiguous statuses. Feed constructed offsets
+through the original span/status/membership parser, which remains unchanged.
+
+Keep raw model JSON separate from the deterministic host-anchored proposal; bind both hashes to
+unit/input/source/request identities and an anchoring policy version. Unique anchoring proves a
+mechanical location, not correct field meaning; independent literal/role checks remain unchanged.
+Count the complete per-unit dynamic schema/enum plus instructions/source/wrapper/prior using the
+same 4096/1024 budgets, no source pruning or splitting. Preserve shape-only repair eligibility,
+all earlier failures and the finite eight-request experiment. T027 publication is not authorized.
+
+Verification uses strict quote/enum/null/table/Unicode/duplicate/overlap/trace and revision tests,
+existing regression/static checks and then one fresh learner-run actual probe. No dependency,
+model/profile, corpus/scorer/threshold or default application change is part of this amendment.

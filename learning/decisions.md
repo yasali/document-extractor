@@ -937,3 +937,11 @@ to e-handles or waive semantic checks. Counts/normal stops do not establish extr
 Preserve both negative runs; no more prompt-only retries under current authority. Propose explicit
 quotes-v3: allowed-handle enum and unique exact host quote anchoring, with unchanged semantic tests.
 This is a new protected contract/design experiment requiring separate approval, not an existing fix.
+
+
+2026-10-21 quote-anchor approval implemented: amend the versioned provider design, constrain raw
+handles to the actual supplied universe, and derive host offsets only for a unique exact quote.
+Keep prior versions/defaults/raw failures and semantic checks intact. Preserve raw model JSON
+separately from hash-bound host proposals and recompute them during proof readback. 49 new /
+1,359 total deterministic passes verify contracts; the actual quotes-v3 experiment remains
+learner-run and cannot certify general extraction quality or authorize T027.

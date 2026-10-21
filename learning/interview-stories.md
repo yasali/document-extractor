@@ -534,3 +534,10 @@ learner's actual v2 probe and final review remain pending; conceptual mastery is
 found invented source handles. The adapter rejected them and stopped after two requests, retaining
 all evidence. No model improvement or mastery claim follows. A separate quote-anchor interface
 experiment is proposed for review; no contract, old failure or expectation was changed in diagnosis.
+
+
+2026-10-21 approved quote-contract experiment tooling: learner approved the scope; mentor amended
+design and implemented exact unique host anchoring with raw/proposal provenance and unchanged
+semantic checks. 49 new / 1,359 total deterministic tests and static checks pass. Both previous
+negative model runs, templates and thresholds are preserved. This is a controlled new interface
+experiment, not a measured improvement or learner mastery claim; actual v3 execution/review is next.
