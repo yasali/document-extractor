@@ -600,3 +600,11 @@ row. Selecting that distinct source is an experiment, not a correction to prior 
 expected literals. Exact anchoring can still yield an overinclusive field. New deterministic
 checks reject that overcapture without trimming, while revision-bound proof prevents a labelled
 result from standing in for the original source. Actual control and learner explanation pending.
+
+
+2026-10-21 actual labelled control: printed source labels accompanied correct separation of
+Bolt from quantity 2 in both rows with the same model and quote contract. This single controlled
+measurement supports compatibility on that labelled source; it cannot prove unlabelled extraction
+or general accuracy. Seeded syntax repair is distinct from recovering a real model mistake.
+A terminated/reaped client helper does not establish that the model server stopped compute.
+Learner explanation of these distinctions remains unassessed.

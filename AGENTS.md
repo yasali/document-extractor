@@ -359,6 +359,12 @@
   Tooling is verified: 14 new / 1,373 total deterministic passes, four real-provider exclusions
   in 120.74s; 218 focused and Ruff/format55/mypy24 pass. Prior three probe packs and protected
   files are unchanged. Actual result/final review remain pending, T026 unchecked and T027 unapproved.
+- Learner labelled-table-v2 / quotes-v3 actual test passed in 33.67s on 2026-10-21. Mentor verified
+  all 15 member hashes, current identities/source manifest/anchors/literals, seven matching counts,
+  actual local limits, seeded repair and ten reaped helpers including cancellation (-15). Backend
+  compute stop remains unconfirmed. READY dc448788ec12845ad67f94ef86edeb9a9643ecb47c0f13b181fa08d8339216af.
+  Labelled proof is rejected for unlabelled-v1; all three earlier failed runs are unchanged.
+  No corpus/pipeline/general accuracy claim. T026 awaits final learner review; T027 unapproved.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

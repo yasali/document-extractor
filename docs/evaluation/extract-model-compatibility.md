@@ -1,11 +1,10 @@
 # Extraction model compatibility — T026
 
-Tooling status: implemented; actual v1 failed header spans and actual offsets-v2 failed foreign
-evidence handles. Quotes-v3 passed header/anchoring but failed table description literals.
-All runs are preserved; complete candidate compatibility remains failed.
-The deterministic tests use simulated counters/responses and disposable owned processes. They
-do not establish service availability, extraction accuracy or full Extract readiness. T026 stays
-open until the learner's actual probe results and implementation review are observed.
+Tooling status: implemented. Learner quotes-v3 / labelled-table-v2 actual control passed in 33.67s
+on 2026-10-21; mentor read-only receipt/source/value/process checks match. All three prior failures
+are preserved, including unlabelled table descriptions. Labelled success is scoped to that source.
+Deterministic checks use simulated counters/responses; actual control is learner-run. Neither
+certifies corpus accuracy or full Extract readiness. T026 awaits final learner review.
 
 The approved scope and alternative are in [T026](../evidence/extract/T026.md). The adapter is
 standalone; the application still uses its existing pipeline. No automatic model fallback or
@@ -322,3 +321,17 @@ Labelled-control tooling verification (2026-10-21): 14 new cases, 218 focused pa
 passes with four real-provider exclusions in 120.74s. Ruff/format55/strict mypy24 pass. All prior
 probe READY/member hashes and protected templates/contracts/design/profile/lock are unchanged.
 These mentor checks use fake providers/counters; actual labelled compatibility is pending.
+
+
+## Actual labelled control — 2026-10-21
+
+Learner reported 1 passed in 33.67s; mentor verified all 15 saved member hashes, current identities,
+regenerated fixed sources, exact raw quote anchors and literal/source-role checks. Seven completed
+input counts match local/backend (810/816/822/810/801/785/808); all stopped normally. The labelled
+table now returns Bolt, 2, 3.00 and 6.00 for each distinct row. Header/totals and seeded malformed
+syntax repair pass; local evidence/context boundary tests pass. All ten helpers were reaped,
+including the cancelled helper (-15). Backend compute stop is still unconfirmed. Eight requests
+meet the cap. The saved proof is rejected for unlabelled-v1; its earlier failure is preserved.
+Full hashes, source and process evidence:
+[T026 actual readback](../evidence/extract/T026.md#2026-10-21--actual-labelled-table-control-passed-readback-verified).
+Final learner review is pending. No new terminal command is needed at this checkpoint.

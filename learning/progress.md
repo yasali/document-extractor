@@ -1041,3 +1041,15 @@
 - Mentor final verification: 218 focused / 1,373 total passes, four real-provider exclusions in
   120.74s; Ruff/format55/mypy24 pass. Earlier READY/member hashes and protected files unchanged.
   Fresh v4-labelled path absent; no actual provider/tokenizer call by mentor. One learner run next.
+
+
+## 2026-10-21 — T026 learner labelled control passed
+
+- Learner reported 1 passed in 33.67s. Mentor read-only verification accepts all 15 members,
+  current identities, regenerated fixed units, raw anchors and unchanged exact literals.
+- Both labelled rows now return Bolt / 2 / 3.00 / 6.00. Header/totals, seeded syntax repair,
+  seven matching input counts and local evidence/context limits pass. Eight generation requests;
+  ten helpers reaped including cancellation -15. Backend compute stop remains unconfirmed.
+- Earlier three failures preserved. This labelled receipt is rejected for unlabelled-v1; corpus
+  quality and independent explanation remain unassessed. No source/test changes or redundant tests.
+  T026 remains unchecked pending final learner review; T027 remains unapproved.

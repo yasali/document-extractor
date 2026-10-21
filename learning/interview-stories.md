@@ -556,3 +556,11 @@ expected Bolt, all failed runs and model/prompt/schema. Explicit source identiti
 proof checks separate the diagnostic from unlabelled performance. Tooling verification is mentor
 execution with fake providers; actual labelled behavior and independent learner explanation remain
 unmeasured. No corpus accuracy or completed-model-compatibility claim.
+
+
+2026-10-21 measured source-control result: learner ran the finite labelled probe and reported
+1 passed in 33.67s. Mentor verified 15 member hashes, exact duplicate-row values, source anchors,
+matching counts, limits, seeded repair and process cleanup. Original unlabelled failure remains
+retained and the labelled proof is rejected for it. Evidence supports only the named synthetic
+compatibility slice; corpus accuracy, full pipeline readiness and learner mastery are unclaimed.
+T026 final learner review remains pending.

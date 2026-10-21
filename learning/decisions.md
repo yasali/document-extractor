@@ -959,3 +959,10 @@ unlabelled-v1 as the default; add fixed labelled-table-v2 with unchanged expecte
 seven identical other units. Bind receipt v4/sources.json and regenerated units to explicit source
 revision; do not certify unlabelled extraction from labelled success. Preserve all three actual
 failures. Actual new inference remains learner-owned; no prompt/schema/model/limit/lock changes.
+
+
+2026-10-21 accept the measured labelled compatibility evidence after learner actual pass and
+mentor read-only member/identity/source/anchor/literal/process verification. Keep the original
+unlabelled failure and all previous runs unchanged; do not generalize the labelled diagnostic
+or infer backend compute stop from helper cancellation. No further experiment or runtime change.
+T026 final learner review remains required; no T027 authorization is inferred.
