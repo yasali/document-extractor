@@ -1230,3 +1230,29 @@
   failure remains separate from its isolated pass.
 - Prepared the next bounded T030 deadline/owned-worker-cleanup proposal after read-only code
   inspection. T030 remains unapproved; no implementation or fault drill executed.
+
+
+## 2026-10-21 — T030 approved; lifecycle gaps reproduced and fixed
+
+- Learner approved the committed scope. Mentor added21 controlled cases in a new test file,
+  then changed only worker/pipeline source. Corrected two invalid new harness inputs without
+  changing old expectations or profile constraints.
+- Owned groups are checked after leader exit; resistant descendants are killed and cleanup
+  uncertainty stays explicit. Commit-time cancellation rolls back candidate publication; model
+  timeout/deadline metadata survives journal exception wrapping. Expiry no longer hides failed
+  cleanup. Shared orientation and remaining page/model budgets already passed new checks.
+- 118 focused/lifecycle passes; one real_ocr deselected. Ruff/format62/mypy25 pass. Broad
+  deterministic regression running. Historical T024/T029/proofs and protected tracked paths
+  remain unchanged; no real OCR/model, corpus or runtime work. T030 review/understanding open.
+
+
+## 2026-10-21 — T030 final checks recorded; implementation review ready
+
+- Broad deterministic run:1,548 passed/four real-provider exclusions plus the unchanged model-
+  helper killpg PermissionError in158.15s. Exact unchanged isolated rerun passed in0.49s;1,549
+  passing observations across runs are not a single green suite. All21 new cases passed.
+- All118 focused passes and Ruff/format62/mypy25 remain valid on final code. Post-hook inspection
+  found no extensions.yml. No adapters, old tests, labels, scorer, profiles, lock, corpus or
+  frozen actual outputs were changed; no provider calls or meaningful runtime drill.
+- T030 awaits final learner review with the broad-run limitation preserved. No extra terminal
+  command is required for delegated verification; independent explanation remains unassessed.

@@ -503,6 +503,22 @@
   run PermissionError/isolated pass remain distinct. Closure is documentation only. T030 proposal
   is in docs/evidence/extract/T030.md and remains unapproved; this acceptance authorizes no later
   implementation, process drill, acquisition or real provider run.
+- Learner approved the concrete T030 proposal as Approve T030 on2026-10-21. Scope includes
+  worker.py/pipeline.py and new test_worker_deadlines.py, deterministic/static/regression checks,
+  disposable migrations and finite owned test groups only. Implemented descendant cleanup after
+  leader exit with bounded TERM/KILL, typed unconfirmed cleanup, pre-cancel checks, commit-time
+  cancellation/deadline rollback diagnostics and actual model timeout bounds. Twenty-one new
+  cases plus lifecycle regressions:118 passes/one real_ocr deselected in69.08s; Ruff/format62/mypy25
+  pass. Broad regression running. No adapter/old test/scorer/profile/lock/corpus changes or actual
+  provider calls. T030 stays open for final verification/review. T031 abrupt ownership/recovery
+  and standalone model-helper inheritance remain separate/unapproved. See T030.md.
+- T030 final verification: all21 new and118 focused cases pass; full regression1,548 passed,
+  four real-provider tests deselected, one unchanged model-helper killpg PermissionError in158.15s.
+  Exact unchanged isolated test passed in0.49s; report1,549 passing observations across runs,
+  not a green full run. Ruff/format62/mypy25 pass. No protected adapter/test expectation changes.
+  New native cleanup denial controls retain worker_cleanup_failed and unconfirmed reaping;
+  commit cancellation/deadline causes survive rollback. No actual provider/runtime/corpus work.
+  T030 awaits final learner implementation review with this limitation; T031 remains unapproved.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

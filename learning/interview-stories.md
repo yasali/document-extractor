@@ -664,3 +664,18 @@ observation task with12 retained outcomes and known semantic errors, not an accu
 claim. Execution was learner-run; source integrity/diagnosis was mentor work and source-group
 review was explicitly delegated. Keep independent understanding unassessed. Next T030 proposal
 concerns deadline propagation and owned-group cleanup; it has not been implemented or verified.
+
+
+2026-10-21 learner approved T030. Mentor wrote controlled lifecycle cases before source fixes and
+observed resistant descendants survive leader exit, commit-time cancellation publish success and
+transaction wrappers hide deadline diagnostics. Narrow worker/pipeline changes address these;
+118 focused checks/static checks pass. Real providers and immutable extraction outputs remain
+untouched. Broad regression and final learner review are pending; do not claim independent learner
+implementation/diagnosis or universal process/remote-compute cleanup.
+
+
+2026-10-21 T030 final evidence includes21 new/118 focused passes and static checks. Broad testing
+retained the existing model-helper PermissionError plus its isolated pass, without changing that
+adapter or test to obtain green output. Native-group denial controls and commit cancellation tests
+now fail closed with inspectable causes. This is mentor implementation/delegated verification;
+final learner review and independently demonstrated understanding remain pending.

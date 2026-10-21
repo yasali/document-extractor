@@ -38,6 +38,52 @@ from extraction_workbench.mapping import RulesMapper, RulesMappingError, RulesMa
 
 WORKER_VERSION = "extract-owned-worker-v1"
 AUDITED_WORKER_VERSION = "extract-owned-audited-rules-worker-v1"
+# Cleanup is separate from the processing deadline and bounded even after leader exit.
+_TERM_GRACE_SECONDS = 0.2
+_KILL_GRACE_SECONDS = 1.0
+
+
+def _group_exists(pgid: int) -> bool:
+    try:
+        os.killpg(pgid, 0)
+    except ProcessLookupError:
+        return False
+    except OSError:
+        return True  # Inability to inspect is not proof that cleanup completed.
+    return True
+
+
+def _stop_owned_group(process: subprocess.Popen[bytes]) -> tuple[bool, bool]:
+    """Signal only this new session's group; reap its leader and observe group disappearance.
+
+    Grandchildren are reaped by their parent/OS, not by this supervisor. Escaped sessions and
+    independent provider services are outside this group's ownership.
+    """
+
+    def complete() -> bool:
+        return process.poll() is not None and not _group_exists(process.pid)
+
+    if complete():
+        return False, True
+    for sig, allowance in (
+        (signal.SIGTERM, _TERM_GRACE_SECONDS),
+        (signal.SIGKILL, _KILL_GRACE_SECONDS),
+    ):
+        try:
+            os.killpg(process.pid, sig)
+        except ProcessLookupError:
+            pass
+        except OSError:
+            pass  # Retain an explicit cleanup failure unless disappearance is observed.
+        end = time.monotonic() + allowance
+        while True:
+            if complete():
+                return True, True
+            remaining = end - time.monotonic()
+            if remaining <= 0:
+                break
+            time.sleep(min(remaining, 0.01))
+    return True, False
 
 
 class NativeRequest(StrictRecord):
@@ -213,6 +259,8 @@ class OwnedWorker:
                 observed_value=len(payload),
             )
         start = time.monotonic()
+        if cancelled is not None and cancelled.is_set():
+            raise WorkerError("attempt_interrupted")
         if start >= deadline:
             raise WorkerError(
                 "stage_timeout",
@@ -267,23 +315,11 @@ class OwnedWorker:
                     except subprocess.TimeoutExpired:
                         pass
             finally:
-                if process.poll() is None:
-                    terminated = True
-                    try:
-                        os.killpg(process.pid, signal.SIGTERM)
-                    except ProcessLookupError:
-                        pass
-                    try:
-                        process.wait(timeout=0.2)
-                    except subprocess.TimeoutExpired:
-                        try:
-                            os.killpg(process.pid, signal.SIGKILL)
-                        except ProcessLookupError:
-                            pass
-                        try:
-                            process.wait(timeout=1.0)
-                        except subprocess.TimeoutExpired:
-                            reason = "worker_cleanup_failed"
+                terminated, cleaned = _stop_owned_group(process)
+                if not cleaned:
+                    reason = "worker_cleanup_failed"
+                elif terminated and reason is None:
+                    reason = "worker_failed"  # Leader exit with live descendants is not success.
             count = os.fstat(outgoing.fileno()).st_size
             receipt = WorkerReceipt(
                 pid=process.pid,
@@ -294,7 +330,10 @@ class OwnedWorker:
                 reaped=process.returncode is not None,
             )
             if count > max_output_bytes:
-                reason = "response_limit_exceeded"
+                if reason != "worker_cleanup_failed":
+                    reason = "response_limit_exceeded"
+            if reason == "worker_cleanup_failed":
+                raise WorkerError(reason, receipt=receipt)
             if reason == "attempt_interrupted":
                 raise WorkerError(reason, receipt=receipt)
             if reason:
@@ -316,6 +355,8 @@ class OwnedWorker:
                 reply = _REPLY.validate_json(outgoing.read(max_output_bytes + 1))
             except (ValueError, TypeError):
                 raise WorkerError("invalid_worker_response", receipt=receipt) from None
+            if cancelled is not None and cancelled.is_set():
+                raise WorkerError("attempt_interrupted", receipt=receipt)
             if time.monotonic() >= deadline:
                 raise WorkerError(
                     "stage_timeout",

@@ -261,22 +261,36 @@ def _manifest(
 
 
 @contextmanager
-def _publication_guard(journal: Journal, deadline: float, maximum: float) -> Iterator[None]:
-    """Check before each statement and commit; do not make an expired terminal publication."""
+def _publication_guard(
+    journal: Journal, deadline: float, maximum: float, cancelled: Event | None = None
+) -> Iterator[None]:
+    """Check before each statement and commit; cancelled/expired work cannot publish success."""
+    stopped: WorkerError | None = None
 
     def guard(*args: object) -> None:
-        if time.monotonic() >= deadline:
-            raise WorkerError(
+        nonlocal stopped
+        if cancelled is not None and cancelled.is_set():
+            stopped = WorkerError("attempt_interrupted")
+        elif time.monotonic() >= deadline:
+            stopped = WorkerError(
                 "stage_timeout",
                 limit_name="attempt_deadline_seconds",
                 configured_limit=maximum,
                 observed_value=maximum + max(0.0, time.monotonic() - deadline),
             )
+        if stopped is not None:
+            raise stopped
 
     event.listen(journal.engine, "before_cursor_execute", guard)
     event.listen(journal.engine, "commit", guard)
     try:
         yield
+    except Exception:
+        # The journal deliberately wraps transaction errors. Restore only this guard's own
+        # observed stop after rollback, leaving unrelated storage failures untouched.
+        if stopped is not None:
+            raise stopped from None
+        raise
     finally:
         event.remove(journal.engine, "before_cursor_execute", guard)
         event.remove(journal.engine, "commit", guard)
@@ -793,7 +807,7 @@ class NativePipeline:
                 return data
 
             with _publication_guard(
-                self.journal, deadline, profile.limits.attempt_deadline_seconds
+                self.journal, deadline, profile.limits.attempt_deadline_seconds, cancelled
             ):
                 self.journal.publish(envelope, artifact, verify=verify)
             trace.emit(stage, "succeeded", artifact_ids=(artifact.artifact_id,))
@@ -825,7 +839,10 @@ class NativePipeline:
                 if isinstance(error, JournalError)
                 else "stage_failed"
             )
-            timed_out = code != "attempt_interrupted" and time.monotonic() >= deadline
+            timed_out = (
+                code not in {"attempt_interrupted", "worker_cleanup_failed"}
+                and time.monotonic() >= deadline
+            )
             reason = _failure(
                 "stage_timeout" if timed_out else code,
                 stage,
@@ -1431,6 +1448,13 @@ class ModelMappingStage:
                 raise ModelError("stage_timeout")
 
         def failure(code: str) -> Failure:
+            limit = (
+                "attempt_deadline_seconds"
+                if code == "stage_timeout"
+                else "model_call_seconds"
+                if code == "model_timeout"
+                else None
+            )
             return Failure(
                 code=code,
                 message="Model mapping failed; inspect its retained diagnostics.",
@@ -1439,10 +1463,8 @@ class ModelMappingStage:
                 attempt_id=attempt.attempt_id,
                 page_number=active.primary_page if active else None,
                 unit_id=active.unit_id if active else None,
-                limit_name="attempt_deadline_seconds" if code == "stage_timeout" else None,
-                configured_limit=profile.limits.attempt_deadline_seconds
-                if code == "stage_timeout"
-                else None,
+                limit_name=limit,
+                configured_limit=getattr(profile.limits, limit) if limit else None,
                 observed_value=None,
                 retryable=False,
             )
@@ -1749,7 +1771,7 @@ class ModelMappingStage:
                 ),
             )
             with _publication_guard(
-                self.journal, deadline, profile.limits.attempt_deadline_seconds
+                self.journal, deadline, profile.limits.attempt_deadline_seconds, cancelled
             ):
                 self.journal.publish(
                     envelope,
@@ -1776,14 +1798,17 @@ class ModelMappingStage:
             code = (
                 "model_cancelled"
                 if isinstance(error, KeyboardInterrupt)
+                or (isinstance(error, WorkerError) and str(error) == "attempt_interrupted")
                 else error.code
                 if isinstance(error, ModelError)
                 else str(error)
-                if isinstance(error, (UnitContractError, NormalizationError, RulesMappingError))
+                if isinstance(
+                    error, (UnitContractError, NormalizationError, RulesMappingError, WorkerError)
+                )
                 else "stage_failed"
             )
             reason = failure(code)
-            if isinstance(error, (NormalizationError, RulesMappingError)):
+            if isinstance(error, (NormalizationError, RulesMappingError, WorkerError)):
                 reason = reason.model_copy(
                     update={
                         "limit_name": error.limit_name,

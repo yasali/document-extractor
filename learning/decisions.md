@@ -1066,3 +1066,18 @@ T034/T035. T029 stays open for final learner review, without more provider runs 
 wrong proposals and retained failures. Close the checkbox without converting processing success
 to accuracy or claiming mastery. Preserve all frozen inputs/outputs and the broad-run limitation.
 T030 hard-deadline/owned-group drills require their own concrete scope approval; proposal only.
+
+
+2026-10-21 T030 approval permits the concrete disposable process/deadline checks. Do not equate
+leader reaping with group termination: observe owned-group disappearance and retain unconfirmed
+cleanup, including after the attempt deadline. Preserve exact cancellation/deadline causes after
+transaction rollback while keeping the journal wrapper unchanged. Use the same0.2s TERM/1.0s
+KILL cleanup allowance; do not alter processing limits, independent services or old expectations.
+118 focused cases and static checks pass; broad regression/final review remain pending.
+
+
+2026-10-21 retain T030's broad-run outcome honestly:1,548 passes and an unchanged model-helper
+killpg PermissionError, followed by a0.49s isolated pass. Do not edit the protected adapter, relax
+an old expectation or describe one green full run. New native cleanup denial/commit controls and
+118 focused/static checks pass. Present the bounded implementation plus limits for final review;
+T031/later work and independent real provider cleanup remain separate.

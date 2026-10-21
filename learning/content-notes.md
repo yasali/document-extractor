@@ -701,3 +701,19 @@ bounded investigation while leaving semantic errors and unscored accuracy visibl
 local helper exit proves its observed lifecycle, not that every descendant or independent backend
 computation has stopped. T030 will verify bounded owned-worker behavior after separate approval;
 abrupt ownership recovery remains later T031. Independent learner explanation unassessed.
+
+
+2026-10-21 T030: an exited/reaped leader can leave a TERM-resistant descendant with the inherited
+processing lock. The supervisor must address the known group and observe cleanup. A denied signal
+is not proof of termination. Cancellation can arrive after candidate validation but before commit,
+so transaction-boundary checks matter as well as stage checks. A typed stop may be wrapped by the
+journal; restore the recorded guard cause after rollback without weakening storage errors. Model
+and orientation clock controls test budget propagation, not real provider timing. Understanding
+remains unassessed; all implementation/verification here is delegated mentor work.
+
+
+2026-10-21 T030 verification scope:1,549 passing observations across a broad run and an isolated
+rerun are not one uninterrupted green run. A generated-helper receipt proves only its recorded
+lifecycle; typed cleanup uncertainty must remain visible when the OS denies a signal. Current
+owned-group tests include an unrelated sentinel that stays alive and inherited-lock release after
+cleanup. Neither supports killing an independent provider or claiming remote computation stopped.
