@@ -1039,3 +1039,9 @@ Actual eligibility9/12 is not field accuracy. Preparation/review/inference stay 
 V3 broad-run helper PermissionError stays separate from its isolated pass; do not change protected
 adapter/test semantics, skip the check or describe one all-green run. Source/plan/recognition
 verification permits a learner preparation command, not a model-quality or mastery claim.
+
+
+2026-10-21 learner preparation provenance verified before model execution:46 hashes and all-case
+plan/snapshot joins match. Present concrete source grouping for learner review; do not treat the
+receipt, eligible count or mentor browser inspection as learner acceptance. Retain three OCR
+boundary failures and all twelve cases. Real mapping stays learner-owned after source review.

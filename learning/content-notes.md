@@ -672,3 +672,10 @@ that those cases pass that versioned recognizer. A nearby field label may also f
 identifier grammar and geometric window; retaining ambiguity avoids an arbitrary choice. All
 source groups stay fixed before outputs. Nine eligible cases do not mean nine correct extractions,
 and three skipped cases remain part of the twelve-case evaluation. Understanding unassessed.
+
+
+2026-10-21 grouping review: a printed item may occupy several source regions. Office and supplies
+can be separate words, yet their quantity/unit-price/line-total regions must share one table
+group. The next printed item belongs to a different group. This confirms declared source
+selection before inference, not the correctness of any future model answer. UUID/box metadata
+needs no manual arithmetic during this review. Independent explanation unassessed.

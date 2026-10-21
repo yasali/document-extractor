@@ -196,3 +196,21 @@ description, quantity, unit price and line total; the column-heading tokens are 
 context. Header and totals/footer units must include the remaining source regions. In dev-009,
 page1 and page2 each contain one row; continuation/footer text is not another item. Grouping
 approval does not assert field correctness or remove the three boundary failures.
+
+
+## Prepared review observed — awaiting learner inspection
+
+Learner preparation succeeded. All46 member hashes, exact v3 plan, twelve source snapshots and
+recomputed preflight match. Prepared READY digest is
+cb6c567e0a9eaca9872a02d78b7a7a7d32d4c994d4b123677f24be3a2d9780ee.
+Source plan digest remains81ce8f782b02574d6264f739452069eedca3e708251968ae16967b4401cf4d11.
+There are nine eligible cases, three explicit OCR boundary failures and zero model requests.
+
+The mentor opened the source review and focused dev-001's first item. Read only Observed text
+and Proposed group for grouping review: Office/supplies/2/40.00/80.00 must share unit1/table/group0;
+Delivery/service/1/20.00/20.00 share group1. The UUID and canonical-box columns are provenance
+metadata and need no arithmetic. Compare the other documents' row groups with their source images.
+Dev-009 has one printed item on each page; continuation/footer words do not become an item.
+Then accept the source grouping or identify the case/page/region that needs correction.
+This acceptance freezes source selection before actual model answers; it grants no business
+approval and does not assert correct field predictions. Real-run command remains pending review.

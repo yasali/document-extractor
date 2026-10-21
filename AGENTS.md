@@ -466,6 +466,15 @@
   Existing v1 draft/catalog/proofs/baseline unchanged. Learner fresh prepared-pack generation and
   guided source-group review are next, then learner real mapping. T029 stays unchecked and actual
   model quality/independent conceptual understanding remain unassessed. See T029.md.
+- Learner generated the T029 prepared review pack and supplied its receipt. Mentor verified all46
+  members, exact v3 draft/config, twelve SavedCase joins and recomputed preflight:39 units/24 rows,
+  nine eligible, three OCR boundary failures, zero model calls. Prepared READY
+  cb6c567e0a9eaca9872a02d78b7a7a7d32d4c994d4b123677f24be3a2d9780ee; source plan81ce8f782b02574d6264f739452069eedca3e708251968ae16967b4401cf4d11.
+  Mentor opened a finite900-second loopback read-only review (owned session98956/port49516) and
+  focused dev-001 table groups with a saved screenshot. Guided learner source-group acceptance
+  remains pending; successful preparation is not review or accuracy. No pack/marker edits, runtime
+  or provider execution. Keep T029 unchecked; supply the learner real-run command only after
+  source-group review, preserving all twelve cases and original ambiguity. See T029.md.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

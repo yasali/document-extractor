@@ -636,3 +636,9 @@ replayed saved sources without provider calls and found nine eligible cases with
 ambiguities retained. The new draft preserves grouping and changes policy explicitly. This is
 recognition/software evidence; actual model results and learner independent explanation remain
 pending, and no extraction-quality improvement is claimed.
+
+
+2026-10-21 learner generated the prepared source review; mentor verified46 hashes and twelve
+case joins, opened the saved pack and explained grouping with two concrete printed items.
+Source-group acceptance and model behavior remain pending. This is guided preparation/review
+support, not learner independent mastery or an extraction-quality result.

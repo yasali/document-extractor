@@ -1184,3 +1184,14 @@
   passing observations across runs is not one green full run. Static61/25 passes remain. All
   four model proof packs, T024 baseline and learner catalog remain unchanged; current labelled
   compatibility checks pass read-only. Learner prepared-source review is next; T029 stays open.
+
+
+## 2026-10-21 — Learner prepared review pack verified and opened
+
+- Learner prepare receipt matches all46 saved members, exact v3 plan/config, twelve source
+  snapshots and recomputed preflight. Nine eligible, three OCR failures and zero model calls.
+- Mentor opened unchanged index on a finite loopback preview and focused first native row.
+  Guided review compares source row words/numbers with shared table-group labels; dev-009
+  has one row per page and no footer-as-item. Source-group learner acceptance remains pending.
+- No source/test change or repeated checks, no pack edits or runtime/provider/evaluation command.
+  T029 open, actual model quality and independent explanation unassessed.
