@@ -123,7 +123,8 @@ reverified assets and counting/wrapper hashes; actual input counts and generatio
 ### 4. Finite actual compatibility measurement — v1 failure retained
 
 The following command was learner-run on 2026-10-21 and its v1 directory is now occupied.
-Preserve that failed run. Further generation requires the separately proposed experiment approval.
+Preserve that failed run. The offset-prompt extension is subsequently approved; its new run uses the explicit revision
+and v2 output shown below after deterministic verification.
 For any subsequently authorized run use a **new, nonexistent** output directory.
 
 ```sh
@@ -178,5 +179,46 @@ establish transport/count/shape behavior only, not semantic correctness.
 The harness correctly stopped after four generation requests. Table/totals/repair/cancellation
 remain unmeasured. Preserve var/t026-real-model-probe-v1 and all original templates/expectations;
 this candidate is not compatible and T027 cannot proceed. The concrete offset-prompt extension
-in [T026](../evidence/extract/T026.md#proposed-follow-up-t026-offset-prompt-experiment--requires-separate-approval)
-is the next review decision, not an authorized code change or generation retry.
+in [T026](../evidence/extract/T026.md#t026-offset-prompt-experiment--approved)
+was subsequently explicitly approved. The v1 failure remains preserved; this does not authorize
+T027 or automatic inference retries.
+
+
+## Approved offsets-v2 experiment — next learner probe after tooling verification
+
+The learner approved the separate extension after the v1 failure. Both original v1 templates remain
+byte-for-byte intact and v1 is still the default. New extract-offsets-v2/repair-offsets-v2 templates
+add unrelated worked ASCII/Unicode offset examples, zero-based character indexing and exclusive
+end/value-slice instructions. They contain none of the fixed synthetic probe answers. Frozen inputs,
+model/runtime/profile, compact schemas, literal expectations, budgets and the eight-request cap are
+unchanged. The experiment may still fail; actual behavior must be measured.
+
+Explicit selection travels through preparation, owned helpers, boundary checks and repair.
+Prepared calls bind the selected template hash; new compatibility records use
+extract-model-compatibility-v2 with prompt_revision and all four template hashes. The verifier
+requires the expected revision; a receipt from another revision cannot certify this one. Older
+records, including the failed v1 run, retain their historical implementation/lock identities.
+No dependency change, lock update, native tokenizer load, provider call or application wiring is
+part of mentor implementation/checks.
+
+Once the committed tooling/check results have been handed off, run this **once**, in the terminal:
+
+```sh
+cd /Users/Yasir.Ali/yasir_docs/document-extractor
+EXTRACT_MODEL_PROFILE=/Users/Yasir.Ali/yasir_docs/document-extractor/configs/extract-model.toml \
+EXTRACT_MODEL_PROMPT_REVISION=offsets-v2 \
+EXTRACT_MODEL_PROBE_OUTPUT=/Users/Yasir.Ali/yasir_docs/document-extractor/var/t026-real-model-probe-v2 \
+uv run --locked --no-sync pytest -q -m real_model tests/real/test_model.py
+```
+
+The v2 directory was checked absent and its parent exists; do not create the output directory
+before the probe. Send the complete result for hash/identity/request/slice readback. Keep failures
+and partial outcomes. A semantic mismatch remains a failure; the extra instructions do not permit
+an in-attempt semantic repair, changing expectations or further automatic experiments.
+
+
+Tooling verification (2026-10-21): 15 new cases, 155 focused passes, 1,310 total deterministic
+passes / four real-provider exclusions in 111.69s; Ruff/format54/strict mypy24 pass. V1 template
+and saved failure member hashes are unchanged. These checks use simulated counters/model output;
+actual offsets-v2 behavior has not been measured. Original/v2 template hashes are recorded in
+[T026](../evidence/extract/T026.md#2026-10-21--approved-offsets-v2-tooling-implemented-and-verified).

@@ -172,6 +172,13 @@
   joins read-only; no retry or protected prompt/schema/profile/expectation change. Preserve v1;
   T026 incompatible/open and T027 blocked by its unmet prerequisite. A concrete offset-prompt
   extension is proposed in T026.md and requires separate approval before any protected edits.
+  Learner then replied Approve T026 to the concrete offsets-v2 extension. Mentor implemented
+  separate example-bearing templates and explicit allowlisted revision propagation/template-bound
+  calls/revision-bound records, preserving v1 bytes and all nine saved failure members. 15 new /
+  1,310 total deterministic tests pass (four real-provider exclusions, 111.69s), 155 focused pass,
+  Ruff/format54/mypy24 pass. Profile/model/schema/fixtures/budgets/lock and app wiring unchanged.
+  Fresh v2 real_model probe is now learner next step; no actual revised inference occurred.
+  T026 stays unchecked pending actual v2 readback/review; T027 remains unapproved.
 
 ## Collaboration and verification
 
@@ -310,6 +317,11 @@
   inspection and real_model probes remain learner-run unless separately delegated. Preserve
   prior audits/baselines, old source/tests/profiles/prompts/scorer and the existing lock until
   learner resolution. A changed lock must not silently refresh the strict T024 audit gate.
+- The separate approved T026 offset-prompt extension permits only two new versioned templates,
+  an allowlisted provider_contracts.py revision argument/default v1, standalone propagation and
+  proof checks, named transport/real-test changes, documentation and deterministic mentor checks.
+  V1 templates/old T025 tests/actual failures, all schemas/expectations/profile/budgets/lock and
+  default application remain protected. New actual probe is learner-run unless delegated.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

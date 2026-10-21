@@ -964,3 +964,18 @@
   templates, explicit standalone revision, unchanged v1/default/model/schema/fixtures/budgets,
   deterministic checks then one fresh finite learner probe. Protected T025 prompt/contract changes
   require explicit approval of this extension; no implementation has begun.
+
+
+## 2026-10-21 — Approved T026 offset-prompt experiment tooling verified
+
+- Learner replied Approve T026 after the concrete offset-prompt extension. Mentor added separate
+  ASCII/Unicode-example templates, allowlisted explicit revision selection through preparation/
+  helper/boundaries/repair, template-bound calls and revision-bound compatibility-v2 records.
+  Default/original v1 bytes and failed v1 artifacts remain unchanged; model/schema/fixture/limits,
+  profile/lock and application wiring are unchanged. No inference or native tokenizer load ran.
+- Delegated checks: 15 new cases; 155 focused passed in 7.06s; 1,310 full deterministic passed /
+  four real-provider tests deselected in 111.69s; Ruff/format54/strict mypy24 pass. Existing T025
+  tests were not edited. V1 READY/all nine member hashes and original template hashes preserved.
+- Next learner command selects EXTRACT_MODEL_PROMPT_REVISION=offsets-v2 and fresh v2 output for
+  one finite real_model probe. Actual revised compatibility/readback and learner review remain
+  pending; T026 open, T027 unapproved and conceptual explanation unassessed.

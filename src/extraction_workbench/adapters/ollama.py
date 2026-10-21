@@ -43,6 +43,7 @@ from extraction_workbench.provider_contracts import (
     ROLES,
     FrozenUnit,
     PreparedRequest,
+    PromptRevision,
     UnitContractError,
     UnitDeclaration,
     UnitKind,
@@ -50,12 +51,13 @@ from extraction_workbench.provider_contracts import (
     encoded,
     parse_response,
     prepare_request,
+    prompt_template,
     sha,
 )
 from extraction_workbench.worker import WorkerReceipt
 
 ADAPTER_VERSION: Final = "extract-local-model-v1"
-COMPATIBILITY_VERSION = "extract-model-compatibility-v1"
+COMPATIBILITY_VERSION = "extract-model-compatibility-v2"
 ROOT = Path(__file__).resolve().parents[3]
 MAX_ASSET_BYTES = 50_000_000
 MAX_HELPER_BYTES = 2_000_000
@@ -233,6 +235,7 @@ class ModelIdentity(StrictRecord):
 
 
 class PreparedCall(StrictRecord):
+    prompt_revision: PromptRevision = "v1"
     prepared: PreparedRequest
     identity: ModelIdentity
     body: dict[str, Any]
@@ -246,6 +249,8 @@ class PreparedCall(StrictRecord):
             sha(encoded(self.body)) != self.request_sha256
             or self.prepared.counting_sha256 != self.identity.counting_sha256
             or self.prepared.unit.content.configuration_sha256 != self.identity.configuration_sha256
+            or self.prepared.template_sha256
+            != sha(prompt_template(self.prompt_revision, self.prepared.phase))
         ):
             raise ValueError("model_request_mismatch")
         return self
@@ -276,8 +281,10 @@ def prepare_call(
     *,
     repair_output: bytes | None = None,
     repair_kind: str | None = None,
+    prompt_revision: PromptRevision = "v1",
 ) -> PreparedCall:
     try:
+        prompt_template(prompt_revision, "initial")  # Reject unrecognized revisions before work.
         identity = ModelIdentity.model_validate_json(identity.model_dump_json())
         if (
             identity.configuration_sha256 != profile.configuration_sha256
@@ -293,6 +300,7 @@ def prepare_call(
             counting_sha256=tokenizer.identity_sha256,
             repair_output=repair_output,
             repair_kind=repair_kind,
+            prompt_revision=prompt_revision,
         )
         prompt = tokenizer.wrap(bare.prompt)
         tokens = tokenizer.count(prompt)
@@ -308,11 +316,13 @@ def prepare_call(
             counting_sha256=tokenizer.identity_sha256,
             repair_output=repair_output,
             repair_kind=repair_kind,
+            prompt_revision=prompt_revision,
         )
         if prepared.failure is not None:
             raise ModelError("context_budget_exceeded")
         body = request_body(profile, prompt, unit.unit.kind)
         return PreparedCall(
+            prompt_revision=prompt_revision,
             prepared=prepared,
             identity=identity,
             body=body,
@@ -602,6 +612,7 @@ class ModelTransport:
 
 
 class HelperRequest(StrictRecord):
+    prompt_revision: PromptRevision = "v1"
     operation: Literal["inspect", "generate", "boundaries"]
     profile: ProcessingProfile
     unit: FrozenUnit | None
@@ -797,8 +808,10 @@ class ModelProbe:
         deadline: float | None = None,
         cancelled: threading.Event | None = None,
         cancel_on_started: bool = False,
+        prompt_revision: PromptRevision = "v1",
     ) -> dict[str, Any]:
         request = HelperRequest(
+            prompt_revision=prompt_revision,
             operation="generate",
             profile=profile,
             unit=unit,
@@ -813,6 +826,7 @@ class ModelProbe:
 
 
 SAFE_CODES = {
+    "invalid_prompt_revision",
     "invalid_model_profile",
     "model_asset_unavailable",
     "model_asset_mismatch",
@@ -920,8 +934,14 @@ def probe_unit(
 
 
 def boundary_checks(
-    profile: ProcessingProfile, tokenizer: Counter, identity: ModelIdentity
+    profile: ProcessingProfile,
+    tokenizer: Counter,
+    identity: ModelIdentity,
+    *,
+    prompt_revision: PromptRevision = "v1",
 ) -> dict[str, Any]:
+    prompt_template(prompt_revision, "initial")
+
     def find(target: int, measure: Callable[[int], int]) -> int:
         lo, hi = 0, 6000
         for _ in range(14):
@@ -954,6 +974,7 @@ def boundary_checks(
             verified_overhead=0,
             repair_output=b"{" + b" x" * n,
             repair_kind="syntax",
+            prompt_revision=prompt_revision,
         )
         return (
             tokenizer.count(tokenizer.wrap(p.prompt))
@@ -971,9 +992,11 @@ def boundary_checks(
         if name == "evidence":
             if tokenizer.count(encoded(dense(low).content.provider_data())) != target:
                 raise ModelError("model_incompatible")
-            prepare_call(dense(low), profile, tokenizer, identity)
+            prepare_call(dense(low), profile, tokenizer, identity, prompt_revision=prompt_revision)
             try:
-                prepare_call(dense(high), profile, tokenizer, identity)
+                prepare_call(
+                    dense(high), profile, tokenizer, identity, prompt_revision=prompt_revision
+                )
             except ModelError as error:
                 if error.code != "context_budget_exceeded":
                     raise
@@ -987,6 +1010,7 @@ def boundary_checks(
                 identity,
                 repair_output=b"{" + b" x" * low,
                 repair_kind="syntax",
+                prompt_revision=prompt_revision,
             )
             try:
                 prepare_call(
@@ -996,6 +1020,7 @@ def boundary_checks(
                     identity,
                     repair_output=b"{" + b" x" * high,
                     repair_kind="syntax",
+                    prompt_revision=prompt_revision,
                 )
             except ModelError as error:
                 if error.code != "context_budget_exceeded":
@@ -1014,6 +1039,7 @@ def boundary_checks(
         )
     return {
         "status": "passed",
+        "prompt_revision": prompt_revision,
         "checks": values,
         "counting_sha256": tokenizer.identity_sha256,
         "generation_requests": 0,
@@ -1025,7 +1051,12 @@ def _perform(request: HelperRequest, emit: Callable[[dict[str, Any]], None]) -> 
     if request.operation == "boundaries":
         if request.expected_identity is None:
             raise ModelError("model_identity_mismatch")
-        return boundary_checks(request.profile, tokenizer, request.expected_identity)
+        return boundary_checks(
+            request.profile,
+            tokenizer,
+            request.expected_identity,
+            prompt_revision=request.prompt_revision,
+        )
     with ModelTransport(request.profile) as transport:
         identity = transport.identify(tokenizer, deadline=request.deadline)
         if request.expected_identity is not None and identity != request.expected_identity:
@@ -1049,6 +1080,7 @@ def _perform(request: HelperRequest, emit: Callable[[dict[str, Any]], None]) -> 
             identity,
             repair_output=prior,
             repair_kind=request.repair_kind,
+            prompt_revision=request.prompt_revision,
         )
         emit({"event": "prepared", "call": call.model_dump(mode="json")})
         result = transport.generate(
@@ -1095,19 +1127,30 @@ def implementation_identity() -> dict[str, Any]:
         ),
         templates={
             name: sha(files("extraction_workbench").joinpath("prompts", name).read_bytes())
-            for name in ("extract-v1.jinja", "repair-v1.jinja")
+            for name in (
+                "extract-v1.jinja",
+                "repair-v1.jinja",
+                "extract-offsets-v2.jinja",
+                "repair-offsets-v2.jinja",
+            )
         },
         schemas={kind: sha(encoded(compact_schema(kind))) for kind in UNIT_KINDS},
     )
 
 
 def verify_compatibility(
-    root: Path, profile: ProcessingProfile, identity: ModelIdentity
+    root: Path,
+    profile: ProcessingProfile,
+    identity: ModelIdentity,
+    *,
+    prompt_revision: PromptRevision = "v1",
 ) -> dict[str, Any]:
     try:
+        prompt_template(prompt_revision, "initial")
         receipt = strict_json(regular(root / "READY.json", MAX_HELPER_BYTES))
         if (
             receipt["version"] != COMPATIBILITY_VERSION
+            or receipt["prompt_revision"] != prompt_revision
             or receipt["status"] != "passed"
             or receipt["identity"] != identity.model_dump(mode="json")
             or receipt["implementation"] != implementation_identity()
@@ -1171,6 +1214,7 @@ def verify_compatibility(
         expected_limits = (profile.limits.evidence_tokens_per_unit, profile.limits.context_tokens)
         if (
             checks["status"] != "passed"
+            or checks["prompt_revision"] != prompt_revision
             or checks["generation_requests"] != 0
             or checks["counting_sha256"] != identity.counting_sha256
             or [
@@ -1209,6 +1253,7 @@ def verify_compatibility(
                 )
                 if (
                     call.identity != identity
+                    or call.prompt_revision != prompt_revision
                     or call.prepared.unit != unit
                     or generation.status != "passed"
                     or generation.request_sha256 != call.request_sha256
@@ -1232,11 +1277,16 @@ def verify_compatibility(
             if [e.get("event") for e in events] != ["prepared", "generation_started"]:
                 raise ValueError("events")
             event_call = PreparedCall.model_validate_json(encoded(events[0]["call"]))
-            if event_call.identity != identity or event_call.prepared.unit != unit:
+            if (
+                event_call.identity != identity
+                or event_call.prepared.unit != unit
+                or event_call.prompt_revision != prompt_revision
+            ):
                 raise ValueError("event_call")
         origin = read("repair-origin.json")
         if (
             origin["call_number"] != 1
+            or origin["prompt_revision"] != prompt_revision
             or origin["prior_base64"] != "ew=="
             or origin["unit_input_sha256"] != records[6]["unit_input_sha256"]
         ):
@@ -1284,9 +1334,17 @@ def check_literals(unit: FrozenUnit, result: GenerationResult) -> None:
 
 
 def compatibility_probe(
-    profile: ProcessingProfile, output: Path, *, probe: ModelProbe | None = None
+    profile: ProcessingProfile,
+    output: Path,
+    *,
+    probe: ModelProbe | None = None,
+    prompt_revision: PromptRevision = "v1",
 ) -> dict[str, Any]:
     selected(profile)
+    try:
+        prompt_template(prompt_revision, "initial")
+    except UnitContractError as error:
+        raise ModelError(str(error)) from None
     output = output.absolute()
     if ".." in output.parts or any(p.is_symlink() for p in (output, *output.parents)):
         raise ModelError("invalid_model_request")
@@ -1340,6 +1398,7 @@ def compatibility_probe(
         boundaries = engine.invoke(
             HelperRequest(
                 operation="boundaries",
+                prompt_revision=prompt_revision,
                 profile=profile,
                 unit=None,
                 expected_identity=identity,
@@ -1351,6 +1410,8 @@ def compatibility_probe(
         save("boundaries.json", boundaries)
         if boundaries["result"]["status"] != "passed":
             raise ModelError("model_incompatible")
+        if boundaries["result"]["prompt_revision"] != prompt_revision:
+            raise ModelError("model_identity_mismatch")
         for name in PROBE_NAMES:
             unit = units[name]
             if name == "repair":
@@ -1360,6 +1421,7 @@ def compatibility_probe(
                         "origin": "explicit synthetic malformed prior; "
                         "not an actual failed model response",
                         "call_number": 1,
+                        "prompt_revision": prompt_revision,
                         "unit_input_sha256": unit.unit.input_sha256,
                         "prior_base64": base64.b64encode(b"{").decode(),
                     },
@@ -1373,6 +1435,7 @@ def compatibility_probe(
                     repair_kind="syntax" if name == "repair" else None,
                     deadline=deadline,
                     cancel_on_started=name == "cancellation",
+                    prompt_revision=prompt_revision,
                 )
                 requests += int(
                     any(e.get("event") == "generation_started" for e in result["events"])
@@ -1386,6 +1449,7 @@ def compatibility_probe(
                 )
                 if (
                     call.identity != identity
+                    or call.prompt_revision != prompt_revision
                     or call.prepared.unit != unit
                     or generation.status != "passed"
                 ):
@@ -1460,6 +1524,7 @@ def compatibility_probe(
     save("outcomes.json", outcomes)
     receipt = dict(
         version=COMPATIBILITY_VERSION,
+        prompt_revision=prompt_revision,
         status=overall,
         error_code=error_code,
         configuration_sha256=profile.configuration_sha256,
@@ -1489,6 +1554,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("command", choices=("inspect", "probe"))
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--prompt-revision", choices=("v1", "offsets-v2"), default="v1")
     args = parser.parse_args(args_list)
     try:
         profile = load_profile(args.config)
@@ -1499,7 +1565,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             if args.output is None:
                 raise ModelError("invalid_model_request")
-            result = compatibility_probe(profile, args.output)
+            result = compatibility_probe(profile, args.output, prompt_revision=args.prompt_revision)
             code = 0 if result["status"] == "passed" else 1
         print(encoded(result))
         return code

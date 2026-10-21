@@ -563,3 +563,11 @@ half-open character offsets. The model's wrong selection still fits valid JSON a
 bounds. Counts match and output ended normally, so those checks cannot certify field semantics.
 Four actual generation calls were retained; the harness stopped before the remaining probes.
 Optional diagnostic checkpoint offered; independent learner explanation remains unassessed.
+
+
+2026-10-21 T026 revision experiment: Code: ZX-8 selects ZX-8 with [6:10]; Tag: Åβ selects two
+Unicode characters with [5:7]. These unrelated examples teach indexing rather than supplying
+probe answers. Added instructions consume input tokens and must be counted for initial and repair.
+Default v1 bytes remain frozen, while selected template hashes/revision distinguish the experiment.
+15 new cases and 1,310 total deterministic passes verify software contracts; actual improvement
+and independent learner explanation are unmeasured.

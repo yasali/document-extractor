@@ -36,6 +36,7 @@ from extraction_workbench.normalization import Role
 
 UNIT_POLICY: Final = "extract-mapping-units-v1"
 UnitKind = Literal["header", "table", "totals"]
+PromptRevision = Literal["v1", "offsets-v2"]
 ROLES: dict[str, tuple[Role, ...]] = {
     "header": ("vendor_name", "document_number", "document_date", "currency"),
     "table": ("description", "quantity", "unit_price", "printed_line_total"),
@@ -375,6 +376,15 @@ class PreparedRequest(StrictRecord):
         return self
 
 
+def prompt_template(revision: PromptRevision, phase: Literal["initial", "repair"]) -> bytes:
+    if not isinstance(revision, str) or revision not in {"v1", "offsets-v2"}:
+        raise UnitContractError("invalid_prompt_revision")
+    if phase not in {"initial", "repair"}:
+        raise UnitContractError("invalid_prompt_revision")
+    name = f"{'extract' if phase == 'initial' else 'repair'}-{revision}.jinja"
+    return files("extraction_workbench").joinpath("prompts", name).read_bytes()
+
+
 def prepare_request(
     unit: FrozenUnit,
     profile: ProcessingProfile,
@@ -384,6 +394,7 @@ def prepare_request(
     verified_overhead: int,
     repair_output: bytes | None = None,
     repair_kind: str | None = None,
+    prompt_revision: PromptRevision = "v1",
 ) -> PreparedRequest:
     unit = _checked(unit, profile)
     if not isinstance(counting_sha256, str) or not re.fullmatch(r"[a-f0-9]{64}", counting_sha256):
@@ -401,11 +412,7 @@ def prepare_request(
     ):
         raise UnitContractError("response_limit_exceeded", kind="truncated")
     phase: Literal["initial", "repair"] = "initial" if repair_output is None else "repair"
-    template = (
-        files("extraction_workbench")
-        .joinpath("prompts", f"{'extract' if phase == 'initial' else 'repair'}-v1.jinja")
-        .read_bytes()
-    )
+    template = prompt_template(prompt_revision, phase)
     evidence = encoded(unit.content.provider_data())
     schema = encoded(compact_schema(unit.unit.kind))
     prior = encoded(

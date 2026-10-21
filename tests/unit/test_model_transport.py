@@ -468,7 +468,9 @@ class FakeProbe:
 
     def invoke(self, request):
         assert request.operation == "boundaries"
-        result = boundary_checks(request.profile, FakeTokenizer(), self.identity)
+        result = boundary_checks(
+            request.profile, FakeTokenizer(), self.identity, prompt_revision=request.prompt_revision
+        )
         return dict(result=result, receipt=self.worker.model_dump(mode="json"), events=[])
 
     def run_unit(self, p, unit, **kwargs):
@@ -480,6 +482,7 @@ class FakeProbe:
             self.identity,
             repair_output=kwargs["repair_output"],
             repair_kind=kwargs["repair_kind"],
+            prompt_revision=kwargs.get("prompt_revision", "v1"),
         )
         events = [
             dict(event="prepared", call=call.model_dump(mode="json")),
@@ -837,3 +840,199 @@ def test_private_marker_split_across_provider_chunks_is_not_retained():
     assert result.error_code == "unexpected_reasoning"
     assert result.response is None and result.wire_base64 is None
     assert "PRIVATE" not in result.model_dump_json()
+
+
+def test_explicit_offset_revision_preserves_v1_bytes_and_frozen_contract():
+    from extraction_workbench.provider_contracts import prepare_request, prompt_template
+
+    p, unit, identity = call_fixture()
+    assert (
+        sha(prompt_template("v1", "initial"))
+        == "8d7204fa4bdf901848cf8abd21793ce75dc375b7dde5704859777b3e8140d9c8"
+    )
+    assert (
+        sha(prompt_template("v1", "repair"))
+        == "034c5153dfe21e508c5655e2d40bbb207c507556a1cb7fe162d64a6ab50fcaaa"
+    )
+    initial = prepare_call(unit, p, FakeTokenizer(), identity)
+    explicit = prepare_call(unit, p, FakeTokenizer(), identity, prompt_revision="v1")
+    revised = prepare_call(unit, p, FakeTokenizer(), identity, prompt_revision="offsets-v2")
+    assert initial == explicit
+    assert revised.prompt_revision == "offsets-v2"
+    assert revised.prepared.unit == initial.prepared.unit
+    assert revised.prepared.schema_sha256 == initial.prepared.schema_sha256
+    assert revised.prepared.evidence_sha256 == initial.prepared.evidence_sha256
+    assert revised.request_sha256 != initial.request_sha256
+    assert revised.prepared.template_sha256 == sha(prompt_template("offsets-v2", "initial"))
+    assert revised.sent_prompt_tokens > initial.sent_prompt_tokens
+    assert revised.sent_prompt_tokens == FakeTokenizer().count(revised.body["prompt"])
+    assert (
+        revised.prepared.output_reserve_tokens == 1024
+        and revised.body["options"] == initial.body["options"]
+    )
+    repaired = prepare_call(
+        unit,
+        p,
+        FakeTokenizer(),
+        identity,
+        prompt_revision="offsets-v2",
+        repair_output=b"{",
+        repair_kind="syntax",
+    )
+    assert repaired.prepared.unit == revised.prepared.unit
+    assert repaired.prepared.template_sha256 == sha(prompt_template("offsets-v2", "repair"))
+    assert repaired.prepared.phase == "repair"
+    default = prepare_request(
+        unit, p, count_tokens=FakeTokenizer().count, counting_sha256="a" * 64, verified_overhead=3
+    )
+    assert default == initial.prepared
+
+
+@pytest.mark.parametrize("revision", ["", "../extract-v1.jinja", "offsets-v3", None, 1, []])
+def test_unknown_prompt_revision_fails_before_provider(revision):
+    p, unit, identity = call_fixture()
+    with pytest.raises(ModelError, match="invalid_prompt_revision"):
+        prepare_call(unit, p, FakeTokenizer(), identity, prompt_revision=revision)
+
+
+def test_revised_boundary_checks_and_receipt_bind_selected_revision(tmp_path):
+    p, _, identity = call_fixture()
+    checks = boundary_checks(p, FakeTokenizer(), identity, prompt_revision="offsets-v2")
+    assert checks["prompt_revision"] == "offsets-v2"
+    assert [(c["safe_count"], c["rejected_count"]) for c in checks["checks"]] == [
+        (2000, 2001),
+        (4096, 4097),
+    ]
+    output = tmp_path / "revised"
+    fake = FakeProbe()
+    receipt = compatibility_probe(p, output, probe=fake, prompt_revision="offsets-v2")
+    assert receipt["status"] == "passed", receipt["error_code"]
+    assert receipt["prompt_revision"] == "offsets-v2"
+    assert verify_compatibility(output, p, identity, prompt_revision="offsets-v2") == receipt
+    with pytest.raises(ModelError):
+        verify_compatibility(output, p, identity)
+    result = json.loads((output / "header.json").read_bytes())
+    assert result["result"]["call"]["prompt_revision"] == "offsets-v2"
+    origin = json.loads((output / "repair-origin.json").read_bytes())
+    assert origin["prompt_revision"] == "offsets-v2"
+
+
+def test_revision_tampering_rejected_before_generation():
+    p, unit, identity = call_fixture()
+    call = prepare_call(unit, p, FakeTokenizer(), identity, prompt_revision="offsets-v2")
+    transport, seen = service(p)
+    with ModelTransport(p, transport=transport) as client:
+        with pytest.raises(ModelError):
+            client.generate(
+                call.model_copy(update={"prompt_revision": "v1"}), deadline=time.monotonic() + 1
+            )
+    assert not seen
+
+
+def test_revision_reaches_owned_helper_and_worker_preparation(monkeypatch):
+    import extraction_workbench.adapters.ollama as mod
+
+    p, unit, identity = call_fixture()
+    requests = []
+
+    def invoke(request, **kwargs):
+        requests.append(request)
+        return {}
+
+    engine = ModelProbe()
+    monkeypatch.setattr(engine, "invoke", invoke)
+    engine.run_unit(p, unit, prompt_revision="offsets-v2")
+    assert requests[0].prompt_revision == "offsets-v2"
+    monkeypatch.setattr(
+        mod.LocalTokenizer, "load", classmethod(lambda cls, profile: FakeTokenizer())
+    )
+
+    class Transport:
+        def __init__(self, profile):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+        def identify(self, *args, **kwargs):
+            return identity
+
+        def generate(self, call, **kwargs):
+            assert call.prompt_revision == "offsets-v2"
+            kwargs["on_started"]()
+            return type("Result", (), {"model_dump": lambda self, **kwargs: {}})()
+
+    monkeypatch.setattr(mod, "ModelTransport", Transport)
+    events = []
+    result = mod._perform(requests[0], events.append)
+    assert result["call"]["prompt_revision"] == "offsets-v2"
+    assert events[0]["call"]["prompt_revision"] == "offsets-v2"
+
+
+def test_offset_examples_are_unrelated_to_probe_answers_and_use_character_indices():
+    from extraction_workbench.provider_contracts import prompt_template
+
+    for phase in ("initial", "repair"):
+        text = prompt_template("offsets-v2", phase).decode()
+        assert "Code: ZX-8" in text and "[6:10]" in text
+        assert "Tag: Åβ" in text and "[5:7]" in text
+        assert "zero-based" in text and "exclusive" in text
+        for answer in ("ACME", "INV-26", "2026-10-21", "USD", "Bolt", "3.00", "6.00"):
+            assert answer not in text
+
+
+@pytest.mark.parametrize("revision", ["v1", "offsets-v2"])
+def test_cli_revision_is_explicit_and_default_is_v1(tmp_path, monkeypatch, capsys, revision):
+    import extraction_workbench.adapters.ollama as mod
+
+    seen = []
+
+    def probe(profile, output, *, prompt_revision):
+        seen.append(prompt_revision)
+        return dict(status="failed", error_code="synthetic_fixture")
+
+    monkeypatch.setattr(mod, "compatibility_probe", probe)
+    args = [
+        "probe",
+        "--config",
+        str(ROOT / "configs/extract-model.toml"),
+        "--output",
+        str(tmp_path / "probe"),
+    ]
+    if revision != "v1":
+        args += ["--prompt-revision", revision]
+    assert mod.main(args) == 1
+    assert seen == [revision]
+    assert json.loads(capsys.readouterr().out)["error_code"] == "synthetic_fixture"
+
+
+def test_unknown_probe_revision_creates_no_output_or_calls(tmp_path):
+    fake = FakeProbe()
+    output = tmp_path / "invalid"
+    with pytest.raises(ModelError, match="invalid_prompt_revision"):
+        compatibility_probe(profile(), output, probe=fake, prompt_revision="../custom")
+    assert not output.exists() and not fake.calls
+
+
+def test_revised_probe_stops_on_semantic_failure_and_retains_revision(tmp_path):
+    class WrongLiteral(FakeProbe):
+        def run_unit(self, p, unit, **kwargs):
+            result = super().run_unit(p, unit, **kwargs)
+            if len(self.calls) == 4:
+                generation = result["result"]["generation"]
+                body = json.loads(generation["response"])
+                body["fields"][0]["spans"][0].update(start=0, end=4)
+                generation["response"] = encoded(body)
+            return result
+
+    fake = WrongLiteral()
+    output = tmp_path / "failed"
+    receipt = compatibility_probe(profile(), output, probe=fake, prompt_revision="offsets-v2")
+    assert receipt["status"] == "failed" and receipt["error_code"] == "model_incompatible"
+    assert receipt["generation_requests"] == 4 and len(fake.calls) == 4
+    assert receipt["prompt_revision"] == "offsets-v2"
+    assert len(json.loads((output / "outcomes.json").read_bytes())) == 4
+    assert not (output / "repair-origin.json").exists()

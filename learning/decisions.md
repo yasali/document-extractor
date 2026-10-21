@@ -923,3 +923,10 @@ Do not auto-repair semantic errors or proceed to T027. Preserve all v1 evidence 
 Propose a separately approved versioned offset-instruction experiment with unrelated examples,
 explicit standalone selection, unchanged budgets/model/schema and one finite new learner probe.
 No prompt or protected contract was changed during diagnosis.
+
+
+2026-10-21 T026 extension approved and implemented: preserve v1 byte-for-byte; use an explicit
+allowlisted offsets-v2 prompt revision with unrelated worked ASCII/Unicode examples. Bind revision
+through all initial/repair/helper/budget/receipt paths and require the expected revision at readback.
+No schema/fixture/expectation/model/budget change or semantic retry. 15 new / 1,310 total simulated
+regression checks pass; actual revised inference remains one finite learner-owned experiment.

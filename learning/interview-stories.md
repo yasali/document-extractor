@@ -521,3 +521,10 @@ counts/bounds and normal provider completion, but model spans selected wrong hea
 The gate retained failure and stopped after four requests rather than waiving semantic checks.
 Attribute execution to learner and diagnosis to mentor. This is evidence of a guarded failure,
 not successful model mapping or learner mastery. Versioned prompt experiment is proposed only.
+
+
+2026-10-21 T026 approved experiment tooling: learner approved the scoped offset-instruction change;
+mentor implemented explicit versioned templates and verified 15 new / 1,310 total deterministic
+passes plus static checks. Failed v1 evidence, original templates and correctness thresholds stay
+preserved. This establishes a controlled experiment mechanism, not an improvement claim. The
+learner's actual v2 probe and final review remain pending; conceptual mastery is unassessed.
