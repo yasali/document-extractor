@@ -1195,3 +1195,14 @@
   has one row per page and no footer-as-item. Source-group learner acceptance remains pending.
 - No source/test change or repeated checks, no pack edits or runtime/provider/evaluation command.
   T029 open, actual model quality and independent explanation unassessed.
+
+
+## 2026-10-21 — Source-group inspection delegated and completed
+
+- Learner asked the mentor to check and move on. Mentor reviewed all13 saved page images against
+  all24 printed item groups and header/totals/footer coverage; accepted the unchanged source plan.
+- Decision binds prepared READY cb6c567e0a9eaca9872a02d78b7a7a7d32d4c994d4b123677f24be3a2d9780ee
+  and canonical plan81ce8f782b02574d6264f739452069eedca3e708251968ae16967b4401cf4d11;46 hashes reverified.
+- Mentor review under explicit delegation closes this checkpoint. Three OCR boundary failures and
+  all12 cases remain; no model calls or accuracy result. Learner real-run command is ready in the
+  guide. T029 remains open and independent explanation unassessed.

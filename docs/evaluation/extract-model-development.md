@@ -214,3 +214,38 @@ Dev-009 has one printed item on each page; continuation/footer words do not beco
 Then accept the source grouping or identify the case/page/region that needs correction.
 This acceptance freezes source selection before actual model answers; it grants no business
 approval and does not assert correct field predictions. Real-run command remains pending review.
+
+
+## Delegated review complete — actual model run is next
+
+On 2026-10-21 the learner explicitly delegated source-group inspection to the mentor. Mentor
+compared all thirteen saved page images with the declarations and accepted all24 item groups,
+header/column context and totals/footer coverage without edits. The hash-bound decision and
+per-page findings are in [T029 evidence](../evidence/extract/T029.md). This supersedes the pending
+learner-inspection step above; learner independent explanation remains unassessed. The immutable
+prepared READY retains its original publication-time unreviewed flag.
+
+After committing these review records, run this in **Terminal** using the existing provisioned
+local model runtime:
+
+```sh
+cd /Users/Yasir.Ali/yasir_docs/document-extractor
+uv run --locked --no-sync python -m extraction_workbench.model_development run \
+  --source-run var/t024-ocr-rules-baseline-v1 \
+  --source-ready d84ca914a451c003aaca00c9a2ae9d586c50af0809192f5347e3f04cebbc5ad0 \
+  --profile configs/extract-model.toml \
+  --prepared var/t029-source-prepared-v1 \
+  --prepared-ready cb6c567e0a9eaca9872a02d78b7a7a7d32d4c994d4b123677f24be3a2d9780ee \
+  --reviewed-plan 81ce8f782b02574d6264f739452069eedca3e708251968ae16967b4401cf4d11 \
+  --proof var/t026-real-model-probe-v4-labelled \
+  --output var/t029-fixed-model-run-v1
+```
+
+The output directory must be new; it did not exist at review time. The command verifies the
+prepared pack, source plan, profile and saved compatibility proof, then creates a dedicated new
+runtime and maps eligible cases from the saved observations. No OCR rerun or download is needed.
+It retains all twelve case outcomes; nine are eligible for model mapping, while three OCR cases
+remain boundary failures. Exit1 is expected for a completed batch containing those failures.
+Inspect the printed receipt and saved outcomes before drawing conclusions; model failures may
+also occur, and an incomplete execution must retain any unpredicted case IDs explicitly. Eligibility
+and schema validity are not accuracy. Actual model behavior remains unmeasured until execution.

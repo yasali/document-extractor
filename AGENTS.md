@@ -475,6 +475,16 @@
   remains pending; successful preparation is not review or accuracy. No pack/marker edits, runtime
   or provider execution. Keep T029 unchecked; supply the learner real-run command only after
   source-group review, preserving all twelve cases and original ambiguity. See T029.md.
+- Learner explicitly delegated the pending T029 source-group inspection on 2026-10-21: "I dont
+  know how to check, you check and move on". Mentor inspected all thirteen saved page images
+  against the source declarations and accepted all24 item groups plus header/totals/footer
+  coverage without edits. Decision binds prepared READY cb6c567e0a9eaca9872a02d78b7a7a7d32d4c994d4b123677f24be3a2d9780ee
+  and plan81ce8f782b02574d6264f739452069eedca3e708251968ae16967b4401cf4d11;
+  all46 member hashes reverified. This closes the source-group checkpoint by mentor review
+  under explicit delegation; do not request repeat learner inspection or claim learner mastery.
+  Original prepared flags/bytes remain unchanged. T029 remains open; actual model run is next
+  and remains learner-run, with all12 cases retained (nine eligible/three OCR boundary failures).
+  No model/OCR/tokenizer call, scoring or later task occurred. See T029.md and the evaluation guide.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

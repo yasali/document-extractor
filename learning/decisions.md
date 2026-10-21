@@ -1045,3 +1045,10 @@ verification permits a learner preparation command, not a model-quality or maste
 plan/snapshot joins match. Present concrete source grouping for learner review; do not treat the
 receipt, eligible count or mentor browser inspection as learner acceptance. Retain three OCR
 boundary failures and all twelve cases. Real mapping stays learner-owned after source review.
+
+
+2026-10-21 honor the learner's explicit source-review delegation without requesting repeat review.
+Mentor accepted all13 pages/all24 item groups after visual comparison with saved source regions.
+Bind the decision to the prepared READY and canonical plan in T029 evidence; preserve immutable
+publication flags and all original bytes. This authorizes progression to the learner real-run
+command, not a quality or mastery claim. Retain three OCR boundary failures in all12 outcomes.

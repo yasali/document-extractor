@@ -679,3 +679,10 @@ can be separate words, yet their quantity/unit-price/line-total regions must sha
 group. The next printed item belongs to a different group. This confirms declared source
 selection before inference, not the correctness of any future model answer. UUID/box metadata
 needs no manual arithmetic during this review. Independent explanation unassessed.
+
+
+2026-10-21 delegated visual review confirmed source grouping across all13 pages: one row per
+printed item, including one item on each page of dev-009. Missing tax and printed zero remain
+distinct source facts; ambiguous dates, wrong printed totals, comma decimals, negative values
+and unreadable source text are retained without correction. This review fixes input selection
+before inference; it supplies no expected model answer. Mentor execution, understanding unassessed.

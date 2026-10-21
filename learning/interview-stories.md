@@ -642,3 +642,10 @@ pending, and no extraction-quality improvement is claimed.
 case joins, opened the saved pack and explained grouping with two concrete printed items.
 Source-group acceptance and model behavior remain pending. This is guided preparation/review
 support, not learner independent mastery or an extraction-quality result.
+
+
+2026-10-21 the learner explicitly delegated source-group inspection. Mentor compared all13 saved
+page images with declared rows/context and accepted the unchanged24 item groups, with hash-bound
+evidence. The two-page continuation and unusual printed values remain intact; three OCR boundary
+ambiguities stay failed. This is delegated mentor review, not learner independent visual analysis
+or measured model accuracy. Actual fixed-observation model execution remains outstanding.
