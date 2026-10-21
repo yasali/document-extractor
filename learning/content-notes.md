@@ -622,3 +622,8 @@ and still fail an independent semantic expectation. Do not correct that choice f
 Missing rows are coverage failures; they cannot be hidden by publishing a subset as complete.
 Two printed identical rows retain distinct anchors and host IDs. Explicit ambiguity/unreadability
 remains unresolved even if a selected string parses. Independent learner explanation unassessed.
+
+
+2026-10-21 learner acceptance closes T027 implementation review. It does not demonstrate an
+independent explanation of repair eligibility, verify actual corpus behavior or resolve process
+lifecycle limits. Keep those evidence categories separate when describing project progress.

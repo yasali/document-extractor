@@ -582,3 +582,9 @@ Verification update: 32 new integration cases / 1,405 total deterministic passes
 passed under mentor execution. An existing cleanup test's OS permission failure passed its unchanged
 isolated rerun and final full suite. All actual prior proofs were preserved. Actual corpus behavior,
 parent-death helper cleanup and independent explanation remain unverified; final learner review next.
+
+
+2026-10-21 learner explicitly accepted final T027 implementation review after mentor code and
+simulated verification. The bounded task is complete; 1,405 deterministic passes are software
+evidence. Actual corpus accuracy, parent-death helper ownership and independent learner mastery
+remain unverified. No later task or release was authorized.

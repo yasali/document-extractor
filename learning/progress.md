@@ -1084,3 +1084,13 @@
 - All four actual T026 proofs/member hashes unchanged; read-only current proof verification passes.
   No actual provider mapping or corpus operation occurred. Final learner review is next, with
   parent-death helper ownership and real evaluation limits explicit; T027 remains unchecked.
+
+
+## 2026-10-21 — T027 final learner review accepted; task complete
+
+- Learner explicitly replied Approve T027 after the implementation and limits were presented.
+  T027 is complete on the existing 32 new / 1,405 total deterministic passes and static evidence.
+- Real corpus mapping, parent-death helper cleanup/lock inheritance, automatic declaration planning
+  and independent explanation remain unverified. Prior failures and actual proofs stay intact.
+- Documentation-only closure; no source/test/provider/environment change or redundant test run.
+  T028 uncertainty normalization is next and requires its own approval.

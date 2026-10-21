@@ -385,6 +385,12 @@
   and host declarations; it does not select layouts automatically or certify corpus accuracy.
   Parent-death model-helper lock inheritance is unverified/not added; T030/T031 remain later scope.
   T027 stays unchecked pending learner review; no independent mastery or actual model mapping claim.
+- Learner explicitly accepted final T027 implementation review as Approve T027 on 2026-10-21.
+  T027 is complete within the recorded saved-observation/host-declaration scope: 32 new / 1,405
+  total deterministic passes and static checks. Review acceptance does not establish real corpus
+  mapping, parent-death helper cleanup/lock inheritance, automatic planning or independent mastery.
+  Those gaps and prior failures/proofs remain explicit. Closure is documentation-only;
+  T028 uncertainty normalization and later implementation require separate approval.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

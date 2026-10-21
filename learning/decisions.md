@@ -981,3 +981,9 @@ source/call artifacts, normalize trusted references and merge only complete cove
 transactional publication. No automatic planner, native fallback or default public route is added.
 Caller-provided text fragments are one occurrence; repeated unit proposals are distinct occurrences.
 T030/T031 parent-death ownership limitations remain explicit rather than claimed as verified.
+
+
+2026-10-21 T027 closure: learner explicitly accepted final implementation review with Approve T027.
+Close the bounded saved-observation mapping/shape-repair/merge task on its recorded deterministic
+evidence. Preserve actual-evaluation and parent-death ownership gaps; do not turn review approval
+into a readiness or mastery claim. No later task is authorized; T028 needs separate scope approval.
