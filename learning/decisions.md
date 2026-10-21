@@ -1060,3 +1060,9 @@ documents; two model failures and three boundary failures stay in the denominato
 with a subtotal quote is invalid evidence, while valid vendor references can still omit words or
 include a heading. Record actual software behavior/source diagnosis now; formal scoring remains
 T034/T035. T029 stays open for final learner review, without more provider runs or label access.
+
+
+2026-10-21 accept explicit Approve T029 as final task review of the measured behavior, including
+wrong proposals and retained failures. Close the checkbox without converting processing success
+to accuracy or claiming mastery. Preserve all frozen inputs/outputs and the broad-run limitation.
+T030 hard-deadline/owned-group drills require their own concrete scope approval; proposal only.

@@ -1219,3 +1219,14 @@
 - Source inspection retains vendor errors in all seven proposals, shortened negative-row
   descriptions and inconsistent comma-decimal uncertainty. Zero tax/null ambiguous date/printed
   999 total/negative values stay observable. Quality unscored; T029 awaits final learner review.
+
+
+## 2026-10-21 — Final learner review accepted; T029 complete
+
+- Learner replied Approve T029 after the verified real outcomes and semantic limitations were
+  presented. Marked T029 complete without changing any proposal, failure, score or runtime.
+- Seven proposals/two model failures/three boundary failures and26 initial calls remain retained;
+  quality unscored, independent explanation unassessed. Earlier full-run cleanup permission
+  failure remains separate from its isolated pass.
+- Prepared the next bounded T030 deadline/owned-worker-cleanup proposal after read-only code
+  inspection. T030 remains unapproved; no implementation or fault drill executed.

@@ -694,3 +694,10 @@ as extra rows, failing coverage. Accepted vendor references can still select onl
 or include INVOICE. Zero-tax evidence and an ambiguous null date survive, as does a printed999
 total without arithmetic substitution. Source inspection is not a frozen-scorer result. These
 are learner-run model observations with mentor diagnosis; independent explanation unassessed.
+
+
+2026-10-21 task acceptance and document correctness remain separate: final T029 review closes a
+bounded investigation while leaving semantic errors and unscored accuracy visible. A successful
+local helper exit proves its observed lifecycle, not that every descendant or independent backend
+computation has stopped. T030 will verify bounded owned-worker behavior after separate approval;
+abrupt ownership recovery remains later T031. Independent learner explanation unassessed.

@@ -657,3 +657,10 @@ contain semantic errors; two model failures and three non-invoked boundary failu
 The missing-tax subtotal quote and context-as-row failures provide concrete evidence for why
 schema/reference checks and semantic correctness are distinct. No tuning or accuracy claim was
 made; learner independent diagnosis remains unassessed and final task review is outstanding.
+
+
+2026-10-21 learner explicitly accepted final T029 review. This closes the bounded real-model
+observation task with12 retained outcomes and known semantic errors, not an accuracy improvement
+claim. Execution was learner-run; source integrity/diagnosis was mentor work and source-group
+review was explicitly delegated. Keep independent understanding unassessed. Next T030 proposal
+concerns deadline propagation and owned-group cleanup; it has not been implemented or verified.

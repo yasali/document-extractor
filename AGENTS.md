@@ -496,6 +496,13 @@
   are documented. Quality is unscored; later T034/T035 reporting/comparison remain separate.
   No tuning/retry, label read or provider call by mentor. Keep T029 open for final learner review;
   do not claim seven correct documents, full readiness or independent understanding. See T029.md.
+- Learner explicitly accepted final T029 review as Approve T029 on2026-10-21 after the real-run
+  findings were presented. T029 is complete with all12 outcomes/26 initial calls retained: seven
+  mechanically accepted proposals with semantic errors, two model failures and three non-invoked
+  boundary failures. Quality remains unscored; no full-readiness or mastery claim. Earlier broad-
+  run PermissionError/isolated pass remain distinct. Closure is documentation only. T030 proposal
+  is in docs/evidence/extract/T030.md and remains unapproved; this acceptance authorizes no later
+  implementation, process drill, acquisition or real provider run.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

@@ -3,7 +3,7 @@
 Status on 2026-10-21: the learner completed the real fixed-observation model run after delegated
 mentor source-group review. Mentor verified all twelve outcomes: seven mechanically accepted
 proposals, two model failures and three non-invoked OCR boundary failures. Semantic errors remain
-in the proposals. Model quality is **unscored**; T029 awaits final learner review. Earlier preflight
+in the proposals. Model quality is **unscored**; the learner accepted final review on 2026-10-21, completing T029. Earlier preflight
 and pending-execution sections below are historical checkpoints.
 
 ## What is frozen
@@ -275,3 +275,12 @@ case in [T029 evidence](../evidence/extract/T029.md); they are not a formal accu
 T034/T035 separately cover retained scoring/comparison. All model outputs, failures and source
 identities stay frozen. Final review accepts this measured behavior and its limitations, not
 business approval, general correctness or independent learner mastery.
+
+
+## Final acceptance
+
+Learner replied **Approve T029** on 2026-10-21 after the actual findings were presented. T029 is
+complete as a bounded uncertainty/model-behavior evaluation. The unchanged run retains seven
+mechanically accepted proposals with semantic errors, two model failures and three boundary
+failures. Accuracy remains unscored; formal scoring/comparison are later work. No rerun or tuning
+is part of this closure, and acceptance does not authorize T030 implementation.
