@@ -1267,3 +1267,29 @@
   delegation. Independent explanation and remote-compute/abrupt-parent-death guarantees remain
   unassessed. Drafted the concrete T031 ownership/retry/publication-crash scope, including the
   known model-helper descriptor gap and fresh proof implications. T031 remains unapproved.
+
+
+## 2026-10-21 — T031 approved; ownership extension implemented and focused checks pass
+
+- Learner approved the concrete scope including model-helper adapter addition. Design/interface
+  amended first;18 new cases written before source fixes. One strict JSON decoding issue in
+  the new supervisor harness was corrected without changing product constraints/old tests.
+- Added trusted optional descriptor validation/inheritance and initial/repair forwarding in
+  worker/pipeline/ollama only. Existing storage/artifact/retry behavior passed crash controls.
+- New18 passes15.79s;207 focused passes59.07s; Ruff/format63/mypy25 pass. Full run pending.
+  Historical packs/old tests/contracts/prompts/profiles/lock unchanged. Old actual proof now
+  rejects current adapter hash as required; no new model/tokenizer/OCR call by mentor.
+- Learner interruption drill, fresh actual labelled proof and final T031 review remain pending.
+  Independent explanation unassessed; T032 and later work unapproved.
+
+
+## 2026-10-21 — T031 deterministic verification complete; learner steps ready
+
+- Full deterministic suite:1,567 passed/four real-provider exclusions in177.79s.207 focused
+  cases and Ruff/format63/mypy25 pass. Current helper pass does not erase historical OS errors.
+- Supplied two exact learner-run blocks in T031 evidence: seven controlled parent-death/crash
+  cases with fresh disposable roots, then a fresh actual labelled-v2/quotes-v3 model proof at
+  var/t031-real-model-probe-v1-labelled. That output path is new; commands not yet executed.
+- Current model readiness remains unverified after adapter bytes changed. Historical proofs,
+  source outputs and lock remain untouched. T031 stays open for learner results/readback/final
+  review; no actual provider or corpus operation by mentor. Understanding unassessed.

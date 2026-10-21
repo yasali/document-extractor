@@ -725,3 +725,18 @@ ended; a dead supervisor alone is insufficient. Manual retry keeps a new linked 
 unchanged original/history. If future ownership plumbing changes adapter code, historical
 compatibility artifacts stay immutable and a fresh source-bound proof is needed. These T031
 concepts are proposal context, not demonstrated behavior or independent learner understanding.
+
+
+2026-10-21 T031 controls show that a supervisor's file-lock descriptor must also be inherited by
+its live helpers. Closing the dead supervisor's reference alone leaves the child's shared open-
+file ownership intact; only after release may a replacement record interruption. Candidate file
+rename precedes journal commit: a complete orphan remains unreferenced, while post-commit success
+survives a lost response. Manual retry has a new linked identity. These are mentor controlled
+process findings; learner drill/actual fresh proof and independent explanation remain pending.
+
+
+2026-10-21 a source-bound proof becomes historical after its adapter bytes change even if the
+model/profile/prompts are the same. T031's FD controls establish inherited local ownership in
+fake helpers; a fresh actual labelled compatibility run separately checks current provider/code
+compatibility. Neither measures twelve-document semantic accuracy or independent learner mastery.
+Current deterministic full-run success also does not erase historical intermittent OS errors.

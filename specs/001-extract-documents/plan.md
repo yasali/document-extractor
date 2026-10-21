@@ -334,3 +334,20 @@ unresolved. All geometry/source/bundle/page checks remain. No global/default/par
 A new editable draft selects v3 while preserving all original source-group/context declarations,
 old draft and frozen catalog. Preparation and real inference remain learner-run after software
 verification; the learner reviews prepared source groups before any inference command is run.
+
+
+## Approved T031 inherited model-helper ownership (2026-10-21)
+
+Learner approved the concrete T031 proposal including its named ollama.py addition. Keep the
+stable processing-lock inode across abrupt supervisor death. ModelMappingStage passes the active
+trusted lock descriptor to ModelProbe generation helpers, including eligible repair calls. An
+optional host-only lock_fd parameter is validated/reasserted and inherited through pass_fds; it
+is not serialized into HelperRequest, prompts or provider JSON. Never close/unlock the caller's
+descriptor. Native and OCR ownership semantics stay unchanged. Independent standalone probes may
+omit the descriptor. Invalid supplied descriptors fail before spawning.
+
+Use controlled disposable parent-death/competing-owner/publication-crash tests and explicit linked
+manual retries. Only after acquiring ownership may prior unfinished attempts be marked interrupted;
+no stage replay, lock-inode deletion, orphan adoption or automatic recovery is introduced. Adapter
+source changes require a new learner-run source-bound compatibility proof; all old proofs and
+actual extraction outcomes remain immutable. No model/prompt/schema/profile/limit/lock changes.

@@ -222,6 +222,19 @@ class OwnershipLock:
             self._fd = None
 
 
+def require_owned_lock(descriptor: int) -> None:
+    """Reassert a trusted inherited owner; never close/unlock or resolve a document path."""
+    try:
+        if type(descriptor) is not int or descriptor < 3:
+            raise WorkerError("invalid_lock")
+        info = os.fstat(descriptor)
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+            raise WorkerError("invalid_lock")
+        fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        raise WorkerError("invalid_lock") from None
+
+
 class OwnedWorker:
     """No shell, pipes, callbacks or arbitrary operation in the production worker protocol."""
 

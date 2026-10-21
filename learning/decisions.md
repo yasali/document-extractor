@@ -1088,3 +1088,18 @@ implementation-review checkpoint while preserving the broad-run failure/isolated
 verification limits. The next T031 proposal must explicitly name any model-helper adapter lock
 plumbing beyond its original listed paths and the resulting fresh compatibility proof; do not
 silently expand scope or treat an old source-bound proof as valid for changed adapter bytes.
+
+
+2026-10-21 T031 approval explicitly includes host-only model-helper lock plumbing. Fix that
+reproduced gap while leaving the already-correct storage/crash/retry implementation untouched.
+Reassert validated exclusive descriptor ownership and inherit it through pass_fds; never place
+it in provider JSON or release caller ownership. Preserve original proofs, but reject their old
+adapter hash for current readiness.207 focused/static checks pass; meaningful fresh proof/drill
+remain learner-run. Do not equate inert helper tests with actual model compatibility or recovery.
+
+
+2026-10-21 accept T031's green deterministic1,567-case run as software/fault evidence, separate
+from four excluded real-provider tests. Preserve prior PermissionErrors even though the helper
+passed this run. Hand off the required learner interruption drill and fresh labelled actual
+model proof using unchanged limits/profile/contract and a new output directory. Do not close
+T031 or call the modified adapter ready before those observations and final learner review.

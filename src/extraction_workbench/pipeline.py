@@ -1371,7 +1371,7 @@ class ModelMappingStage:
             )
         ):
             raise PipelineError("invalid_model_mapping_request")
-        with OwnershipLock(self.lock_path):
+        with OwnershipLock(self.lock_path) as owner:
             with self.journal.engine.connect() as connection:
                 count: int = connection.execute(
                     text("SELECT count(*) FROM mapping_units WHERE attempt_id=:id"),
@@ -1408,7 +1408,15 @@ class ModelMappingStage:
                 time.monotonic() + max(0.0, profile.limits.attempt_deadline_seconds - elapsed),
             )
             return self._run_mapping(
-                source, document, attempt, observations, declarations, profile, deadline, cancelled
+                source,
+                document,
+                attempt,
+                observations,
+                declarations,
+                profile,
+                deadline,
+                cancelled,
+                owner.descriptor,
             )
 
     def _run_mapping(
@@ -1421,6 +1429,7 @@ class ModelMappingStage:
         profile: ProcessingProfile,
         deadline: float,
         cancelled: Event | None,
+        lock_fd: int,
     ) -> PipelineRun:
         artifacts: list[Artifact] = []
         receipts: list[WorkerReceipt] = []
@@ -1525,6 +1534,7 @@ class ModelMappingStage:
                             deadline=call_deadline,
                             cancelled=cancelled,
                             prompt_revision="quotes-v3",
+                            lock_fd=lock_fd,
                         )
                     except ModelError as error:
                         worker_error = error.code

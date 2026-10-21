@@ -58,7 +58,7 @@ from extraction_workbench.provider_contracts import (
     provider_schema,
     sha,
 )
-from extraction_workbench.worker import WorkerReceipt
+from extraction_workbench.worker import WorkerError, WorkerReceipt, require_owned_lock
 
 ADAPTER_VERSION: Final = "extract-local-model-v1"
 COMPATIBILITY_VERSION = "extract-model-compatibility-v4"
@@ -666,7 +666,13 @@ class ModelProbe:
         *,
         cancelled: threading.Event | None = None,
         cancel_on_started: bool = False,
+        lock_fd: int | None = None,
     ) -> dict[str, Any]:
+        if lock_fd is not None:
+            try:
+                require_owned_lock(lock_fd)
+            except WorkerError:
+                raise ModelError("model_invalid_lock") from None
         selected(request.profile)
         deadline = min(
             request.deadline, time.monotonic() + request.profile.limits.model_call_seconds
@@ -694,6 +700,8 @@ class ModelProbe:
             stdout=subprocess.PIPE,
             stderr=subprocess.DEVNULL,
             start_new_session=True,
+            close_fds=True,
+            pass_fds=() if lock_fd is None else (lock_fd,),
         )
         assert process.stdin is not None and process.stdout is not None
         try:
@@ -836,6 +844,7 @@ class ModelProbe:
         cancelled: threading.Event | None = None,
         cancel_on_started: bool = False,
         prompt_revision: PromptRevision = "v1",
+        lock_fd: int | None = None,
     ) -> dict[str, Any]:
         request = HelperRequest(
             prompt_revision=prompt_revision,
@@ -849,10 +858,16 @@ class ModelProbe:
             repair_kind=repair_kind,
             deadline=deadline or time.monotonic() + profile.limits.model_call_seconds,
         )
-        return self.invoke(request, cancelled=cancelled, cancel_on_started=cancel_on_started)
+        return self.invoke(
+            request,
+            cancelled=cancelled,
+            cancel_on_started=cancel_on_started,
+            **({"lock_fd": lock_fd} if lock_fd is not None else {}),
+        )
 
 
 SAFE_CODES = {
+    "model_invalid_lock",
     "invalid_prompt_revision",
     "invalid_model_profile",
     "model_asset_unavailable",

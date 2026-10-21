@@ -526,6 +526,26 @@
   T031 proposal in docs/evidence/extract/T031.md includes an explicitly named optional model-
   helper inherited-lock adapter extension and its fresh-proof implications; no part is approved
   or implemented yet. No later fault drill/provider/runtime work is authorized by T030 closure.
+- Learner approved T031's concrete proposal including the named ollama.py model-helper
+  ownership addition as Approve T031 on2026-10-21. Plan/interfaces amended before source edits.
+  Optional host-only lock_fd validates/reasserts a regular single-link exclusive owner before
+  helper spawn; ModelMappingStage forwards its active descriptor to initial/repair helpers.
+  New18 fault cases/207 focused checks and Ruff/format63/mypy25 pass; full regression running.
+  Native/OCR/model inert-helper parent-death ownership and four native publication-crash/retry
+  points retain history/original/orphans and gate interruption on acquired unchanged lock inode.
+  No storage/artifact/old test/prompt/profile/lock/schema changes. Historical T026 proof packs and
+  T024/T029 outputs remain unchanged. Changed adapter SHA ede0e0c0a8361edaa104dad9eaf31738f00303ee1b4a63e5f203ce6f7c20266a
+  correctly invalidates old labelled proof for current use; fresh actual proof and meaningful
+  interruption drill remain learner-run unless separately delegated. No actual provider or
+  old runtime operation by mentor. T031 stays open for those results/final review; T032 unapproved.
+- T031 full deterministic regression passes:1,567 passed/four real-provider exclusions in177.79s;
+  207 focused and Ruff/format63/mypy25 pass on final source. The unchanged helper passed this run;
+  historical PermissionErrors remain recorded. No further code/test change. Learner meaningful
+  ownership/publication drill (7 selected cases) and fresh actual labelled-v2/quotes-v3 model
+  proof remain required and learner-run, with exact commands in T031.md. Fresh output path
+  var/t031-real-model-probe-v1-labelled was absent at handoff. Do not treat current adapter ready
+  from its old source-bound proof or mark T031 complete before observed results/final review.
+  T032 and later tasks remain unapproved; no corpus rerun/acquisition or old-runtime operation.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

@@ -686,3 +686,18 @@ implemented/tested owned-group cleanup and commit-stop diagnostics; learner deci
 and accepted the presented evidence. The broad-run OS permission failure remains explicit. No
 independent mastery or general recovery guarantee is inferred. T031 parent-death/ownership/retry
 work is now concretely proposed, including a named model-helper gap; no implementation occurred.
+
+
+2026-10-21 learner approved T031 and its explicit adapter addition. Mentor wrote parent-death/
+crash controls, reproduced missing model-helper inheritance, added optional validated descriptor
+plumbing and confirmed existing atomic publication/manual retry behavior.18 new/207 focused and
+static checks pass. Historical actual outputs remain intact; the old source-bound model proof
+correctly fails current-byte verification. Broad tests, learner meaningful drill/fresh real proof
+and final review are pending. Do not claim learner independent implementation or model quality.
+
+
+2026-10-21 T031 deterministic verification completed with1,567 full/207 focused passes and static
+checks. Current helper lifecycle passed without changing old expectations, with prior permission
+failures preserved as history. Learner meaningful interruption/crash execution and fresh actual
+labelled model proof are now concretely executable, still pending. No current real-provider
+readiness, corpus-quality improvement or independent learner mastery is claimed.

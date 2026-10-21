@@ -199,3 +199,19 @@ label/value _adjacent tolerances, existing generic-number fullmatch and unique i
 other/competing runs and multiple or absent standalone headings do not gain a synthetic identity.
 Returned success/failure policy identity, source-plan digest and per-case declaration digest bind
 the selected experiment in ModelMappingStage. No original observation/draft/catalog rewrite.
+
+
+## Approved T031 model-helper lock binding (2026-10-21)
+
+ModelProbe.invoke and run_unit accept optional trusted lock_fd for in-process supervision only.
+Validate integer descriptor scope, regular single-link inode and nonblocking exclusive ownership
+before spawning; reject invalid/competing descriptors with model_invalid_lock. Inherit the same
+open-file description in the owned helper. The caller retains descriptor ownership; never unlock
+or close it. The parameter is absent from HelperRequest/provider data and model authority.
+
+ModelMappingStage holds OwnershipLock and forwards its descriptor on every initial/eligible repair
+helper call. Standalone inspect/compatibility operations can omit it. Helper exit releases its
+inherited reference; supervisor death alone does not release a still-live helper's ownership.
+Current adapter readiness needs a fresh source-bound proof after this addition. Historical proofs
+and runs remain unchanged; backend compute-stop, automatic replay and exactly-once processing are
+not established by lock inheritance.
