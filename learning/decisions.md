@@ -915,3 +915,11 @@ readback matches and the helper is cleanly reaped. Keep raw local wrapper and se
 metadata as separate identities. Zero BOS allowance comes from metadata; actual backend agreement
 still requires calibration. Hand off the bounded fresh real_model probe, without inference retries
 or changing the existing budgets if a check fails.
+
+
+2026-10-21 T026 actual v1 failure: retain model_incompatible after correct counts/shape and wrong
+header character spans. A valid schema and in-bounds reference do not certify the value selected.
+Do not auto-repair semantic errors or proceed to T027. Preserve all v1 evidence and expectations.
+Propose a separately approved versioned offset-instruction experiment with unrelated examples,
+explicit standalone selection, unchanged budgets/model/schema and one finite new learner probe.
+No prompt or protected contract was changed during diagnosis.

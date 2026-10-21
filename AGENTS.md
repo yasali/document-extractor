@@ -166,6 +166,12 @@
   load or provider call. readiness=unverified; backend_extra_tokens=0 remains to be calibrated.
   Fresh var/t026-real-model-probe-v1 is absent and parent exists; learner finite real_model probe
   is next. Actual compatibility/readback and learner review remain pending; T026 unchecked.
+  Learner actual v1 then failed model_incompatible in 19.26s: boundaries and all four input counts
+  matched, but header spans selected wrong text (Vendor: ACME [5:10] -> r: AC). All six helpers
+  returned 0/reaped; table/totals/repair/cancellation were not executed. Mentor verified hashes and
+  joins read-only; no retry or protected prompt/schema/profile/expectation change. Preserve v1;
+  T026 incompatible/open and T027 blocked by its unmet prerequisite. A concrete offset-prompt
+  extension is proposed in T026.md and requires separate approval before any protected edits.
 
 ## Collaboration and verification
 

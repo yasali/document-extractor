@@ -947,3 +947,20 @@
   is the finite real_model test, at most eight synthetic generation requests. Actual count/schema/
   termination/repair/cancellation measurements and final review remain pending; T026 open.
   No source/test change or redundant test run; independent explanation remains unassessed.
+
+
+## 2026-10-21 — T026 actual v1 failed; diagnosis and bounded follow-up proposal
+
+- Learner test failed model_incompatible in 19.26s. Mentor verified all saved hashes, current
+  identities, units/requests/wire and strict responses. Actual local boundaries passed 2000/2001
+  evidence and 4096/4097 full repair context; input counts matched on all four generation calls.
+- Three calibration transport/count/shape checks passed; header then failed independent literals:
+  Vendor: ACME [5:10] selects r: AC instead of ACME [8:12]. Other header offsets are wrong too.
+  All six helpers returned 0/reaped. The four remaining probes were not executed. V1 is preserved.
+- No retry, source/test/prompt/expectation/profile/budget change, provider call or acquisition by
+  mentor. T026 remains open/incompatible; T027 must not proceed. Optional hypothesis checkpoint
+  was offered; no independent explanation observed at this checkpoint.
+- Concrete new offset-prompt experiment is drafted in T026.md: separate versioned example-bearing
+  templates, explicit standalone revision, unchanged v1/default/model/schema/fixtures/budgets,
+  deterministic checks then one fresh finite learner probe. Protected T025 prompt/contract changes
+  require explicit approval of this extension; no implementation has begun.

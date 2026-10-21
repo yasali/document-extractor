@@ -556,3 +556,10 @@ is metadata-only identity inspection; actual inference compatibility and explana
 local tokenizer assets and inspected runtime/model metadata; mentor independently verified the
 asset-derived counting/wrapper hashes. Actual extraction rendering, backend count agreement,
 termination, schema/repair and cancellation remain to be measured by the finite real_model probe.
+
+
+2026-10-21 T026 actual counterexample: Vendor: ACME [5:10] is r: AC; ACME is [8:12]. These are
+half-open character offsets. The model's wrong selection still fits valid JSON and reference
+bounds. Counts match and output ended normally, so those checks cannot certify field semantics.
+Four actual generation calls were retained; the harness stopped before the remaining probes.
+Optional diagnostic checkpoint offered; independent learner explanation remains unassessed.

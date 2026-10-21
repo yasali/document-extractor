@@ -1,6 +1,6 @@
 # Extraction model compatibility — T026
 
-Tooling status: implemented; actual installed tokenizer/model compatibility **unverified**.
+Tooling status: implemented; learner actual v1 probe **failed required header span correctness**.
 The deterministic tests use simulated counters/responses and disposable owned processes. They
 do not establish service availability, extraction accuracy or full Extract readiness. T026 stays
 open until the learner's actual probe results and implementation review are observed.
@@ -120,9 +120,11 @@ Observed 2026-10-21: learner inspect matched runtime/model/configuration/countin
 identities. Its helper returned 0 and was reaped in 1.37s with no generation events. Mentor
 reverified assets and counting/wrapper hashes; actual input counts and generation remain unmeasured.
 
-### 4. Finite actual compatibility measurement — current next step
+### 4. Finite actual compatibility measurement — v1 failure retained
 
-Use a **new, nonexistent** output directory. Existing/partial probes are never overwritten.
+The following command was learner-run on 2026-10-21 and its v1 directory is now occupied.
+Preserve that failed run. Further generation requires the separately proposed experiment approval.
+For any subsequently authorized run use a **new, nonexistent** output directory.
 
 ```sh
 EXTRACT_MODEL_PROFILE=/Users/Yasir.Ali/yasir_docs/document-extractor/configs/extract-model.toml \
@@ -161,3 +163,20 @@ Guided execution and learner review are recorded separately from independent exp
 - [Model details](https://docs.ollama.com/api-reference/show-model-details) and
   [local model inventory](https://docs.ollama.com/api/tags).
 - [Pinned tokenizer distribution](https://pypi.org/project/tokenizers/0.23.3/).
+
+
+## Actual v1 result and next decision
+
+Learner real_model test failed model_incompatible in 19.26s. Readback verifies all declared hashes,
+current identities and all six successful/reaped helpers. Actual tokenizer bounds passed at
+2000/2001 evidence and 4096/4097 full repair context. Local/backend input counts matched on the
+three calibration requests (679/685/691) and header (679). Header completed normally with 119
+output tokens and valid schema/bounds, but its spans were wrong: Vendor: ACME [5:10] selects
+`r: AC`, whereas ACME requires [8:12]. Other header spans were also wrong. Calibration passes
+establish transport/count/shape behavior only, not semantic correctness.
+
+The harness correctly stopped after four generation requests. Table/totals/repair/cancellation
+remain unmeasured. Preserve var/t026-real-model-probe-v1 and all original templates/expectations;
+this candidate is not compatible and T027 cannot proceed. The concrete offset-prompt extension
+in [T026](../evidence/extract/T026.md#proposed-follow-up-t026-offset-prompt-experiment--requires-separate-approval)
+is the next review decision, not an authorized code change or generation retry.

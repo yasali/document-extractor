@@ -514,3 +514,10 @@ model/counting/extraction readiness follows. Identity inspection and finite prob
 asset identities with a cleanly reaped helper and no generation. Mentor reverified assets and
 counting/wrapper hashes without a provider call. This supports identity/initialization only;
 actual compatibility, accuracy and independent learner understanding remain unmeasured.
+
+
+2026-10-21 T026 measured failure: learner ran the real probe; mentor readback verified exact
+counts/bounds and normal provider completion, but model spans selected wrong header text.
+The gate retained failure and stopped after four requests rather than waiving semantic checks.
+Attribute execution to learner and diagnosis to mentor. This is evidence of a guarded failure,
+not successful model mapping or learner mastery. Versioned prompt experiment is proposed only.
