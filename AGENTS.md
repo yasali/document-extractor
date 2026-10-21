@@ -179,6 +179,13 @@
   Ruff/format54/mypy24 pass. Profile/model/schema/fixtures/budgets/lock and app wiring unchanged.
   Fresh v2 real_model probe is now learner next step; no actual revised inference occurred.
   T026 stays unchecked pending actual v2 readback/review; T027 remains unapproved.
+  Learner actual offsets-v2 then failed invalid_evidence in 12.65s after two requests: invented
+  s0–s3 instead of supplied e0–e3. Bounds/counts matched; all four helpers returned 0/reaped.
+  Mentor verified seven member/wire/current identity hashes and unchanged frozen units; first
+  calibration still selects wrong text, so no semantic improvement claim. Preserve both runs.
+  No retry or protected source/schema/expectation change. T026 remains incompatible/open;
+  quotes-v3 contract/unique-host-anchor design experiment is proposed only in T026.md and needs
+  separate approval. No T027 or provider acquisition is authorized.
 
 ## Collaboration and verification
 

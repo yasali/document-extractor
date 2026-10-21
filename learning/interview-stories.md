@@ -528,3 +528,9 @@ mentor implemented explicit versioned templates and verified 15 new / 1,310 tota
 passes plus static checks. Failed v1 evidence, original templates and correctness thresholds stay
 preserved. This establishes a controlled experiment mechanism, not an improvement claim. The
 learner's actual v2 probe and final review remain pending; conceptual mastery is unassessed.
+
+
+2026-10-21 second model failure: learner ran offsets-v2; mentor verified saved hashes/counts and
+found invented source handles. The adapter rejected them and stopped after two requests, retaining
+all evidence. No model improvement or mastery claim follows. A separate quote-anchor interface
+experiment is proposed for review; no contract, old failure or expectation was changed in diagnosis.

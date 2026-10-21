@@ -1,6 +1,7 @@
 # Extraction model compatibility — T026
 
-Tooling status: implemented; learner actual v1 probe **failed required header span correctness**.
+Tooling status: implemented; actual v1 failed header spans and actual offsets-v2 failed foreign
+evidence handles. Both are preserved; the candidate remains incompatible.
 The deterministic tests use simulated counters/responses and disposable owned processes. They
 do not establish service availability, extraction accuracy or full Extract readiness. T026 stays
 open until the learner's actual probe results and implementation review are observed.
@@ -184,7 +185,7 @@ was subsequently explicitly approved. The v1 failure remains preserved; this doe
 T027 or automatic inference retries.
 
 
-## Approved offsets-v2 experiment — next learner probe after tooling verification
+## Approved offsets-v2 experiment — actual failure retained
 
 The learner approved the separate extension after the v1 failure. Both original v1 templates remain
 byte-for-byte intact and v1 is still the default. New extract-offsets-v2/repair-offsets-v2 templates
@@ -201,7 +202,7 @@ records, including the failed v1 run, retain their historical implementation/loc
 No dependency change, lock update, native tokenizer load, provider call or application wiring is
 part of mentor implementation/checks.
 
-Once the committed tooling/check results have been handed off, run this **once**, in the terminal:
+The learner ran the following command once; its v2 output directory is now occupied:
 
 ```sh
 cd /Users/Yasir.Ali/yasir_docs/document-extractor
@@ -211,9 +212,8 @@ EXTRACT_MODEL_PROBE_OUTPUT=/Users/Yasir.Ali/yasir_docs/document-extractor/var/t0
 uv run --locked --no-sync pytest -q -m real_model tests/real/test_model.py
 ```
 
-The v2 directory was checked absent and its parent exists; do not create the output directory
-before the probe. Send the complete result for hash/identity/request/slice readback. Keep failures
-and partial outcomes. A semantic mismatch remains a failure; the extra instructions do not permit
+The v2 directory now preserves the failed actual probe. Its readback is recorded below. Keep
+failures and partial outcomes. A semantic mismatch remains a failure; the extra instructions do not permit
 an in-attempt semantic repair, changing expectations or further automatic experiments.
 
 
@@ -222,3 +222,23 @@ passes / four real-provider exclusions in 111.69s; Ruff/format54/strict mypy24 p
 and saved failure member hashes are unchanged. These checks use simulated counters/model output;
 actual offsets-v2 behavior has not been measured. Original/v2 template hashes are recorded in
 [T026](../evidence/extract/T026.md#2026-10-21--approved-offsets-v2-tooling-implemented-and-verified).
+
+
+## Actual offsets-v2 result and next decision
+
+Learner test failed invalid_evidence in 12.65s. Readback verified all seven saved members, raw
+wire hashes, current implementation/revision identities and units identical to v1. Exact tokenizer
+bounds passed; local/backend input counts matched 922/928 and both generations stopped normally
+with 119 output tokens. The second response used s0–s3, which are absent from the supplied e0–e3
+universe. Strict membership parsing reproduces the failure. The first calibration also retained
+wrong header slices; its software-contract pass was not a semantic pass.
+
+All four helpers returned 0 and were reaped. The harness stopped after two generation requests;
+Unicode/header/table/totals/repair/cancellation remain unmeasured. Preserve both failed actual
+runs and all original/revised templates/expectations. T026 is incompatible/open; T027 cannot
+proceed. No further generation is authorized under the completed prompt-only experiment.
+
+A separate [quote-anchor contract experiment](../evidence/extract/T026.md#proposed-next-extension-quote-anchor-contract-experiment--not-yet-approved)
+is drafted for review: select a permitted handle and literal quote; host code derives offsets only
+for one exact match, retaining raw output and semantic checks. It requires approval of its named
+design/contract changes before implementation; no new inference command exists yet.

@@ -571,3 +571,10 @@ probe answers. Added instructions consume input tokens and must be counted for i
 Default v1 bytes remain frozen, while selected template hashes/revision distinguish the experiment.
 15 new cases and 1,310 total deterministic passes verify software contracts; actual improvement
 and independent learner explanation are unmeasured.
+
+
+2026-10-21 offsets-v2 produced s0–s3 although the source universe supplied e0–e3. Strict membership
+correctly rejects them. Even its first in-bounds response still selects wrong text. Proposal only:
+exact quote plus allowed handle, with host offsets only for one exact occurrence. Mechanical
+anchoring can still select the wrong semantic field; semantic checks remain necessary. No learner
+independent explanation or actual quote-contract result is claimed.

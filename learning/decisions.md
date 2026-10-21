@@ -930,3 +930,10 @@ allowlisted offsets-v2 prompt revision with unrelated worked ASCII/Unicode examp
 through all initial/repair/helper/budget/receipt paths and require the expected revision at readback.
 No schema/fixture/expectation/model/budget change or semantic retry. 15 new / 1,310 total simulated
 regression checks pass; actual revised inference remains one finite learner-owned experiment.
+
+
+2026-10-21 offsets-v2 actual failure: retain unknown s-handles as invalid_evidence; do not map them
+to e-handles or waive semantic checks. Counts/normal stops do not establish extraction correctness.
+Preserve both negative runs; no more prompt-only retries under current authority. Propose explicit
+quotes-v3: allowed-handle enum and unique exact host quote anchoring, with unchanged semantic tests.
+This is a new protected contract/design experiment requiring separate approval, not an existing fix.

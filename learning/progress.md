@@ -979,3 +979,19 @@
 - Next learner command selects EXTRACT_MODEL_PROMPT_REVISION=offsets-v2 and fresh v2 output for
   one finite real_model probe. Actual revised compatibility/readback and learner review remain
   pending; T026 open, T027 unapproved and conceptual explanation unassessed.
+
+
+## 2026-10-21 — Actual offsets-v2 failed; quote-anchor extension proposed only
+
+- Learner test failed invalid_evidence in 12.65s. Mentor seven-member/wire/hash/current-identity
+  readback verifies the same frozen units as v1. Actual local bounds passed 2000/2001 evidence
+  and 4096/4097 full context; local/backend counts matched 922/928 and both outputs stopped normally.
+- Second response invented s0/s1/s2/s3 instead of supplied e0/e1/e2/e3; strict parsing reproduces
+  invalid_evidence. First calibration response also still selects wrong header text. Four helpers
+  returned 0/reaped. Six later probes were not run; no actual improvement/readiness is established.
+- No code/test/prompt/expectation change, provider retry or redundant tests. Preserve both runs;
+  T026 open/incompatible, T027 not authorized. Optional hypothesis checkpoint offered; explanation
+  remains unassessed.
+- Concrete quotes-v3 extension drafted in T026.md: dynamic allowed-handle enum, literal quote,
+  unique exact host anchoring, preserved raw output/host result, unchanged semantic gates and finite
+  limits. Requires explicit design/implementation approval before protected contract changes.
