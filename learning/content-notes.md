@@ -634,3 +634,8 @@ a recognized value. Missingness requires complete coverage; zero requires printe
 serialized USD assertion is not proof that its source says USD. Rechecking source normalization
 rejects mismatched values/provenance without guessing an interpretation or rounding precision.
 Independent learner explanation remains unassessed; fixed-span checks are contract evidence.
+
+
+2026-10-21 T028 review acceptance closes implementation review, not independent understanding or
+real extraction-quality measurement. The broad regression permission failure stays visible even
+though its unchanged isolated rerun passed. No uncertainty is converted to a value by approval.

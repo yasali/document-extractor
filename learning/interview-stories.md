@@ -600,3 +600,9 @@ Verification: 43 new fixed-source cases; 113 normalization and 32 mapping focuse
 run passed 1,447 cases with one unchanged owned-helper OS permission failure; its isolated rerun
 passed. Report those separately rather than claiming one green full run. Ruff/format57/mypy24 pass.
 Prior actual proofs and corpus baselines remain unchanged; final learner review is pending.
+
+
+2026-10-21 learner accepted final T028 implementation review. The bounded source-binding fix and
+fixed-span checks are complete; the broad-run helper permission failure remains separately recorded
+from the isolated pass. Evidence does not establish corpus accuracy, cleanup guarantees or
+independent learner mastery. No later task or release was authorized.

@@ -994,3 +994,9 @@ context from its trusted resolver snippets before money normalization; matching 
 and configuration hashes alone do not bind field evidence/raw text/rule. Preserve explicit unresolved
 status rather than promoting readable-looking text. Retain original v1 output grammar/scales and
 protected tests; no model assertion, locale or label supplies missing facts. Actual evaluation stays T029.
+
+
+2026-10-21 T028 closure: learner explicitly accepted final implementation review with Approve T028.
+Close the fixed-source uncertainty/source-bound currency task. Retain the broad-run cleanup OS
+failure alongside its isolated pass, prior provider proofs and unmeasured actual corpus behavior.
+No later implementation/evaluation is authorized; T029 needs a separate scope decision.

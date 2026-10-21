@@ -405,6 +405,12 @@
   observations across runs, not one green full-suite run. Ruff/format57/mypy24 pass; all four
   actual model proof packs and protected files unchanged. Final learner review remains pending;
   T028 unchecked, no real mapping/corpus accuracy or independent mastery claim.
+- Learner explicitly accepted final T028 implementation review as Approve T028 on 2026-10-21.
+  T028 is complete within its fixed-source uncertainty/source-bound currency scope. Retain the
+  broad run's unchanged helper PermissionError separately from its isolated 0.88s pass; no single
+  green full-suite run is claimed. Focused/static evidence and all historical proofs remain intact.
+  Closure is documentation-only. Actual corpus evaluation, parent-death cleanup and independent
+  explanation remain unverified. T029 and later work require separate scope/approval.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

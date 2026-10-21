@@ -1115,3 +1115,13 @@
 - All actual model proofs/member hashes and 75 protected tracked paths remain unchanged. No source
   other than the approved ten-line normalization fix changed. Final learner review next; T028
   remains unchecked. Actual corpus quality and independent conceptual explanation remain unassessed.
+
+
+## 2026-10-21 — T028 final learner review accepted; task complete
+
+- Learner explicitly replied Approve T028 after the implementation and verification limits were
+  presented. T028 is complete on its fixed-source evidence and narrow normalization fix.
+- Keep the broad-run cleanup PermissionError and isolated 0.88s pass separate; no single green
+  full run or actual corpus accuracy is claimed. Independent explanation remains unassessed.
+- Documentation-only closure; no source/test/provider/runtime change or redundant checks.
+  T029 fixed-observation model evaluation is next and requires separate scope/approval.
