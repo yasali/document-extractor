@@ -639,3 +639,12 @@ Independent learner explanation remains unassessed; fixed-span checks are contra
 2026-10-21 T028 review acceptance closes implementation review, not independent understanding or
 real extraction-quality measurement. The broad regression permission failure stays visible even
 though its unchanged isolated rerun passed. No uncertainty is converted to a value by approval.
+
+
+2026-10-21 T029: readable source text can still fail a conservative boundary rule. A number label
+and its value may be separate geometric runs even on one printed line. Fixing that association
+is a classifier policy change, not a model-temperature adjustment. The model cannot be evaluated
+if it is never invoked. Keep twelve blocked cases, zero requests and unknown model quality separate
+from previous measured rules scores. A valid schema can select a wrong source; scripted acceptance
+controls demonstrate retention, not real accuracy. Source coverage/grouping must be frozen before
+answers so retries cannot silently receive extra units. Independent explanation is unassessed.

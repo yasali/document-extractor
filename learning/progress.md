@@ -1125,3 +1125,17 @@
   full run or actual corpus accuracy is claimed. Independent explanation remains unassessed.
 - Documentation-only closure; no source/test/provider/runtime change or redundant checks.
   T029 fixed-observation model evaluation is next and requires separate scope/approval.
+
+
+## 2026-10-21 — T029 evaluation approved; prerequisite gap measured
+
+- Learner approved the next named fixed-observation evaluation task. Mentor verified all 61 T024
+  members and typed twelve-case/thirteen-page coverage read-only: boundary-v1 rejects every case,
+  no model calls and actual model behavior unmeasured. No labels or runtime writes.
+- Added read-only preflight and explicitly scripted uncertainty/semantic-error controls plus an
+  operator guide. 16 new / 161 relevant checks pass; final new-test rerun16 and Ruff/format58/mypy24
+  pass. Existing production/old tests unchanged; four actual model proofs and baseline hashes match.
+- T029 stays unchecked. Drafted a concrete opt-in boundary association/source-only declaration
+  prerequisite proposal for a separate scope decision before protected production edits. Meaningful
+  inference/preparation remains learner-run unless delegated. Optional diagnosis checkpoint offered;
+  independent explanation unassessed. No later task or full corpus quality claim.

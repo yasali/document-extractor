@@ -1000,3 +1000,12 @@ protected tests; no model assertion, locale or label supplies missing facts. Act
 Close the fixed-source uncertainty/source-bound currency task. Retain the broad-run cleanup OS
 failure alongside its isolated pass, prior provider proofs and unmeasured actual corpus behavior.
 No later implementation/evaluation is authorized; T029 needs a separate scope decision.
+
+
+2026-10-21 T029 approved: distinguish eligibility from inference. The frozen T024 run retains
+twelve complete cases but unchanged boundary-v1 rejects all before mapping; model quality remains
+unmeasured. Preserve that result instead of calling a simulated check or rules score model accuracy.
+Add pure integrity/denominator tests and scripted controls within approved test/docs scope. Source
+label/value association and corpus host declarations need an explicit opt-in design extension;
+propose it concretely before editing protected mapping/pipeline code. No labels or expected values
+inform source grouping, and no model answer may create new unit/call coverage. T029 remains open.

@@ -411,6 +411,20 @@
   green full-suite run is claimed. Focused/static evidence and all historical proofs remain intact.
   Closure is documentation-only. Actual corpus evaluation, parent-death cleanup and independent
   explanation remain unverified. T029 and later work require separate scope/approval.
+- Learner approved T029 with approve after fixed-observation evaluation was named on 2026-10-21.
+  Scope: new tests/integration/test_uncertainty_acceptance.py, evaluation guide and records only;
+  deterministic/static/disposable checks and read-only metadata/source inspection delegated.
+  Actual model evaluation/permanent preparation remains learner-run unless delegated. Mentor
+  verified all 61 T024 baseline members and complete thirteen pages: twelve retained cases,
+  zero eligible under unchanged boundary-v1, all unclassifiable_document/unresolved_type_or_identity,
+  zero model calls and unmeasured model quality. Sampled Document no. labels and values occupy
+  separate geometric runs; no frozen corpus host declarations exist. 16 new checks / 161 relevant
+  deterministic passes; final new-test rerun16, Ruff/format58/mypy24 pass. All four T026 proofs,
+  T024 baseline and lock hashes unchanged. No production/old-test or provider/runtime changes.
+  T029 stays unchecked; concrete prerequisite extension in
+  docs/evidence/extract/T029-prerequisites-proposal.md awaits a separate scope decision for opt-in
+  boundary association and source-only plan tooling. Do not bypass the gate, infer accuracy or
+  claim independent learner understanding. See docs/evidence/extract/T029.md.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

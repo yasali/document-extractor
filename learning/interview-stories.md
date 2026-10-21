@@ -606,3 +606,11 @@ Prior actual proofs and corpus baselines remain unchanged; final learner review 
 fixed-span checks are complete; the broad-run helper permission failure remains separately recorded
 from the isolated pass. Evidence does not establish corpus accuracy, cleanup guarantees or
 independent learner mastery. No later task or release was authorized.
+
+
+2026-10-21 T029 prerequisite inspection: mentor verified the fixed extraction run and found all
+twelve cases stopped at classification before model inference. The implementation preserves that
+denominator and unmeasured result, adds sixteen read-only/scripted controls and proposes a scoped
+opt-in label/value association with reviewed source-only plans. Relevant161/static checks pass;
+actual evaluation and the production extension remain outstanding. This is mentor diagnosis and
+software-contract evidence, not learner independent mastery or a model-quality improvement story.
