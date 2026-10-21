@@ -1118,3 +1118,18 @@ verification. Preserve all negative history and compatibility limits. Propose T0
 identity-only HTTP access, inert escaped content, local Host/Origin/nonce boundaries and safe
 keyboard-visible failures. Prefer focused controls and fixes only for reproduced gaps; no wider
 UI redesign, provider/prompt changes or later task is authorized by this final review.
+
+
+2026-10-21 implement only the explicitly approved T032 task. Reuse existing escaping and request
+identity/Host/Origin/nonce protections; add controlled checks rather than a new security framework.
+Fix the browser-reproduced focus loss narrowly: explicit failed Start/Retry focuses an existing
+text alert, with tabindex=-1 in the document template. Background read errors do not steal focus.
+New fixture/harness corrections do not alter production mapping/trace semantics or old expectations.
+Retain sandbox failures; rerun final deterministic checks with owned socket/process permission.
+
+
+2026-10-21 accept T032's final1,617-pass deterministic run with owned-socket/process permission,
+separate from four excluded providers and preserved earlier failures. Stop additional verification
+because focused/static/browser checks and saved readback also pass. Hand off the finite synthetic
+keyboard review rather than rerunning delegated tests. Keep T032 open for learner acceptance;
+no approval of later tasks, corpus accuracy or independent mastery is inferred.

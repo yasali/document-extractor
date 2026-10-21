@@ -1316,3 +1316,28 @@
   errors and unknown backend compute-stop persist. Independent explanation is unassessed.
 - Next exact step: review the T032 inert-content/local-browser proposal in its evidence record.
   T032 remains unapproved; no implementation or meaningful browser drill has begun.
+
+
+## 2026-10-21 — T032 approved and implemented; learner browser checkpoint pending
+
+- Learner approved T032 and requested remaining work. Count:31 closed/nine open Extract tasks
+  including T032; task count is not effort. Evaluation/corpus semantic issues remain uncertain.
+- Added50 controlled security cases and new synthetic finite browser support. Fixed a reproduced
+  Start/Retry failure focus loss in document.html/workbench.js only.63 focused tests and static
+ 64-file format/25-source mypy/JS checks pass. API guards required no production change.
+- Mentor inspected literal hostile source text, keyboard error focus/Tab/Refresh and retained
+  Incomplete state;19 artifacts and original two journal attempts verify. This is simulated
+  failure/native-source browser evidence, not real OCR/model quality or learner acceptance.
+- New harness layout/race/path failures and old sandbox-denied tests remain recorded in T032.md.
+  Final full regression and learner keyboard/visual/final review pending; T033 onward unapproved.
+
+
+## 2026-10-21 — T032 final deterministic regression green; learner browser handoff
+
+- Final full run1,617 passed/four real-provider exclusions186.02s on unchanged final source/tests.
+ 63 focused/static64/25/JS checks pass. Prior sandbox and new-harness failures remain recorded.
+- Left the finite synthetic v3 incomplete view open. Learner checks literal source text, keyboard
+  Retry failure focus, retained Incomplete/page2 diagnostics, Tab continuation and explicit Refresh.
+  Exact links/expected behavior are in T032 evidence; no terminal rerun is required.
+- T032 remains unchecked for learner visual/keyboard/final review.31/40 closed/nine tasks remain
+  including T032; T033 onward unapproved. Independent explanation remains unassessed.

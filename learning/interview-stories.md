@@ -715,3 +715,18 @@ are still outstanding; no broad recovery or model-quality claim is justified.
 and mentor integrity readback. Keep attribution and corpus-quality limits explicit. Next proposed
 T032 exercise concerns browser authority and inert document text; no T032 implementation, security
 result or independent learner mastery is claimed before approval and verification.
+
+
+2026-10-21 learner approved T032. Mentor added50 controlled security cases and a synthetic browser
+case, then found a concrete keyboard issue: disabling the request button caused focus to return
+to the page body on failure. A focusable alert and explicit failure focus preserve readable errors
+and continued Tab navigation.63 focused cases/static checks and saved19-artifact/two-attempt
+inspection pass; full regression and learner review pending. Attribute diagnosis/implementation/
+browser observations to mentor; do not claim learner independent mastery or extraction quality.
+
+
+2026-10-21 T032 final1,617-case deterministic regression is green with four provider exclusions,
+plus63 focused/static/browser checks. Retain earlier sandbox failures and the corrected new fixture
+race. Learner will inspect the finite keyboard drill; no final task acceptance or independent
+understanding has been observed yet. The story supports a concrete accessibility/boundary fix,
+not universal security or extraction-quality claims.

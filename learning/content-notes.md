@@ -755,3 +755,18 @@ and fresh actual labelled compatibility remain verified within their stated scop
 proposal separates untrusted source text from browser authority: a sentence requesting approval
 must remain displayed data. That is proposed verification, not yet observed T032 behavior or an
 independently demonstrated learner explanation.
+
+
+2026-10-21 T032 source markup and approval instructions survive as native evidence and literal UI
+text in a synthetic supported layout. A paragraph below the table initially produced an existing
+unsupported_split_value failure, retained in evidence; supported field placement isolates the
+browser exercise without broadening mapper scope. Mentor keyboard inspection reproduced focus
+loss after a failed write and verified the alert-focus correction.63 focused cases and static
+checks pass; full regression/learner review pending. No universal prompt-injection or browser
+security claim follows from these controls; independent explanation remains unassessed.
+
+
+2026-10-21 T032 final full regression passes1,617 cases with four actual-provider exclusions.
+Controlled browser evidence verifies literal source markup, focused safe failed-write errors and
+retained incomplete state. This is local application contract evidence; real provider accuracy
+and corpus semantic errors are separate. Learner review and independent explanation are pending.

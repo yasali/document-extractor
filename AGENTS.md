@@ -600,3 +600,18 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   and saved readback retain their stated limits. No corpus accuracy, backend compute-stop or
   independent conceptual mastery is inferred. Closure changes records only. Next T032 concrete
   proposal is docs/evidence/extract/T032.md; no T032 implementation or drill is authorized yet.
+
+- Learner approved concrete T032 scope on2026-10-21. Approval includes its deterministic/static
+  checks, disposable migrations and finite owned synthetic browser server.50 new cases implemented;
+  only document.html/workbench.js production changes correct reproduced focus loss after a failed
+  Start/Retry.63 focused passes and static64/25/JS checks pass; prior sandbox/harness failures remain
+  in T032 evidence. Mentor browser and19-artifact/two-attempt readback are verified; final full
+  regression and learner keyboard/visual/final review remain pending. T032 stays unchecked.
+  No API/provider/schema/scorer/configuration/old-test changes or existing runtime operation.
+  T033 and later tasks unapproved; independent explanation unassessed.
+
+- T032 final full deterministic regression passes1,617 cases/four real-provider exclusions in
+ 186.02s with approved owned-socket/process permission.63 focused and static64/25/JS checks pass.
+  No source/test edits after that run; earlier sandbox/harness failures remain in evidence.
+  Learner browser/keyboard/final review is now the only T032 closure checkpoint. Meaningful
+  steps are in T032.md and the finite synthetic v3 browser is left open. T033 onward unapproved.

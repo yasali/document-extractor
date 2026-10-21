@@ -306,7 +306,10 @@
         selectAttempt(accepted.attempt_id);
         $('attempt-status').focus({preventScroll:true});
         void history().catch(failure => error(failure.message));
-      } catch (failure) { error(`${failure.message} No automatic retry was started. Refresh history if the outcome is uncertain.`); }
+      } catch (failure) {
+        error(`${failure.message} No automatic retry was started. Refresh history if the outcome is uncertain.`);
+        $('action-error').focus();
+      }
       finally { writing = false; controls(); }
     }
     $('proposal-fields').addEventListener('click',async event => {
