@@ -614,3 +614,11 @@ denominator and unmeasured result, adds sixteen read-only/scripted controls and 
 opt-in label/value association with reviewed source-only plans. Relevant161/static checks pass;
 actual evaluation and the production extension remain outstanding. This is mentor diagnosis and
 software-contract evidence, not learner independent mastery or a model-quality improvement story.
+
+
+2026-10-21 approved T029 extension: mentor implemented source-only plan tooling and a conservative
+opt-in rule, verified1511 deterministic checks and preserved the prior source baseline. The real
+replay exposed a mistaken directional assumption: labels are stacked and the heading is remote,
+so all12 remain blocked. Mentor recorded the correction and asked about a precise versioned rule
+instead of silently changing it. Meaningful actual preparation and model evaluation are pending;
+this is a mentor implementation/diagnosis record, not learner independent mastery or improved accuracy.

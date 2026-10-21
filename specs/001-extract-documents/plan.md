@@ -294,3 +294,27 @@ all earlier failures and the finite eight-request experiment. T027 publication i
 Verification uses strict quote/enum/null/table/Unicode/duplicate/overlap/trace and revision tests,
 existing regression/static checks and then one fresh learner-run actual probe. No dependency,
 model/profile, corpus/scorer/threshold or default application change is part of this amendment.
+
+
+## Approved T029 prerequisite extension (2026-10-21)
+
+The learner approved the concrete extension after all twelve frozen T024 cases failed boundary-v1
+before inference. Add explicit extract-boundary-label-pair-v2 alongside unchanged default v1.
+Only a unique supported empty number label and immediate right-hand run on the same baseline
+may be paired; require full existing number grammar and heading adjacency, original evidence,
+no competing/intervening run and unchanged bundle/multipage checks. Unsupported layouts fail.
+No global spacing/grammar widening or forced type.
+
+ModelMappingStage accepts explicit policy and frozen source-plan digest; bind both in its code/
+dataset version identities. Existing public/default routes remain v1. New model_development.py
+validates operator-authored UnitDeclarations with freeze_mapping_units, presents saved source/region
+views and freezes all-case plan/config/source/observation identities before inference. No automatic
+layout planner or expected values. Missing groups retain an unresolved case, never a smaller corpus.
+
+A separate learner-run command creates a new preparation directory; meaningful generation is not
+delegated by implementation approval. After plan review, a new dedicated learner-run runtime copies
+verified source/observation artifacts, explicitly rebinds attempt/source-artifact IDs, preserves
+observation/region/token IDs and records old/new joins. Fresh manifests/attempts never mutate old
+terminal attempts. Preserve all old baseline failures, model responses, non-invoked cases and
+semantic errors with complete denominators. No label/scorer/prompt/model/limits/lock changes.
+Mentor deterministic checks and disposable migrations are delegated; real runs remain learner-owned.

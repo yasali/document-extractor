@@ -648,3 +648,12 @@ if it is never invoked. Keep twelve blocked cases, zero requests and unknown mod
 from previous measured rules scores. A valid schema can select a wrong source; scripted acceptance
 controls demonstrate retention, not real accuracy. Source coverage/grouping must be frozen before
 answers so retries cannot silently receive extra units. Independent explanation is unassessed.
+
+
+2026-10-21 T029 extension: pairing text runs on one baseline and associating a label with a value
+below it are different recognition policies. A remote type heading also changes the association
+assumption. Check actual coordinates before proposing a direction; preserve the failed rule when
+it does not fit. Source-only declarations contain identities/groups/roles/context rather than
+answers. Their digest freezes coverage before inference. Copying historical observations into
+a new mapping attempt requires explicit artifact/attempt joins and ordinary pending-observing
+transitions; it cannot reopen the old terminal attempt. Independent explanation remains unassessed.

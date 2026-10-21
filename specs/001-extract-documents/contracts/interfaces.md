@@ -166,3 +166,25 @@ revision, raw output, anchor-policy/unit/proposal identities and current code/lo
 Learner real_model execution uses explicit quotes-v3 and fresh output only after committed tooling
 and deterministic verification. Missing capability or failed mapping remains unavailable, with
 both prior negative runs preserved. This amendment does not authorize T027/default model mapping.
+
+
+## Approved T029 fixed-observation interface (2026-10-21)
+
+check_document_boundary gains an explicit policy selector defaulting to extract-boundary-v1.
+extract-boundary-label-pair-v2 pairs only a unique empty supported number label with the immediate
+right-hand source run on its baseline, preserving existing grammar/heading/coverage/bundle checks
+and both original references. Returned success and failure decisions name the selected policy.
+
+ModelMappingStage's explicit boundary policy and nullable source_plan_sha256 bind the code/dataset
+version identities; default callers remain unchanged. An opt-in source-plan digest must match the
+validated all-case plan. Declarations remain supplied before calls, never inferred from responses.
+
+The standalone model_development module provides catalog, prepare and run operations, with explicit
+source READY/plan identities and fresh output paths. Catalog exposes saved text/regions/tokens and
+retained source images plus an unresolved all-case declaration template. Prepare validates an
+operator-authored plan against all frozen sources/observation hashes/current profile, checks complete
+coverage and emits a hash-bound review pack. Run requires that prepared digest and explicit review
+acknowledgment, current compatibility proof/profile and a new dedicated runtime. No label access,
+OCR rerun or public API/CLI wiring. Run artifacts retain all intended outcomes, old/new identity
+joins, copied evidence hashes, responses and terminal predictions; exceptions leave explicit
+incomplete/non-invoked outcomes. Independent scoring remains a separate learner operation.

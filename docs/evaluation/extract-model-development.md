@@ -1,6 +1,7 @@
 # Fixed-observation model development evaluation — T029
 
-Status on 2026-10-21: prerequisite inspection and simulated controls only. Real model behavior
+Status on 2026-10-21: the prerequisite extension is approved and its tooling is implemented.
+Same-line v2 replay still rejects the twelve saved cases; a vertical v3 policy decision is pending. Real model behavior
 on the T024 corpus is **unmeasured**. T029 is incomplete.
 
 ## What is frozen
@@ -39,8 +40,10 @@ line segmentation splits wide gaps; `_scan` requires a number on the same suppor
 T027 deliberately also requires explicit host `UnitDeclaration`s, which this corpus does not yet
 have. Asking the model to infer a type before this check, forcing invoice, increasing a global
 spacing threshold or implementing a hidden planner inside the test would change the experiment.
-The separate [prerequisite proposal](../evidence/extract/T029-prerequisites-proposal.md) records
-the proposed production/design extension before any such change.
+The [prerequisite proposal](../evidence/extract/T029-prerequisites-proposal.md) records the
+approved opt-in extension and a pending correction: actual labels sit above their values, with
+the invoice heading in another column. The implemented same-line v2 does not cover that layout.
+The old and v2 outcomes both remain twelve rejections. No vertical rule is silently enabled.
 
 ## Simulated acceptance controls
 
@@ -67,12 +70,12 @@ For an optional rerun, use **Terminal**, at `/Users/Yasir.Ali/yasir_docs/documen
 uv run --locked --no-sync pytest -q -m 'not real_ocr and not real_model' tests/integration/test_uncertainty_acceptance.py
 ```
 
-Expected: sixteen simulated/read-only checks pass. No real provider runs. Mentor verification
+Expected: twenty-eight simulated/read-only checks pass. No real provider runs. Mentor verification
 is recorded separately in [T029 evidence](../evidence/extract/T029.md); learner rerun is optional.
 
 ## Conditions before a meaningful real-model command
 
-Review the separate prerequisite extension, then freeze a versioned source-only mapping plan
+Freeze a versioned source-only mapping plan
 before inference. Retain all twelve cases, complete relevant region/context coverage and every
 unresolved plan/boundary outcome. Preserve the old-policy result alongside any opt-in new policy.
 New attempts must bind the old observation identities and any explicit attempt-identity rebinding;
@@ -94,3 +97,49 @@ T027/T026 limitations; this preflight does not resolve them.
 Learning checkpoint: a schema repair restores response shape. Separately inspect whether the
 selected source actually supports each value. A syntactically valid wrong span can still be a
 semantic failure. Independent learner explanation remains unassessed.
+
+
+## Learner-run source catalog — next executable step
+
+The standalone module now has catalog, prepare and run operations. Catalog writes a new immutable
+source-review pack with all twelve case snapshots, original sources, source-linked PNG images,
+region/token identities and an unresolved declaration template. It does not invoke a provider,
+create a runtime, load labels or infer source groups. The template deliberately says UNASSIGNED.
+The mentor can then draft explicit ordered header/table/totals groups using only that source
+evidence; the learner inspects each printed row against its group before inference.
+
+Use **Terminal** in the repository, after the tooling commit:
+
+```sh
+cd /Users/Yasir.Ali/yasir_docs/document-extractor
+uv run --locked --no-sync python -m extraction_workbench.model_development catalog \
+  --source-run var/t024-ocr-rules-baseline-v1 \
+  --source-ready d84ca914a451c003aaca00c9a2ae9d586c50af0809192f5347e3f04cebbc5ad0 \
+  --profile configs/extract-model.toml \
+  --output var/t029-source-catalog-v1
+```
+
+Expected: extract-source-catalog-v1, case_count12, eligible_count0, model_request_count0 and
+visual_review=unreviewed. This zero eligibility is expected for the unresolved template, and is
+not a model result. The index is var/t029-source-catalog-v1/index.html. Output paths must be new;
+output_exists preserves the existing directory and requires a different explicitly selected path.
+
+Preparation validates the supplied source-only plan with existing freeze_mapping_units contracts,
+requires ordered complete primary coverage and header/totals units, rejects extra answer fields
+and foreign context, and retains explicitly unresolved cases. Plan and prepared-READY digests
+are separate. No source, expected value, scalar/row convention or call budget is altered.
+
+Run requires the exact prepared READY and an explicitly reviewed plan digest, accepted labelled
+compatibility proof, matching profile and a new dedicated runtime. The selected boundary policy,
+whole plan and per-case declaration digest bind new version identities. Copied evidence bytes are
+hash/length verified (a 50,000,000-byte ceiling per retained artifact); observation/region/token IDs
+remain unchanged, while document/attempt/artifact IDs are explicitly rebound and recorded.
+Preparation bounds review HTML to 50,000,000 bytes and 512 members; over-limit work fails without
+trimming or READY publication. Source artifacts remain read-only and old manifests stay historical.
+
+All-case outcomes retain non-invoked cases, cancellation, errors and unknown publication states.
+The latter remain unpredicted with an explicit incomplete denominator, never invented successes.
+Retained model-call counts refer to journaled calls; they do not assert backend compute stopped.
+A zero-eligible plan rejects before runtime creation/inference. Actual model execution and
+independent scoring commands will be supplied only after the policy/grouping prerequisites and
+review have been resolved. No meaningful catalog/preparation/evaluation has been mentor-run.

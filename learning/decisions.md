@@ -1009,3 +1009,13 @@ Add pure integrity/denominator tests and scripted controls within approved test/
 label/value association and corpus host declarations need an explicit opt-in design extension;
 propose it concretely before editing protected mapping/pipeline code. No labels or expected values
 inform source grouping, and no model answer may create new unit/call coverage. T029 remains open.
+
+
+2026-10-21 learner approved T029 extension. Implement explicit versioned association and source-only
+plan validation with a dedicated runner; preserve default behavior and all old observations. Bind
+policy/full-plan/per-case declarations before calls, copy verified artifacts with explicit identity
+joins and follow existing journal transitions in a new runtime. Deterministic1511/static passes
+do not establish actual model behavior. Actual source inspection invalidated the mentor's original
+same-line assumption: stacked labels and a distant heading still reject underv2. A precise optional
+v3 condition requires learner choice; do not silently loosen heading association or claim a fix.
+Meaningful permanent catalog/preparation/inference stays learner-run; T029 remains open.

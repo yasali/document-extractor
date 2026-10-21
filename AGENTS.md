@@ -425,6 +425,22 @@
   docs/evidence/extract/T029-prerequisites-proposal.md awaits a separate scope decision for opt-in
   boundary association and source-only plan tooling. Do not bypass the gate, infer accuracy or
   claim independent learner understanding. See docs/evidence/extract/T029.md.
+- Learner approved the concrete T029 prerequisite extension as Approve T029 on 2026-10-21,
+  then requested continuation. Plan/research/interfaces amended before additive mapping.py and
+  pipeline.py edits plus new model_development.py, new boundary/development tests and extensions
+  only to the new T029 acceptance file. Opt-in same-baseline label-pair-v2 preserves default v1;
+  source-plan and declaration digests bind current manifests. Catalog/prepare/run tooling retains
+  all cases, copied evidence identities and explicit failures; no automatic planner or gold access.
+  Verification: 13 new boundary / 22 new preparation / 12 added acceptance cases; 181 relevant
+  unit and 28 acceptance passes; full 1,511 deterministic passes, four real-provider tests excluded
+  in149.36s; Ruff/format61/mypy25 pass. All57 saved source-artifact references and old proof/baseline
+  hashes verified read-only. No meaningful permanent generation, migration, model/tokenizer/OCR
+  execution or environment change by mentor. Those important commands remain learner-run.
+  Actual v2 replay still rejects12: labels are above values and the heading is in another column.
+  Mentor acknowledged the original directional assumption and recorded a precise optional v3
+  addendum; async scope choice remains pending. Do not implement that changed heading/vertical
+  association condition without the decision. Catalog command is ready; T029 stays unchecked
+  until source-plan preparation/review, actual model evidence and final learner review. No mastery.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

@@ -8,6 +8,7 @@ business identifiers can conceal bundles. See docs/evidence/extract/T014.md for 
 
 import re
 from collections import Counter
+from collections.abc import Callable
 from dataclasses import dataclass
 from dataclasses import field as dataclass_field
 from typing import Final, Literal, cast
@@ -64,6 +65,8 @@ from extraction_workbench.provider_contracts import (
 )
 
 BOUNDARY_VERSION: Final = "extract-boundary-v1"
+LABEL_PAIR_VERSION: Final = "extract-boundary-label-pair-v2"
+BoundaryPolicy = Literal["extract-boundary-v1", "extract-boundary-label-pair-v2"]
 DocumentType = Literal["invoice", "quotation"]
 _TYPE = r"(?P<type>tax\s+invoice|invoice|quotation|quote)"
 _LABEL = r"(?:number|no\.?|#)"
@@ -102,7 +105,7 @@ class BoundaryPageLink(StrictRecord):
 
 
 class BoundaryDecision(StrictRecord):
-    policy_version: Literal["extract-boundary-v1"]
+    policy_version: BoundaryPolicy
     document_type: DocumentType | None
     document_number: DocumentNumber | None
     anchors: tuple[BoundaryAnchor, ...]
@@ -301,6 +304,42 @@ def _scan(lines: tuple[_Line, ...]) -> tuple[BoundaryAnchor, ...]:
     return tuple(anchors)
 
 
+def _scan_label_pairs(lines: tuple[_Line, ...]) -> tuple[BoundaryAnchor, ...]:
+    """Pair only a unique empty number label/right run; v1 segmentation stays unchanged.
+
+    A whole baseline must contain exactly these two runs. All original pieces must satisfy
+    the same fixed-first-piece tolerance; competing/intervening text is never discarded.
+    The existing scanner still owns number grammar, preceding heading and its adjacency.
+    """
+    empty = re.compile(rf"(?:(?:document\s+)?{_LABEL})\s*:?", re.I)
+    bands: list[list[_Line]] = []
+    for line in lines:
+        first = bands[-1][0].pieces[0] if bands else None
+        piece = line.pieces[0]
+        if first is None or abs(piece.center - first.center) > min(piece.height, first.height) / 2:
+            bands.append([line])
+        else:
+            bands[-1].append(line)
+    combined = []
+    for band in bands:
+        if len(band) == 2 and empty.fullmatch(band[0].text):
+            label, value = band
+            first = label.pieces[0]
+            pair = _Line(label.pieces + value.pieces)
+            if (
+                all(
+                    abs(p.center - first.center) <= min(p.height, first.height) / 2
+                    for p in pair.pieces
+                )
+                and value.pieces[0].left >= label.pieces[-1].right
+                and _GENERIC_NUMBER.fullmatch(pair.text)
+            ):
+                combined.append(pair)
+                continue
+        combined.extend(band)
+    return _scan(tuple(combined))
+
+
 def _failure(
     document: Document,
     attempt: Attempt,
@@ -341,11 +380,12 @@ def _failure(
     )
 
 
-def check_document_boundary(
+def _check_document_boundary(
     source: SourceObject,
     document: Document,
     attempt: Attempt,
     observations: tuple[PageObservation, ...],
+    scanner: Callable[[tuple[_Line, ...]], tuple[BoundaryAnchor, ...]],
 ) -> BoundaryDecision:
     """Pure host classification. Success is a boundary proposal, never a complete extraction.
 
@@ -381,7 +421,7 @@ def check_document_boundary(
             return _failure(document, attempt, code, ("evidence_resolution_failed",), anchors)
         if problem:
             return _failure(document, attempt, "unclassifiable_document", (problem,), anchors)
-        anchors += _scan(lines)
+        anchors += scanner(lines)
 
     types = {a.document_type for a in anchors if a.document_type is not None}
     numbers = {a.document_number for a in anchors if a.kind == "identity"}
@@ -445,6 +485,27 @@ def check_document_boundary(
         diagnostics=("observable_boundary_established",),
         failure=None,
     )
+
+
+def check_document_boundary(
+    source: SourceObject,
+    document: Document,
+    attempt: Attempt,
+    observations: tuple[PageObservation, ...],
+    *,
+    policy: BoundaryPolicy = BOUNDARY_VERSION,
+) -> BoundaryDecision:
+    """Explicit opt-in policy; default v1 decisions and public callers are unchanged."""
+    if policy not in {BOUNDARY_VERSION, LABEL_PAIR_VERSION}:
+        raise BoundaryError("invalid_boundary_policy")
+    result = _check_document_boundary(
+        source,
+        document,
+        attempt,
+        observations,
+        _scan if policy == BOUNDARY_VERSION else _scan_label_pairs,
+    )
+    return result.model_copy(update={"policy_version": policy})
 
 
 # T015 is a separate pure rules stage. The T014 grammar/functions above remain unchanged.
@@ -1143,6 +1204,11 @@ class RulesMapper:
             retryable=False,
         )
         return finish(None, failure)
+
+
+def declarations_sha256(declarations: tuple[UnitDeclaration, ...]) -> str:
+    """Bind exact ordered source groups/context/roles before any provider answer."""
+    return sha(encoded([d.model_dump(mode="json") for d in declarations]))
 
 
 def freeze_mapping_units(

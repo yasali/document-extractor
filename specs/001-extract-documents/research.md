@@ -256,3 +256,21 @@ change without new dependencies or acquisition. It may also fail; stop and prese
 
 **Gate**: deterministic source matching/enum/trace/budget/revision checks, then one learner real
 quotes-v3 probe into fresh output. This approval does not authorize pipeline wiring or T027.
+
+
+## R12 — Approved fixed-observation prerequisites (2026-10-21)
+
+Read-only T029 preflight verified twelve T024 cases/thirteen pages but zero boundary-v1 eligible
+cases. Sampled Document no. labels and printed identifiers occupy separate geometric runs.
+T027 requires explicit host declarations and did not add a planner. Model quality is unmeasured.
+
+The learner approved opt-in label-pair-v2, reviewed source-only declarations, and a dedicated
+fixed-observation runner. Pairing reuses baseline/heading tolerances and full existing number
+grammar; reject ambiguity rather than widening global segmentation. Bind policy/plan/code in new
+manifest identities; preserve original observations and old policy outcomes. A bounded all-case
+plan validator reuses existing coverage/row/context contracts, without answers or model-dependent
+splitting. Meaningful preparation/inference remains learner-run with review before inference.
+
+Alternative: forced types or a hidden evaluator planner obscure the experiment; default gap
+changes disturb the frozen baseline. This extension may leave unsupported cases unresolved and
+must not require twelve successes. Synthetic coverage checks are software evidence only.

@@ -73,11 +73,14 @@ from extraction_workbench.evidence import EvidenceResolver
 from extraction_workbench.mapping import (
     AUDITED_RULES_VERSION,
     BOUNDARY_VERSION,
+    LABEL_PAIR_VERSION,
     RULES_VERSION,
+    BoundaryPolicy,
     MappedModelUnit,
     RulesMappingError,
     RulesMappingResult,
     check_document_boundary,
+    declarations_sha256,
     freeze_mapping_units,
     merge_model_units,
 )
@@ -1227,7 +1230,26 @@ class ModelMappingStage:
         compatibility_source_revision: ProbeSourceRevision,
         identity: ModelIdentity,
         probe: ModelProbe | None = None,
+        boundary_policy: BoundaryPolicy = BOUNDARY_VERSION,
+        source_plan_sha256: str | None = None,
+        source_declaration_sha256: str | None = None,
     ) -> None:
+        if (
+            boundary_policy not in {BOUNDARY_VERSION, LABEL_PAIR_VERSION}
+            or (source_plan_sha256 is None) != (source_declaration_sha256 is None)
+            or (boundary_policy != BOUNDARY_VERSION and source_plan_sha256 is None)
+            or any(
+                not isinstance(value, str)
+                or len(value) != 64
+                or any(c not in "0123456789abcdef" for c in value)
+                for value in (source_plan_sha256, source_declaration_sha256)
+                if value is not None
+            )
+        ):
+            raise PipelineError("invalid_source_plan_identity")
+        self.boundary_policy = boundary_policy
+        self.source_plan_sha256 = source_plan_sha256
+        self.source_declaration_sha256 = source_declaration_sha256
         self.journal, self.files = journal, files
         self.project_root = Path(__file__).resolve().parents[2]
         database = journal.engine.url.database
@@ -1244,6 +1266,21 @@ class ModelMappingStage:
         """Bind the new mapping implementation and fixed provider policy before observations."""
         base = _manifest(profile, self.project_root, pipeline_version=self.pipeline_version)
         identities = tuple(v for v in base.identities if v.component not in {"manifest", "schema"})
+        if self.boundary_policy != BOUNDARY_VERSION:
+            identities = tuple(
+                v.model_copy(update={"version": (v.version or "") + "/" + self.boundary_policy})
+                if v.component == "code"
+                else v
+                for v in identities
+            )
+        if self.source_plan_sha256 is not None:
+            identities += (
+                VersionIdentity(
+                    component="dataset",
+                    version=f"extract-source-plan-v1/{self.source_declaration_sha256}",
+                    content_sha256=self.source_plan_sha256,
+                ),
+            )
         package = Path(__file__).resolve().parent
         return build_manifest(
             identities
@@ -1276,6 +1313,7 @@ class ModelMappingStage:
                 ),
             ),
             mode="model",
+            evaluation=self.source_plan_sha256 is not None,
         )
 
     def _compatibility(self, profile: ProcessingProfile) -> None:
@@ -1309,6 +1347,10 @@ class ModelMappingStage:
             or self.journal.get_attempt(attempt.attempt_id) != attempt
             or self.journal.get_source(source.content_sha256) != source
             or self.journal.get_document(document.document_id) != document
+            or (
+                self.source_declaration_sha256 is not None
+                and declarations_sha256(declarations) != self.source_declaration_sha256
+            )
         ):
             raise PipelineError("invalid_model_mapping_request")
         with OwnershipLock(self.lock_path):
@@ -1421,7 +1463,9 @@ class ModelMappingStage:
 
         try:
             check()
-            boundary = check_document_boundary(source, document, attempt, observations)
+            boundary = check_document_boundary(
+                source, document, attempt, observations, policy=self.boundary_policy
+            )
             store(boundary.model_dump_json().encode())
             if boundary.failure:
                 raise ModelError(boundary.failure.code)

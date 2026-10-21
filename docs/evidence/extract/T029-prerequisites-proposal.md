@@ -1,9 +1,11 @@
-# T029 prerequisite extension — proposed, not yet authorized
+# T029 prerequisite extension — approved 2026-10-21
 
-**Decision requested**: Approve T029 prerequisite extension.
+**Decision observed**: Learner replied Approve T029 directly to this extension proposal.
+This authorizes the named bounded implementation; meaningful permanent preparation/inference
+remains learner-run unless delegated.
 **Problem**: all twelve frozen T024 cases fail the unchanged document-boundary check before
-model mapping; no host declarations are supplied. Current T029 permits evaluation tests/docs,
-not production boundary/planning edits. This proposal changes that prerequisite explicitly and
+model mapping; no host declarations are supplied. At proposal time T029 permitted evaluation tests/docs,
+not production boundary/planning edits. The approved extension changes that prerequisite explicitly and
 preserves the original experiment. It does not claim that the proposed rule will classify every case.
 
 ## Requirements and design
@@ -83,3 +85,30 @@ call/time/token limits. T029 stays unchecked until meaningful real results and l
 Learning checkpoint: why can the source contain a visible identifier while the boundary stage
 still rejects it? Why must declaration coverage be frozen before seeing the model's answers?
 Approval is a scope decision, not evidence of independently demonstrated understanding.
+
+
+## Directional correction found during read-only replay — decision pending
+
+The approved same-baseline/right-hand association is implemented without changing default v1,
+but actual replay still rejects twelve cases. Inspection shows stacked number labels/values and
+a type heading in another column (native label bottom267/value top284; OCR label bottom262/value
+top273 in saved bitmap coordinates). The original proposal did not inspect this directional
+detail adequately. Do not widen the implemented v2 rule silently.
+
+Proposed additional opt-in extract-boundary-label-pair-v3: retain v2 and old defaults; also pair
+a supported otherwise empty number label with the immediate next geometric run below it only
+when existing _adjacent(label,value) vertical-gap/left-alignment tolerances hold, there is no
+intervening or competing run, and concatenated text fully matches existing generic-number grammar.
+Require exactly one supported standalone type heading on that page to supply the type, while
+preserving its separate original evidence. This explicitly permits a distant heading rather than
+claiming the existing heading-adjacency rule passed. Other numbers/types, ambiguity, invalid
+geometry or incomplete page relationships still fail through existing bundle/coverage checks.
+
+No file-scope expansion, new grammar, provider/profile/limit/label change or default/public behavior
+change. Extend the same new boundary tests with stacked association, distant unique heading,
+competing/absent headings, conflicting identity, interrupted vertical sequence and wrong alignment.
+Read-only all-case replay reports actual outcomes without a required pass count. All real source
+planning/preparation and inference ownership remains as approved above.
+
+Decision requested: allow this additional explicit v3 policy within T029, or retain only the
+approved v2 and keep actual model evaluation blocked. No v3 code is added before the decision.

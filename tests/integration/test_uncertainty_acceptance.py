@@ -166,7 +166,17 @@ def frozen_run(context, tmp_path):
         attempt = Attempt.model_validate_json(
             encoded({**attempt.model_dump(mode="json"), "reason": failure.model_dump(mode="json")})
         )
-        page = c["observations"][0].model_copy(update={"attempt_id": attempt.attempt_id})
+        oid = uuid4()
+        page = c["observations"][0].model_copy(
+            update={
+                "attempt_id": attempt.attempt_id,
+                "observation_id": oid,
+                "regions": tuple(
+                    r.model_copy(update={"observation_id": oid})
+                    for r in c["observations"][0].regions
+                ),
+            }
+        )
         if number == 2:
             regions = (page.regions[0].model_copy(update={"text": "Statement"}), *page.regions[1:])
             page = page.model_copy(
@@ -181,7 +191,12 @@ def frozen_run(context, tmp_path):
         )
         save(f"cases/{case}/pipeline.json", result.model_dump(mode="json"))
         intended.append(
-            dict(case_id=case, sha256=source.content_sha256, byte_count=source.byte_count)
+            dict(
+                case_id=case,
+                path="synthetic.pdf",
+                sha256=source.content_sha256,
+                byte_count=source.byte_count,
+            )
         )
     save("source-inputs.json", intended)
     receipt = dict(
@@ -195,6 +210,12 @@ def frozen_run(context, tmp_path):
     )
     data = encoded(receipt)
     (root / "READY.json").write_bytes(data)
+    original = c["files"].read_bytes(
+        source.artifact_id, lookup=c["journal"].get_artifact, max_bytes=100
+    )
+    path = root / f"artifacts/objects/{source.artifact_id.hex}/data"
+    path.parent.mkdir(parents=True)
+    path.write_bytes(original)
     return root, digest(data)
 
 
@@ -296,3 +317,192 @@ def test_simulated_controls_on_identical_observations_are_not_real_quality(
         assert result.candidate.vendor_name.value is None
     else:
         assert result.candidate is None and len(c["provider"].calls) == 1
+
+
+@pytest.fixture
+def prepared_run(context, frozen_run, tmp_path, monkeypatch):
+    from extraction_workbench import model_development as dev
+
+    monkeypatch.setattr(dev, "code_identity", lambda: "simulated-development-code")
+    root, ready = frozen_run
+    cases = dev.load_run(root, ready)
+    plan = dev.template(cases, ready, context["profile"])
+    plan = plan.model_copy(
+        update={
+            "cases": (
+                plan.cases[0].model_copy(
+                    update={"declarations": context["declarations"], "unresolved": None}
+                ),
+                plan.cases[1],
+            )
+        }
+    )
+    output = tmp_path / "prepared"
+    receipt = dev.prepare(root, ready, context["profile"], output, plan=plan)
+    return dict(
+        root=root,
+        ready=ready,
+        cases=cases,
+        plan=plan,
+        prepared=output,
+        prepared_sha=digest((output / "READY.json").read_bytes()),
+        plan_sha=receipt["source_plan_sha256"],
+        output=tmp_path / "evaluation",
+    )
+
+
+def evaluate_prepared(c, p, **kwargs):
+    from extraction_workbench import model_development as dev
+
+    return dev.run(
+        p["root"],
+        p["prepared"],
+        p["prepared_sha"],
+        c["profile"],
+        c["stage"].compatibility_root,
+        p["output"],
+        reviewed_plan=p["plan_sha"],
+        probe=c["provider"],
+        execution_kind="simulated",
+        **kwargs,
+    )
+
+
+def test_frozen_runner_rebinds_verified_evidence_and_retains_noninvoked_case(context, prepared_run):
+    c, p = context, prepared_run
+    before = {str(f): digest(f.read_bytes()) for f in p["root"].rglob("*") if f.is_file()}
+    receipt, status = evaluate_prepared(c, p)
+    assert status == 1 and receipt["execution_complete"]
+    assert receipt["prediction_count"] == receipt["intended_case_count"] == 2
+    assert receipt["retained_model_call_count"] == len(c["provider"].calls) == 3
+    predictions = json.loads((p["output"] / "predictions.json").read_bytes())
+    assert [x["state"] for x in predictions] == ["succeeded", "failed"]
+    assert all(x["mode"] == x["execution_kind"] == "simulated" for x in predictions)
+    assert predictions[0]["candidate"]["printed_tax"]["value"] == "0.00"
+    assert len(predictions[0]["candidate"]["line_items"]) == 2
+    outcomes = json.loads((p["output"] / "outcomes.json").read_bytes())
+    assert outcomes[1]["model_execution"] == "not_invoked"
+    for saved in p["cases"]:
+        prefix = p["output"] / f"cases/{saved.input.case_id}"
+        join = json.loads((prefix / "identity-join.json").read_bytes())
+        assert join["source_attempt_id"] == str(saved.result.attempt.attempt_id)
+        assert join["attempt_id"] != join["source_attempt_id"]
+        rebound = PipelineRun.model_validate_json((prefix / "pipeline.json").read_bytes())
+        assert [pg.observation_id for pg in rebound.observations] == [
+            pg.observation_id for pg in saved.result.observations
+        ]
+        for old, new in zip(saved.result.observations, rebound.observations, strict=True):
+            assert old.model_dump(exclude={"attempt_id", "source_artifact_ids"}) == new.model_dump(
+                exclude={"attempt_id", "source_artifact_ids"}
+            )
+    assert before == {str(f): digest(f.read_bytes()) for f in p["root"].rglob("*") if f.is_file()}
+
+
+@pytest.mark.parametrize(
+    "fault,calls,state",
+    [("syntax", 4, "succeeded"), ("foreign", 1, "failed"), ("wrong_valid", 3, "succeeded")],
+)
+def test_runner_retains_scripted_errors_and_shape_repair_without_tuning(
+    context, prepared_run, fault, calls, state
+):
+    context["provider"].fault = fault
+    context["provider"].at = 1
+    receipt, _ = evaluate_prepared(context, prepared_run)
+    assert receipt["prediction_count"] == 2
+    assert len(context["provider"].calls) == calls
+    prediction = json.loads((prepared_run["output"] / "predictions.json").read_bytes())[0]
+    assert prediction["state"] == state
+    if fault == "wrong_valid":
+        assert prediction["candidate"]["vendor_name"]["value"] == "Vendor"
+        assert prediction["candidate"]["vendor_name"]["value"] != "ACME"
+
+
+@pytest.mark.parametrize(
+    "fault", ["prepared_hash", "prepared_member", "reviewed_digest", "proof", "zero_eligible"]
+)
+def test_runner_rejects_unreviewed_or_changed_inputs_before_runtime(
+    context, prepared_run, fault, monkeypatch
+):
+    from extraction_workbench import model_development as dev
+
+    p = prepared_run
+    if fault == "prepared_hash":
+        p["prepared_sha"] = "f" * 64
+    elif fault == "prepared_member":
+        (p["prepared"] / "preflight.json").chmod(0o600)
+        (p["prepared"] / "preflight.json").write_bytes(b"[]")
+    elif fault == "reviewed_digest":
+        p["plan_sha"] = "f" * 64
+    elif fault == "proof":
+        (context["stage"].compatibility_root / "READY.json").unlink()
+    else:
+        original = dev.validate_plan
+
+        def none_eligible(*args):
+            return [{**c, "model_eligible": False} for c in original(*args)]
+
+        monkeypatch.setattr(dev, "validate_plan", none_eligible)
+    with pytest.raises((ValueError, OSError)):
+        evaluate_prepared(context, p)
+    assert not p["output"].exists() and not context["provider"].calls
+
+
+def test_runner_cancelled_before_calls_retains_all_cases(context, prepared_run):
+    from threading import Event
+
+    cancelled = Event()
+    cancelled.set()
+    receipt, status = evaluate_prepared(context, prepared_run, cancelled=cancelled)
+    assert status == 130 and not receipt["execution_complete"]
+    assert receipt["prediction_count"] == 2 and receipt["unpredicted_case_ids"] == []
+    assert receipt["retained_model_call_count"] == 0 and not context["provider"].calls
+
+
+def test_unknown_publication_failure_retains_case_without_invented_prediction(
+    context, prepared_run, monkeypatch
+):
+    from extraction_workbench.pipeline import ModelMappingStage, PipelineError
+
+    def fail(*args, **kwargs):
+        raise PipelineError("publication_outcome_unknown")
+
+    monkeypatch.setattr(ModelMappingStage, "run", fail)
+    receipt, status = evaluate_prepared(context, prepared_run)
+    assert status == 1 and not receipt["execution_complete"]
+    assert receipt["unpredicted_case_ids"] == ["dev-001"] and receipt["intended_case_count"] == 2
+    outcomes = json.loads((prepared_run["output"] / "outcomes.json").read_bytes())
+    assert outcomes[0]["error_code"] == "publication_outcome_unknown"
+
+
+def test_stage_binds_policy_and_declaration_digest_in_current_manifest(context):
+    from extraction_workbench.mapping import LABEL_PAIR_VERSION, declarations_sha256
+    from extraction_workbench.pipeline import ModelMappingStage, PipelineError
+
+    c = context
+    stage = ModelMappingStage(
+        c["journal"],
+        c["files"],
+        compatibility_root=c["stage"].compatibility_root,
+        compatibility_source_revision="labelled-table-v2",
+        identity=c["provider"].identity,
+        probe=c["provider"],
+        boundary_policy=LABEL_PAIR_VERSION,
+        source_plan_sha256="a" * 64,
+        source_declaration_sha256=declarations_sha256(c["declarations"]),
+    )
+    manifest = stage.version_manifest(c["profile"])
+    assert manifest != c["stage"].version_manifest(c["profile"])
+    identities = {v.component: v for v in manifest.identities}
+    assert LABEL_PAIR_VERSION in identities["code"].version
+    assert identities["dataset"].content_sha256 == "a" * 64
+    with pytest.raises(PipelineError):
+        stage.run(
+            c["source"],
+            c["document"],
+            c["attempt"],
+            c["observations"],
+            c["declarations"][:-1],
+            c["profile"],
+            deadline=__import__("time").monotonic() + 30,
+        )
+    assert not c["provider"].calls

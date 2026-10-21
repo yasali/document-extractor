@@ -1139,3 +1139,18 @@
   prerequisite proposal for a separate scope decision before protected production edits. Meaningful
   inference/preparation remains learner-run unless delegated. Optional diagnosis checkpoint offered;
   independent explanation unassessed. No later task or full corpus quality claim.
+
+
+## 2026-10-21 — T029 prerequisite extension approved and verified
+
+- Learner approved the concrete extension as Approve T029, then continue. Mentor amended design
+  before opt-in same-line boundary policy, manifest/declaration binding and source-only plan/catalog/
+  runner tooling. Default v1 and old baseline/proofs/contracts/labels remain preserved.
+- 47 added cases; 181 relevant unit and 28 acceptance passes. Full suite: 1,511 passed, four real
+  providers deselected in149.36s; Ruff/format61/mypy25 pass. Current read-only labelled proof passes;
+  all57 source-linked artifact references and four proof/baseline member sets verified.
+- Actual v2 replay still rejects all12. Mentor corrected the original directional assumption:
+  source labels sit above values and the heading is elsewhere. Optional explicit vertical-v3
+  addendum and async learner choice recorded; no v3 implementation. Source catalog command ready
+  for learner execution, then mentor can draft source-only groups for review. No meaningful
+  permanent preparation/provider run, real model quality, task completion or independent mastery.
