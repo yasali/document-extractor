@@ -701,3 +701,11 @@ checks. Current helper lifecycle passed without changing old expectations, with 
 failures preserved as history. Learner meaningful interruption/crash execution and fresh actual
 labelled model proof are now concretely executable, still pending. No current real-provider
 readiness, corpus-quality improvement or independent learner mastery is claimed.
+
+
+2026-10-21 learner ran the seven T031 fault controls and fresh actual labelled proof successfully.
+Mentor independently inspected saved journals/receipts,77 registered artifact hashes and15 proof
+members using read-only checks. Current adapter compatibility is requalified for the existing
+labelled diagnostic; prior corpus semantic errors remain. Attribute implementation/diagnosis to
+mentor and guided execution to learner. Final implementation review and independent explanation
+are still outstanding; no broad recovery or model-quality claim is justified.

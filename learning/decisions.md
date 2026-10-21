@@ -1103,3 +1103,11 @@ from four excluded real-provider tests. Preserve prior PermissionErrors even tho
 passed this run. Hand off the required learner interruption drill and fresh labelled actual
 model proof using unchanged limits/profile/contract and a new output directory. Do not close
 T031 or call the modified adapter ready before those observations and final learner review.
+
+
+2026-10-21 accept the learner-reported T031 executions after separate saved readback. The
+seven-case temporary roots establish the expected retained ownership/crash/retry states and77
+registered artifact hashes. Current-source verify_compatibility accepts the fresh actual labelled
+proof with15 members/eight outcomes and unchanged model/profile. Keep historical proofs and
+corpus failures intact. Await final implementation review before checking T031; do not infer
+corpus quality, backend compute-stop or independent understanding from these passes.

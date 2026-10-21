@@ -583,3 +583,14 @@ The mentor supplies these commands to the learner; this section does not delegat
 
 Before the first lock/sync, commands using the installed entry point or development tools
 are not ready. No application tests exist in T001; do not report a pytest pass.
+
+- T031 learner executions observed on2026-10-21: seven selected ownership/publication cases pass
+  in14.08s (11 deselected), fresh actual labelled model proof passes in35.98s. Mentor read-only
+  verification of pytest-293 confirms three interrupted/no-candidate ownership journals, stable
+  receipt inodes, four distinct linked successful retries with correct prior states,77 artifact
+  hashes and seven DB integrity/foreign-key checks. Full current compatibility verifier accepts
+  fresh READY5594f2cf6100ad710f2f2d791407fb9faf4f1ec1f9bb0950f012ed80c9a05f65/all15 members,
+  eight outcomes and unchanged model/profile identity. Current adapter is requalified only for
+  labelled-v2/quotes-v3 diagnostics; corpus quality and backend compute-stop remain unestablished.
+  Mentor called no provider here. T031 remains open only for final learner implementation review;
+  independent explanation unassessed. T032/later tasks remain unapproved.

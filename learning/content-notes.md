@@ -740,3 +740,11 @@ model/profile/prompts are the same. T031's FD controls establish inherited local
 fake helpers; a fresh actual labelled compatibility run separately checks current provider/code
 compatibility. Neither measures twelve-document semantic accuracy or independent learner mastery.
 Current deterministic full-run success also does not erase historical intermittent OS errors.
+
+
+2026-10-21 learner executed the T031 interruption/publication controls and actual labelled
+compatibility probe. Saved results distinguish pre-commit orphan files from committed candidates:
+three interrupted originals have no candidate; the post-commit original remains succeeded.
+Explicit retries preserve separate linked identities. A fresh proof now matches changed adapter
+bytes, while the same model/profile and bounded labelled diagnostic remain the scope. Guided
+execution and mentor readback are observed; independent explanation remains unassessed.

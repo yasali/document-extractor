@@ -1293,3 +1293,15 @@
 - Current model readiness remains unverified after adapter bytes changed. Historical proofs,
   source outputs and lock remain untouched. T031 stays open for learner results/readback/final
   review; no actual provider or corpus operation by mentor. Understanding unassessed.
+
+
+## 2026-10-21 — T031 learner executions and saved verification complete
+
+- Learner ran seven selected ownership/publication controls:7 passed/11 deselected14.08s; then
+  fresh actual labelled model compatibility:1 passed35.98s. Mentor read-only pytest-293 inspection
+  verifies three ownership journals, four linked retries,77 artifact hashes and seven healthy DBs.
+- Fresh READY5594f2cf6100ad710f2f2d791407fb9faf4f1ec1f9bb0950f012ed80c9a05f65 verifies all15
+  members/eight outcomes/current adapter with unchanged model/profile. Labelled diagnostic
+  compatibility only; T029 corpus issues persist. No provider called by mentor during readback.
+- T031 awaits final learner implementation review only; independent explanation unassessed.
+  No next-task implementation or additional learner commands for this checkpoint.
