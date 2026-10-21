@@ -1111,3 +1111,10 @@ registered artifact hashes. Current-source verify_compatibility accepts the fres
 proof with15 members/eight outcomes and unchanged model/profile. Keep historical proofs and
 corpus failures intact. Await final implementation review before checking T031; do not infer
 corpus quality, backend compute-stop or independent understanding from these passes.
+
+
+2026-10-21 accept explicit final Approve T031 as closure after learner execution and saved
+verification. Preserve all negative history and compatibility limits. Propose T032 separately:
+identity-only HTTP access, inert escaped content, local Host/Origin/nonce boundaries and safe
+keyboard-visible failures. Prefer focused controls and fixes only for reproduced gaps; no wider
+UI redesign, provider/prompt changes or later task is authorized by this final review.

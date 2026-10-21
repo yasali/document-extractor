@@ -709,3 +709,9 @@ members using read-only checks. Current adapter compatibility is requalified for
 labelled diagnostic; prior corpus semantic errors remain. Attribute implementation/diagnosis to
 mentor and guided execution to learner. Final implementation review and independent explanation
 are still outstanding; no broad recovery or model-quality claim is justified.
+
+
+2026-10-21 learner accepted final T031 review, closing the task after guided fault/probe execution
+and mentor integrity readback. Keep attribution and corpus-quality limits explicit. Next proposed
+T032 exercise concerns browser authority and inert document text; no T032 implementation, security
+result or independent learner mastery is claimed before approval and verification.

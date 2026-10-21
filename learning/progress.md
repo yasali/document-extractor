@@ -1305,3 +1305,14 @@
   compatibility only; T029 corpus issues persist. No provider called by mentor during readback.
 - T031 awaits final learner implementation review only; independent explanation unassessed.
   No next-task implementation or additional learner commands for this checkpoint.
+
+
+## 2026-10-21 — T031 complete; T032 proposed
+
+- Learner explicitly accepted final implementation review as Approve T031. Closed the checkbox
+  after observed learner commands and mentor saved readback. No additional checks or source edits.
+- Local inherited ownership, crash-state preservation and linked retries are tested within the
+  controlled scope. Actual compatibility remains bounded to the labelled diagnostic; corpus
+  errors and unknown backend compute-stop persist. Independent explanation is unassessed.
+- Next exact step: review the T032 inert-content/local-browser proposal in its evidence record.
+  T032 remains unapproved; no implementation or meaningful browser drill has begun.

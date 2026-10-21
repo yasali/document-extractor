@@ -594,3 +594,9 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   labelled-v2/quotes-v3 diagnostics; corpus quality and backend compute-stop remain unestablished.
   Mentor called no provider here. T031 remains open only for final learner implementation review;
   independent explanation unassessed. T032/later tasks remain unapproved.
+
+- Learner accepted final T031 implementation review as Approve T031 on2026-10-21. T031 complete;
+  its18 new/207 focused/1,567 deterministic passes, learner fault/actual labelled proof results
+  and saved readback retain their stated limits. No corpus accuracy, backend compute-stop or
+  independent conceptual mastery is inferred. Closure changes records only. Next T032 concrete
+  proposal is docs/evidence/extract/T032.md; no T032 implementation or drill is authorized yet.

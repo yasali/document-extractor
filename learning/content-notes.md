@@ -748,3 +748,10 @@ three interrupted originals have no candidate; the post-commit original remains 
 Explicit retries preserve separate linked identities. A fresh proof now matches changed adapter
 bytes, while the same model/profile and bounded labelled diagnostic remain the scope. Guided
 execution and mentor readback are observed; independent explanation remains unassessed.
+
+
+2026-10-21 T031 final learner review is accepted. Its controlled ownership/publication findings
+and fresh actual labelled compatibility remain verified within their stated scope. The next T032
+proposal separates untrusted source text from browser authority: a sentence requesting approval
+must remain displayed data. That is proposed verification, not yet observed T032 behavior or an
+independently demonstrated learner explanation.
