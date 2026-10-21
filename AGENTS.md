@@ -160,6 +160,12 @@
   Learner subsequently reported `tokenizers: 0.23.3 import OK`. Native library import is observed;
   frozen-asset loading/counting and local model identity remain unmeasured. Next is learner
   metadata-only inspect; actual probes and review remain pending. Independent explanation unassessed.
+  Learner inspect subsequently matched runtime/model/configuration/counting/wrapper identities;
+  no generation events, helper returncode 0/reaped in 1.37s. Mentor reverified the four declared
+  asset hashes and independently recomputed counting/wrapper hashes without a native tokenizer
+  load or provider call. readiness=unverified; backend_extra_tokens=0 remains to be calibrated.
+  Fresh var/t026-real-model-probe-v1 is absent and parent exists; learner finite real_model probe
+  is next. Actual compatibility/readback and learner review remain pending; T026 unchecked.
 
 ## Collaboration and verification
 

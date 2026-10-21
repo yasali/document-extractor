@@ -106,7 +106,7 @@ Expected pin: 0.23.3. Installation/import is not a real count or inference measu
 Observed 2026-10-21: learner reported `tokenizers: 0.23.3 import OK`. Native library import
 passed; frozen-asset loading/counting and model metadata have not yet been measured.
 
-### 3. Read-only local identity inspection — current next step
+### 3. Read-only local identity inspection — observed and matched
 
 ```sh
 uv run --locked --no-sync python -m extraction_workbench.adapters.ollama inspect --config configs/extract-model.toml
@@ -116,7 +116,11 @@ This reads the declared assets and contacts only the fixed local metadata endpoi
 generation call. A successful record still says readiness=unverified. Preserve a failed output;
 do not pull a replacement model, alter pins or silently start a service to force a pass.
 
-### 4. After identity review: finite actual compatibility measurement
+Observed 2026-10-21: learner inspect matched runtime/model/configuration/counting/wrapper
+identities. Its helper returned 0 and was reaped in 1.37s with no generation events. Mentor
+reverified assets and counting/wrapper hashes; actual input counts and generation remain unmeasured.
+
+### 4. Finite actual compatibility measurement — current next step
 
 Use a **new, nonexistent** output directory. Existing/partial probes are never overwritten.
 

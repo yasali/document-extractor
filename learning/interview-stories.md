@@ -508,3 +508,9 @@ unmeasured; installation is not extraction accuracy or independent conceptual ma
 2026-10-21 T026 native import evidence: learner ran the command and reported tokenizers 0.23.3
 import OK. Attribute execution to learner; no independent conceptual understanding or actual
 model/counting/extraction readiness follows. Identity inspection and finite probes remain pending.
+
+
+2026-10-21 T026 identity evidence: learner metadata inspection matched declared runtime/model and
+asset identities with a cleanly reaped helper and no generation. Mentor reverified assets and
+counting/wrapper hashes without a provider call. This supports identity/initialization only;
+actual compatibility, accuracy and independent learner understanding remain unmeasured.

@@ -908,3 +908,10 @@ check next; no provider operation or readiness claim follows from installation.
 2026-10-21 T026 native-import checkpoint: accept learner-reported tokenizers 0.23.3 import success.
 Proceed to learner metadata-only identity inspection. Import success does not certify the pinned
 assets/template, local/backend count agreement, schema behavior or extraction quality.
+
+
+2026-10-21 T026 identity checkpoint: accept learner inspection after profile/asset/counting/wrapper
+readback matches and the helper is cleanly reaped. Keep raw local wrapper and server template
+metadata as separate identities. Zero BOS allowance comes from metadata; actual backend agreement
+still requires calibration. Hand off the bounded fresh real_model probe, without inference retries
+or changing the existing budgets if a check fails.

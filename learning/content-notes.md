@@ -550,3 +550,9 @@ is next; conceptual explanation remains unassessed.
 2026-10-21 T026 learner native import passed at 0.23.3. Loading the native library is distinct
 from loading the frozen tokenizer assets and reconciling counted input with the backend. Next
 is metadata-only identity inspection; actual inference compatibility and explanation are pending.
+
+
+2026-10-21 T026 identity matches do not yet prove counts or output compatibility. Learner loaded
+local tokenizer assets and inspected runtime/model metadata; mentor independently verified the
+asset-derived counting/wrapper hashes. Actual extraction rendering, backend count agreement,
+termination, schema/repair and cancellation remain to be measured by the finite real_model probe.

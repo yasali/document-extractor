@@ -934,3 +934,16 @@
 - Next learner step is the standalone metadata-only inspect command with the model profile.
   No mentor native import/model request, source/test change or redundant tests. Finite actual
   probes, final learner review and independent explanation remain pending; T026 open.
+
+
+## 2026-10-21 — T026 learner identity inspection matched
+
+- Learner inspect returned the declared runtime 0.40.3 and model tag/digest, counting/wrapper
+  identities and backend_extra_tokens=0; no generation events; helper returned 0 and was reaped
+  in 1.37s. Readiness remains unverified. Full hashes/receipt are recorded in T026.md.
+- Mentor reverified four declared asset hashes and independently recomputed counting/wrapper
+  identities without loading the native tokenizer or contacting the provider. Profile/lock match.
+- Fresh var/t026-real-model-probe-v1 output path checked: absent, parent exists. Next learner step
+  is the finite real_model test, at most eight synthetic generation requests. Actual count/schema/
+  termination/repair/cancellation measurements and final review remain pending; T026 open.
+  No source/test change or redundant test run; independent explanation remains unassessed.
