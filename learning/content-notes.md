@@ -799,3 +799,10 @@ and inspect-incomplete exit0 bind the same failed attempt/no candidate, illustra
 inspection versus failed extraction.35 members/21 artifact hashes and current identities verify;
 cancellation's owned worker is recorded reaped/terminated. These are observed CLI/lifecycle
 contracts, not corpus accuracy, business approval or independently explained learner understanding.
+
+
+2026-10-21 T033 final learner review is accepted. Its command completion/processing/inspection
+findings stay verified under existing scope, without implying field accuracy. T034 is proposed to
+retain complete-denominator reports and compare compatible saved runs while preserving the row
+matcher and label/scorer policy. This next reporting behavior is design only, not implemented or
+measured evaluation. Independent learner explanation remains unassessed.

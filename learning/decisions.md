@@ -1162,3 +1162,11 @@ members,21 artifacts and current identities/journal joins. A command's exit must
 its requested operation: inspecting an existing failed attempt can complete successfully while
 processing that document failed. Keep the task open for final implementation review only; do not
 rerun passed checks or infer extraction quality from the outcome matrix. No later task is approved.
+
+
+2026-10-21 close T033 on explicit final approval after meaningful execution/readback. Propose
+T034 separately as additive reporting around frozen scorer v1, with explicit operator-selected
+run directories rather than an implicit filesystem search/index. Fair quality comparisons require
+matching dataset/source/label/scorer identities; configuration/model changes are reported, not
+silently required identical. New output/CLI gate semantics must be explicit before implementation;
+no real corpus scoring or label access is authorized by T033 closure.
