@@ -952,3 +952,10 @@ separately. Keep the failed literal check and unlabelled source intact. The ment
 has no printed column context, limiting diagnosis of role boundaries. Propose a separate labelled
 source control with identical expected values, not a modified expectation, prompt or model. Require
 explicit source-version approval/proof binding and do not claim it fixes unlabelled extraction.
+
+
+2026-10-21 T026 labelled control: learner explicitly approved the separate source change. Preserve
+unlabelled-v1 as the default; add fixed labelled-table-v2 with unchanged expected literals and
+seven identical other units. Bind receipt v4/sources.json and regenerated units to explicit source
+revision; do not certify unlabelled extraction from labelled success. Preserve all three actual
+failures. Actual new inference remains learner-owned; no prompt/schema/model/limit/lock changes.

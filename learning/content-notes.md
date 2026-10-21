@@ -593,3 +593,10 @@ item description is Bolt and quantity is 2. The two proposed fields overlap. Mec
 therefore cannot certify role boundaries. Header literals passed on this synthetic unit. A bare
 unlabelled row is a limited diagnostic; a proposed separately labelled source control must keep
 old failures and expectations visible. Independent learner explanation remains unassessed.
+
+
+2026-10-21 labelled diagnostic: a printed column label supplies information absent from the bare
+row. Selecting that distinct source is an experiment, not a correction to prior model output or
+expected literals. Exact anchoring can still yield an overinclusive field. New deterministic
+checks reject that overcapture without trimming, while revision-bound proof prevents a labelled
+result from standing in for the original source. Actual control and learner explanation pending.

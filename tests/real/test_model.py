@@ -8,6 +8,7 @@ import pytest
 
 from extraction_workbench.adapters.ollama import (
     ModelIdentity,
+    ProbeSourceRevision,
     compatibility_probe,
     verify_compatibility,
 )
@@ -28,10 +29,23 @@ def test_provisioned_local_extraction_model():
         "Select an explicit supported prompt revision."
     )
     prompt_revision = cast(PromptRevision, revision)
-    receipt = compatibility_probe(profile, Path(output), prompt_revision=prompt_revision)
+    source = os.environ.get("EXTRACT_MODEL_SOURCE_REVISION", "unlabelled-v1")
+    assert source in {"unlabelled-v1", "labelled-table-v2"}, (
+        "Select a supported probe source revision."
+    )
+    source_revision = cast(ProbeSourceRevision, source)
+    receipt = compatibility_probe(
+        profile, Path(output), prompt_revision=prompt_revision, source_revision=source_revision
+    )
     assert receipt["status"] == "passed", receipt["error_code"]
     identity = ModelIdentity.model_validate(receipt["identity"])
     assert (
-        verify_compatibility(Path(output), profile, identity, prompt_revision=prompt_revision)
+        verify_compatibility(
+            Path(output),
+            profile,
+            identity,
+            prompt_revision=prompt_revision,
+            source_revision=source_revision,
+        )
         == receipt
     )

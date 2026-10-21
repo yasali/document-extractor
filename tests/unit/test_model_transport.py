@@ -1000,7 +1000,7 @@ def test_cli_revision_is_explicit_and_default_is_v1(tmp_path, monkeypatch, capsy
 
     seen = []
 
-    def probe(profile, output, *, prompt_revision):
+    def probe(profile, output, *, prompt_revision, source_revision="unlabelled-v1"):
         seen.append(prompt_revision)
         return dict(status="failed", error_code="synthetic_fixture")
 
@@ -1196,3 +1196,203 @@ def test_quote_body_schema_cannot_be_replaced_with_legacy_schema():
         with pytest.raises(ModelError):
             client.generate(forged, deadline=time.monotonic() + 5)
     assert not seen
+
+
+def test_source_revision_preserves_original_units_and_changes_only_table():
+    from extraction_workbench.adapters.ollama import probe_units, source_manifest
+
+    p = profile()
+    original = probe_units(p)
+    labelled = probe_units(p, source_revision="labelled-table-v2")
+    assert original == probe_units(p, source_revision="unlabelled-v1")
+    assert (
+        sha(encoded({n: u.model_dump(mode="json") for n, u in original.items()}))
+        == "038c3dafc33b99c65d08838389c779acb64f607bf222727d93ae34c85b70c668"
+    )
+    for name in original:
+        if name != "table":
+            assert original[name] == labelled[name]
+    a, b = original["table"], labelled["table"]
+    assert (
+        a.unit.input_sha256 != b.unit.input_sha256
+        and a.content.source_sha256 != b.content.source_sha256
+    )
+    assert a.unit.unit_id != b.unit.unit_id
+    assert a.unit.expected_roles == b.unit.expected_roles
+    assert [e.text for e in a.content.evidence] == ["Bolt 2 3.00 6.00"] * 2
+    assert [e.text for e in b.content.evidence] == [
+        "Description: Bolt | Quantity: 2 | Unit price: 3.00 | Line total: 6.00"
+    ] * 2
+    assert len(b.content.groups) == 2 and b.content.groups[0] != b.content.groups[1]
+    manifest = source_manifest(labelled, "labelled-table-v2")
+    assert manifest["source_revision"] == "labelled-table-v2"
+    assert manifest["unit_input_sha256"]["table"] == b.unit.input_sha256
+
+
+@pytest.mark.parametrize("revision", ["", "../fixture", "labelled-v3", None, []])
+def test_unknown_source_revision_creates_no_output_or_calls(tmp_path, revision):
+    fake = FakeProbe()
+    output = tmp_path / "invalid"
+    with pytest.raises(ModelError, match="invalid_probe_source_revision"):
+        compatibility_probe(
+            profile(), output, probe=fake, prompt_revision="quotes-v3", source_revision=revision
+        )
+    assert not output.exists() and not fake.calls
+
+
+def test_labelled_source_proof_is_explicit_and_cannot_certify_unlabelled(tmp_path):
+    p = profile()
+    fake = FakeProbe()
+    output = tmp_path / "labelled"
+    receipt = compatibility_probe(
+        p, output, probe=fake, prompt_revision="quotes-v3", source_revision="labelled-table-v2"
+    )
+    assert receipt["status"] == "passed", receipt["error_code"]
+    assert receipt["generation_requests"] == 8 and receipt["source_revision"] == "labelled-table-v2"
+    assert "sources.json" in receipt["files"]
+    assert (
+        verify_compatibility(
+            output,
+            p,
+            fake.identity,
+            prompt_revision="quotes-v3",
+            source_revision="labelled-table-v2",
+        )
+        == receipt
+    )
+    with pytest.raises(ModelError):
+        verify_compatibility(output, p, fake.identity, prompt_revision="quotes-v3")
+    result = json.loads((output / "table.json").read_bytes())
+    assert (
+        result["result"]["generation"]["anchoring"]["proposal"]["rows"][0]["fields"][0]["spans"][0][
+            "start"
+        ]
+        == 13
+    )
+
+
+@pytest.mark.parametrize("fault", ["units", "source_revision", "manifest"])
+def test_source_proof_recomputes_declared_frozen_units(tmp_path, fault):
+    p = profile()
+    fake = FakeProbe()
+    output = tmp_path / "labelled"
+    receipt = compatibility_probe(
+        p, output, probe=fake, prompt_revision="quotes-v3", source_revision="labelled-table-v2"
+    )
+    assert receipt["status"] == "passed"
+    if fault == "source_revision":
+        receipt["source_revision"] = "unlabelled-v1"
+    else:
+        name = "units.json" if fault == "units" else "sources.json"
+        path = output / name
+        value = json.loads(path.read_bytes())
+        if fault == "units":
+            value["table"] = fake.calls[0].model_dump(mode="json")
+        else:
+            value["unit_input_sha256"]["table"] = "f" * 64
+        data = encoded(value).encode()
+        path.chmod(0o600)
+        path.write_bytes(data)
+        receipt["files"][name] = sha(data)
+    ready = output / "READY.json"
+    ready.chmod(0o600)
+    ready.write_text(encoded(receipt))
+    with pytest.raises(ModelError):
+        verify_compatibility(
+            output,
+            p,
+            fake.identity,
+            prompt_revision="quotes-v3",
+            source_revision="labelled-table-v2",
+        )
+
+
+def test_labelled_source_counting_counts_new_text_and_preserves_schema_literals():
+    from extraction_workbench.adapters.ollama import probe_units
+
+    p, _, identity = call_fixture()
+    first = prepare_call(
+        probe_units(p)["table"], p, FakeTokenizer(), identity, prompt_revision="quotes-v3"
+    )
+    second = prepare_call(
+        probe_units(p, source_revision="labelled-table-v2")["table"],
+        p,
+        FakeTokenizer(),
+        identity,
+        prompt_revision="quotes-v3",
+    )
+    assert second.sent_prompt_tokens > first.sent_prompt_tokens
+    assert second.sent_prompt_tokens == FakeTokenizer().count(second.body["prompt"])
+    assert (
+        second.body["format"] == first.body["format"]
+        and second.body["options"] == first.body["options"]
+    )
+    assert second.prepared.evidence_sha256 != first.prepared.evidence_sha256
+
+
+@pytest.mark.parametrize("revision", ["unlabelled-v1", "labelled-table-v2"])
+def test_cli_source_selection_is_explicit_and_default_preserved(
+    tmp_path, monkeypatch, capsys, revision
+):
+    import extraction_workbench.adapters.ollama as mod
+
+    seen = []
+
+    def probe(profile, output, *, prompt_revision, source_revision):
+        seen.append((prompt_revision, source_revision))
+        return dict(status="failed")
+
+    monkeypatch.setattr(mod, "compatibility_probe", probe)
+    args = [
+        "probe",
+        "--config",
+        str(ROOT / "configs/extract-model.toml"),
+        "--output",
+        str(tmp_path / "probe"),
+        "--prompt-revision",
+        "quotes-v3",
+    ]
+    if revision != "unlabelled-v1":
+        args += ["--source-revision", revision]
+    assert mod.main(args) == 1 and seen == [("quotes-v3", revision)]
+
+
+def test_labelled_source_does_not_trim_overinclusive_description_or_retry(tmp_path):
+    from extraction_workbench.adapters.ollama import PreparedCall
+
+    class Overinclusive(FakeProbe):
+        def run_unit(self, p, unit, **kwargs):
+            result = super().run_unit(p, unit, **kwargs)
+            if len(self.calls) == 5:
+                call = PreparedCall.model_validate_json(encoded(result["result"]["call"]))
+                body = json.loads(result["result"]["generation"]["response"])
+                for row in body["rows"]:
+                    row["fields"][0]["quotes"][0]["text"] = "Bolt | Quantity: 2"
+                response = valid_response(call)
+                response["response"] = encoded(body)
+                transport, _ = service(
+                    p,
+                    generation=lambda _: httpx.Response(
+                        200, content=encoded(response).encode() + b"\n"
+                    ),
+                )
+                with ModelTransport(p, transport=transport) as client:
+                    generation = client.generate(call, deadline=time.monotonic() + 5)
+                result["result"]["generation"] = generation.model_dump(mode="json")
+            return result
+
+    fake = Overinclusive()
+    output = tmp_path / "overinclusive"
+    receipt = compatibility_probe(
+        profile(),
+        output,
+        probe=fake,
+        prompt_revision="quotes-v3",
+        source_revision="labelled-table-v2",
+    )
+    assert receipt["status"] == "failed" and receipt["error_code"] == "model_incompatible"
+    assert len(fake.calls) == receipt["generation_requests"] == 5
+    saved = json.loads((output / "table.json").read_bytes())["result"]["generation"]
+    raw = json.loads(saved["response"])
+    assert raw["rows"][0]["fields"][0]["quotes"][0]["text"] == "Bolt | Quantity: 2"
+    assert not (output / "totals.json").exists()

@@ -548,3 +548,11 @@ observed successful header fields but overinclusive table descriptions. The gate
 after five calls despite valid anchors, counts and cleanup. A labelled-source diagnostic is proposed
 to address a limitation in the mentor-created fixture, not to relabel the failed case or claim
 accuracy improvement. Learner independent explanation and complete compatibility remain unassessed.
+
+
+2026-10-21 source-control experiment: learner authorized a separately versioned labelled-table
+control after the prior model produced Bolt 2 for description. Mentor preserved original sources,
+expected Bolt, all failed runs and model/prompt/schema. Explicit source identities and regenerated
+proof checks separate the diagnostic from unlabelled performance. Tooling verification is mentor
+execution with fake providers; actual labelled behavior and independent learner explanation remain
+unmeasured. No corpus accuracy or completed-model-compatibility claim.

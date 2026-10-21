@@ -61,7 +61,8 @@ from extraction_workbench.provider_contracts import (
 from extraction_workbench.worker import WorkerReceipt
 
 ADAPTER_VERSION: Final = "extract-local-model-v1"
-COMPATIBILITY_VERSION = "extract-model-compatibility-v3"
+COMPATIBILITY_VERSION = "extract-model-compatibility-v4"
+ProbeSourceRevision = Literal["unlabelled-v1", "labelled-table-v2"]
 ROOT = Path(__file__).resolve().parents[3]
 MAX_ASSET_BYTES = 50_000_000
 MAX_HELPER_BYTES = 2_000_000
@@ -959,6 +960,53 @@ def probe_unit(
     return FrozenUnit(unit=unit, content=content)
 
 
+def probe_units(
+    profile: ProcessingProfile, *, source_revision: ProbeSourceRevision = "unlabelled-v1"
+) -> dict[str, FrozenUnit]:
+    if not isinstance(source_revision, str) or source_revision not in {
+        "unlabelled-v1",
+        "labelled-table-v2",
+    }:
+        raise ModelError("invalid_probe_source_revision")
+    units = {
+        name: probe_unit(
+            "table" if name == "table" else "totals" if name == "totals" else "header",
+            profile,
+            name,
+        )
+        for name in PROBE_NAMES
+    }
+    # Calibration variants are fixed before any model output, not selected to force agreement.
+    units["calibration-decimal"] = probe_unit(
+        "header",
+        profile,
+        "calibration-decimal",
+        texts=("Vendor: ACME 12.00", "Invoice: INV-26", "Date: 2026-10-21", "Currency: USD"),
+    )
+    units["calibration-unicode"] = probe_unit(
+        "header",
+        profile,
+        "calibration-unicode",
+        texts=("Vendor: Ångström", "Invoice: INV-26", "Date: 2026-10-21", "Currency: EUR"),
+    )
+    if source_revision == "labelled-table-v2":
+        line = "Description: Bolt | Quantity: 2 | Unit price: 3.00 | Line total: 6.00"
+        units["table"] = probe_unit("table", profile, "table-labelled-v2", texts=(line, line))
+    return units
+
+
+def source_manifest(units: dict[str, FrozenUnit], revision: ProbeSourceRevision) -> dict[str, Any]:
+    return dict(
+        version="extract-model-probe-sources-v1",
+        source_revision=revision,
+        units_sha256=sha(
+            encoded({name: unit.model_dump(mode="json") for name, unit in units.items()})
+        ),
+        unit_input_sha256={name: unit.unit.input_sha256 for name, unit in units.items()},
+        unit_source_sha256={name: unit.content.source_sha256 for name, unit in units.items()},
+    )
+
+
 def boundary_checks(
     profile: ProcessingProfile,
     tokenizer: Counter,
@@ -1178,13 +1226,16 @@ def verify_compatibility(
     identity: ModelIdentity,
     *,
     prompt_revision: PromptRevision = "v1",
+    source_revision: ProbeSourceRevision = "unlabelled-v1",
 ) -> dict[str, Any]:
     try:
         prompt_template(prompt_revision, "initial")
+        expected_units = probe_units(profile, source_revision=source_revision)
         receipt = strict_json(regular(root / "READY.json", MAX_HELPER_BYTES))
         if (
             receipt["version"] != COMPATIBILITY_VERSION
             or receipt["prompt_revision"] != prompt_revision
+            or receipt["source_revision"] != source_revision
             or receipt["status"] != "passed"
             or receipt["identity"] != identity.model_dump(mode="json")
             or receipt["implementation"] != implementation_identity()
@@ -1203,6 +1254,7 @@ def verify_compatibility(
         required = {
             "configuration.json",
             "units.json",
+            "sources.json",
             "inventory.json",
             "boundaries.json",
             "repair-origin.json",
@@ -1262,8 +1314,10 @@ def verify_compatibility(
         ):
             raise ValueError("boundaries")
         units = read("units.json")
-        if set(units) != set(PROBE_NAMES):
+        if units != {name: unit.model_dump(mode="json") for name, unit in expected_units.items()}:
             raise ValueError("units")
+        if read("sources.json") != source_manifest(expected_units, source_revision):
+            raise ValueError("sources")
         for name, outcome in zip(PROBE_NAMES, records, strict=True):
             unit = FrozenUnit.model_validate_json(encoded(units[name]))
             if outcome["unit_input_sha256"] != unit.unit.input_sha256:
@@ -1317,6 +1371,7 @@ def verify_compatibility(
         if (
             origin["call_number"] != 1
             or origin["prompt_revision"] != prompt_revision
+            or origin["source_revision"] != source_revision
             or origin["prior_base64"] != "ew=="
             or origin["unit_input_sha256"] != records[6]["unit_input_sha256"]
         ):
@@ -1389,12 +1444,14 @@ def compatibility_probe(
     *,
     probe: ModelProbe | None = None,
     prompt_revision: PromptRevision = "v1",
+    source_revision: ProbeSourceRevision = "unlabelled-v1",
 ) -> dict[str, Any]:
     selected(profile)
     try:
         prompt_template(prompt_revision, "initial")
     except UnitContractError as error:
         raise ModelError(str(error)) from None
+    units = probe_units(profile, source_revision=source_revision)
     output = output.absolute()
     if ".." in output.parts or any(p.is_symlink() for p in (output, *output.parents)):
         raise ModelError("invalid_model_request")
@@ -1412,28 +1469,8 @@ def compatibility_probe(
 
     implementation = implementation_identity()
     save("configuration.json", profile.model_dump(mode="json"))
-    units = {
-        name: probe_unit(
-            "table" if name == "table" else "totals" if name == "totals" else "header",
-            profile,
-            name,
-        )
-        for name in PROBE_NAMES
-    }
-    # Calibration variants are fixed before any model output, not selected to force agreement.
-    units["calibration-decimal"] = probe_unit(
-        "header",
-        profile,
-        "calibration-decimal",
-        texts=("Vendor: ACME 12.00", "Invoice: INV-26", "Date: 2026-10-21", "Currency: USD"),
-    )
-    units["calibration-unicode"] = probe_unit(
-        "header",
-        profile,
-        "calibration-unicode",
-        texts=("Vendor: Ångström", "Invoice: INV-26", "Date: 2026-10-21", "Currency: EUR"),
-    )
     save("units.json", {name: u.model_dump(mode="json") for name, u in units.items()})
+    save("sources.json", source_manifest(units, source_revision))
     outcomes = []
     identity = None
     requests = 0
@@ -1472,6 +1509,7 @@ def compatibility_probe(
                         "not an actual failed model response",
                         "call_number": 1,
                         "prompt_revision": prompt_revision,
+                        "source_revision": source_revision,
                         "unit_input_sha256": unit.unit.input_sha256,
                         "prior_base64": base64.b64encode(b"{").decode(),
                     },
@@ -1576,6 +1614,7 @@ def compatibility_probe(
     receipt = dict(
         version=COMPATIBILITY_VERSION,
         prompt_revision=prompt_revision,
+        source_revision=source_revision,
         status=overall,
         error_code=error_code,
         configuration_sha256=profile.configuration_sha256,
@@ -1608,6 +1647,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--prompt-revision", choices=("v1", "offsets-v2", "quotes-v3"), default="v1"
     )
+    parser.add_argument(
+        "--source-revision", choices=("unlabelled-v1", "labelled-table-v2"), default="unlabelled-v1"
+    )
     args = parser.parse_args(args_list)
     try:
         profile = load_profile(args.config)
@@ -1618,7 +1660,12 @@ def main(argv: list[str] | None = None) -> int:
         else:
             if args.output is None:
                 raise ModelError("invalid_model_request")
-            result = compatibility_probe(profile, args.output, prompt_revision=args.prompt_revision)
+            result = compatibility_probe(
+                profile,
+                args.output,
+                prompt_revision=args.prompt_revision,
+                source_revision=args.source_revision,
+            )
             code = 0 if result["status"] == "passed" else 1
         print(encoded(result))
         return code

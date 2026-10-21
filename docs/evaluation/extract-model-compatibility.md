@@ -305,7 +305,20 @@ or claim general accuracy from the successful header.
 
 The mentor-created source row Bolt 2 3.00 6.00 has no printed column headings, limiting diagnosis
 of the description/quantity boundary. Preserve that source and failure. A separate
-[labelled-table source control](../evidence/extract/T026.md#proposed-next-extension-labelled-table-diagnostic-control--not-yet-approved)
-is drafted for explicit review: labelled printed source, same expected literals/model/quotes-v3
-contract and finite limits, with distinct source/proof identities. It is not approved yet and
-would not certify unlabelled extraction even if the new diagnostic passes.
+[labelled-table source control](../evidence/extract/T026.md#labelled-table-diagnostic-control--approved)
+was explicitly approved as **Approve T026 labelled-table probe**: labelled printed source, same
+expected literals/model/quotes-v3 contract and finite limits, with distinct source/proof identities.
+It cannot certify unlabelled extraction even if the new diagnostic passes.
+
+Select EXTRACT_MODEL_SOURCE_REVISION=labelled-table-v2 explicitly with quotes-v3 in the real test;
+the default remains unlabelled-v1. Standalone CLI selection is --source-revision labelled-table-v2.
+Receipt version v4 adds sources.json and checks the saved unit collection against regenerated
+fixed sources for the requested revision. The fresh learner command and verification are in
+[T026](../evidence/extract/T026.md#2026-10-21--approved-labelled-table-source-control-implemented).
+No lock/sync or acquisition is needed. Actual labelled behavior remains pending.
+
+
+Labelled-control tooling verification (2026-10-21): 14 new cases, 218 focused passes and 1,373 total
+passes with four real-provider exclusions in 120.74s. Ruff/format55/strict mypy24 pass. All prior
+probe READY/member hashes and protected templates/contracts/design/profile/lock are unchanged.
+These mentor checks use fake providers/counters; actual labelled compatibility is pending.

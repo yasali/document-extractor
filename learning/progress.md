@@ -1027,3 +1027,17 @@
   preserved; T026 open, T027 not authorized and conceptual explanation unassessed.
 - Separately scoped labelled-table control proposed only: new explicit source variant with printed
   labels, same quote contract/model/expectations/limits and one finite learner probe after approval.
+
+
+## 2026-10-21 — T026 labelled-table control approved and implemented
+
+- Learner explicitly approved the named source control. Mentor added only the fixed labelled table
+  variant, default-preserving selection, versioned source manifest and expected-source readback.
+- Fourteen new deterministic cases preserve original units and literals, reject revision/proof
+  mismatches, count the longer source and reject overinclusive descriptions without retries.
+- Actual labelled measurement remains learner-run and pending. Earlier three failed runs are
+  retained; no general readiness or independent mastery claim, T026 open and T027 unapproved.
+
+- Mentor final verification: 218 focused / 1,373 total passes, four real-provider exclusions in
+  120.74s; Ruff/format55/mypy24 pass. Earlier READY/member hashes and protected files unchanged.
+  Fresh v4-labelled path absent; no actual provider/tokenizer call by mentor. One learner run next.

@@ -200,7 +200,8 @@
   0/reaped; totals/repair/cancellation unexecuted. Mentor ten-member/wire/identity/source readback
   verified, no source/prompt/expectation edits or retries. The bare row lacks column headings, a
   mentor fixture-design limitation; original expectations/failure remain intact. A fixed versioned
-  labelled-table control is proposed only in T026.md and requires separate source-change approval.
+  labelled-table control was proposed in T026.md; the learner subsequently explicitly approved
+  that named source control on 2026-10-21. Implemented tooling awaits its learner-run actual probe.
   Full compatibility remains failed, T026 open and T027 unapproved.
 
 ## Collaboration and verification
@@ -350,6 +351,14 @@
   new templates, new anchor/transport tests, explicit real-test selection and evidence records.
   It preserves all old raw/host schemas/parser/defaults/templates/tests/failures and all evaluation,
   profile/model/budget/lock/runtime/default application boundaries. Actual v3 is learner-run.
+- The learner explicitly approved the T026 labelled-table probe on 2026-10-21. Only the fixed
+  labelled-table-v2 source variant, explicit standalone selection, source manifest/proof binding,
+  named transport/real tests and records are authorized. Default unlabelled units, all templates,
+  contracts, literals, model/profile/budgets/lock and historical failures remain protected.
+  Mentor deterministic/static checks are delegated; the fresh actual labelled probe is learner-run.
+  Tooling is verified: 14 new / 1,373 total deterministic passes, four real-provider exclusions
+  in 120.74s; 218 focused and Ruff/format55/mypy24 pass. Prior three probe packs and protected
+  files are unchanged. Actual result/final review remain pending, T026 unchecked and T027 unapproved.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,
