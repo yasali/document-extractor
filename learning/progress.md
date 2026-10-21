@@ -883,3 +883,22 @@
 - Learner selected the next proposal after T025 closure. Mentor drafted docs/evidence/extract/T026.md: fixed loopback transport, model/tokenizer/template identity, complete raw wrapped-prompt counting, finite deadline/byte/cancellation protocol and at most eight serial actual probe calls under the existing budgets.
 - Read-only inventory: four declared tokenizer assets match frozen hashes; tokenizers is absent here. Official API/PyPI sources checked; metadata lists the pinned ARM64 wheel. No local service contact, inference, install, dependency/source/test change or redundant tests.
 - Explicit proposal includes optional tokenizer dependency and real_model exclusion, learner-generated lock/diff/sync and real probes. A new lock makes the old live T024 gate stale; retain its historical audit/baseline and strict gate. Concrete-scope review precedes implementation. Independent conceptual explanation unassessed.
+
+## 2026-10-21 — T026 approved; standalone tooling technically verified
+
+- Learner explicitly approved the concrete T026 scope. Mentor implemented fixed loopback transport,
+  lazy local tokenizer/wrapper counting, owned-helper deadlines/cancellation and the finite synthetic
+  compatibility harness. Optional model-ollama and real_model declarations are added; application
+  mapping/publication, protected schemas/prompts/profiles and prior evaluation artifacts remain intact.
+- Delegated mentor verification: 66 new focused tests; 1,295 total passed / four real-provider tests
+  deselected in 112.20s; Ruff/format (54 files)/strict mypy (24 sources) pass. Owned fake HTTP/server
+  cancellation and TERM-resistant helper reaping are verified. Simulated responses/counters are
+  software contract evidence, not model compatibility. Initial automatic review required explicit
+  real-provider exclusions; the safe explicit command was approved and passed.
+- uv.lock is unchanged at 45a3dd91fa2c5791c55c8433be92d18d1a9938f1e041483b8d35bfafded8e343.
+  No actual model/tokenizer, install, service operation, runtime migration or corpus evaluation ran.
+- Exact next learner step: from this repository, `uv lock --python 3.12 --no-python-downloads --no-build`.
+  Mentor reviews the genuine diff before sync/import/metadata inspection and finite real probes.
+  A new lock stales the old strict T024 live gate; historical audit/baseline meaning is preserved.
+  T026 remains unchecked pending those observations and learner review; T027 unapproved. Learning
+  checkpoint is documented, but independent explanation/mastery remains unassessed.

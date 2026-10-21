@@ -482,3 +482,11 @@ to learner. No real-provider measurement, accuracy gain or independent explanati
 API/distribution metadata without inference or installation. Proposed full wrapped-input counting,
 bounded local transport and independent learner compatibility probes. This is design/prerequisite
 evidence, not an operational model result or independent learner understanding.
+
+2026-10-21 T026 implementation evidence: learner authorized the bounded scope; mentor implemented
+the standalone transport/counting/probe boundary and ran delegated deterministic checks. 66 new /
+1,295 total tests pass with four real-provider exclusions, plus static checks. A disposable server
+observed cancelled helper disconnection and remained available; the worker was reaped. This shows
+client/worker cleanup, not cessation of independent model computation. Current model readiness,
+accuracy gains, actual tokenizer/backend agreement and learner independent explanation remain
+unmeasured. Lock/sync/probes and final review are still learner-owned; T026 remains open.

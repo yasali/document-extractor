@@ -29,6 +29,7 @@ dependencies = [
 extract-workbench = "extraction_workbench.cli:main"
 
 [project.optional-dependencies]
+model-ollama = ["tokenizers==0.23.3"]
 ocr-paddle = [
     "paddleocr==3.4.0; sys_platform == 'darwin' and platform_machine == 'arm64'",
     "paddlepaddle==3.3.1; sys_platform == 'darwin' and platform_machine == 'arm64'",
@@ -65,5 +66,8 @@ warn_unused_configs = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "--strict-config --strict-markers -m 'not real_ocr'"
-markers = ["real_ocr: explicitly provisioned learner-run OCR compatibility checks"]
+addopts = "--strict-config --strict-markers -m 'not real_ocr and not real_model'"
+markers = [
+    "real_ocr: explicitly provisioned learner-run OCR compatibility checks",
+    "real_model: explicitly provisioned learner-run local model compatibility checks",
+]

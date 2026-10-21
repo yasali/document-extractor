@@ -522,3 +522,13 @@ what must fit inside 4096 tokens. Count the actual wrapped input and verify back
 do not inherit a passage task verdict. A cancelled client does not prove the independently
 running model service stopped computing. These are proposed boundaries; actual compatibility
 and independent learner explanation remain unassessed.
+
+2026-10-21 T026 implementation: the learner approved the bounded task; mentor drafted and verified
+standalone tooling with 66 new / 1,295 total deterministic passes and static checks. Actual counted
+input includes instructions/schema/source/prior plus the pinned wrapper and declared BOS allowance;
+local/backend agreement must be observed under the new 1,024 output reserve. Simulated boundary
+tests and native library installation cannot establish that agreement. Source roles also matter:
+the same amount printed as subtotal and total is not interchangeable evidence. Owned helper
+cancellation closes its I/O and reaps it; independent backend compute cessation stays unknown.
+No real model/tokenizer was used. Next is genuine learner lock generation and diff review;
+actual probes, final implementation review and independent explanation remain pending.

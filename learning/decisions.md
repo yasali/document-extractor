@@ -878,3 +878,15 @@ with a locally rendered pinned template and backend-count agreement checks; unex
 blocks compatibility. Add only the optional pinned tokenizer through genuine learner resolution.
 Changing the lock makes the strict live T024 gate stale; preserve that audit and baseline without
 weakening it. Scope approval and actual provider evidence remain pending.
+
+## 2026-10-21 — Implement approved standalone model boundary before learner provisioning
+
+Learner approved T026. Use raw locally wrapped requests, explicit backend-count reconciliation,
+strict complete/finish/shape checks and owned helper supervision. A client cancellation can prove
+owned I/O closure and worker reaping; it cannot prove independent backend compute cessation.
+Freeze at most eight synthetic calls and stop on failure/inconclusive cancellation. Equal printed
+values on separate source lines remain distinct role evidence. Saved proof requires current
+code/lock/profile/provider/counting identities and all linked members, not a status flag alone.
+66 new / 1,295 total deterministic passes and static checks verify these contracts with simulated
+counters/responses. Genuine learner lock/diff/sync and actual probes remain separate; no readiness
+or conceptual mastery claim. The default application and prior audit/baseline remain unchanged.

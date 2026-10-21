@@ -131,8 +131,7 @@
   imports/rendering used simulated counts and existing environment dependencies. No real model,
   tokenizer, OCR, provider acquisition, meaningful runtime migration or corpus evaluation ran.
   Learner explicitly accepted implementation review on 2026-10-20; T025 complete. T024 recognition
-  gaps/results stay frozen; no readiness/mastery claim. See docs/evidence/extract/T025.md. T026 and later scope
-  remain unapproved.
+  gaps/results stay frozen; no readiness/mastery claim. See docs/evidence/extract/T025.md.
 
 - After T025 closure, learner selected the next T026 proposal with approve. The concrete scope
   is in docs/evidence/extract/T026.md: standalone loopback transport/counting/compatibility,
@@ -140,7 +139,15 @@
   Read-only inspection found all four declared tokenizer assets hash-match and tokenizers absent
   from this environment; no service contact/inference/install occurred. The new lock would make
   the live T024 gate stale; preserve accepted audit/baseline bytes and do not weaken or refresh
-  that gate in T026. Concrete-scope review remains pending; no T026 source/test/dependency change.
+  that gate in T026. Learner explicitly approved the concrete T026 proposal. Mentor implemented
+  standalone transport/local counting/probe tooling on 2026-10-21: 66 focused / 1,295 total
+  deterministic tests passed, four real-provider tests deselected in 112.20s; Ruff/format
+  (54 files)/strict mypy (24 sources) pass. Owned fake HTTP cancellation leaves its server
+  running while closing/reaping the helper; no actual model or native tokenizer was used.
+  Optional model-ollama/real_model declarations are added, but uv.lock remains unchanged at
+  45a3dd91fa2c5791c55c8433be92d18d1a9938f1e041483b8d35bfafded8e343. T026 stays open for
+  genuine learner lock/diff/sync, import/identity inspection, finite actual compatibility probes
+  and learner review. No T027 implementation or model readiness/mastery claim. See T026.md.
 
 ## Collaboration and verification
 
@@ -272,6 +279,13 @@
   freezer consumes explicit complete host declarations; no automatic segmentation/classifier
   repair or model call is included. Counter/overhead verification and transport remain T026;
   scheduling/merge/publication remain T027. Independent explanation remains unassessed.
+- T026 approval includes only its named new standalone adapter/tests/report, optional pinned
+  tokenizer/real_model declarations, deterministic fake transports/owned helpers/local servers
+  and regression/static checks with disposable test migrations. Mentor verification is not
+  actual model/tokenizer compatibility. Lock generation/diff, explicit-extra sync, import/identity
+  inspection and real_model probes remain learner-run unless separately delegated. Preserve
+  prior audits/baselines, old source/tests/profiles/prompts/scorer and the existing lock until
+  learner resolution. A changed lock must not silently refresh the strict T024 audit gate.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

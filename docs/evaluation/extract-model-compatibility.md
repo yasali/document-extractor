@@ -1,0 +1,149 @@
+# Extraction model compatibility — T026
+
+Tooling status: implemented; actual installed tokenizer/model compatibility **unverified**.
+The deterministic tests use simulated counters/responses and disposable owned processes. They
+do not establish service availability, extraction accuracy or full Extract readiness. T026 stays
+open until the learner's actual probe results and implementation review are observed.
+
+The approved scope and alternative are in [T026](../evidence/extract/T026.md). The adapter is
+standalone; the application still uses its existing pipeline. No automatic model fallback or
+T027 mapping/merge/publication is enabled.
+
+## What is measured
+
+The fixed numeric loopback origin has only version, tags, show and generation routes. HTTPX
+disables environment proxies and redirects. Before inference, the helper requires the declared
+runtime, model tag/digest, local GGUF metadata and an explicit Boolean BOS policy. The exact
+show response and server template are hashed; a health check is insufficient.
+
+Only the four profile-declared regular local files are read. Paths with symlinks, non-regular,
+oversized, missing or mismatched assets fail. The optional pinned tokenizer is imported lazily;
+it loads local JSON bytes with padding/truncation disabled and no added special tokens. There is
+no hub download or from_pretrained call. A constrained Jinja environment renders the pinned
+single-user wrapper, treating document/prior text as data. Raw generation prevents a second
+server template. Metadata determines the explicit BOS allowance (zero or one); returned input
+counts must agree exactly with local wrapped counts plus this allowance.
+
+The existing limits remain: evidence 2,000 tokens; total context 4,096 including 1,024 output
+reserve; provider bytes 262,144; one model helper at a time, 90 seconds per operation within a
+shared 900-second probe deadline. Exact-bound and bound+1 evidence/repair checks use actual local
+tokenization before any generation. Failure to construct exact boundaries is incompatibility,
+not permission to relax a limit. Their bounded search is specific to this tokenizer/input family.
+Backend calibration is measured on these probes; it is not proof for every future prompt.
+
+The eight-request maximum is fixed and serial:
+
+1. ASCII, decimal and Unicode calibration units (three generation calls).
+2. Header, two identical-but-distinct table rows and totals (three calls). Independent literal
+   strings, role/source lines and spans are checked under the unchanged T025 contract.
+3. One eligible syntax repair with the same frozen header universe. Its initial malformed `{`
+   is explicitly injected fault data, not a falsely attributed real model failure.
+4. One cancellation drill after generation response headers. If completion wins the race, the
+   result is inconclusive and the whole required probe fails; there is no retry-until-pass loop.
+
+These are independent synthetic contract observations, not PDFs or OCR/ingestion/geometry quality
+fixtures, corpus predictions, labels or a scored benchmark. Near-limit local counts add no model
+requests. Each generation refreshes metadata and checks it against the startup identity.
+
+Malformed/refused/incomplete/over-limit responses, output-cap termination, missing counts,
+unexpected reasoning or count disagreement fail explicitly. Known usage is retained; unknown
+usage remains null. Unexpected thinking fields or known think tags (including fragmented tags)
+retain only safe metadata and the observed wire-prefix hash, with no raw wire/response content.
+For all interrupted/over-limit reads, wire_complete=false marks a partial hash, not a full response.
+
+Cancellation/deadlines close the owned helper's I/O, signal only its new process group and reap
+it, escalating TERM to KILL when necessary. The independent model service is never signalled.
+Backend computation may continue after disconnection: backend_compute_stop_confirmed remains
+null. This is an observed client/worker boundary, not a hard backend compute-time guarantee.
+
+## Staged learner execution
+
+Run each checkpoint only after the preceding output/diff has been reviewed with the mentor.
+Commands below are **terminal commands**, from the repository. Approval messages belong in chat.
+No provider/model acquisition, service start or automatic asset replacement is part of this task.
+
+### 1. Generate the genuine lock — current next step
+
+```sh
+cd /Users/Yasir.Ali/yasir_docs/document-extractor
+uv lock --python 3.12 --no-python-downloads --no-build
+```
+
+Send the output. The mentor inspects the real uv.lock diff, additions, retained pins and compatible
+wheels before environment synchronization. Do not use --upgrade or fabricate a lockfile.
+
+The current historical T024 gate binds lock
+45a3dd91fa2c5791c55c8433be92d18d1a9938f1e041483b8d35bfafded8e343. Updating it deliberately
+makes that live gate stale. Preserve the accepted audit, predictions, labels and reports. This
+task does not refresh the old review or imply it covers a different dependency environment.
+
+### 2. After lock review: install the explicit extras
+
+```sh
+cd /Users/Yasir.Ali/yasir_docs/document-extractor
+uv sync --locked --extra ocr-paddle --extra model-ollama --python 3.12 --no-python-downloads --no-build --no-binary-package document-extractor
+```
+
+The project-only build exception preserves the existing T020 editable-install solution; registry
+dependencies still require wheels. Keeping both extras avoids removing the installed OCR group.
+This command's uv options were checked against local help; no T026 sync has been executed yet.
+
+Then inspect the installed pin and native import:
+
+```sh
+uv run --locked --no-sync python -c 'from importlib.metadata import version; import tokenizers; print("tokenizers:", version("tokenizers"), "import OK")'
+```
+
+Expected pin: 0.23.3. Installation/import is not a real count or inference measurement.
+
+### 3. After environment review: read-only local identity inspection
+
+```sh
+uv run --locked --no-sync python -m extraction_workbench.adapters.ollama inspect --config configs/extract-model.toml
+```
+
+This reads the declared assets and contacts only the fixed local metadata endpoints; it sends no
+generation call. A successful record still says readiness=unverified. Preserve a failed output;
+do not pull a replacement model, alter pins or silently start a service to force a pass.
+
+### 4. After identity review: finite actual compatibility measurement
+
+Use a **new, nonexistent** output directory. Existing/partial probes are never overwritten.
+
+```sh
+EXTRACT_MODEL_PROFILE=/Users/Yasir.Ali/yasir_docs/document-extractor/configs/extract-model.toml \
+EXTRACT_MODEL_PROBE_OUTPUT=/Users/Yasir.Ali/yasir_docs/document-extractor/var/t026-real-model-probe-v1 \
+uv run --locked --no-sync pytest -q -m real_model tests/real/test_model.py
+```
+
+Selecting real_model without required explicit settings fails; the test never silently skips.
+Expected evidence is a saved passed **or failed** receipt, not a promised successful model result.
+Send the terminal output for readback. A failed probe retains its frozen units, completed calls,
+partial outcomes, safe failure records and READY.json; the probe does not retry or change budgets.
+An abrupt host failure can leave a partial directory without READY; that is incomplete evidence.
+
+## Inspect and explain
+
+READY.json binds code, lock, profile, runtime/model, assets/counting policy, wrapper, both prompt
+templates and all three schemas. Its hashed members include inventory, local boundaries, frozen
+units, full sent requests, response wire/shape/usage/timing, owned-worker receipts, synthetic repair
+origin and cancellation outcome. verify_compatibility rejects stale identities, omitted/tampered
+members, inconsistent joins, failed workers or incomplete outcomes. The record grants no business
+approval; proposal_only=true, approval_available=false and quality_gate=not_assessed remain explicit.
+
+For each compact call inspect its role, exact printed source slice, unit identity, sent-input count,
+backend count, output usage and finish reason. Equal totals on different lines are not interchangeable
+evidence. The cancellation record must show an actual started request and a reaped helper; it cannot
+prove that the independent service stopped computing.
+
+Learning checkpoint, still unassessed: explain why an earlier 4096/512 passage probe cannot certify
+this 4096/1024 extraction schema, and which rendered-template/count/termination identities must agree.
+Guided execution and learner review are recorded separately from independent explanation.
+
+## References
+
+- [Ollama generation API](https://docs.ollama.com/api/generate): raw requests, schema format,
+  streaming, finish reasons and usage. Actual pinned-runtime behavior must be measured.
+- [Model details](https://docs.ollama.com/api-reference/show-model-details) and
+  [local model inventory](https://docs.ollama.com/api/tags).
+- [Pinned tokenizer distribution](https://pypi.org/project/tokenizers/0.23.3/).
