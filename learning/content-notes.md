@@ -686,3 +686,11 @@ printed item, including one item on each page of dev-009. Missing tax and printe
 distinct source facts; ambiguous dates, wrong printed totals, comma decimals, negative values
 and unreadable source text are retained without correction. This review fixes input selection
 before inference; it supplies no expected model answer. Mentor execution, understanding unassessed.
+
+
+2026-10-21 real T029 illustrates shape versus semantics. A missing-tax response cites100.00 from
+subtotal and is rejected; a multipage table response repeats group0 and includes heading context
+as extra rows, failing coverage. Accepted vendor references can still select only part of a name
+or include INVOICE. Zero-tax evidence and an ambiguous null date survive, as does a printed999
+total without arithmetic substitution. Source inspection is not a frozen-scorer result. These
+are learner-run model observations with mentor diagnosis; independent explanation unassessed.

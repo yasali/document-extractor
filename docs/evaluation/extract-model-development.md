@@ -1,9 +1,10 @@
 # Fixed-observation model development evaluation — T029
 
-Status on 2026-10-21: the prerequisite extension is approved and its tooling is implemented.
-Same-line v2 replay still rejects the twelve saved cases. The approved opt-in vertical v3
-recognizer is implemented: read-only replay makes nine cases eligible; three OCR cases stay ambiguous. Real model behavior
-on the T024 corpus is **unmeasured**. T029 is incomplete.
+Status on 2026-10-21: the learner completed the real fixed-observation model run after delegated
+mentor source-group review. Mentor verified all twelve outcomes: seven mechanically accepted
+proposals, two model failures and three non-invoked OCR boundary failures. Semantic errors remain
+in the proposals. Model quality is **unscored**; T029 awaits final learner review. Earlier preflight
+and pending-execution sections below are historical checkpoints.
 
 ## What is frozen
 
@@ -249,3 +250,28 @@ remain boundary failures. Exit1 is expected for a completed batch containing tho
 Inspect the printed receipt and saved outcomes before drawing conclusions; model failures may
 also occur, and an incomplete execution must retain any unpredicted case IDs explicitly. Eligibility
 and schema validity are not accuracy. Actual model behavior remains unmeasured until execution.
+
+
+## Actual run observed — final T029 review
+
+The learner ran the command above successfully as an experiment. READY is
+9f36793b0926248f0af4e0f0875f7b2a15ffd0f8143fd0c3ef049ab96b671dfa;
+execution_complete=true,12 predictions/12 intended cases, no unpredicted IDs,26 retained initial
+model calls and extraction exit1. No new run or tuning is needed to accept this observation.
+All41 run members,136 runtime artifact hashes,12 typed/journal joins and13 rebound source pages
+were verified. The original source/prepared/proof packs and lock remain unchanged.
+
+Seven cases published proposals: dev-001/dev-002/dev-006/dev-007/dev-008/dev-011/dev-012.
+Three cases never invoked a model: dev-003/dev-004/dev-010, all unclassifiable_document.
+Dev-005 fails invalid_evidence because its missing-tax response nevertheless cites the subtotal.
+Dev-009 fails incomplete_source_coverage because the response treats column-heading context as
+additional rows and repeats group0. Failures have no complete candidate.
+
+Source inspection also finds semantic errors in the published proposals: incomplete or heading-
+contaminated vendor names, and shortened descriptions in dev-012. Printed zero tax, ambiguous
+null date, wrong printed total999.00 and negative amounts remain visible without correction.
+Dev-011 has inconsistent uncertainty for comma decimals. These observations are recorded per
+case in [T029 evidence](../evidence/extract/T029.md); they are not a formal accuracy score.
+T034/T035 separately cover retained scoring/comparison. All model outputs, failures and source
+identities stay frozen. Final review accepts this measured behavior and its limitations, not
+business approval, general correctness or independent learner mastery.

@@ -1206,3 +1206,16 @@
 - Mentor review under explicit delegation closes this checkpoint. Three OCR boundary failures and
   all12 cases remain; no model calls or accuracy result. Learner real-run command is ready in the
   guide. T029 remains open and independent explanation unassessed.
+
+
+## 2026-10-21 — Learner real model batch observed and verified
+
+- Real-adapter batch completed with12 predictions/12 intended cases and no missing outcome.
+  Mentor verified41 run members/136 runtime artifacts/12 typed-journal joins/13 unchanged rebound
+  pages. Original prepared/source/model-proof packs and lock remain unchanged.
+- Seven proposals published; two eligible cases fail (missing-tax evidence and extra context
+  rows); three OCR boundary failures never invoke the model. All26 calls are initial and their
+  retained generation helpers are reaped. No repair or mentor provider invocation.
+- Source inspection retains vendor errors in all seven proposals, shortened negative-row
+  descriptions and inconsistent comma-decimal uncertainty. Zero tax/null ambiguous date/printed
+  999 total/negative values stay observable. Quality unscored; T029 awaits final learner review.

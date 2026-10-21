@@ -1052,3 +1052,11 @@ Mentor accepted all13 pages/all24 item groups after visual comparison with saved
 Bind the decision to the prepared READY and canonical plan in T029 evidence; preserve immutable
 publication flags and all original bytes. This authorizes progression to the learner real-run
 command, not a quality or mastery claim. Retain three OCR boundary failures in all12 outcomes.
+
+
+2026-10-21 preserve the learner's actual T029 negative and semantic outcomes instead of tuning.
+All12 outcomes and26 initial calls remain frozen: seven published proposals are not seven correct
+documents; two model failures and three boundary failures stay in the denominator. Missing tax
+with a subtotal quote is invalid evidence, while valid vendor references can still omit words or
+include a heading. Record actual software behavior/source diagnosis now; formal scoring remains
+T034/T035. T029 stays open for final learner review, without more provider runs or label access.

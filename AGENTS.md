@@ -485,6 +485,17 @@
   Original prepared flags/bytes remain unchanged. T029 remains open; actual model run is next
   and remains learner-run, with all12 cases retained (nine eligible/three OCR boundary failures).
   No model/OCR/tokenizer call, scoring or later task occurred. See T029.md and the evaluation guide.
+- Learner executed the T029 real fixed-observation run on2026-10-21. Mentor verified READY
+  9f36793b0926248f0af4e0f0875f7b2a15ffd0f8143fd0c3ef049ab96b671dfa, all41 members/136 runtime
+  artifacts,12 typed prediction/journal/identity joins and13 unchanged rebound source pages.
+  Complete12 outcomes: seven mechanically accepted proposals, dev-005 invalid_evidence,
+  dev-009 incomplete_source_coverage, and three retained non-invoked OCR boundary failures.
+  All26 initial calls and generation-helper receipts retained/reaped; no repair occurred.
+  Vendor-name semantic errors remain in all seven proposals; dev-012 descriptions are shortened.
+  Zero tax/ambiguous date/printed999 total/negative values and dev-011 uncertain comma amounts
+  are documented. Quality is unscored; later T034/T035 reporting/comparison remain separate.
+  No tuning/retry, label read or provider call by mentor. Keep T029 open for final learner review;
+  do not claim seven correct documents, full readiness or independent understanding. See T029.md.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

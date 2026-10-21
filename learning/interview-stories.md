@@ -649,3 +649,11 @@ page images with declared rows/context and accepted the unchanged24 item groups,
 evidence. The two-page continuation and unusual printed values remain intact; three OCR boundary
 ambiguities stay failed. This is delegated mentor review, not learner independent visual analysis
 or measured model accuracy. Actual fixed-observation model execution remains outstanding.
+
+
+2026-10-21 learner executed the real fixed-observation model batch. Mentor verified the complete
+12-case record, unchanged source joins and26 retained initial calls. Seven published proposals
+contain semantic errors; two model failures and three non-invoked boundary failures stay visible.
+The missing-tax subtotal quote and context-as-row failures provide concrete evidence for why
+schema/reference checks and semantic correctness are distinct. No tuning or accuracy claim was
+made; learner independent diagnosis remains unassessed and final task review is outstanding.
