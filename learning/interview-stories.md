@@ -679,3 +679,10 @@ retained the existing model-helper PermissionError plus its isolated pass, witho
 adapter or test to obtain green output. Native-group denial controls and commit cancellation tests
 now fail closed with inspectable causes. This is mentor implementation/delegated verification;
 final learner review and independently demonstrated understanding remain pending.
+
+
+2026-10-21 learner accepted final T030 implementation review. Retain the scope attribution: mentor
+implemented/tested owned-group cleanup and commit-stop diagnostics; learner decided task scope
+and accepted the presented evidence. The broad-run OS permission failure remains explicit. No
+independent mastery or general recovery guarantee is inferred. T031 parent-death/ownership/retry
+work is now concretely proposed, including a named model-helper gap; no implementation occurred.

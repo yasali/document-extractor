@@ -519,6 +519,13 @@
   New native cleanup denial controls retain worker_cleanup_failed and unconfirmed reaping;
   commit cancellation/deadline causes survive rollback. No actual provider/runtime/corpus work.
   T030 awaits final learner implementation review with this limitation; T031 remains unapproved.
+- Learner explicitly accepted final T030 implementation review as Approve T030' on2026-10-21.
+  T030 is complete. Preserve21 new/118 focused passes, static checks and the broad1,548 passes
+  plus unchanged helper PermissionError/isolated0.49s pass as separate observations. No full-
+  green run, universal cleanup or independent mastery claim. Closure changes records only.
+  T031 proposal in docs/evidence/extract/T031.md includes an explicitly named optional model-
+  helper inherited-lock adapter extension and its fresh-proof implications; no part is approved
+  or implemented yet. No later fault drill/provider/runtime work is authorized by T030 closure.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

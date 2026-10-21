@@ -1256,3 +1256,14 @@
   frozen actual outputs were changed; no provider calls or meaningful runtime drill.
 - T030 awaits final learner review with the broad-run limitation preserved. No extra terminal
   command is required for delegated verification; independent explanation remains unassessed.
+
+
+## 2026-10-21 — T030 final learner review accepted
+
+- Learner replied Approve T030' after implementation and verification findings were presented.
+  Closed T030; retained its full-run PermissionError and exact isolated pass without claiming
+  one green suite. No source/test/runtime changes or redundant verification at closure.
+- Twenty-one new/118 focused passes and static checks remain mentor verification under
+  delegation. Independent explanation and remote-compute/abrupt-parent-death guarantees remain
+  unassessed. Drafted the concrete T031 ownership/retry/publication-crash scope, including the
+  known model-helper descriptor gap and fresh proof implications. T031 remains unapproved.

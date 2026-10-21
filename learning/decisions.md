@@ -1081,3 +1081,10 @@ killpg PermissionError, followed by a0.49s isolated pass. Do not edit the protec
 an old expectation or describe one green full run. New native cleanup denial/commit controls and
 118 focused/static checks pass. Present the bounded implementation plus limits for final review;
 T031/later work and independent real provider cleanup remain separate.
+
+
+2026-10-21 accept the explicit final T030 approval despite its trailing apostrophe. Close the
+implementation-review checkpoint while preserving the broad-run failure/isolated pass and
+verification limits. The next T031 proposal must explicitly name any model-helper adapter lock
+plumbing beyond its original listed paths and the resulting fresh compatibility proof; do not
+silently expand scope or treat an old source-bound proof as valid for changed adapter bytes.

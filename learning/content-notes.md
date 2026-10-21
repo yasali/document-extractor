@@ -717,3 +717,11 @@ rerun are not one uninterrupted green run. A generated-helper receipt proves onl
 lifecycle; typed cleanup uncertainty must remain visible when the OS denies a signal. Current
 owned-group tests include an unrelated sentinel that stays alive and inherited-lock release after
 cleanup. Neither supports killing an independent provider or claiming remote computation stopped.
+
+
+2026-10-21 final T030 acceptance closes its bounded review, not every worker-lifecycle concern.
+A replacement supervisor must acquire the stable inherited lock before deciding old work has
+ended; a dead supervisor alone is insufficient. Manual retry keeps a new linked attempt and
+unchanged original/history. If future ownership plumbing changes adapter code, historical
+compatibility artifacts stay immutable and a fresh source-bound proof is needed. These T031
+concepts are proposal context, not demonstrated behavior or independent learner understanding.
