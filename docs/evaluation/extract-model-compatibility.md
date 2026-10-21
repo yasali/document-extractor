@@ -1,7 +1,8 @@
 # Extraction model compatibility — T026
 
 Tooling status: implemented; actual v1 failed header spans and actual offsets-v2 failed foreign
-evidence handles. Both are preserved; quotes-v3 actual compatibility remains unverified.
+evidence handles. Quotes-v3 passed header/anchoring but failed table description literals.
+All runs are preserved; complete candidate compatibility remains failed.
 The deterministic tests use simulated counters/responses and disposable owned processes. They
 do not establish service availability, extraction accuracy or full Extract readiness. T026 stays
 open until the learner's actual probe results and implementation review are observed.
@@ -244,7 +245,7 @@ derives offsets only for one exact match, retaining raw output and semantic chec
 and tooling implement that scoped contract; next execution is the learner probe below.
 
 
-## Approved quotes-v3 experiment — next learner probe after tooling verification
+## Approved quotes-v3 experiment — actual table failure retained
 
 The explicit quotes-v3 revision has a separate raw JSON schema: ordered role/status/quotes fields
 and table group/fields rows. Each quote has required id and nullable text; the actual unit's full
@@ -266,7 +267,7 @@ time limits and the eight-request maximum are unchanged. Added schema enums/inst
 same-universe repair prior are included in complete wrapped counts. No default application model
 wiring or T027 publication is included, and mentor checks use no real tokenizer or model.
 
-After the committed deterministic results are handed off, run this once in the terminal:
+The learner ran the following command once; the v3 directory now preserves its failed result:
 
 ```sh
 cd /Users/Yasir.Ali/yasir_docs/document-extractor
@@ -276,9 +277,9 @@ EXTRACT_MODEL_PROBE_OUTPUT=/Users/Yasir.Ali/yasir_docs/document-extractor/var/t0
 uv run --locked --no-sync pytest -q -m real_model tests/real/test_model.py
 ```
 
-The v3 directory was checked absent and parent exists; leave creation to the probe. Send the full
-result for saved raw/host/hash/count/source/finish/repair/cancellation readback. Preserve failures;
-this experiment may also fail. It is not an automatic retry or reinterpretation of v1/v2.
+The v3 directory now contains the failed run. Preserve its raw/host/hash/count/source records;
+it is not an automatic retry or reinterpretation of v1/v2. Further generation needs the separately
+proposed source-control approval below.
 
 
 Quotes-v3 tooling verification (2026-10-21): 49 new cases (38 anchoring, 11 transport), 204 focused
@@ -287,3 +288,24 @@ Ruff/format55/strict mypy24 pass. Both prior READY/member hashes and four existi
 unchanged. New template hashes and design/contract evidence are recorded in
 [T026](../evidence/extract/T026.md#2026-10-21--approved-quotes-v3-design-and-tooling-technically-verified).
 These are simulated software-contract checks; actual quotes-v3 behavior remains unmeasured.
+
+
+## Actual quotes-v3 result and next decision
+
+Learner real probe failed model_incompatible in 23.76s. All ten member/wire/current identity hashes,
+original units and recomputed anchors match. Actual bounds passed, all five local/backend counts
+matched (810/816/822/810/777), outputs stopped normally and seven helpers were reaped. Three
+calibration checks and independent header literal/source-role checks passed on these synthetic units.
+
+Table returned two complete groups and correct quantity 2, unit price 3.00 and line total 6.00.
+Both descriptions quoted Bolt 2 rather than expected Bolt. Exact quote anchoring was valid, but
+independent literal checking rejected the overcapture. Totals/repair/cancellation remain unmeasured;
+complete compatibility is still failed. Do not trim the description, change the expected value
+or claim general accuracy from the successful header.
+
+The mentor-created source row Bolt 2 3.00 6.00 has no printed column headings, limiting diagnosis
+of the description/quantity boundary. Preserve that source and failure. A separate
+[labelled-table source control](../evidence/extract/T026.md#proposed-next-extension-labelled-table-diagnostic-control--not-yet-approved)
+is drafted for explicit review: labelled printed source, same expected literals/model/quotes-v3
+contract and finite limits, with distinct source/proof identities. It is not approved yet and
+would not certify unlabelled extraction even if the new diagnostic passes.

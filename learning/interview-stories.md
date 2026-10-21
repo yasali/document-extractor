@@ -541,3 +541,10 @@ design and implemented exact unique host anchoring with raw/proposal provenance 
 semantic checks. 49 new / 1,359 total deterministic tests and static checks pass. Both previous
 negative model runs, templates and thresholds are preserved. This is a controlled new interface
 experiment, not a measured improvement or learner mastery claim; actual v3 execution/review is next.
+
+
+2026-10-21 actual quotes-v3 evidence: learner ran the probe; mentor verified raw/host hashes and
+observed successful header fields but overinclusive table descriptions. The gate retained failure
+after five calls despite valid anchors, counts and cleanup. A labelled-source diagnostic is proposed
+to address a limitation in the mentor-created fixture, not to relabel the failed case or claim
+accuracy improvement. Learner independent explanation and complete compatibility remain unassessed.

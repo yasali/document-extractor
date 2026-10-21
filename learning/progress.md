@@ -1011,3 +1011,19 @@
 - Next learner command selects quotes-v3 and fresh var/t026-real-model-probe-v3 for one finite
   actual probe. Counts/enum/quote/field/repair/cancel measurements, readback and final review remain
   pending. T026 open, T027 unapproved, independent explanation unassessed.
+
+
+## 2026-10-21 — Actual quotes-v3 passed header; table boundary failed
+
+- Learner test failed model_incompatible in 23.76s. Mentor verifies ten member/wire/current-identity
+  hashes, same frozen units, all source anchors and matching input counts 810/816/822/810/777.
+  Actual bounds pass; seven helpers returned 0/reaped. Three calibration checks and independent
+  header literals/handles now pass. No general field-accuracy claim follows from one header.
+- Both rows/quantities/prices/totals are preserved, but table description quotes Bolt 2 instead
+  of Bolt. Unique anchoring succeeds; independent semantic literals fail. The source is bare text
+  without column headings, a limitation in mentor probe design. Expected values/failure remain
+  unchanged. Totals/repair/cancellation were not run; full compatibility still fails.
+- No source/test/prompt/expectation change, provider retry or redundant tests. All three runs
+  preserved; T026 open, T027 not authorized and conceptual explanation unassessed.
+- Separately scoped labelled-table control proposed only: new explicit source variant with printed
+  labels, same quote contract/model/expectations/limits and one finite learner probe after approval.

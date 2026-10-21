@@ -194,6 +194,14 @@
   Both actual failures/all members, old templates/defaults, model/profile/limits/lock, host schemas
   and app wiring stay unchanged. Fresh v3 actual learner probe/readback/review remain pending;
   no actual model/native tokenizer ran in mentor checks. T026 unchecked; T027 unapproved.
+  Learner actual quotes-v3 then failed table description literals in 23.76s after five requests.
+  Bounds/counts and all unique anchors passed; header literals now pass, both rows and numeric
+  roles retained, but descriptions include quantity (Bolt 2 versus Bolt). Seven helpers returned
+  0/reaped; totals/repair/cancellation unexecuted. Mentor ten-member/wire/identity/source readback
+  verified, no source/prompt/expectation edits or retries. The bare row lacks column headings, a
+  mentor fixture-design limitation; original expectations/failure remain intact. A fixed versioned
+  labelled-table control is proposed only in T026.md and requires separate source-change approval.
+  Full compatibility remains failed, T026 open and T027 unapproved.
 
 ## Collaboration and verification
 

@@ -586,3 +586,10 @@ match choice. Unicode code-point positions preserve decoded source characters. R
 remains region evidence only for uncertain statuses. A quote can be unique and still name the wrong
 semantic field, which independent literal/role checks reject. 49 new cases verify mechanics and
 trace/revision contracts; actual model compatibility and independent learner explanation are pending.
+
+
+2026-10-21 quotes-v3 counterexample: Bolt 2 is an exact unique source quote, yet the expected
+item description is Bolt and quantity is 2. The two proposed fields overlap. Mechanical anchoring
+therefore cannot certify role boundaries. Header literals passed on this synthetic unit. A bare
+unlabelled row is a limited diagnostic; a proposed separately labelled source control must keep
+old failures and expectations visible. Independent learner explanation remains unassessed.

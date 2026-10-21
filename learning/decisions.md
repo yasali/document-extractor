@@ -945,3 +945,10 @@ Keep prior versions/defaults/raw failures and semantic checks intact. Preserve r
 separately from hash-bound host proposals and recompute them during proof readback. 49 new /
 1,359 total deterministic passes verify contracts; the actual quotes-v3 experiment remains
 learner-run and cannot certify general extraction quality or authorize T027.
+
+
+2026-10-21 actual quotes-v3: record measured header/anchor success and table description overcapture
+separately. Keep the failed literal check and unlabelled source intact. The mentor-created bare row
+has no printed column context, limiting diagnosis of role boundaries. Propose a separate labelled
+source control with identical expected values, not a modified expectation, prompt or model. Require
+explicit source-version approval/proof binding and do not claim it fixes unlabelled extraction.
