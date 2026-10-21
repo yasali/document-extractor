@@ -657,3 +657,11 @@ it does not fit. Source-only declarations contain identities/groups/roles/contex
 answers. Their digest freezes coverage before inference. Copying historical observations into
 a new mapping attempt requires explicit artifact/attempt joins and ordinary pending-observing
 transitions; it cannot reopen the old terminal attempt. Independent explanation remains unassessed.
+
+
+2026-10-21 source groups and model answers: a declaration identifies which source regions belong
+to header/table/totals units and each printed row. It contains no expected amount or status.
+Column-heading tokens can provide actual source context to a table unit while their primary
+coverage remains in a header unit. Footer/continuation text must remain covered without inventing
+an item row. Complete coverage and correct provenance cannot resolve a failed boundary rule or
+prove a selected value. Mentor draft remains unreviewed; independent explanation unassessed.

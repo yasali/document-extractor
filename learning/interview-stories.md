@@ -622,3 +622,10 @@ replay exposed a mistaken directional assumption: labels are stacked and the hea
 so all12 remain blocked. Mentor recorded the correction and asked about a precise versioned rule
 instead of silently changing it. Meaningful actual preparation and model evaluation are pending;
 this is a mentor implementation/diagnosis record, not learner independent mastery or improved accuracy.
+
+
+2026-10-21 learner ran the source-catalog command; mentor verified46 hashes and all twelve cases,
+then authored and purely validated source-only groups before inference. The draft covers every
+region including page1 continuation text in a two-page document. All real model behavior remains
+unmeasured because the boundary policy is unresolved. This records learner guided execution and
+mentor drafting, not independent learner expertise or a quality improvement.

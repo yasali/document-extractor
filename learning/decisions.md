@@ -1019,3 +1019,11 @@ do not establish actual model behavior. Actual source inspection invalidated the
 same-line assumption: stacked labels and a distant heading still reject underv2. A precise optional
 v3 condition requires learner choice; do not silently loosen heading association or claim a fix.
 Meaningful permanent catalog/preparation/inference stays learner-run; T029 remains open.
+
+
+2026-10-21 accepted the learner-generated T029 catalog's provenance after all46 hashes and twelve
+source joins matched. Mentor drafted explicit per-source groups before any model response; retain
+all footers/continuation text and use actual printed column-heading tokens as table context.
+Do not treat grouping validation as semantic correctness or learner review. Defer permanent v2
+preparation while the vertical-policy choice is pending, avoiding a knowingly obsolete zero-eligible
+experiment. Preserve source-only drafts and frozen catalog; no v3 implementation is inferred.

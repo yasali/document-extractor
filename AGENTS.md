@@ -441,6 +441,16 @@
   addendum; async scope choice remains pending. Do not implement that changed heading/vertical
   association condition without the decision. Catalog command is ready; T029 stays unchecked
   until source-plan preparation/review, actual model evidence and final learner review. No mastery.
+- Learner then executed T029 catalog generation and supplied the receipt. Mentor verified exact
+  receipt equality, all46 members, twelve SavedCase joins/thirteen pages and template/config hashes.
+  Catalog READY77afda4d661374e561e6975cab7a578e8ef0727c456c41ef41d242d5b2fd67e3; no catalog changes.
+  Mentor authored the promised editable source-only draft var/t029-source-plan-draft-v1.json after
+  learner catalog execution:39 units/24 row groups/472 primary regions/78 column-context tokens;
+  pure validation passes. Canonical planf2fdf9be7b3ff01ad083cc7cfefb8ad1023e64b4608d4d6486fae0b44cdafb48.
+  This is mentor drafting, not learner review, frozen preparation or actual extraction. Zero model
+  calls; v1/v2 still reject12. Vertical-v3 decision remains pending and no v3 code is authorized.
+  Resolve that decision before learner permanent prepare/run; preserve all immutable inputs and
+  source-only coverage. T029 stays unchecked and understanding unassessed. See T029.md.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,

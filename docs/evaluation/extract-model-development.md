@@ -143,3 +143,20 @@ Retained model-call counts refer to journaled calls; they do not assert backend 
 A zero-eligible plan rejects before runtime creation/inference. Actual model execution and
 independent scoring commands will be supplied only after the policy/grouping prerequisites and
 review have been resolved. No meaningful catalog/preparation/evaluation has been mentor-run.
+
+
+## Observed catalog and mentor draft
+
+Learner generated the catalog successfully. All46 members and twelve source snapshots matched.
+Mentor then drafted var/t029-source-plan-draft-v1.json using source text/geometry only:39 units,
+24 printed row groups,472 primary regions and78 table-column context tokens. Pure validation
+passes; the draft is still unreviewed and is not a frozen prepared experiment. See the exact
+identity and source-index grouping table in [T029 evidence](../evidence/extract/T029.md).
+
+The source groups retain header/column labels, every item row, all totals and all footers.
+Dev-009's two pages each contribute one row; its page1 continuation/footer remains context
+coverage rather than a third row. No expected amounts, statuses or labels are supplied.
+
+Both v1 and v2 still reject all twelve at the boundary. The vertical-policy decision remains
+pending; defer a permanent prepare/run command until that decision instead of freezing another
+zero-eligible experiment that would immediately need replacement. Actual model quality is unknown.

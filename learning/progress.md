@@ -1154,3 +1154,14 @@
   addendum and async learner choice recorded; no v3 implementation. Source catalog command ready
   for learner execution, then mentor can draft source-only groups for review. No meaningful
   permanent preparation/provider run, real model quality, task completion or independent mastery.
+
+
+## 2026-10-21 — Learner source catalog verified; source-group draft authored
+
+- Learner catalog receipt matches disk; all46 members and twelve snapshots/thirteen pages match
+  frozen sources and expected config/code identities. Zero model requests; review unobserved.
+- Mentor inspected all source text/geometry and three representative saved images, then drafted
+  explicit ordered source groups in a new editable file. Pure validation:39 units,24 row groups,
+  472 primary regions exactly once and78 column context tokens. No expected answers or labels.
+- Catalog remains unchanged. Both boundary-v1/v2 still reject12; vertical-v3 choice pending. No
+  frozen preparation, runtime/provider/scorer work or redundant tests. T029 and understanding open.
