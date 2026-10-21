@@ -87,7 +87,7 @@ still rejects it? Why must declaration coverage be frozen before seeing the mode
 Approval is a scope decision, not evidence of independently demonstrated understanding.
 
 
-## Directional correction found during read-only replay — decision pending
+## Directional correction — approved 2026-10-21
 
 The approved same-baseline/right-hand association is implemented without changing default v1,
 but actual replay still rejects twelve cases. Inspection shows stacked number labels/values and
@@ -110,5 +110,6 @@ competing/absent headings, conflicting identity, interrupted vertical sequence a
 Read-only all-case replay reports actual outcomes without a required pass count. All real source
 planning/preparation and inference ownership remains as approved above.
 
-Decision requested: allow this additional explicit v3 policy within T029, or retain only the
-approved v2 and keep actual model evaluation blocked. No v3 code is added before the decision.
+Decision observed: learner replied Approve T029 directly to the request for T029 vertical v3.
+The additional opt-in policy is authorized within the same allowed files and protections;
+meaningful preparation/inference remains learner-run. Old v1/v2 evidence remains preserved.

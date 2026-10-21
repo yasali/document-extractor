@@ -665,3 +665,10 @@ Column-heading tokens can provide actual source context to a table unit while th
 coverage remains in a header unit. Footer/continuation text must remain covered without inventing
 an item row. Complete coverage and correct provenance cannot resolve a failed boundary rule or
 prove a selected value. Mentor draft remains unreviewed; independent explanation unassessed.
+
+
+2026-10-21 vertical-v3 eligibility: finding one supported boundary in nine saved cases says only
+that those cases pass that versioned recognizer. A nearby field label may also fit an alphabetic
+identifier grammar and geometric window; retaining ambiguity avoids an arbitrary choice. All
+source groups stay fixed before outputs. Nine eligible cases do not mean nine correct extractions,
+and three skipped cases remain part of the twelve-case evaluation. Understanding unassessed.

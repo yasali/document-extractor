@@ -1,7 +1,8 @@
 # Fixed-observation model development evaluation — T029
 
 Status on 2026-10-21: the prerequisite extension is approved and its tooling is implemented.
-Same-line v2 replay still rejects the twelve saved cases; a vertical v3 policy decision is pending. Real model behavior
+Same-line v2 replay still rejects the twelve saved cases. The approved opt-in vertical v3
+recognizer is implemented: read-only replay makes nine cases eligible; three OCR cases stay ambiguous. Real model behavior
 on the T024 corpus is **unmeasured**. T029 is incomplete.
 
 ## What is frozen
@@ -70,7 +71,7 @@ For an optional rerun, use **Terminal**, at `/Users/Yasir.Ali/yasir_docs/documen
 uv run --locked --no-sync pytest -q -m 'not real_ocr and not real_model' tests/integration/test_uncertainty_acceptance.py
 ```
 
-Expected: twenty-eight simulated/read-only checks pass. No real provider runs. Mentor verification
+Expected: twenty-nine simulated/read-only checks pass. No real provider runs. Mentor verification
 is recorded separately in [T029 evidence](../evidence/extract/T029.md); learner rerun is optional.
 
 ## Conditions before a meaningful real-model command
@@ -160,3 +161,38 @@ coverage rather than a third row. No expected amounts, statuses or labels are su
 Both v1 and v2 still reject all twelve at the boundary. The vertical-policy decision remains
 pending; defer a permanent prepare/run command until that decision instead of freezing another
 zero-eligible experiment that would immediately need replacement. Actual model quality is unknown.
+
+
+## Approved v3 preparation — current next step
+
+The learner approved vertical v3. V1/v2 remain unchanged; v3 accepts nine native cases under its
+explicit source-association rule. The three OCR cases stay blocked because a nearby Date label
+also fits the existing alphabetic identifier grammar and vertical window. Retain those failures
+in the twelve-case experiment. No model-quality result has been measured. This section supersedes
+the earlier pending-decision notes; their original negative outcomes and drafts remain historical.
+
+The new editable source-only draft var/t029-source-plan-draft-v2.json selects v3 and retains all
+39 units/24 row groups/472 regions/78 context tokens from the previous draft. After the tooling
+commit, use **Terminal** to freeze the review pack:
+
+```sh
+cd /Users/Yasir.Ali/yasir_docs/document-extractor
+uv run --locked --no-sync python -m extraction_workbench.model_development prepare \
+  --source-run var/t024-ocr-rules-baseline-v1 \
+  --source-ready d84ca914a451c003aaca00c9a2ae9d586c50af0809192f5347e3f04cebbc5ad0 \
+  --profile configs/extract-model.toml \
+  --plan var/t029-source-plan-draft-v2.json \
+  --output var/t029-source-prepared-v1
+```
+
+Expected: version extract-source-prepared-v1, case_count12, eligible_count9, model_request_count0
+and visual_review=unreviewed. The index is var/t029-source-prepared-v1/index.html. All twelve
+cases remain; this is source grouping preparation, not an extraction-quality pass. The output
+must be new. Learner generation is followed by mentor hash/identity readback and guided learner
+inspection before any meaningful model run command.
+
+When reviewing, verify that each printed item has exactly one table group containing its
+description, quantity, unit price and line total; the column-heading tokens are supplied as
+context. Header and totals/footer units must include the remaining source regions. In dev-009,
+page1 and page2 each contain one row; continuation/footer text is not another item. Grouping
+approval does not assert field correctness or remove the three boundary failures.

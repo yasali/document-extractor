@@ -1165,3 +1165,22 @@
   472 primary regions exactly once and78 column context tokens. No expected answers or labels.
 - Catalog remains unchanged. Both boundary-v1/v2 still reject12; vertical-v3 choice pending. No
   frozen preparation, runtime/provider/scorer work or redundant tests. T029 and understanding open.
+
+
+## 2026-10-21 — Vertical-v3 correction approved and implemented
+
+- Learner approved the explicit addendum as Approve T029. Mentor amended design and added opt-in
+  v3; v1/v2 remain intact. Require unique page heading and isolated immediate vertical association
+  using existing grammar/gap/alignment; ambiguity and bundle checks remain.
+- Sixteen new boundary cases and one manifest parameter pass;152 focused cases and static checks
+  pass. Full regression running. Actual source replay makes9/12 eligible with zero model calls.
+  Three OCR cases stay ambiguous; no label/grammar/tolerance change to force acceptance.
+- New editable draft changes only policy to v3; all39 units/24 row groups/472 regions/78 context
+  tokens retained. Learner permanent preparation and guided group review are next. T029 remains
+  open; actual quality and independent explanation unassessed.
+
+- V3 final regression:1,527 passed/four real-provider exclusions, one unchanged helper killpg
+  PermissionError in146.44s. Exact unchanged rerun passed in2.97s. Preserve both outcomes;1,528
+  passing observations across runs is not one green full run. Static61/25 passes remain. All
+  four model proof packs, T024 baseline and learner catalog remain unchanged; current labelled
+  compatibility checks pass read-only. Learner prepared-source review is next; T029 stays open.

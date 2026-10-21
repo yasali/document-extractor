@@ -318,3 +318,19 @@ observation/region/token IDs and records old/new joins. Fresh manifests/attempts
 terminal attempts. Preserve all old baseline failures, model responses, non-invoked cases and
 semantic errors with complete denominators. No label/scorer/prompt/model/limits/lock changes.
 Mentor deterministic checks and disposable migrations are delegated; real runs remain learner-owned.
+
+
+### Approved T029 vertical correction (2026-10-21)
+
+The learner approved the precise v3 addendum after the saved source inspection showed stacked
+labels/values and a remote type heading. Add explicit extract-boundary-label-pair-v3 alongside
+unchanged v1/v2. Retain v2 associations, then resolve an empty supported number label only with
+the immediately following unique geometric run below it, using existing label/value adjacency
+(vertical gap and left alignment), full existing generic-number grammar and no intervening or
+competing run. Require one supported standalone type heading on the page; it may be distant and
+its original evidence is retained. Multiple/absent headings or competing candidate values stay
+unresolved. All geometry/source/bundle/page checks remain. No global/default/parser grammar change.
+
+A new editable draft selects v3 while preserving all original source-group/context declarations,
+old draft and frozen catalog. Preparation and real inference remain learner-run after software
+verification; the learner reviews prepared source groups before any inference command is run.

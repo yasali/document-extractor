@@ -188,3 +188,14 @@ acknowledgment, current compatibility proof/profile and a new dedicated runtime.
 OCR rerun or public API/CLI wiring. Run artifacts retain all intended outcomes, old/new identity
 joins, copied evidence hashes, responses and terminal predictions; exceptions leave explicit
 incomplete/non-invoked outcomes. Independent scoring remains a separate learner operation.
+
+
+### T029 approved vertical v3 selector
+
+BoundaryPolicy additionally accepts extract-boundary-label-pair-v3. V1 remains default and v2
+retains its existing behavior. V3 retains v2 anchors and can replace an unresolved empty generic
+number-label anchor with label+immediate-below-value+unique-page-heading evidence. Use existing
+label/value _adjacent tolerances, existing generic-number fullmatch and unique isolated runs;
+other/competing runs and multiple or absent standalone headings do not gain a synthetic identity.
+Returned success/failure policy identity, source-plan digest and per-case declaration digest bind
+the selected experiment in ModelMappingStage. No original observation/draft/catalog rewrite.

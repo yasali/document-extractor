@@ -274,3 +274,14 @@ splitting. Meaningful preparation/inference remains learner-run with review befo
 Alternative: forced types or a hidden evaluator planner obscure the experiment; default gap
 changes disturb the frozen baseline. This extension may leave unsupported cases unresolved and
 must not require twelve successes. Synthetic coverage checks are software evidence only.
+
+
+### R12 vertical correction approved (2026-10-21)
+
+The earlier same-line assumption was wrong for the twelve saved sources. Learner approved the
+explicit v3 correction: preserve v1/v2, require one supported page type heading and original
+evidence, match only an isolated immediate vertical label/value pair through existing adjacency
+and grammar, and retain ambiguity/bundle failures. This changes the type-heading proximity
+condition openly; it does not claim the old condition passed. Read-only corpus replay measures
+eligibility only. Source groups stay frozen before any real responses; no answer/label/tolerance
+tuning or general recognition claim follows.

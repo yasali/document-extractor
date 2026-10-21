@@ -75,6 +75,7 @@ from extraction_workbench.mapping import (
     BOUNDARY_VERSION,
     LABEL_PAIR_VERSION,
     RULES_VERSION,
+    VERTICAL_PAIR_VERSION,
     BoundaryPolicy,
     MappedModelUnit,
     RulesMappingError,
@@ -1235,7 +1236,7 @@ class ModelMappingStage:
         source_declaration_sha256: str | None = None,
     ) -> None:
         if (
-            boundary_policy not in {BOUNDARY_VERSION, LABEL_PAIR_VERSION}
+            boundary_policy not in {BOUNDARY_VERSION, LABEL_PAIR_VERSION, VERTICAL_PAIR_VERSION}
             or (source_plan_sha256 is None) != (source_declaration_sha256 is None)
             or (boundary_policy != BOUNDARY_VERSION and source_plan_sha256 is None)
             or any(

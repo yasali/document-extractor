@@ -474,8 +474,11 @@ def test_unknown_publication_failure_retains_case_without_invented_prediction(
     assert outcomes[0]["error_code"] == "publication_outcome_unknown"
 
 
-def test_stage_binds_policy_and_declaration_digest_in_current_manifest(context):
-    from extraction_workbench.mapping import LABEL_PAIR_VERSION, declarations_sha256
+@pytest.mark.parametrize(
+    "policy", ["extract-boundary-label-pair-v2", "extract-boundary-label-pair-v3"]
+)
+def test_stage_binds_policy_and_declaration_digest_in_current_manifest(context, policy):
+    from extraction_workbench.mapping import declarations_sha256
     from extraction_workbench.pipeline import ModelMappingStage, PipelineError
 
     c = context
@@ -486,14 +489,14 @@ def test_stage_binds_policy_and_declaration_digest_in_current_manifest(context):
         compatibility_source_revision="labelled-table-v2",
         identity=c["provider"].identity,
         probe=c["provider"],
-        boundary_policy=LABEL_PAIR_VERSION,
+        boundary_policy=policy,
         source_plan_sha256="a" * 64,
         source_declaration_sha256=declarations_sha256(c["declarations"]),
     )
     manifest = stage.version_manifest(c["profile"])
     assert manifest != c["stage"].version_manifest(c["profile"])
     identities = {v.component: v for v in manifest.identities}
-    assert LABEL_PAIR_VERSION in identities["code"].version
+    assert policy in identities["code"].version
     assert identities["dataset"].content_sha256 == "a" * 64
     with pytest.raises(PipelineError):
         stage.run(

@@ -1027,3 +1027,15 @@ all footers/continuation text and use actual printed column-heading tokens as ta
 Do not treat grouping validation as semantic correctness or learner review. Defer permanent v2
 preparation while the vertical-policy choice is pending, avoiding a knowingly obsolete zero-eligible
 experiment. Preserve source-only drafts and frozen catalog; no v3 implementation is inferred.
+
+
+2026-10-21 learner approved T029 vertical-v3 correction. Add a separate opt-in selector rather
+than changing v1/v2. A unique remote heading can supply type while original label/value/heading
+evidence remains bound; immediate isolated pair and existing adjacency/grammar govern association.
+Three actual OCR cases have another candidate inside the window and remain failed; preserve them
+rather than tune thresholds/grammar for twelve successes. New plan revision changes policy only.
+Actual eligibility9/12 is not field accuracy. Preparation/review/inference stay learner-owned.
+
+V3 broad-run helper PermissionError stays separate from its isolated pass; do not change protected
+adapter/test semantics, skip the check or describe one all-green run. Source/plan/recognition
+verification permits a learner preparation command, not a model-quality or mastery claim.

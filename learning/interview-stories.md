@@ -629,3 +629,10 @@ then authored and purely validated source-only groups before inference. The draf
 region including page1 continuation text in a two-page document. All real model behavior remains
 unmeasured because the boundary policy is unresolved. This records learner guided execution and
 mentor drafting, not independent learner expertise or a quality improvement.
+
+
+2026-10-21 learner approved the directional correction. Mentor implemented/tested explicit v3,
+replayed saved sources without provider calls and found nine eligible cases with three OCR
+ambiguities retained. The new draft preserves grouping and changes policy explicitly. This is
+recognition/software evidence; actual model results and learner independent explanation remain
+pending, and no extraction-quality improvement is claimed.

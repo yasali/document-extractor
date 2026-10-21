@@ -66,7 +66,10 @@ from extraction_workbench.provider_contracts import (
 
 BOUNDARY_VERSION: Final = "extract-boundary-v1"
 LABEL_PAIR_VERSION: Final = "extract-boundary-label-pair-v2"
-BoundaryPolicy = Literal["extract-boundary-v1", "extract-boundary-label-pair-v2"]
+VERTICAL_PAIR_VERSION: Final = "extract-boundary-label-pair-v3"
+BoundaryPolicy = Literal[
+    "extract-boundary-v1", "extract-boundary-label-pair-v2", "extract-boundary-label-pair-v3"
+]
 DocumentType = Literal["invoice", "quotation"]
 _TYPE = r"(?P<type>tax\s+invoice|invoice|quotation|quote)"
 _LABEL = r"(?:number|no\.?|#)"
@@ -304,14 +307,8 @@ def _scan(lines: tuple[_Line, ...]) -> tuple[BoundaryAnchor, ...]:
     return tuple(anchors)
 
 
-def _scan_label_pairs(lines: tuple[_Line, ...]) -> tuple[BoundaryAnchor, ...]:
-    """Pair only a unique empty number label/right run; v1 segmentation stays unchanged.
-
-    A whole baseline must contain exactly these two runs. All original pieces must satisfy
-    the same fixed-first-piece tolerance; competing/intervening text is never discarded.
-    The existing scanner still owns number grammar, preceding heading and its adjacency.
-    """
-    empty = re.compile(rf"(?:(?:document\s+)?{_LABEL})\s*:?", re.I)
+def _boundary_bands(lines: tuple[_Line, ...]) -> list[list[_Line]]:
+    """Existing fixed-first-piece baseline tolerance; never merge source regions or boxes."""
     bands: list[list[_Line]] = []
     for line in lines:
         first = bands[-1][0].pieces[0] if bands else None
@@ -320,8 +317,19 @@ def _scan_label_pairs(lines: tuple[_Line, ...]) -> tuple[BoundaryAnchor, ...]:
             bands.append([line])
         else:
             bands[-1].append(line)
+    return bands
+
+
+def _scan_label_pairs(lines: tuple[_Line, ...]) -> tuple[BoundaryAnchor, ...]:
+    """Pair only a unique empty number label/right run; v1 segmentation stays unchanged.
+
+    A whole baseline must contain exactly these two runs. All original pieces must satisfy
+    the same fixed-first-piece tolerance; competing/intervening text is never discarded.
+    The existing scanner still owns number grammar, preceding heading and its adjacency.
+    """
+    empty = re.compile(rf"(?:(?:document\s+)?{_LABEL})\s*:?", re.I)
     combined = []
-    for band in bands:
+    for band in _boundary_bands(lines):
         if len(band) == 2 and empty.fullmatch(band[0].text):
             label, value = band
             first = label.pieces[0]
@@ -338,6 +346,61 @@ def _scan_label_pairs(lines: tuple[_Line, ...]) -> tuple[BoundaryAnchor, ...]:
                 continue
         combined.extend(band)
     return _scan(tuple(combined))
+
+
+def _scan_vertical_pairs(lines: tuple[_Line, ...]) -> tuple[BoundaryAnchor, ...]:
+    """Explicit v3: a remote unique heading plus an isolated immediate vertical pair.
+
+    Preserve v2 recognition and every other unresolved/type/identity/pagination anchor.
+    Source pairing uses existing adjacency and grammar, not model or expected-value facts.
+    """
+    anchors = _scan_label_pairs(lines)
+    headings = [(line, match) for line in lines if (match := _HEADING.fullmatch(line.text))]
+    if len(headings) != 1:
+        return anchors
+    heading, match = headings[0]
+    empty = re.compile(rf"(?:(?:document\s+)?{_LABEL})\s*:?", re.I)
+    bands = _boundary_bands(lines)
+    replacements: dict[tuple[UUID, ...], BoundaryAnchor] = {}
+
+    def isolated(band: list[_Line]) -> bool:
+        first = band[0].pieces[0]
+        return len(band) == 1 and all(
+            abs(p.center - first.center) <= min(p.height, first.height) / 2 for p in band[0].pieces
+        )
+
+    for index, band in enumerate(bands[:-1]):
+        if not isolated(band) or not empty.fullmatch(band[0].text):
+            continue
+        label = band[0]
+        following = bands[index + 1]
+        if not isolated(following):
+            continue
+        value = following[0]
+        combined = _Line(label.pieces + value.pieces)
+        number = _GENERIC_NUMBER.fullmatch(combined.text)
+        if number is None or not _adjacent(label, value):
+            continue
+        # A second immediately following eligible run is competing evidence, not a tie-break.
+        if index + 2 < len(bands) and any(
+            _adjacent(label, other)
+            and _GENERIC_NUMBER.fullmatch(_Line(label.pieces + other.pieces).text)
+            for other in bands[index + 2]
+        ):
+            continue
+        replacements[tuple(ref.region_id for ref in label.evidence)] = _anchor(
+            "identity",
+            combined,
+            document_type=_document_type(match["type"]),
+            number=number["number"],
+            preceding=heading,
+        )
+    return tuple(
+        replacements.get(tuple(ref.region_id for ref in anchor.evidence), anchor)
+        if anchor.kind == "unresolved"
+        else anchor
+        for anchor in anchors
+    )
 
 
 def _failure(
@@ -496,14 +559,19 @@ def check_document_boundary(
     policy: BoundaryPolicy = BOUNDARY_VERSION,
 ) -> BoundaryDecision:
     """Explicit opt-in policy; default v1 decisions and public callers are unchanged."""
-    if policy not in {BOUNDARY_VERSION, LABEL_PAIR_VERSION}:
+    scanners = {
+        BOUNDARY_VERSION: _scan,
+        LABEL_PAIR_VERSION: _scan_label_pairs,
+        VERTICAL_PAIR_VERSION: _scan_vertical_pairs,
+    }
+    if policy not in scanners:
         raise BoundaryError("invalid_boundary_policy")
     result = _check_document_boundary(
         source,
         document,
         attempt,
         observations,
-        _scan if policy == BOUNDARY_VERSION else _scan_label_pairs,
+        scanners[policy],
     )
     return result.model_copy(update={"policy_version": policy})
 

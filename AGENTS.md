@@ -451,6 +451,21 @@
   calls; v1/v2 still reject12. Vertical-v3 decision remains pending and no v3 code is authorized.
   Resolve that decision before learner permanent prepare/run; preserve all immutable inputs and
   source-only coverage. T029 stays unchecked and understanding unassessed. See T029.md.
+- Learner then approved the specific T029 vertical-v3 correction as Approve T029. The prior
+  pending-decision restriction is satisfied for that precise addendum. Design amended before
+  additive mapping.py/pipeline.py selector changes; default v1/v2 and all other scopes preserved.
+  Sixteen new boundary cases and one added manifest parameter pass;152 focused passes and static
+  Ruff/format61/mypy25 pass. Broad run1,527 passed/four real-provider exclusions with one unchanged
+  helper killpg OS PermissionError in146.44s; exact unchanged rerun passed in2.97s. These are1,528
+  passing observations across runs, not one green full run. Read-only actual v3 replay is9/12 eligible;
+  dev-003/dev-004/dev-010 OCR stay ambiguous because a nearby Date label is another candidate under
+  the existing geometry/identifier grammar. Keep all twelve cases and those failures; no tuning
+  or hidden eligibility waiver. No provider/tokenizer/OCR calls occurred.
+  Mentor new editable draft var/t029-source-plan-draft-v2.json changes only the policy selector
+  to v3; canonical plan81ce8f782b02574d6264f739452069eedca3e708251968ae16967b4401cf4d11.
+  Existing v1 draft/catalog/proofs/baseline unchanged. Learner fresh prepared-pack generation and
+  guided source-group review are next, then learner real mapping. T029 stays unchecked and actual
+  model quality/independent conceptual understanding remain unassessed. See T029.md.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,
