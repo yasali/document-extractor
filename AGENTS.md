@@ -615,3 +615,12 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   No source/test edits after that run; earlier sandbox/harness failures remain in evidence.
   Learner browser/keyboard/final review is now the only T032 closure checkpoint. Meaningful
   steps are in T032.md and the finite synthetic v3 browser is left open. T033 onward unapproved.
+
+- Learner explicitly delegated T032's remaining meaningful browser verification and accepted final
+  closure as “Approve you verify, move on” on2026-10-21. Mentor repeated live Tab/Enter Retry,
+  focused safe error, Tab continuation, Refresh/no replay and literal-source review; saved readback
+  again verifies two unchanged attempts/one candidate/19 artifact hashes and no canary request.
+  Delegated-review receipt9f05716946824493b34d60b314c51d2e6477a858039ccfdb8a67f90b0553e6c1.
+  Owned server/tab cleaned up; no source/test/provider changes at closure. T032 complete with
+  prior verification limits intact. This is mentor verification under delegation, not independent
+  learner understanding. T033 proposal is in T033.md; implementation remains unapproved.

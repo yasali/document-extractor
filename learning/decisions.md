@@ -1133,3 +1133,10 @@ separate from four excluded providers and preserved earlier failures. Stop addit
 because focused/static/browser checks and saved readback also pass. Hand off the finite synthetic
 keyboard review rather than rerunning delegated tests. Keep T032 open for learner acceptance;
 no approval of later tasks, corpus accuracy or independent mastery is inferred.
+
+
+2026-10-21 honor explicit delegation of T032 browser verification and final approval on successful
+verification. Repeat the live controlled checks and read saved journals/receipts before closure;
+do not insist the learner rerun delegated work or ask for duplicate acceptance. Distinguish mentor
+verification from independent learner explanation. Close T032 and present T033's concrete allowed/
+protected scope separately; prior task acceptance does not approve all later implementation.

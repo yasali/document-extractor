@@ -730,3 +730,10 @@ plus63 focused/static/browser checks. Retain earlier sandbox failures and the co
 race. Learner will inspect the finite keyboard drill; no final task acceptance or independent
 understanding has been observed yet. The story supports a concrete accessibility/boundary fix,
 not universal security or extraction-quality claims.
+
+
+2026-10-21 learner delegated the remaining T032 review and accepted closure if verification
+matched. Mentor repeated the live controls, verified saved state and cleaned up the owned server.
+T032 closes with1,617 deterministic passes and bounded browser evidence; prior failures remain.
+Attribute the review to mentor under delegation, not learner independent testing or mastery. Next
+T033 is a separate concrete proposal for CLI failure/capability semantics, with no implementation.

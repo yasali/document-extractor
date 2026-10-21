@@ -770,3 +770,10 @@ security claim follows from these controls; independent explanation remains unas
 Controlled browser evidence verifies literal source markup, focused safe failed-write errors and
 retained incomplete state. This is local application contract evidence; real provider accuracy
 and corpus semantic errors are separate. Learner review and independent explanation are pending.
+
+
+2026-10-21 delegated T032 final review is complete. Actual keyboard Retry focuses its safe error,
+Tab continues to a source selector and Refresh retains incomplete history without replay. Source
+script/URL/instruction content stays literal in the controlled native case.19 artifact hashes and
+two original attempts verify after browser actions. These are mentor-observed checks under explicit
+learner delegation; independent conceptual explanation and general external validity stay unassessed.

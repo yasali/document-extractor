@@ -1341,3 +1341,15 @@
   Exact links/expected behavior are in T032 evidence; no terminal rerun is required.
 - T032 remains unchecked for learner visual/keyboard/final review.31/40 closed/nine tasks remain
   including T032; T033 onward unapproved. Independent explanation remains unassessed.
+
+
+## 2026-10-21 — T032 delegated final review complete
+
+- Learner said Approve you verify, move on. Mentor repeated the meaningful browser review under
+  explicit delegation: Tab/Enter Retry, focused safe alert, Tab continuation, Refresh/no replay,
+  retained Incomplete and literal source markup/URL. No further learner command is needed.
+- Saved readback verifies the original two attempts/one candidate/19 artifact hashes and exactly
+  four manual failed POSTs with no canary. Delegated receipt recorded; owned server/tab cleaned up.
+  Closed T032 without source/test changes or redundant regression. Understanding unassessed.
+-32/40 Extract tasks closed; eight remain. Next exact step: review bounded T033 CLI exit/capability
+  proposal. No T033 implementation or provider/corpus operation is authorized yet.
