@@ -4,7 +4,7 @@ Tooling status: implemented. Learner quotes-v3 / labelled-table-v2 actual contro
 on 2026-10-21; mentor read-only receipt/source/value/process checks match. All three prior failures
 are preserved, including unlabelled table descriptions. Labelled success is scoped to that source.
 Deterministic checks use simulated counters/responses; actual control is learner-run. Neither
-certifies corpus accuracy or full Extract readiness. T026 awaits final learner review.
+certifies corpus accuracy or full Extract readiness. Learner accepted final review on 2026-10-21; T026 is complete with these limits.
 
 The approved scope and alternative are in [T026](../evidence/extract/T026.md). The adapter is
 standalone; the application still uses its existing pipeline. No automatic model fallback or
@@ -335,3 +335,11 @@ meet the cap. The saved proof is rejected for unlabelled-v1; its earlier failure
 Full hashes, source and process evidence:
 [T026 actual readback](../evidence/extract/T026.md#2026-10-21--actual-labelled-table-control-passed-readback-verified).
 Final learner review is pending. No new terminal command is needed at this checkpoint.
+
+
+## Final review accepted — 2026-10-21
+
+Learner explicitly replied **Approve T026** to accept the scoped implementation and actual result.
+T026 is complete. Preserve the labelled-only proof, the unlabelled failure, all earlier results
+and unknown backend compute-stop status. Corpus accuracy and independent mastery remain unassessed.
+No further terminal command is needed for closure; T027 requires separate scope/approval.

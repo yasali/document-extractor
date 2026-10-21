@@ -608,3 +608,9 @@ measurement supports compatibility on that labelled source; it cannot prove unla
 or general accuracy. Seeded syntax repair is distinct from recovering a real model mistake.
 A terminated/reaped client helper does not establish that the model server stopped compute.
 Learner explanation of these distinctions remains unassessed.
+
+
+2026-10-21 final T026 acceptance is a review decision on bounded implementation and measured
+labelled compatibility. It does not establish independent understanding or broader extraction
+accuracy. Preserve the distinction among software tests, the actual synthetic control and later
+corpus evaluation. Learner accepted review; conceptual explanation remains unassessed.

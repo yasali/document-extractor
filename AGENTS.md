@@ -365,6 +365,12 @@
   compute stop remains unconfirmed. READY dc448788ec12845ad67f94ef86edeb9a9643ecb47c0f13b181fa08d8339216af.
   Labelled proof is rejected for unlabelled-v1; all three earlier failed runs are unchanged.
   No corpus/pipeline/general accuracy claim. T026 awaits final learner review; T027 unapproved.
+- Learner explicitly accepted final T026 implementation/result review as Approve T026 on
+  2026-10-21. T026 is complete: 1,373 deterministic passes/static checks, learner actual labelled
+  control passed in 33.67s and readback verified. This accepts only the recorded bounded work;
+  unlabelled extraction failure, all prior results and unknown backend compute stop remain.
+  No corpus/general readiness or independent mastery claim. Closure is documentation-only;
+  T027 and later implementation require separate approval.
 - Maintain factual evidence in `docs/evidence/extract/T###.md` and the five `learning/`
   records. Keep task checkboxes open until their required verification/review is observed.
 - Local Git staging/commits are delegated; report each commit hash. Pushing, merging,
