@@ -751,3 +751,10 @@ checks. Mentor verified the disposable saved matrix and retained source/history 
 learner has one meaningful new-runtime drill to execute; this is still pending, not delegated by
 scope approval alone. Keep authorship/testing attribution accurate and make no independent learner
 mastery, actual-provider readiness or corpus-quality claim from these contract checks.
+
+
+2026-10-21 learner ran the15-case T033 CLI outcome drill; mentor verified saved members, source
+identities and retained journals read-only. Failed processing and successful inspection of that
+same failure have distinct correct exits. Three attempt histories and one proposal candidate stay
+intact, with21 artifact hashes verified. Final implementation review pending; guided execution
+and mentor diagnosis are observed, independent learner explanation is not yet demonstrated.

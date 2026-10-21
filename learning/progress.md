@@ -1377,3 +1377,15 @@
   This permanent execution is not yet observed; no provider acquisition or real OCR/model call.
 - T033 unchecked for meaningful execution/readback/final review. Later tasks unapproved;
   independent explanation remains unassessed. No additional deterministic checks are needed now.
+
+
+## 2026-10-21 — T033 learner meaningful execution and readback verified
+
+- Learner supplied the15-case all_expected_exits=true summary. Mentor read-only verification of
+  permanent var/t033-cli-outcomes-v1 confirms35 members/current code-support-lock identities,
+ 21 artifact hashes, three typed succeeded/failed/interrupted attempts and one proposal candidate.
+- Same failed attempt has processing exit1 and successful inspection exit0; page2 remains failed
+  and no candidate is invented. Cancelled owned helper receipt is terminated/reaped. Original
+  inputs and saved journal/artifact joins verify; SQLite integrity/foreign keys pass.
+- T033 now awaits only final learner implementation review. No further Terminal command or
+  redundant regression; T034 onward unapproved. Guided execution observed, explanation unassessed.

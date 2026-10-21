@@ -639,3 +639,12 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   succeeded/failed/interrupted journals; it is not learner meaningful execution. Exact new-path
   learner command is in T033.md. T033 remains open for that execution/readback/final review unless
   explicitly delegated. No permanent pack generated, actual OCR/model or corpus operation by mentor.
+
+- T033 learner meaningful15-case command executed successfully on2026-10-21. Mentor read-only
+  verification accepts permanent READY3e8219eb965b39746398ff7815766272984178c817dd6c93fb493d019dff46db:
+  all35 members/current CLI-support-lock identities,21 registered artifact hashes, three typed
+  succeeded/failed/interrupted attempts, one proposal candidate and healthy SQLite/foreign keys.
+  Processing exit1 and inspecting exit0 bind the same retained failed attempt; cancellation
+  receipt is terminated/reaped. No command/provider rerun or existing-runtime mutation by mentor.
+  Guided execution observed; independent explanation unassessed. Only final learner implementation
+  review remains before T033 closure; no more terminal checks required. T034 onward unapproved.

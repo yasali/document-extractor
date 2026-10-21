@@ -1155,3 +1155,10 @@ software evidence. Do not repeat passing checks without a new concern. Hand off 
 bounded permanent CLI outcome drill in a fresh directory; its own expected failures are preserved
 as outcomes, not corpus-quality waivers. Keep task open until meaningful execution/readback and
 final learner review or explicit delegation. No later task/provider work is authorized.
+
+
+2026-10-21 accept the learner's T033 meaningful execution after separate saved readback of35
+members,21 artifacts and current identities/journal joins. A command's exit must be read alongside
+its requested operation: inspecting an existing failed attempt can complete successfully while
+processing that document failed. Keep the task open for final implementation review only; do not
+rerun passed checks or infer extraction quality from the outcome matrix. No later task is approved.

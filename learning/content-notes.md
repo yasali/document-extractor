@@ -792,3 +792,10 @@ software matrix checks0/1/2/3/4/130 while retaining separate succeeded/failed/in
 Its overall pass reflects expected command semantics, not success of every extraction.35 member
 hashes/current source identity verify in the mentor disposable run; permanent learner run and
 independent explanation remain pending. No scorer/corpus or model-quality conclusion follows.
+
+
+2026-10-21 learner executed the permanent T033 synthetic matrix. Saved process-incomplete exit1
+and inspect-incomplete exit0 bind the same failed attempt/no candidate, illustrating successful
+inspection versus failed extraction.35 members/21 artifact hashes and current identities verify;
+cancellation's owned worker is recorded reaped/terminated. These are observed CLI/lifecycle
+contracts, not corpus accuracy, business approval or independently explained learner understanding.
