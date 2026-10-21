@@ -148,6 +148,11 @@
   45a3dd91fa2c5791c55c8433be92d18d1a9938f1e041483b8d35bfafded8e343. T026 stays open for
   genuine learner lock/diff/sync, import/identity inspection, finite actual compatibility probes
   and learner review. No T027 implementation or model readiness/mastery claim. See T026.md.
+  Learner subsequently generated the reviewed 89-package lock: tokenizers 0.23.3 and Emscripten-only
+  httpx2-jsfetch 1.0 added; no existing pin/removal/retained artifact changes. Active common-package
+  dependency edges are unchanged on Python 3.12/darwin/arm64; tokenizer wheel/tag/hash verified.
+  New lock c041113db29de99789205b725cf5e693a5caff599dbb28276aea4018daea1401 stales the old strict T024 live gate;
+  preserve historical artifacts. Learner sync/import/identity/actual probes/review remain pending.
 
 ## Collaboration and verification
 

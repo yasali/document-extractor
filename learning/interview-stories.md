@@ -490,3 +490,10 @@ observed cancelled helper disconnection and remained available; the worker was r
 client/worker cleanup, not cessation of independent model computation. Current model readiness,
 accuracy gains, actual tokenizer/backend agreement and learner independent explanation remain
 unmeasured. Lock/sync/probes and final review are still learner-owned; T026 remains open.
+
+
+2026-10-21 T026 provisioning evidence: learner generated the lock; mentor reviewed its real diff,
+platform markers and tokenizer wheel compatibility. No existing pins or artifacts changed.
+The Emscripten-only added dependency is inactive on this Mac. This demonstrates a reviewed
+resolution checkpoint, not installed native compatibility, extraction quality or independent
+learner understanding. Learner sync/import/identity/probes and implementation review remain pending.

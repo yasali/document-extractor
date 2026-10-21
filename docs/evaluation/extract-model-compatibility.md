@@ -62,7 +62,7 @@ Run each checkpoint only after the preceding output/diff has been reviewed with 
 Commands below are **terminal commands**, from the repository. Approval messages belong in chat.
 No provider/model acquisition, service start or automatic asset replacement is part of this task.
 
-### 1. Generate the genuine lock — current next step
+### 1. Generate the genuine lock — observed and reviewed
 
 ```sh
 cd /Users/Yasir.Ali/yasir_docs/document-extractor
@@ -72,12 +72,17 @@ uv lock --python 3.12 --no-python-downloads --no-build
 Send the output. The mentor inspects the real uv.lock diff, additions, retained pins and compatible
 wheels before environment synchronization. Do not use --upgrade or fabricate a lockfile.
 
+Observed 2026-10-21: learner resolved 89 packages; mentor verified two additions, no existing pin
+changes, unchanged active common-package edges on this Mac and the compatible tokenizer wheel.
+httpx2-jsfetch is Emscripten-only. Reviewed lock c041113db29de99789205b725cf5e693a5caff599dbb28276aea4018daea1401.
+Environment synchronization and native import remain pending.
+
 The current historical T024 gate binds lock
 45a3dd91fa2c5791c55c8433be92d18d1a9938f1e041483b8d35bfafded8e343. Updating it deliberately
 makes that live gate stale. Preserve the accepted audit, predictions, labels and reports. This
 task does not refresh the old review or imply it covers a different dependency environment.
 
-### 2. After lock review: install the explicit extras
+### 2. Install the explicit extras — current next step
 
 ```sh
 cd /Users/Yasir.Ali/yasir_docs/document-extractor

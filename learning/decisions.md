@@ -890,3 +890,10 @@ code/lock/profile/provider/counting identities and all linked members, not a sta
 66 new / 1,295 total deterministic passes and static checks verify these contracts with simulated
 counters/responses. Genuine learner lock/diff/sync and actual probes remain separate; no readiness
 or conceptual mastery claim. The default application and prior audit/baseline remain unchanged.
+
+
+2026-10-21 T026 lock review: accept learner-generated resolution with two additions and no existing
+pin/removal/retained artifact changes. Evaluate universal dependency markers for the target:
+Emscripten-only jsfetch is inactive; common-package active edges are unchanged on this Mac.
+Proceed to learner explicit-extra sync. Preserve historical audit meaning as the new lock stales
+its strict live gate; resolution is not installation or model readiness.

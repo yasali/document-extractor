@@ -532,3 +532,10 @@ the same amount printed as subtotal and total is not interchangeable evidence. O
 cancellation closes its I/O and reaps it; independent backend compute cessation stays unknown.
 No real model/tokenizer was used. Next is genuine learner lock generation and diff review;
 actual probes, final implementation review and independent explanation remain pending.
+
+
+2026-10-21 T026 lock checkpoint: learner generated 89 packages; mentor verified two additions,
+retained pins/artifacts and compatible tokenizer wheel. A universal lock can contain an inactive
+Emscripten-only dependency that will not install on macOS. Resolution, platform selection,
+installation, native import and actual model compatibility are separate observations. Sync/probes
+remain pending; independent conceptual explanation is not inferred.

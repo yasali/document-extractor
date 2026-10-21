@@ -902,3 +902,16 @@
   A new lock stales the old strict T024 live gate; historical audit/baseline meaning is preserved.
   T026 remains unchecked pending those observations and learner review; T027 unapproved. Learning
   checkpoint is documented, but independent explanation/mastery remains unassessed.
+
+
+## 2026-10-21 — T026 learner lock generated and reviewed
+
+- Learner resolved 89 packages in 1.72s, adding tokenizers 0.23.3 and httpx2-jsfetch 1.0. Mentor
+  genuine diff/readback verified no existing pin/removal/retained artifact changes; common-package
+  active dependency edges are unchanged on Python 3.12/darwin/arm64. jsfetch is Emscripten-only;
+  compatible tokenizer wheel/hash matches prior official metadata.
+- Reviewed new lock c041113db29de99789205b725cf5e693a5caff599dbb28276aea4018daea1401 deliberately
+  stales the old strict T024 live gate. Historical audit and negative baseline bytes are preserved.
+- No sync, actual tokenizer import, model request, source/test change or redundant tests. Next is
+  learner explicit-extra sync, then import/version, metadata inspection, actual probes and review.
+  T026 remains open; independent explanation remains unassessed.
