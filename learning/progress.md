@@ -1447,3 +1447,14 @@ permanent learner drill/readback/final review remain pending. Understanding rema
 -34/40 Extract tasks closed; six remain. T035 proposed separately: evaluate/compare the retained
   rules and model runs on the unchanged12/10 subset with all failures and policy confounders.
   No implementation or actual scoring has begun. Independent explanation remains unassessed.
+
+
+## 2026-10-22 — T035 approved; saved-input support technically verified
+
+- Implemented standalone preparation and eval/compare command receipts plus staged guide in the
+  approved new files.36 new/124 focused passes30.33s; Ruff/format67/mypy25 pass. Production, old
+  tests/scorer, profiles and lock remain unchanged. No full repository rerun claimed or needed.
+- Actual source-only preflight confirms12 joins,13 unchanged observations,57 byte-identical
+  artifact pairs and61/41 source/model member hashes. No actual independent labels/scoring/provider
+  or migration operation. Seven permanent output paths remain absent; first learner prepare step
+  is ready. T035 unchecked,34/40 complete; six remain. Independent explanation unassessed.

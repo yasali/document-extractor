@@ -839,3 +839,10 @@ T035 measures actual retained initial runs; seven accepted model proposals are s
 correct documents. Preserved source/label/scorer identities support comparison, while different
 boundary/processing policies limit attribution. No new accuracy measurement or independent
 learner explanation is claimed during proposal drafting.
+
+
+2026-10-22 T035 source preflight verifies the same13 pages and57 original/rebound artifact pairs
+without opening independent labels or scoring. Real_adapter transport identity includes three
+not-invoked cases, so retain per-case invocation outcomes. Same observations do not eliminate
+boundary/grouping/code/prompt/normalization confounders.36 new/124 focused controls pass on fabricated
+data; actual initial accuracy and independent learner explanation are still unassessed.

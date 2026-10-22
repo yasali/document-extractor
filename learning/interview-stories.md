@@ -798,3 +798,11 @@ verification. Closed the reporting task with scorer semantics and failed-control
 Proposed T035 for actual retained initial rules/model reports, preserving failures and stating
 confounders rather than promising improvement. No new tests or evaluation occurred at closure;
 independent learner mastery remains unassessed.
+
+
+2026-10-22 T035 approved and bounded saved-input operator implemented with36 new/124 focused
+passes and static checks. Read-only source preflight verifies12 prediction joins,13 pages and57
+byte-identical artifact pairs. Independent labels are read only by explicit learner-side preparation
+after saved extraction; no label access or actual scoring in mentor implementation. Kept transport
+identity separate from invocation evidence. Meaningful execution/review and independent explanation
+remain pending; no model improvement claim is made.

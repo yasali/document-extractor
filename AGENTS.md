@@ -705,3 +705,16 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   Concrete unapproved T035 proposal is docs/evidence/extract/T035.md: bounded saved-input support
   and documentation only, fixed12/10 cases, preserved predictions/labels/scorer and explicit policy
   confounders. No T035 code, actual scoring, label-body access, provider run or later task authorized.
+
+
+- Learner explicitly approved T035 on2026-10-22. New standalone test_baseline_accounting.py and
+  initial-comparison guide implement separate saved-input preparation and finite CLI receipt
+  support; no production/old-test/scorer/config/lock changes.36 new controls and124 focused passes
+  in30.33s, Ruff/format67/mypy25 pass. Source-only readback verifies61/41 saved run members,
+  12 typed model joins,13 unchanged observations and57 byte-identical artifact pairs; no actual
+  dataset/label bodies, scoring, OCR/model or migrations accessed/run by mentor. Meaningful
+  preparation/eval/compare remain learner-run unless expressly delegated; seven output paths absent.
+  First executable preparation command is docs/evaluation/extract-initial-comparison.md checkpoint1.
+  T035 stays open for observed preparation/reports/comparisons, field/row review and final approval;
+  T036 onward unapproved. Independent conceptual explanation unassessed. See T035.md for hashes,
+  fixture/diagnostic limitations and scope. No subagents or corpus expansion authorized.

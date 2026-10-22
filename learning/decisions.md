@@ -1205,3 +1205,11 @@ using byte-identical existing model predictions and rules development expectatio
 learner-side preparation and T034 reporting. Compare fixed source observations while recording
 boundary/code/normalization differences as confounders. Do not rerun extraction, change labels
 or attribute every delta to the model. T035 remains unapproved; no measured scoring added.
+
+
+2026-10-22 implement approved T035 only as standalone saved-input preparation/command support and
+comparison documentation, preserving production and original tests. Derive manifest mode/code/config
+from saved model provenance; copy labels and predictions unchanged. Preserve per-case invocation
+records separately from transport kind. Verify copied artifact bytes directly: pipeline-emitted
+artifact lists do not inventory historical rebound objects.36 new/124 focused passes and static
+checks establish software contracts; meaningful label-consuming preparation remains learner-run.
