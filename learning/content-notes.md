@@ -954,3 +954,15 @@ semantic correctness, geometry and approval boundaries remains unassessed.
 T036 handoff: JSON schema output can verify interface shape without inspecting evaluation
 values. A valid schema or externally supplied attestation alone does not prove that an
 independent review occurred; actual reviewer actions and trust limits remain explicit.
+
+
+T041 shows classification and mapping are separate. Existing vertical-v3 recognizes40 digital
+source boundaries, but the legacy colon-only mapper still rejects their supplier headings.
+The new source-association policy constructs35 structures, retaining five unresolved cases.
+Geometry, typed shape and plausible field role remain distinct from independently scored meaning.
+
+
+T041 final regression verifies controlled software behavior across1,880 passing tests. It does
+not fill the excluded real-provider or independent corpus gates. The diagnostic retains four
+Total labels with no native-text value and one unresolved multi-page structure instead of
+using hidden generator facts or dropping content.

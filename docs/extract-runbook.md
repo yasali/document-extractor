@@ -44,7 +44,7 @@ uv run --locked --no-sync extract-workbench serve --help
 | doctor | Optional `--config`; metadata/asset hashes only, no storage initialization or inference |
 | fixtures | `--split dev`, optional new `--output` under var; reviewed initial 12 generator only |
 | ingest | `--file`, optional rules config; valid container is not a classified business document |
-| process | `--document UUID --config PATH`, optional `--retry-of UUID`; public native rules only |
+| process | `--document UUID --config PATH`, optional `--retry-of UUID` and `--native-layout legacy|stacked-v1`; public native rules only |
 | inspect | `--document UUID`, optional `--attempt UUID`; history/diagnostics and any proposal |
 | serve | Optional `--config`, `--port`; loopback browser/API; default 8001 |
 | eval | `--input PATH --config PATH --split dev|smoke --output NEW_PATH`; saved predictions only |
@@ -129,6 +129,37 @@ prints an initial attempt line followed by the final result; its output is JSON 
 JSON object. Inspect prints one JSON object. All fields remain proposals; printed 999.00 stays
 999.00, with no arithmetic verdict or business approval. Arbitrary real documents can still fail.
 On an ingest/config error, inspect that error before continuing; never substitute a guessed UUID.
+
+## Opt-in stacked native fields
+
+After ingestion into the fresh interactive scratch runtime above, select the new policy explicitly:
+
+```sh
+uv run --locked --no-sync extract-workbench process \
+  --document "$T039_DOCUMENT_ID" --config configs/extract-rules.toml \
+  --native-layout stacked-v1 \
+  --database var/t039-interactive-v1/journal.sqlite \
+  --artifacts var/t039-interactive-v1/files
+```
+
+Use the same terminal where the preceding ingestion derived `T039_DOCUMENT_ID`. This command
+creates a new attempt; old attempts remain available. The synthetic inline control also works
+under this policy. Arbitrary documents can still fail with exit1. Omission of `--native-layout`
+(or explicit `legacy`) preserves the original mapper. Invalid policy names exit2 before storage.
+The flag is a `process` CLI option, not an API request field or browser Start/Retry setting.
+
+Stacked-v1 associates explicit labels with unique nearby values. It preserves printed totals,
+missing/zero tax, unresolved dates/currencies and row order. Supplier headings inferred from
+layout carry `inferred_supplier_heading` warnings. Non-field prose retained after totals carries
+`unmapped_source_context`; inspect those source regions. Competing values/headings, unsupported
+content and incomplete pages do not become a successful subset. This remains native-only: no
+OCR/model is enabled. A successful proposal is not a correctness or approval decision.
+
+T041 verifies the full CLI/owned-worker path on new synthetic controls. Its separate all80
+saved-observation diagnostic constructs35 proposals, with40 incomplete native inputs, four
+unresolved field values and one unsupported split value. No gold labels were read, no scorer
+ran, and no candidates were published by that diagnostic. Original0/80 and0/10 scored baselines
+and their runtimes remain unchanged. See [T041 evidence](evidence/extract/T041.md).
 
 ## Browser preview and progress
 

@@ -913,3 +913,15 @@ review and learner acceptance; no independent teach-back or milestone completion
 T036/T040 continuation: mentor prepared a hash-bound independent-review handoff and checked
 three schema commands without seeing gold values or generating held-out layouts. Record this
 as preparation and delegated engineering review; independent audit and mastery remain pending.
+
+
+T041 — After zero-candidate native measurement, mentor diagnosed separate boundary/layout
+failures using saved source observations. Learner approved an explicit opt-in repair. Mentor
+implemented/verified source-backed associations and preserved original failures/labels/defaults.
+Replay constructs35 structures without claiming semantic accuracy; independent learner ownership
+and real corpus quality remain unassessed. Full regression/final implementation review pending.
+
+
+T041 technical work is verified:1,880 deterministic passes/four real-provider exclusions and
+static checks. The explicit CLI control succeeds with retained source evidence and immutable
+retry history. Mentor execution, final learner review pending; no independent mastery claim.

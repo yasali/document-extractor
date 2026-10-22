@@ -19,6 +19,12 @@ The protected evaluation split and independent label-value audit remain incomple
 working prototype with recorded limitations, not an accepted Extract milestone or production tool.
 See the [development measurement](docs/evaluation/extract-development-audit.md).
 
+The opt-in `process --native-layout stacked-v1` path supports labelled stacked native fields
+and a conservatively inferred supplier heading, with source-backed findings. Its T041 saved-text
+diagnostic constructs 35 proposals across the same 80 cases; 40 lack usable native pages and
+five still fail mapping. This is not a new scored accuracy result. See the
+[stacked-layout instructions](docs/extract-runbook.md#opt-in-stacked-native-fields).
+
 ## Start here
 
 From the repository root, with its existing Python 3.12 environment:

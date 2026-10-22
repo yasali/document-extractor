@@ -38,6 +38,7 @@ from extraction_workbench.mapping import RulesMapper, RulesMappingError, RulesMa
 
 WORKER_VERSION = "extract-owned-worker-v1"
 AUDITED_WORKER_VERSION = "extract-owned-audited-rules-worker-v1"
+STACKED_WORKER_VERSION = "extract-owned-stacked-rules-worker-v1"
 # Cleanup is separate from the processing deadline and bounded even after leader exit.
 _TERM_GRACE_SECONDS = 0.2
 _KILL_GRACE_SECONDS = 1.0
@@ -105,6 +106,15 @@ class RulesRequest(StrictRecord):
     observations: tuple[PageObservation, ...]
 
 
+class StackedRulesRequest(StrictRecord):
+    operation: Literal["stacked_rules"]
+    source: SourceObject
+    document: Document
+    attempt: Attempt
+    profile: ProcessingProfile
+    observations: tuple[PageObservation, ...]
+
+
 class AuditedRulesRequest(StrictRecord):
     operation: Literal["audited_rules"]
     source: SourceObject
@@ -148,7 +158,7 @@ class ErrorReply(StrictRecord):
     observed_value: int | None
 
 
-Request = NativeRequest | RulesRequest | AuditedRulesRequest
+Request = NativeRequest | RulesRequest | AuditedRulesRequest | StackedRulesRequest
 Reply = NativeReply | RulesReply | ErrorReply
 # Pydantic accepts discriminated Annotated unions at runtime; its static constructor is narrower.
 _REQUEST: TypeAdapter[Request] = TypeAdapter(Annotated[Request, Field(discriminator="operation")])  # type: ignore[arg-type]
@@ -382,6 +392,13 @@ class OwnedWorker:
 
 
 def _execute(request: Request) -> Reply:
+    if isinstance(request, StackedRulesRequest):
+        return RulesReply(
+            kind="rules",
+            result=RulesMapper(request.profile, native_layout="stacked-v1").map(
+                request.source, request.document, request.attempt, request.observations
+            ),
+        )
     if isinstance(request, AuditedRulesRequest):
         try:
             audited_result = RulesMapper(request.profile, audit=request.audit).map(

@@ -75,6 +75,7 @@ from extraction_workbench.mapping import (
     BOUNDARY_VERSION,
     LABEL_PAIR_VERSION,
     RULES_VERSION,
+    STACKED_RULES_VERSION,
     VERTICAL_PAIR_VERSION,
     BoundaryPolicy,
     MappedModelUnit,
@@ -106,6 +107,7 @@ from extraction_workbench.storage import Journal, JournalError
 from extraction_workbench.tracing import TraceRecorder, build_manifest
 from extraction_workbench.worker import (
     AUDITED_WORKER_VERSION,
+    STACKED_WORKER_VERSION,
     WORKER_VERSION,
     AuditedRulesRequest,
     ErrorReply,
@@ -117,11 +119,13 @@ from extraction_workbench.worker import (
     Request,
     RulesReply,
     RulesRequest,
+    StackedRulesRequest,
     WorkerError,
     WorkerReceipt,
 )
 
 PIPELINE_VERSION = "extract-native-pipeline-v1"
+STACKED_PIPELINE_VERSION = "extract-stacked-native-pipeline-v1"
 _ROLES = (
     "vendor_name",
     "document_number",
@@ -199,7 +203,10 @@ def _manifest(
     *,
     pipeline_version: str = PIPELINE_VERSION,
     audit: AuditAuthorization | None = None,
+    stacked: bool = False,
 ) -> VersionManifest:
+    if stacked and audit is not None:
+        raise PipelineError("invalid_pipeline_request")
     if audit is not None:
         verify_audit(audit, profile)
         if (
@@ -222,9 +229,17 @@ def _manifest(
             version="/".join(
                 (
                     pipeline_version,
-                    AUDITED_WORKER_VERSION if audit is not None else WORKER_VERSION,
-                    AUDITED_RULES_VERSION if audit is not None else RULES_VERSION,
-                    BOUNDARY_VERSION,
+                    STACKED_WORKER_VERSION
+                    if stacked
+                    else AUDITED_WORKER_VERSION
+                    if audit is not None
+                    else WORKER_VERSION,
+                    STACKED_RULES_VERSION
+                    if stacked
+                    else AUDITED_RULES_VERSION
+                    if audit is not None
+                    else RULES_VERSION,
+                    VERTICAL_PAIR_VERSION if stacked else BOUNDARY_VERSION,
                 )
             ),
             content_sha256=code.hexdigest(),
@@ -701,6 +716,11 @@ class NativePipeline:
             if not isinstance(reply, RulesReply):
                 raise WorkerError("invalid_worker_response")
             mapped = reply.result
+            if self.pipeline_version == STACKED_PIPELINE_VERSION and (
+                mapped.rules_version != STACKED_RULES_VERSION
+                or mapped.boundary.policy_version != VERTICAL_PAIR_VERSION
+            ):
+                raise WorkerError("invalid_worker_response")
             if (
                 mapped.source_sha256,
                 mapped.document_id,
@@ -1000,6 +1020,34 @@ class NativePipeline:
                 error=None,
             )
             for p in pages
+        )
+
+
+class StackedNativePipeline(NativePipeline):
+    """Explicit native-layout policy; API/UI and omitted CLI option remain legacy."""
+
+    pipeline_version = STACKED_PIPELINE_VERSION
+
+    def _version_manifest(self, profile: ProcessingProfile) -> VersionManifest:
+        return _manifest(
+            profile, self.project_root, pipeline_version=self.pipeline_version, stacked=True
+        )
+
+    def _rules_request(
+        self,
+        source: SourceObject,
+        document: Document,
+        attempt: Attempt,
+        profile: ProcessingProfile,
+        observations: tuple[PageObservation, ...],
+    ) -> Request:
+        return StackedRulesRequest(
+            operation="stacked_rules",
+            source=source,
+            document=document,
+            attempt=attempt,
+            profile=profile,
+            observations=observations,
         )
 
 

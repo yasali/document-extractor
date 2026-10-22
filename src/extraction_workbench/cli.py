@@ -91,6 +91,12 @@ def _parser() -> argparse.ArgumentParser:
     process.add_argument("--document", type=UUID, required=True)
     process.add_argument("--config", type=Path, required=True)
     process.add_argument("--retry-of", type=UUID)
+    process.add_argument(
+        "--native-layout",
+        choices=("legacy", "stacked-v1"),
+        default="legacy",
+        help="Explicit native rules layout policy (default: legacy; no OCR/model fallback)",
+    )
     inspect = commands.add_parser("inspect", help="Inspect proposal/diagnostic records")
     inspect.add_argument("--document", type=UUID, required=True)
     inspect.add_argument("--attempt", type=UUID)
@@ -187,6 +193,10 @@ def _execute(args: argparse.Namespace) -> int:
         if not installed:
             raise fail("provider_unavailable", exit_code=3)
     with Workbench(args.database, args.artifacts, (profile,)) as service:
+        if args.command == "process" and args.native_layout == "stacked-v1":
+            from extraction_workbench.pipeline import StackedNativePipeline
+
+            service.pipeline = StackedNativePipeline(service.journal, service.files)
         if args.command == "ingest":
             with args.file.open("rb") as stream:
                 _print(

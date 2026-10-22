@@ -238,3 +238,32 @@ are explicit differences/confounders, not required identical. Missing resource m
 with coverage counts. Incompatible identities return2 and reasons/no deltas; corrupt/read/hash
 failures return1; a completed compatible comparison returns0 even for a worse candidate. No new
 accuracy pass, approval or semantic evidence certification follows.
+
+
+## Approved T041 — opt-in stacked native mapping (2026-10-22)
+
+Learner approved T041. Add `StackedNativePipeline` and a distinct owned `stacked_rules` worker
+operation using `extract-stacked-native-rules-v1`; public `process --native-layout stacked-v1`
+selects it explicitly. Omission uses the existing legacy pipeline; API/UI remain unchanged.
+Manifest code identities bind stacked pipeline/worker/rules and the existing vertical-v3 boundary.
+Profiles, dependencies, public candidate contracts and labels stay unchanged. No automatic
+OCR/model fallback.
+
+Pair explicit header labels with a unique source run on the same baseline to the right or
+immediately below. Same-baseline centers differ by at most half the smaller text height; gap
+is at most twelve text heights. Below-value left edges differ by at most two text heights and
+vertical gap is at most three heights. Reject competing associations and shared value runs;
+never choose by expected value. Inline labels retain exact source spans. A label with no unique
+value fails explicitly. Roles normalize through the existing normalizer.
+
+An unlabelled supplier requires exactly one alphabetic multiword heading before the first
+explicit field/table, within four text heights of the unique business-type heading. Preserve
+source evidence and a warning about inferred role. Multiple candidates reject. Unknown nonnumeric
+prose after totals can be retained as context only with an evidence-bearing warning; label-like,
+numeric, monetary and table content is not silently reclassified as prose. Keep full region
+coverage, old table/continuation assembly, missing/zero/unreadable/ambiguous semantics and printed
+amounts. Existing old policies, tests, corpora, profiles, gates and failed runs are protected.
+
+Use independent synthetic layouts for new tests and the existing deterministic/static checks.
+Replay all80 saved native observations without reading expected labels or publishing candidates.
+No full corpus accuracy claim or actual provider inference follows from this diagnosis.

@@ -1000,3 +1000,13 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   schema commands/hash/anchor joins. No new account/system setup, private path, label access,
   provider call, fake acceptance or corpus generation. Original independent gates remain open;
   no development-only scope amendment was inferred. Workflow remains removed; no push.
+
+
+- Learner explicitly approved T041 on2026-10-22. Implemented opt-in stacked-v1 native policy
+  within mapping.py/worker.py/pipeline.py/cli.py, two new test files and named records/guides;
+  plan/interfaces amended first. Legacy defaults/API/UI and protected labels/scorer/profiles/
+  dependencies/old tests/runs stay intact.37 new focused cases pass; Ruff/format72/mypy26 pass;
+  full regression1,880 passed/four real-provider exclusions in289.19s. Final learner review
+  pending. All80 saved-observation diagnostic constructs35 proposal structures,
+  retains40 unusable native cases/four missing-value/one split-value failures; not scored or
+  published. Independent mastery and T036/T040 gates remain unassessed/open. No workflow/push.

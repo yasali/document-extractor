@@ -673,3 +673,12 @@ The following is a verbatim snapshot of the approved [data-model.md](data-model.
 > it silently after failures. Semantic evidence support is a distinct inspected measure.
 
 </details>
+
+
+## Approved native-layout repair
+
+- [ ] T041 Implement opt-in stacked native field mapping and CLI selection. Implemented and technically verified:37 new cases,1,880 full deterministic passes/four real-provider exclusions in289.19s; Ruff/format72/mypy26 pass. Saved-observation diagnostic constructs35 structures and retains45 failures; no accuracy score or candidate publication. Final learner review pending. Explicit learner
+  approval: “Approve T041” on2026-10-22. Requirements EXT-001, EXT-008–013, EXT-015–019,
+  EXT-021–024. Design/alternative, allowed files, protected artifacts, verification and learning
+  checkpoint: `docs/evidence/extract/T041.md`; approved plan/interfaces addendum. Preserve legacy
+  behavior, labels, previous baselines and all original T036/T040 gates. No workflow automation.

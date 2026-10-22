@@ -1329,3 +1329,14 @@ or authorize remediation. T036 and T040 remain unchecked; 38/40 tasks closed.
 2026-10-22 prepare a concrete independent-review handoff while retaining original T036/T040
 requirements. “Move on” resumes work; it does not silently select a smaller delivery scope or
 make fabricated independent receipts acceptable. Workflow deletion remains in force.
+
+
+2026-10-22 T041: add explicit stacked-v1 instead of changing legacy recognition. Use unique
+geometric source associations and warnings for inferred supplier/context roles. Keep failed
+page/value/row cases;35 constructed structures are not35 verified-correct documents. Preserve
+all old labels/reports/expectations and do not refresh historical provider gates.
+
+
+T041 software verification accepted as mentor evidence:1,880 passed in one deterministic run,
+four real-provider exclusions, static checks pass. Keep task final review distinct from scope
+approval; do not call the35 diagnostic structures an independently verified accuracy score.

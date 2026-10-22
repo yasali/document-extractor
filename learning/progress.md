@@ -1886,3 +1886,21 @@ explains actual external receipts required for full assembly. Three existing sch
 public file/READY hashes and links/anchors verified by mentor. No corpus/label/provider operation
 ran. Independent audit/protected40/learner explanation remain unobserved; tasks remain open.
 The full-scope next step requires actual independent receipts, not more mentor-generated output.
+
+
+## 2026-10-22 — T041 approved native layout repair
+
+Implemented opt-in stacked-v1 source associations with versioned owned worker/pipeline and CLI
+selection. Default API/UI/omitted CLI remain legacy.37 new focused cases pass; earlier relevant
+207-case boundary/rules/continuation group passes; Ruff/72-file format/mypy26 pass. Full regression
+pending. Mentor saved-observation replay retains all80:35 structures mapped,40 unusable native
+inputs and five explicit mapping failures. Original scored reports are unchanged; no gold labels
+or real OCR/model were used. Learner approved implementation scope; final review and independent
+conceptual explanation remain pending. T036/T040 remain open; workflow remains removed.
+
+
+T041 final technical results:1,880 full deterministic passes/four real-provider exclusions in
+289.19s in one invocation,37 new focused passes and Ruff/format72/mypy26 pass. No failure retry
+or old-test waiver. Source paths restricted to the four approved modules; local links/shell
+syntax/CLI help and diagnostic code/member/input hashes verified. Mentor checks complete; final
+learner implementation review remains pending. No further test command is needed now.

@@ -579,6 +579,7 @@ def check_document_boundary(
 # T015 is a separate pure rules stage. The T014 grammar/functions above remain unchanged.
 RULES_VERSION: Final = "extract-native-rules-v2"
 AUDITED_RULES_VERSION: Final = "extract-audited-ocr-rules-v1"
+STACKED_RULES_VERSION: Final = "extract-stacked-native-rules-v1"
 CoveragePurpose = Literal["field", "heading", "context", "table_header", "row"]
 _SCALAR_HEADER_ROLES: tuple[Role, ...] = (
     "document_number",
@@ -675,7 +676,10 @@ class RulesProposal(StrictRecord):
 
 class RulesMappingResult(StrictRecord):
     rules_version: Literal[
-        "extract-native-rules-v1", "extract-native-rules-v2", "extract-audited-ocr-rules-v1"
+        "extract-native-rules-v1",
+        "extract-native-rules-v2",
+        "extract-audited-ocr-rules-v1",
+        "extract-stacked-native-rules-v1",
     ]
     configuration_sha256: Sha256
     pipeline_id: Sha256
@@ -775,6 +779,191 @@ def _metadata(line: _Line) -> tuple[Role | None, tuple[int, int] | None, Coverag
     if _CONTEXT_LINE.fullmatch(text):
         return None, None, "context"
     return None
+
+
+# Stacked-v1 association is opt-in; the legacy metadata grammar stays frozen.
+_Metadata = tuple[Role | None, tuple[int, int] | None, CoveragePurpose]
+_EMPTY_NUMBER = re.compile(rf"(?:(?:document\s+)?{_LABEL})\s*:?", re.I)
+_STACKED_INLINE = re.compile(
+    r"(?P<label>vendor|supplier|(?:document |invoice |quotation )?date|currency|sub-?total|tax|vat|"
+    r"(?:grand )?total)\s+(?P<value>\S.*)",
+    re.I,
+)
+_CONTEXT_PROSE = re.compile(r"[A-Za-z][A-Za-z ,.'()\-]*")
+_FIELD_WORD = re.compile(
+    r"\b(?:vendor|supplier|date|currency|number|invoice|quotation|quote|subtotal|total|tax|vat|"
+    r"quantity|price|amount|discount|balance|charge|payment)\b",
+    re.I,
+)
+
+
+def _line_key(line: _Line) -> tuple[UUID, ...]:
+    return tuple(p.reference.region_id for p in line.pieces)
+
+
+def _empty_role(line: _Line) -> Role | None:
+    text = _rule_text(line).strip().rstrip(":").strip()
+    if _EMPTY_NUMBER.fullmatch(text):
+        return "document_number"
+    return _HEADER_ROLES.get(text.lower())
+
+
+def _inline_metadata(line: _Line) -> _Metadata | None:
+    known = _metadata(line)
+    if known is not None:
+        if known[1] is not None and known[1][0] == known[1][1]:
+            return None  # An empty label needs a real source value, never an invented one.
+        return known
+    match = _STACKED_INLINE.fullmatch(_rule_text(line))
+    if match:
+        return _HEADER_ROLES[match["label"].lower()], match.span("value"), "field"
+    return None
+
+
+def _stacked_metadata(
+    lines: tuple[_Line, ...], page: PageObservation
+) -> tuple[dict[tuple[UUID, ...], _Metadata], tuple[Finding, ...]]:
+    """Associate source lines without editing text, regions, tokens, or trusted geometry.
+
+    Bounds are relative to actual text heights. Neither normalization nor a corpus expectation
+    breaks a geometric tie. Every accepted non-field interpretation has inspectable coverage.
+    """
+    metadata = {
+        _line_key(line): meta for line in lines if (meta := _inline_metadata(line)) is not None
+    }
+    findings: list[Finding] = []
+    labels = [(line, role) for line in lines if (role := _empty_role(line)) is not None]
+    table_keys = {
+        _line_key(segment)
+        for band in _rule_bands(lines)
+        if _TABLE_LINE.fullmatch(_rule_text(band.line))
+        for segment in band.segments
+    }
+    label_keys = {_line_key(line) for line, _ in labels}
+    claimed: set[tuple[UUID, ...]] = set()
+    original_keys = set(metadata)
+
+    def finding(code: str, refs: tuple[EvidenceReference, ...], role: Role | None) -> None:
+        findings.append(
+            Finding(
+                code=code,
+                severity="info" if code == "stacked_field_association" else "warning",
+                field_paths=(role,) if role is not None else (),
+                page_numbers=(page.page_number,),
+                evidence=refs,
+                explanation={
+                    "stacked_field_association": (
+                        "Field role is associated with explicit printed label geometry."
+                    ),
+                    "inferred_supplier_heading": (
+                        "Supplier role is inferred from a unique heading; inspect its source."
+                    ),
+                    "unmapped_source_context": (
+                        "Non-field prose is retained as context; its meaning is not validated."
+                    ),
+                }[code],
+            )
+        )
+
+    for label, role in labels:
+        candidates = []
+        a = label.pieces[0]
+        for value in lines:
+            key = _line_key(value)
+            if key in label_keys or key in table_keys or key in original_keys:
+                continue
+            b = value.pieces[0]
+            height = max(a.height, b.height)
+            same_baseline = all(
+                abs(p.center - a.center) <= min(p.height, a.height) / 2 for p in value.pieces
+            )
+            right = same_baseline and 0 <= b.left - label.pieces[-1].right <= 12 * height
+            below = (
+                0 <= b.top - max(p.bottom for p in label.pieces) <= 3 * height
+                and abs(b.left - a.left) <= 2 * height
+            )
+            if right or below:
+                candidates.append(value)
+        if len(candidates) != 1:
+            raise RulesMappingError(
+                "ambiguous_field_pair" if candidates else "unresolved_field_value",
+                evidence=label.evidence + tuple(r for c in candidates for r in c.evidence),
+            )
+        value = candidates[0]
+        key = _line_key(value)
+        if key in claimed:
+            raise RulesMappingError(
+                "ambiguous_field_pair", evidence=label.evidence + value.evidence
+            )
+        claimed.add(key)
+        metadata[_line_key(label)] = (None, None, "context")
+        metadata[key] = (role, (0, len(_rule_text(value))), "field")
+        finding("stacked_field_association", label.evidence + value.evidence, role)
+
+    # A repeated supplier may occur on each page, but must be unique on that page.
+    # A label/value line, table cell or unknown body line cannot be selected as a supplier.
+    first_field = min(
+        (
+            p.top
+            for line in lines
+            if _line_key(line) in metadata and metadata[_line_key(line)][2] == "field"
+            for p in line.pieces
+        ),
+        default=float("inf"),
+    )
+    # Empty labels are context after association, but still bound the heading area.
+    first_field = (
+        min(first_field, *(line.pieces[0].top for line, _ in labels)) if labels else first_field
+    )
+    headings = [line for line in lines if _HEADING.fullmatch(line.text)]
+    supplier_candidates = [
+        line
+        for line in lines
+        if _line_key(line) not in metadata
+        and _line_key(line) not in table_keys
+        and max(p.bottom for p in line.pieces) <= first_field
+    ]
+    if supplier_candidates:
+        if len(supplier_candidates) != 1:
+            raise RulesMappingError(
+                "ambiguous_supplier_heading",
+                evidence=tuple(r for line in supplier_candidates for r in line.evidence),
+            )
+        supplier = supplier_candidates[0]
+        text = _rule_text(supplier)
+        if (
+            len(headings) == 1
+            and len(text.split()) >= 2
+            and _CONTEXT_PROSE.fullmatch(text)
+            and not _FIELD_WORD.search(text)
+            and abs(supplier.pieces[0].center - headings[0].pieces[0].center)
+            <= 4 * max(supplier.pieces[0].height, headings[0].pieces[0].height)
+            and not any(meta[0] == "vendor_name" for meta in metadata.values())
+        ):
+            metadata[_line_key(supplier)] = ("vendor_name", (0, len(text)), "field")
+            finding("inferred_supplier_heading", supplier.evidence, "vendor_name")
+
+    total_bottom = max(
+        (
+            max(p.bottom for p in line.pieces)
+            for line in lines
+            if metadata.get(_line_key(line), (None, None, "context"))[0] == "printed_total"
+        ),
+        default=float("inf"),
+    )
+    for line in lines:
+        key, text = _line_key(line), _rule_text(line)
+        if (
+            key not in metadata
+            and key not in table_keys
+            and line.pieces[0].top > total_bottom
+            and len(text.split()) >= 3
+            and _CONTEXT_PROSE.fullmatch(text)
+            and not _FIELD_WORD.search(text)
+        ):
+            metadata[key] = (None, None, "context")
+            finding("unmapped_source_context", line.evidence, None)
+    return metadata, tuple(findings)
 
 
 def _columns(
@@ -933,12 +1122,17 @@ class RulesMapper:
 
     profile: ProcessingProfile
     audit: AuditAuthorization | None = None
+    native_layout: Literal["legacy", "stacked-v1"] = "legacy"
     _normalizer: Normalizer = dataclass_field(init=False, repr=False)
 
     def __post_init__(self) -> None:
         try:
             selected = ProcessingProfile.model_validate(self.profile)
-            if selected.mode != "rules":
+            if (
+                selected.mode != "rules"
+                or self.native_layout not in {"legacy", "stacked-v1"}
+                or (self.audit is not None and self.native_layout != "legacy")
+            ):
                 raise RulesMappingError("invalid_rules_profile")
             object.__setattr__(self, "profile", selected)
             object.__setattr__(
@@ -956,7 +1150,13 @@ class RulesMapper:
                 raise RulesMappingError("audit_gate_rejected") from None
 
     @property
-    def rules_version(self) -> Literal["extract-native-rules-v2", "extract-audited-ocr-rules-v1"]:
+    def rules_version(
+        self,
+    ) -> Literal[
+        "extract-native-rules-v2", "extract-audited-ocr-rules-v1", "extract-stacked-native-rules-v1"
+    ]:
+        if self.native_layout == "stacked-v1":
+            return STACKED_RULES_VERSION
         return AUDITED_RULES_VERSION if self.audit is not None else RULES_VERSION
 
     def _text(
@@ -1035,7 +1235,15 @@ class RulesMapper:
             )
             resolver = EvidenceResolver(source, document, attempt, observations)
             pages = tuple(sorted(observations, key=lambda p: p.page_number))
-            boundary = check_document_boundary(source, document, attempt, observations)
+            boundary = check_document_boundary(
+                source,
+                document,
+                attempt,
+                observations,
+                policy=VERTICAL_PAIR_VERSION
+                if self.native_layout == "stacked-v1"
+                else BOUNDARY_VERSION,
+            )
         except (ValueError, TypeError):
             raise RulesMappingError("invalid_evidence") from None
         if (
@@ -1101,6 +1309,10 @@ class RulesMapper:
                 lines, problem = _lines(source, page, resolver)
                 if problem:
                     raise RulesMappingError(problem)
+                overrides: dict[tuple[UUID, ...], _Metadata] = {}
+                if self.native_layout == "stacked-v1":
+                    overrides, associations = _stacked_metadata(lines, page)
+                    findings.extend(associations)
                 token_index = {t.token_id: t for t in page.tokens}
                 tokens_by_region: dict[UUID, list[UUID]] = {r.region_id: [] for r in page.regions}
                 for token in page.tokens:
@@ -1115,9 +1327,13 @@ class RulesMapper:
                         assembly.table_header(line, page.page_number)
                         classified = [(line, "table_header")]
                     else:
-                        metadata = [_metadata(segment) for segment in band.segments]
+                        metadata = [
+                            overrides.get(_line_key(segment), _metadata(segment))
+                            for segment in band.segments
+                        ]
                         if columns is not None and (
-                            any(m is None for m in metadata) or len(band.segments) > 1
+                            any(m is None for m in metadata)
+                            or (len(band.segments) > 1 and self.native_layout == "legacy")
                         ):
                             assembly.row(
                                 line, _row_sources(line, columns, resolver), page.page_number

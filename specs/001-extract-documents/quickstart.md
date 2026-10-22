@@ -97,3 +97,13 @@ and independent-label gates, SC-007 and full Extract readiness remain open.
 See the [runbook](../../docs/extract-runbook.md) for fresh setup, exact command arguments, browser
 preview, manual retry, cancellation, evaluation references and troubleshooting. No automatic
 recovery, approval, correction commit or final export is available.
+
+
+## Optional stacked native layout
+
+`process --native-layout stacked-v1` is an explicit CLI policy for stacked field labels and
+conservatively inferred supplier headings. Omission preserves legacy behavior; browser actions
+still use legacy rules. Follow the runbook's [fresh-scratch example](../../docs/extract-runbook.md#opt-in-stacked-native-fields).
+Verified synthetic controls succeed; the80-case saved-text replay constructs35 proposals without
+scoring them. Original scored baselines, protected evaluation and semantic-quality gaps remain
+unchanged. This option does not enable OCR/model processing or approval.
