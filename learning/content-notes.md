@@ -932,3 +932,8 @@ T039 command verification needs actual prerequisites and output identity, not an
 example. Process prints a start record and final result as JSON lines; inspect returns a JSON
 object and can succeed while showing a failed extraction. A fresh scratch runtime and linked
 retry keep sealed evidence intact; relative paths must be resolved for ArtifactStore.
+
+
+T039 review accepted2026-10-22:an operation's documented exit and retained IDs can be verified
+without claiming independent understanding or general extraction accuracy. Final operator-guide
+acceptance is separate from the later milestone readiness review and its unresolved gates.

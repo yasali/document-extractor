@@ -1790,3 +1790,25 @@ needed solely to repeat verified controls or to fabricate conceptual mastery. T0
 unchecked until that review;37/40 closed. T036/SC-007 deferred/unmet, T040 unapproved, native
 corpus exact0/80 and0/10/undefined support unchanged. This synthetic lifecycle proof is not an
 extraction-quality improvement.
+
+
+## 2026-10-22 — Final learner guide review accepted; T039 complete
+
+Learner explicitly replied “Approve T039” after the operator-guide review and verified fresh
+fifteen-case walkthrough. Close T039 within its documented native-operator scope. Implementation
+387adcb and saved-readback record74d677f are accepted. README/quickstart/runbook links, command
+syntax, corrected scratch initializer and temporary linked-retry rehearsal are verified; learner
+actual15-case run and35-member/21-artifact/journal readback match the declared outcomes.
+
+The exact native inspection helper was mentor-executed read-only on returned identities; the
+learner's walkthrough includes inspection of its retained failed attempt. Interactive scratch
+initialization/retry remain temporary mentor verification, not an independently executed learner
+browser session. Review acceptance is not independent conceptual mastery. No further local
+command or regression rerun is required solely for this documentation-only closure.
+
+38/40 tasks are closed. T036 evaluation preparation/access/independent-label gates stay deferred/
+unmet; T040 final evidence review/teach-back is separately unapproved and remains open. Native
+corpus exact0/80 and0/10, undefined semantic support, unmeasured hosted CI and full milestone
+readiness gaps remain unchanged. No release, push, new provider/corpus work, existing runtime
+migration or account/system setup is authorized. Task approval does not approve the Extract
+milestone or later Validate/Review/Evolve work.

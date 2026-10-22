@@ -1306,3 +1306,9 @@ control and explicit fresh scratch initialization; do not mutate sealed drill/au
 browser actions. Resolve artifact roots to absolute paths after the documented initializer's
 rehearsal caught a locator error. Keep UUIDs derived from receipts and retries linked to actual
 history. Preserve unsupported app/provider behavior and negative corpus evidence.
+
+
+2026-10-22 accept explicit final T039 learner guide review and close the documentation task.
+Retain the distinction between learner15-case execution and mentor native/helper/temporary retry
+verification.38/40 closed; T036 and T040 remain open. Operator documentation approval does not
+certify real-document accuracy or waive missing independent evaluation/milestone gates.

@@ -954,3 +954,14 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   rerun; interactive scratch remains temporary mentor verification only. Final learner guide
   review pending; no extra command needed. T039 unchecked,37/40 closed; T036/SC-007 open and
   T040 unapproved. Independent understanding unassessed; negative corpus results unchanged.
+
+
+- Learner explicitly accepted final T039 operator-guide review with “Approve T039” on2026-10-22.
+  T039 complete:implementation387adcb/readback74d677f accepted, documented command syntax and
+  temporary scratch retry verified, actual learner15-case run/35 files/21 artifacts/journal
+  outcomes verified. Native helper inspection is mentor read-only verification; learner drill
+  includes failed-attempt inspection. Independent learner/browser mastery is not inferred.
+  38/40 closed; open T036 and T040. Protected/independent-label/SC-007 gates deferred/unmet,
+  native exact0/80 and0/10/undefined support and unmeasured hosted CI unchanged. T040 is next
+  separately scoped final review, not automatically authorized or eligible for full completion
+  with missing gates. Local closure commit authorized; no push/release/system/account changes.
