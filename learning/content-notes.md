@@ -853,3 +853,10 @@ proposals, five failed outcomes and26 retained calls are provenance, not field a
 attempted cases and three not_invoked cases remain distinct under real_adapter transport. Unknown
 usage remains unknown; actual independent-label bodies stay outside ordinary mentor readback.
 Next scoring will supply measured denominators. Independent learner explanation is unassessed.
+
+
+2026-10-22 T035 measured model fields95/200 dev and75/160 smoke coexist with exact0/12 and0/10.
+Seven/five accepted proposals all have vendor mismatches. Dev-012's Returned/Delivery omit the
+rest of printed descriptions; frozen row correspondence counts two unmatched predicted rows,
+eight unsupported filled fields and a larger field denominator. This metric is distinct from
+independently audited hallucination. Source text and valid references still need full field meaning.

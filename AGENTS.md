@@ -730,3 +730,14 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   Six report/comparison paths absent; next learner step is four separate checkpoint2 eval commands.
   T035 unchecked pending measured reports/comparisons, field/row inspection and final review;
   independent explanation unassessed and T036 onward unapproved.
+
+
+- T035 learner four-report execution observed on2026-10-22, all exits1 with published reports.
+  Mentor readback verifies40 permitted member bodies/hashes across88 declared members;48 expected
+  hash entries remain metadata-only (no dataset/label bodies). All12/10 cases, saved predictions,
+  nested receipts, current identities and empty waiver policies match; no scorer/provider rerun.
+  Rules exact0/12 and0/10; model exact0/12 and0/10, field95/200 and75/160, processing7/12 and5/10.
+  Model dev unsupported8 derive from dev-012's two unmatched shortened-description rows; retain
+  expanded denominator200 and source diagnosis. Mentor field/row inspection and trace IDs recorded
+  in the guide; independent explanation/semantic audit unassessed. Two comparisons remain learner-
+  run, roots absent. T035 unchecked pending those measured results/final review; T036 unapproved.

@@ -813,3 +813,10 @@ member bodies and unchanged13 expected-member declared hashes, historical model 
 and provenance, preserving the independent-label boundary. READY and12/10 counts match. This
 preparation checkpoint establishes no new accuracy; four reports/two comparisons and guided
 discrepancy review remain. No scorer/provider rerun or independent learner mastery claim.
+
+
+2026-10-22 learner produced four complete T035 reports; mentor verified saved identities/metrics
+without opening independent labels or rerunning the scorer. Model yielded partial field gains
+with zero complete correct documents; traced a shortened supplier name and shortened row labels
+to source/call identities. Preserved expanded denominators and failures rather than adjusting
+matching policy. Actual comparison operations and final review remain; understanding unassessed.

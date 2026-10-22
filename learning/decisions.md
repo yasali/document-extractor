@@ -1220,3 +1220,11 @@ Compare declared hashes of actual independent dataset/labels without opening the
 context; verify permitted manifest/prediction/provenance bodies and exact T029 prediction bytes.
 Input preparation is not a quality score. Proceed to learner-run four saved-input reports with
 all failures retained; do not infer correctness from seven succeeded processing states.
+
+
+2026-10-22 accept the four T035 learner report executions after guarded saved readback, preserving
+all12/10 cases and actual exit1. Record model field95/200 alongside exact0/12, keeping the eight
+additional dev fields from unmatched row predictions. Source inspection explains incomplete
+vendor and row descriptions without changing labels or the matcher. Retain undefined rules
+row precision and unknown usage; differing timing/policy scopes prevent causal speed/model claims.
+Two learner-run comparisons are next; no new source/testing work is needed for this readback.

@@ -1468,3 +1468,14 @@ permanent learner drill/readback/final review remain pending. Understanding rema
   current support/lock identities agree. Seven proposals/five failures remain, accuracy unscored.
 - No source/test edits or provider/scorer reruns. Next: learner four eval commands, then readback
   before two comparisons. T035 open;34/40 tasks closed. Independent explanation unassessed.
+
+
+## 2026-10-22 — T035 learner four reports and source diagnosis verified
+
+- All four commands publish complete reports with exit1.40 readable hashes/88 declared members,
+ 48 expected-member metadata identities and complete12/10 source/prediction/trace joins verify.
+- Model exact0/12 and0/10; field95/200 and75/160; processing7/12 and5/10. Rules exact0/12 and0/10.
+  Eight model dev unsupported filled fields arise from two unmatched shortened-description rows.
+  Vendor incompleteness and row correspondence explained against permitted source text/traces.
+- No scorer/provider rerun or code/test change; token usage unknown and timing scopes differ.
+  Two learner comparisons/final review remain. T035 open; independent explanation unassessed.
