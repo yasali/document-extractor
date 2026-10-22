@@ -896,3 +896,11 @@ opening independent actual label JSON. Boxes enclosing visible values and consis
 continuations establish a source/overlay visual result. They do not show whether stored expected
 values/statuses are semantically correct. Accepted delegated review and label-value audit require
 separate evidence; no independent learner conceptual explanation was demonstrated.
+
+
+2026-10-22 T037 content note: an80-case batch can complete with every extraction failed, and an
+empty semantic queue must retain an undefined support rate. Document count, terminal processing,
+field correctness, mechanically valid references and manually judged semantic support are distinct.
+Interrupted/unknown publication leaves missing predictions while the dataset denominator remains80.
+Development progress can continue with an explicitly deferred independent evaluation gate; it cannot
+claim that gate passed. No account/system setup is required for this development measurement.

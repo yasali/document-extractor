@@ -1266,3 +1266,18 @@ and learner preauthorization. Keep receipt scope explicit: visual source/box agr
 independent actual label-value verification. Do not fabricate combined labels_and_overlays_reviewed
 acceptance or claim120-source/access readiness. Preserve the actual corpus and create a separate
 hash-bound source-only review pack; independent labels/protected contents stay outside context.
+
+
+2026-10-22 follow learner decision to decline account/system setup and continue development.
+Keep protected40/access and independent label-value auditing explicitly deferred/unmet; adjust
+T037 dependency to the accepted80-source/source-overlay checkpoint without declaring SC-007 passed.
+Measure frozen explicit native behavior, preserving scanned failures; an opt-in existing routed
+entry is separately identified and never substitutes silently. Separate unchanged expectation
+projection/scoring from source-only semantic decisions.43 new/259 focused software controls and
+actual read-only preflight are not a measured80-source quality result or independent mastery.
+
+
+2026-10-22 learner explicitly approved “T037 and commit” against the named concrete verified
+implementation. Retry the direct local commit with that authorization, preserving the earlier
+automatic-review rejection as history. Keep meaningful extraction/scoring learner-run and
+T037 unchecked until its actual measurement and semantic review are complete.

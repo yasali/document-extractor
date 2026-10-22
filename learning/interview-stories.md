@@ -855,3 +855,11 @@ independent conceptual explanation remain pending; do not present full120 readin
 verified overlay pixels/hashes and found no visual defects, with learner authorization/approval.
 Source/overlay checkpoint accepted. This is delegated mentor evidence, not learner-independent
 label audit, concept mastery or real protected40/access readiness. Full T036 remains incomplete.
+
+
+2026-10-22 T037 candidate story, assisted implementation only: responded to learner scope decision
+by deferring system/protected setup transparently and implementing explicit80-case measurement
+without changing the frozen scorer or historical baselines.43 new/259 focused software controls
+cover complete failure/cancellation accounting, separate projection and explicit semantic review;
+actual source-only preflight passes. Full80-case results and independent understanding remain
+unmeasured. Do not present a deferred SC-007 gate, simulated outcomes or null support as success.

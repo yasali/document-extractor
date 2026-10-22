@@ -92,7 +92,14 @@ source IDs, identify the reviewer with a non-sensitive identifier, set actual UT
 operator rejects an unreviewed, incomplete, duplicated or wrong-manifest receipt. Never change the
 immutable generation root or manufacture acceptance from passing tests.
 
-## Protected preparation requires a real separate boundary
+## Protected preparation — deferred by learner direction
+
+On2026-10-22 the learner declined account/system setup and instructed moving on with development.
+The following design remains an unmet future requirement, not a current setup request. Do not
+repeat account/environment questions or request private paths. Development-only T037 may proceed
+from the accepted80-source checkpoint; SC-007/full milestone remain open.
+
+### Retained future boundary design
 
 Choose and control an environment that this ordinary coding session cannot read, for example a
 separate offline computer with no shared filesystem. A different folder, ignored file or another
@@ -180,7 +187,8 @@ included in T036.
   inspection and learner approval; review READY
   c2183a59608960185eb1f74e16502a05a091e38b39c85d1e7f56409b58617b0b.
 - Independent observable-label-value audit: not performed; full-development receipt not created.
-- Actual restricted forty-source preparation/private-provenance digest: not observed.
+- Actual restricted forty-source preparation/private-provenance digest: deferred/unmet by learner
+  instruction; no account or system setup requested.
 - Actual canary/policy receipt and public boundary attestation: not observed.
 - Actual combined public manifest/READY and tracked measured provenance: not published.
 - Final T036 review: pending. Independent conceptual explanation: unassessed.

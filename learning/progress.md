@@ -1538,3 +1538,30 @@ permanent learner drill/readback/final review remain pending. Understanding rema
   Restricted40/access/public-export evidence pending; environment availability question pending.
   T036/SC-007 open;35/40 closed; T037 unapproved; independent understanding unassessed. No source/
   test/provider/scorer/generator changes or reruns; original corpus untouched.
+
+
+## 2026-10-22 — Learner declined system setup; T037 development continuation implemented
+
+- Stop account/environment setup/questions. Protected40/access and independent label-value audit
+  are deferred/unmet; SC-007/full readiness remain open. T037 development-only dependency now uses
+  accepted T03680-source/source-overlay checkpoint under explicit learner direction to move on.
+- Mentor new standalone execution/preparation/scoring/semantic-audit support:43 new/259 focused
+  passes63.63s; Ruff/70-file formatting and strict26-source mypy pass. Retained new assertion/helper
+  errors corrected without old-test/scorer changes. One owned native test attempt; other inputs
+  fabricated temporary controls. Actual read-only80/10 preflight succeeds; actual full batch and
+  scores are unmeasured. First learner native80 command ready; no provider acquisition/system/
+  corpus/profile/old-source changes. T036/T037 open;35/40 closed; T038 unapproved; mastery unassessed.
+
+
+- T037 local commit was subsequently rejected by automatic approval review: unapproved T037 on
+  protected/default main. No commit created or bypass attempted. Staged runner/guide remain
+  technically verified; explicit named T037/local-commit approval requested before retry/execution.
+
+
+## 2026-10-22 — Explicit T037 implementation and local-commit approval
+
+- Learner answered “Approve T037 and commit” to the named implementation/local-commit question.
+  This resolves the earlier automatic-review authorization gap; direct local commit is now
+  authorized, with no push. Code and 259 focused/static results are unchanged.
+- Actual eighty-case execution/scoring/semantic audit remain pending learner execution; T037
+  remains open. Protected/system work remains deferred; no new account or approval question.

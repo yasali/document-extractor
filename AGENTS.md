@@ -809,3 +809,39 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   restricted40 preparation/access/public-export and independent label audit remain pending;
   environment availability asked without private paths/content. T036/SC-007 open, T037 onward
   unapproved; learner independent understanding unassessed.
+
+
+- On2026-10-22 learner explicitly declined account/system setup and instructed moving on with work.
+  Stop account/environment questions and setup instructions. No system changes were made. Preserve
+  accepted T03680-source/85-page development/source-overlay evidence; protected40/access and
+  independent label-value audit are deferred/unmet, not passed. SC-007/full milestone remain open.
+  User-directed dependency adjustment permits development-only T037 from that accepted checkpoint.
+  New test_development_accounting.py and extract-development-audit.md implement explicit native/
+  routed80-case execution, separate frozen expectation preparation/reporting and source-only
+  semantic audit with explicit decisions. No production source/old tests/profile/lock/scorer/labels
+  or prior runs changed.43 new/259 focused passes63.63s plus Ruff/format70/mypy26 pass; one finite
+  owned native test attempt, otherwise fabricated temporary controls. No meaningful80-source
+  batch/OCR/model/scoring occurred. Read-only actual preflight verifies pinned80/10 corpus READY
+  ce932373169a82e03007a7f6963066fde12a274028847ddc9d77e769ed1b69e3 without label bodies/provider.
+  First learner native80 command is ready; meaningful execution remains learner-run unless explicitly
+  delegated. Retain every failed/unexecuted/unknown-publication case and all80 scorer denominator;
+  no expected-error waiver, historical12-to80 relabeling, hidden fallback or audited-gate refresh.
+  Value/status correctness and semantic support remain separate; zero-field audit is not100%.
+  T036/T037 unchecked;35/40 closed; T038 onward unapproved; independent explanation unassessed.
+
+
+- T037 draft staging succeeded, but automatic approval review rejected its local commit because
+  it classified T037 as unapproved and main as protected/default. No commit was created. Do not
+  bypass via a branch/indirect execution or retry without explicit named T037/local-commit approval.
+  Ask once against the concrete verified runner/guide (259 focused passes/static checks); preserve
+  staged changes. Actual80-case batch remains learner-run after that authorization. No renewed
+  account/environment request; protected/system scope remains deferred.
+
+
+- On 2026-10-22 the learner explicitly answered the named task/commit question: “Approve T037
+  and commit”. This resolves the authorization gap in the previous automatic-review rejection.
+  Commit the verified T037 implementation locally on main; no push. No further task approval
+  or account/system questions are needed for this authorized scope. Actual eighty-case batch,
+  separate scoring and semantic review remain learner-run and pending; T037 stays unchecked.
+  The 259 focused/static checks and code are unchanged; protected/system work stays deferred,
+  SC-007 open and T038 onward unapproved.
