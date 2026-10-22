@@ -827,3 +827,10 @@ matching policy. Actual comparison operations and final review remain; understan
 expanded row denominator, and documented concrete vendor/row errors with source traces. Readback
 used permitted reports without independent label bodies or scorer/provider reruns. Only final
 review remains; no independent learner explanation or controlled model-improvement claim.
+
+
+2026-10-22 learner accepted T035 with source-backed error explanations and preserved negative
+results. Closed without redundant tests or source changes. Found that editing the initial
+fixture module would invalidate its frozen whole-file reference; proposed a separate T036 corpus
+module and copy-preserved lineage before requesting implementation approval. No held-out layout
+or private path was accessed. Independent explanation and protected preparation remain unassessed.

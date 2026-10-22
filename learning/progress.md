@@ -1490,3 +1490,13 @@ permanent learner drill/readback/final review remain pending. Understanding rema
 - Preparation/four scores/two comparisons and mentor field/row source diagnosis are observed.
   No provider/scorer/command rerun, label-body access, code/test changes or redundant tests.
   Only final T035 learner review remains;34/40 tasks closed. Independent explanation unassessed.
+
+
+## 2026-10-22 — T035 complete; T036 proposed
+
+- Learner accepted final review as Approve T035. Closed after preparation/four scores/two
+  comparisons and verified source/metric evidence; negative exact results and confounders retained.
+-35/40 tasks closed; five remain. T036 proposal uses a new corpus module because the initial
+  reference binds fixtures.py bytes. Preserve initial12/10; prepare80 development and externally
+  restricted40 protected sources with actual boundary evidence. No implementation/generation or
+  protected path/template lookup. Guided execution observed; independent explanation unassessed.

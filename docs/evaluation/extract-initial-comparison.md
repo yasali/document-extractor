@@ -1,10 +1,10 @@
 # Initial saved rules/model comparison — T035
 
-**Status, 2026-10-22**: T035 approved; operator support and synthetic controls implemented.
-Learner preparation and all four saved-input reports are verified. Both methods retain0/12
-development and0/10 smoke exact-document correctness. Individual model fields/rows have measured
-correct outcomes, with failures and unsupported fills retained. Both learner-run comparisons and mentor readback are verified;
-only final learner implementation review remains; no full readiness or causal model-improvement claim is made.
+**Status, 2026-10-22**: T035 complete after explicit final learner approval, **Approve T035**.
+Learner preparation, four scores and two comparisons plus mentor saved/source readback are verified.
+Both methods retain0/12 development and0/10 smoke exact-document correctness. Measured individual
+model fields/rows, failures, unsupported fills and policy/timing confounders remain documented.
+Task acceptance does not establish full readiness, isolated model improvement or independent mastery.
 
 ## Frozen experiment and attribution limits
 
@@ -270,6 +270,6 @@ a guided source diagnosis, not an independent learner explanation or full semant
 
 Quality remains not_assessed; no acceptance threshold, held-out result or business approval is
 created. Guided execution/mentor explanation are distinct from independent learner understanding.
-All required meaningful command executions and mentor saved/source reviews are observed. Only
-final learner implementation review remains before T035 closure; no more Terminal checks are
-required. Independent conceptual explanation remains unassessed. T036 is outside this task.
+All required meaningful command executions and mentor saved/source reviews are observed. Learner
+accepted final review as Approve T035 on2026-10-22, completing the task. No further Terminal checks
+are required. Independent conceptual explanation remains unassessed. T036 requires its own approval.

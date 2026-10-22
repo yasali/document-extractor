@@ -867,3 +867,10 @@ denominator fields from unmatched predicted rows; smoke field+75 has unchanged d
 Baseline row precision is undefined0/0, so its ratio delta is null. Different mapper-schema, lock,
 source-plan and processing versions remain provenance even with frozen scoring dataset/labels.
 Measured partial agreement and comparison completion do not establish ready extraction or mastery.
+
+
+2026-10-22 T035 final review accepted; measuring a negative baseline completes the comparison
+task without repairing extraction accuracy. Next proposed T036 expands the benchmark only after
+initial inspection. Original generator identity and initial bytes stay fixed. Protected-layout
+preparation must occur outside ordinary readable context, with public hashes/counts and actual
+access-control evidence. No expanded dataset or enforced boundary exists merely from this plan.

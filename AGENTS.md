@@ -753,3 +753,14 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   provider rerun, source/test change or repeated regression. Only final learner review remains;
   no more Terminal checks required, T035 unchecked and T036 onward unapproved. Guided execution/
   mentor diagnosis observed; independent explanation and comprehensive semantic support unassessed.
+
+
+- Learner accepted final T035 review as Approve T035 on2026-10-22. T035 complete after learner
+  preparation/four scores/two comparisons and mentor saved/source readback. Exact0/12 and0/10,
+  partial field95/200 and75/160, dev unsupported8, preserved failures/unknowns/confounders remain;
+  no full readiness or mastery claim. No repeated checks/source/runtime changes at closure.
+ 35/40 tasks closed; five remain. Concrete unapproved T036 proposal is T036.md. It proposes new
+  corpus.py while protecting fixtures.py (whole-file hash bound by initial reference), preserves
+  initial12/10 bytes and requires actual80 development plus independently prepared40 protected
+  records and access-boundary evidence. No T036 code/generation, protected path lookup, new tests,
+  private context operation, model/scorer change or later implementation authorized by T035 review.

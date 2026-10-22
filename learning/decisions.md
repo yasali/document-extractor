@@ -1235,3 +1235,10 @@ and all saved metric/slice/case deltas. Operation0 means comparison completed; e
 remains zero while field counts rise and dev row-union denominator grows. Preserve null baseline
 precision/token deltas and policy/version/timing confounders. No isolated model-effect or speed
 claim follows. All execution/readback checkpoints complete; await final task review only.
+
+
+2026-10-22 close T035 on explicit final learner acceptance, keeping zero exact correctness and
+partial-field measurements distinct. Propose T036 in new corpus.py: initial fixtures.py is itself
+hash-bound, so leave it/reference/tests unchanged and copy-preserve initial lineage. Require
+actual restricted protected preparation and public boundary attestation before120/80–40 readiness;
+a folder or synthetic test cannot substitute. T036 remains unapproved; no private path is sought.
