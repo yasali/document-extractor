@@ -1294,3 +1294,8 @@ core+dev only and explicit real-provider exclusions. Preserve existing marker se
 project-only build exception. Fetch history required by existing audit controls. Keep1840 broad
 passes plus three permission-rerun passes separate from a green full invocation and from any
 actual hosted run. No CI result can waive T037's zero-success extraction or open SC-007 gates.
+
+
+2026-10-22 accept explicit final T038 learner review and close its workflow/local-verification
+task. Preserve the three permission reruns and unmeasured hosted bootstrap rather than claiming
+a successful GitHub run.37/40 closed; T036/SC-007 and T039/T040 remain open. No readiness waiver.

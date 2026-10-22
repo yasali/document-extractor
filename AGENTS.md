@@ -916,3 +916,13 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   No real model/OCR, runtime/corpus work, system/account setup, push or dispatch. Hosted bootstrap
   and CI run remain unmeasured. Final learner review pending; T038 unchecked,36/40 closed.
   No redundant local rerun is needed; T036/SC-007 stay open and T039 onward unapproved.
+
+
+- Learner explicitly accepted final T038 review with “Approve T038” on2026-10-22. T038 complete
+  within its workflow/local-verification scope; implementation780ec8c accepted. Preserve1840
+  broad passes plus three permission-rerun passes/four real-provider exclusions and static checks
+  as distinct from a single green full invocation or hosted CI. No actual GitHub/bootstrap run,
+  push/dispatch, real-provider or extraction-quality claim.37/40 closed; open T036, T039, T040.
+  T036/SC-007 deferred/unmet; native exact0/80 and0/10/undefined support unchanged. T039/T040
+  implementation separately unapproved; independent explanation unassessed. Local closure commit
+  remains authorized; no further confirmation is needed to close T038 itself.

@@ -1708,3 +1708,21 @@ conceptual mastery remains unassessed. No push, release or system/account change
 - T038 implementation ready for final learner review; still unchecked,36/40 closed. T036/SC-007
   deferred/unmet; T039 onward unapproved. Exact0/80 and0/10/undefined support unchanged.
   Guided approval/mentor verification recorded; independent understanding remains unassessed.
+
+
+## 2026-10-22 — Final learner review accepted; T038 complete
+
+Learner explicitly replied “Approve T038” to the concrete workflow/verification review. Close
+T038 within its approved deterministic-CI configuration and local-verification scope. Workflow
+implementation commit780ec8c is accepted; existing strict provider markers and all protected
+source/tests/lock/profiles/actual artifacts remain unchanged. Local evidence remains1840 broad
+passes plus three passing sandbox-permitted fixture reruns, four real-provider exclusions and
+Ruff/format70/mypy26 checks. Do not recast these as one green full invocation or hosted execution.
+
+No actual GitHub runner/bootstrap receipt exists; no push/dispatch or hosted success is implied
+by this review. Fresh core-only hosted setup and real-provider/extraction-quality gates remain
+separate. T037 exact0/80 and0/10 and undefined semantic support are unchanged; native recognition
+remains unresolved. T036 protected/access/independent-label gates and SC-007 remain deferred/unmet.
+37/40 tasks are closed; open tasks are T036, T039 and T040. T039/T040 implementation is separately
+unapproved. Independent learner conceptual explanation remains unassessed. No further local
+regression is needed for this documentation-only approval record.
