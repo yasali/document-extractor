@@ -3,7 +3,9 @@
 Date: 2026-10-22. Requirements: EXT-021–022, SC-007. T036 is approved and its tooling is
 implemented. Learner80-source preparation and mentor saved hash/lineage readback are verified.
 Mentor source/overlay review of all85 pages is accepted under explicit learner delegation and
-approval. Independent label-value audit and restricted40 preparation/access evidence remain pending. T037 is not authorized.
+approval. Independent label-value audit and restricted40 preparation/access evidence remain pending.
+T037 development-only measurement is now complete; T036 remains open. The
+[independent-review handoff](extract-independent-review-handoff.md) lists the outstanding inputs.
 
 ## Current measured state
 

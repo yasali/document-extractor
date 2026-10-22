@@ -1324,3 +1324,8 @@ readiness. No invented accuracy threshold or waived protected/independent-learni
 2026-10-22 record learner acceptance of the T040 open-gap report. Preserve its keep-open
 disposition and all missing gates; approval does not convert unknown evidence into a pass
 or authorize remediation. T036 and T040 remain unchecked; 38/40 tasks closed.
+
+
+2026-10-22 prepare a concrete independent-review handoff while retaining original T036/T040
+requirements. “Move on” resumes work; it does not silently select a smaller delivery scope or
+make fabricated independent receipts acceptable. Workflow deletion remains in force.

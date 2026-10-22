@@ -949,3 +949,8 @@ substitute for semantic, protected-corpus or independently demonstrated learning
 T040 report accepted on 2026-10-22. Acceptance of an evidence assessment can coexist with an
 open milestone. The learner's approval acknowledges the report; independent explanation of
 semantic correctness, geometry and approval boundaries remains unassessed.
+
+
+T036 handoff: JSON schema output can verify interface shape without inspecting evaluation
+values. A valid schema or externally supplied attestation alone does not prove that an
+independent review occurred; actual reviewer actions and trust limits remain explicit.

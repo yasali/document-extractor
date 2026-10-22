@@ -993,3 +993,10 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   Workflow removed; T038 automation is withdrawn. Historical verification/approval records
   remain provenance only. Keep checks local; do not restore or add GitHub Actions automation
   without an explicit new user request. No push/dispatch or application-code change included.
+
+
+- On 2026-10-22 user said “move on” after workflow removal/email discussion. Resumed T036/T040
+  by preparing docs/evaluation/extract-independent-review-handoff.md and verifying three public
+  schema commands/hash/anchor joins. No new account/system setup, private path, label access,
+  provider call, fake acceptance or corpus generation. Original independent gates remain open;
+  no development-only scope amendment was inferred. Workflow remains removed; no push.

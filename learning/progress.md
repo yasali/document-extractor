@@ -1877,3 +1877,12 @@ User explicitly requested deletion of checks.yml. Removed the workflow and its c
 operator-guide links; recorded T038 as withdrawn. Local check commands and historical
 verification remain. Verified file absence and documentation diff; no application tests rerun.
 No workflow restoration, replacement, push or dispatch is authorized.
+
+
+## 2026-10-22 — Remaining-task handoff prepared
+
+Resumed T036/T040 at learner direction. Independent-review handoff now pins public inputs and
+explains actual external receipts required for full assembly. Three existing schema commands,
+public file/READY hashes and links/anchors verified by mentor. No corpus/label/provider operation
+ran. Independent audit/protected40/learner explanation remain unobserved; tasks remain open.
+The full-scope next step requires actual independent receipts, not more mentor-generated output.

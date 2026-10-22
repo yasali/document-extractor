@@ -908,3 +908,8 @@ milestone/task remains open and independent teach-back is pending, not supplied 
 T040 review acceptance — 2026-10-22. Learner accepted the mentor's open-gap assessment,
 retaining failed/unknown results and 38/40 closed tasks. Describe this as assisted evidence
 review and learner acceptance; no independent teach-back or milestone completion is claimed.
+
+
+T036/T040 continuation: mentor prepared a hash-bound independent-review handoff and checked
+three schema commands without seeing gold values or generating held-out layouts. Record this
+as preparation and delegated engineering review; independent audit and mastery remain pending.
