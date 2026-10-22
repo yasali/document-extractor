@@ -1726,3 +1726,24 @@ remains unresolved. T036 protected/access/independent-label gates and SC-007 rem
 37/40 tasks are closed; open tasks are T036, T039 and T040. T039/T040 implementation is separately
 unapproved. Independent learner conceptual explanation remains unassessed. No further local
 regression is needed for this documentation-only approval record.
+
+
+## 2026-10-22 — T039 approved; implemented operator documentation rehearsed
+
+- Learner approved the next named T039 after T038 closure. Updated README and quickstart; added
+  runbook with fresh core setup prerequisites, actual native-only commands, explicit scratch
+  migration, ingestion/processing/inspection, source preview and linked retry/interruption.
+  Sealed evidence packs are kept distinct from interactive storage; later approval/export/recovery
+  and public OCR/model selection remain unavailable. Negative80/10 and SC-007 gaps are explicit.
+- Read-only help/doctor match implementation;26 local links/12 bash blocks/two Python blocks pass.
+  Mentor new-doc command rehearsal used temporary synthetic paths:existing15-case lifecycle drill
+  passes; actual-receipt inspection0; first initializer failed on relative artifact root. Corrected
+  docs only to absolute resolved root, then fresh migration/ingest/process/inspect/linked retry
+  passed, two attempts/four successful reaped workers and printed999.00 retained. Reusing init
+  rejects before migration; earlier pack hashes unchanged. Original partial rehearsal preserved.
+- No application/test/config/lock or prior actual run changed. T038 broad regression remains the
+  relevant unchanged-code evidence; no repeat solely for prose. Live server coverage is retained
+  from T038, with no new browser/hosted run claimed. Permanent T039 learner outputs absent.
+- Next is learner quickstart15-case command and read-only identity inspection/readback; T039 final
+  review pending.37/40 closed; T036/SC-007 deferred/unmet, T040 unapproved. Independent explanation
+  unassessed; mentor temporary rehearsal is not learner execution or quality improvement.

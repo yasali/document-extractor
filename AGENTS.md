@@ -926,3 +926,18 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   T036/SC-007 deferred/unmet; native exact0/80 and0/10/undefined support unchanged. T039/T040
   implementation separately unapproved; independent explanation unassessed. Local closure commit
   remains authorized; no further confirmation is needed to close T038 itself.
+
+
+- After T038 closure the learner replied “approve” to next named T039 operator documentation
+  on2026-10-22. T039 approved; allowed README/quickstart/new runbook and scoped records only.
+  Replaced stale future-only commands with actual native CLI, explicit fresh storage, source
+  preview, linked retry/interruption, separate evaluation/provider evidence and current gaps.
+  Mentor metadata/help and documentation checks pass (26 links/12 shell/two Python blocks).
+  Temporary15-case synthetic drill/receipt-derived inspection passed. Initial draft initializer
+  failed relative ArtifactStore path; docs now resolve absolute root, corrected fresh disposable
+  migration/ingest/process/inspect/retry passes with two linked attempts/four reaped workers.
+  Reused initializer rejects before migration; old temporary pack hashes unchanged. Source/tests/
+  profiles/lock/actual old evidence unchanged. No full regression repeated for prose changes.
+  No OCR/model or corpus call, existing runtime migration, system/account setup or hosted
+  execution. Learner var/t039-operator-smoke-v1 and interactive root absent; learner walkthrough/
+  inspection/final review next.37/40 closed; T039 unchecked; T036/SC-007 open and T040 unapproved.

@@ -926,3 +926,9 @@ Local sandbox socket/process denials and narrow permission reruns must remain vi
 T038 review accepted2026-10-22:workflow configuration can be accepted with locally verified
 contract/fault checks while actual hosted execution remains unmeasured. That distinction does
 not change provider readiness or the negative development-extraction result.
+
+
+T039 command verification needs actual prerequisites and output identity, not an old design
+example. Process prints a start record and final result as JSON lines; inspect returns a JSON
+object and can succeed while showing a failed extraction. A fresh scratch runtime and linked
+retry keep sealed evidence intact; relative paths must be resolved for ArtifactStore.

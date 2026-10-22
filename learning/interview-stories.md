@@ -883,3 +883,10 @@ Mentor implementation/verification under learner task approval; independent expl
 T038 final learner review accepted2026-10-22. The completed deliverable is the pinned workflow
 and its local verification, including three permission-dependent fixture reruns. No hosted run
 has happened. Keep that limit explicit when describing the work; independent mastery unassessed.
+
+
+T039 — Replaced future-only operator examples with implemented commands and preserved honest
+limits. A temporary rehearsal exposed a relative artifact-root bug in the draft initializer;
+corrected the documentation and verified fresh native processing plus a linked retry without
+changing application code. Learner permanent walkthrough/final review pending; independent
+understanding unassessed and no extraction-quality improvement inferred.

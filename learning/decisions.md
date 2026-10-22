@@ -1299,3 +1299,10 @@ actual hosted run. No CI result can waive T037's zero-success extraction or open
 2026-10-22 accept explicit final T038 learner review and close its workflow/local-verification
 task. Preserve the three permission reruns and unmeasured hosted bootstrap rather than claiming
 a successful GitHub run.37/40 closed; T036/SC-007 and T039/T040 remain open. No readiness waiver.
+
+
+2026-10-22 implement T039 as documentation of existing supported behavior. Use the fixed native
+control and explicit fresh scratch initialization; do not mutate sealed drill/audit journals for
+browser actions. Resolve artifact roots to absolute paths after the documented initializer's
+rehearsal caught a locator error. Keep UUIDs derived from receipts and retries linked to actual
+history. Preserve unsupported app/provider behavior and negative corpus evidence.
