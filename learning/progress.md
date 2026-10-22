@@ -1458,3 +1458,13 @@ permanent learner drill/readback/final review remain pending. Understanding rema
   artifact pairs and61/41 source/model member hashes. No actual independent labels/scoring/provider
   or migration operation. Seven permanent output paths remain absent; first learner prepare step
   is ready. T035 unchecked,34/40 complete; six remain. Independent explanation unassessed.
+
+
+## 2026-10-22 — T035 learner preparation and metadata readback verified
+
+- Learner prepared12 cases/ten smoke members; READY7214746820ec34674c7ec8b94305a8e628c195a816feb87aef6bfa21242e65de
+  matches. Mentor verified three permitted members and13 unchanged expected-member declared hashes,
+  preserving the actual-label-body boundary. Predictions match original T029 bytes; provenance and
+  current support/lock identities agree. Seven proposals/five failures remain, accuracy unscored.
+- No source/test edits or provider/scorer reruns. Next: learner four eval commands, then readback
+  before two comparisons. T035 open;34/40 tasks closed. Independent explanation unassessed.

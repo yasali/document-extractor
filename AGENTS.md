@@ -718,3 +718,15 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   T035 stays open for observed preparation/reports/comparisons, field/row review and final approval;
   T036 onward unapproved. Independent conceptual explanation unassessed. See T035.md for hashes,
   fixture/diagnostic limitations and scope. No subagents or corpus expansion authorized.
+
+
+- T035 learner preparation executed on2026-10-22; mentor read-only metadata accepts READY
+  7214746820ec34674c7ec8b94305a8e628c195a816feb87aef6bfa21242e65de.16 declared members:
+  three allowed member contents/hashes verify; dataset/twelve-label declared digests match frozen
+  T024 inventory without mentor opening/re-hashing their bodies. Prediction bytes exactly match
+  T029; dataset/source/plan/config/code/support/lock joins agree.12 cases,10 smoke members,
+  seven succeeded/five failed states, nine attempted/three non-invoked outcomes and26 calls remain;
+  aggregate usage unknown and accuracy unscored. No command/provider/scorer rerun or source edit.
+  Six report/comparison paths absent; next learner step is four separate checkpoint2 eval commands.
+  T035 unchecked pending measured reports/comparisons, field/row inspection and final review;
+  independent explanation unassessed and T036 onward unapproved.

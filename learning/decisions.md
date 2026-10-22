@@ -1213,3 +1213,10 @@ from saved model provenance; copy labels and predictions unchanged. Preserve per
 records separately from transport kind. Verify copied artifact bytes directly: pipeline-emitted
 artifact lists do not inventory historical rebound objects.36 new/124 focused passes and static
 checks establish software contracts; meaningful label-consuming preparation remains learner-run.
+
+
+2026-10-22 accept T035 preparation after learner execution and read-only metadata verification.
+Compare declared hashes of actual independent dataset/labels without opening them in mentor
+context; verify permitted manifest/prediction/provenance bodies and exact T029 prediction bytes.
+Input preparation is not a quality score. Proceed to learner-run four saved-input reports with
+all failures retained; do not infer correctness from seven succeeded processing states.

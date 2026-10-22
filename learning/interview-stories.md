@@ -806,3 +806,10 @@ byte-identical artifact pairs. Independent labels are read only by explicit lear
 after saved extraction; no label access or actual scoring in mentor implementation. Kept transport
 identity separate from invocation evidence. Meaningful execution/review and independent explanation
 remain pending; no model improvement claim is made.
+
+
+2026-10-22 learner prepared the T035 model evaluation inputs. Mentor verified three permitted
+member bodies and unchanged13 expected-member declared hashes, historical model prediction bytes
+and provenance, preserving the independent-label boundary. READY and12/10 counts match. This
+preparation checkpoint establishes no new accuracy; four reports/two comparisons and guided
+discrepancy review remain. No scorer/provider rerun or independent learner mastery claim.

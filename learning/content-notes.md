@@ -846,3 +846,10 @@ without opening independent labels or scoring. Real_adapter transport identity i
 not-invoked cases, so retain per-case invocation outcomes. Same observations do not eliminate
 boundary/grouping/code/prompt/normalization confounders.36 new/124 focused controls pass on fabricated
 data; actual initial accuracy and independent learner explanation are still unassessed.
+
+
+2026-10-22 T035 preparation preserves12 cases and ten smoke members. Seven mechanically accepted
+proposals, five failed outcomes and26 retained calls are provenance, not field accuracy. Nine
+attempted cases and three not_invoked cases remain distinct under real_adapter transport. Unknown
+usage remains unknown; actual independent-label bodies stay outside ordinary mentor readback.
+Next scoring will supply measured denominators. Independent learner explanation is unassessed.

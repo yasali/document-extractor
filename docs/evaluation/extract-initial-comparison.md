@@ -1,7 +1,8 @@
 # Initial saved rules/model comparison — T035
 
 **Status, 2026-10-22**: T035 approved; operator support and synthetic controls implemented.
-Meaningful preparation, four evaluation reports and two comparisons remain learner-run and pending.
+Learner preparation and mentor metadata readback are verified; four evaluation reports and two
+comparisons remain learner-run and pending.
 No new accuracy score is claimed here. T024's historical rules result is0/12 development and0/10
 smoke; T029's seven mechanically accepted proposals are still unscored.
 
@@ -27,7 +28,9 @@ material may be supplied. All output roots below must be new; preserve partial/o
 
 ## Checkpoint 1 — learner prepares independent model inputs
 
-In **Terminal**, from this repository, run this group only, then return the final JSON:
+Completed history: learner executed this preparation group and mentor verified metadata/identity
+readback. Its output directory now exists; preserve it and do not rerun into the same path.
+The next commands are checkpoint2 below.
 
 ```sh
 cd /Users/Yasir.Ali/yasir_docs/document-extractor
@@ -47,10 +50,15 @@ quality_gate remains not_assessed: preparation verifies inputs, not extraction a
 binds copied files; provenance.json binds saved source/model hashes, recorded rebinding and
 per-case invocation outcomes. Return the JSON for read-only metadata/hash-join review before scores.
 
+Preparation READY7214746820ec34674c7ec8b94305a8e628c195a816feb87aef6bfa21242e65de
+retains16 declared members,12 predictions and10 smoke members. Mentor verified three readable
+metadata/prediction members and unchanged dataset/twelve-label declared hashes without opening
+those independent expectation bodies. Model prediction bytes match T029; no accuracy score yet.
+
 ## Checkpoint 2 — score saved inputs, after preparation readback
 
-These commands are implemented and tested on fabricated data. Wait for checkpoint1 readback
-before meaningful execution. Run each separately; do not chain with &&, because a retained scored
+These commands are implemented and tested on fabricated data. Checkpoint1 readback is complete;
+these four scoring commands are the current learner step. Run each separately; do not chain with &&, because a retained scored
 failure is an expected nonzero outcome, not a reason to erase subsequent cases/reports.
 
 ```sh
