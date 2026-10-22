@@ -250,7 +250,8 @@ Optional actual-provider history: [OCR compatibility](evidence/extract/T020.md),
 hash-bound assets/proofs and new outputs; they never run from doctor or application startup.
 Historical failures and labelled-only model limits remain preserved.
 
-The [CI workflow](../.github/workflows/checks.yml) excludes four real-provider checks. Local
+The GitHub Actions workflow was removed at the user's request on 2026-10-22.
+The local commands exclude four real-provider checks. Historical local
 verification was 1840 broad passes plus three permission-dependent rerun passes, with static checks;
 it was not one green full invocation. Hosted bootstrap/execution remains unmeasured. See
 [T038](evidence/extract/T038.md). Protected40 preparation/access, independent label-value audit,

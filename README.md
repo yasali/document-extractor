@@ -47,8 +47,8 @@ uv run --locked --no-sync --offline mypy
 uv run --locked --no-sync --offline pytest -q -m "not real_ocr and not real_model"
 ```
 
-The [CI workflow](.github/workflows/checks.yml) installs core+dev dependencies and runs these
-checks. Its configuration/local checks are accepted; hosted execution has not been observed.
+GitHub Actions automation was removed at the user's request on 2026-10-22.
+Run these checks locally when needed.
 The four real-provider checks are excluded here and remain separate local experiments.
 
 The active specification is [Extract](specs/001-extract-documents/spec.md). Task and verification

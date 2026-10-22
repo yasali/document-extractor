@@ -1869,3 +1869,11 @@ Learner “approve” accepts the T040 report and its keep-open disposition. Rev
 records updated; no software or saved measurement changed. 38/40 tasks remain closed, with
 T036/T040 open. Independent teach-back remains unassessed. No terminal command is needed for
 this approval record; missing gates need separately scoped work before milestone closure.
+
+
+## 2026-10-22 — GitHub Actions workflow withdrawn
+
+User explicitly requested deletion of checks.yml. Removed the workflow and its current
+operator-guide links; recorded T038 as withdrawn. Local check commands and historical
+verification remain. Verified file absence and documentation diff; no application tests rerun.
+No workflow restoration, replacement, push or dispatch is authorized.

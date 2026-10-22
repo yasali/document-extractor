@@ -987,3 +987,9 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   not Extract milestone acceptance or a waiver of missing corpus/SC-007/current gate/learner
   evidence. Independent teach-back remains unassessed. Record approval locally; no remediation
   implementation, later milestone, provider execution or system/account setup is authorized.
+
+
+- On 2026-10-22 the user explicitly instructed deleting `.github/workflows/checks.yml`.
+  Workflow removed; T038 automation is withdrawn. Historical verification/approval records
+  remain provenance only. Keep checks local; do not restore or add GitHub Actions automation
+  without an explicit new user request. No push/dispatch or application-code change included.
