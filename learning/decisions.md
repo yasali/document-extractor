@@ -1191,3 +1191,10 @@ Applied ==int(wrong) with formatter wrapping; both cases pass2.99s. AST verifica
 that semantic change from all other assertions. Keep scorer-v1 and label policy frozen; this
 exception only aligns CLI exit expectations with already approved T034 behavior. No production
 change or repeat full regression needed; permanent learner drill and final review remain.
+
+
+2026-10-22 accept the learner's T034 meaningful synthetic drill after independent read-only93-file
+hash/current-identity and typed report/input verification. Compare completion0 correctly coexists
+with candidate accuracy declining2/7 to1/7; changed source identity rejects2 without deltas. Preserve
+all cases and unknown resource coverage. Only final implementation review remains; do not repeat
+commands or start T035 actual evaluation without its separate bounded approval.

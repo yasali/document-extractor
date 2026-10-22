@@ -1427,3 +1427,14 @@ permanent learner drill/readback/final review remain pending. Understanding rema
 - Earlier1,686-pass selection plus these two cases cover deterministic checks across separate
   runs. No new all-selected full run is claimed. Permanent nine-command learner drill/readback
   and final review remain; T034 stays open,33/40 closed. T035 remains unapproved.
+
+
+## 2026-10-22 — T034 learner drill and saved readback verified
+
+- Learner returned all nine expected exits. Mentor verified permanent93-member inventory/current
+  identities and typed source/prediction/report joins, with READY657f218efa2b9d232d4e183196d82e1f2415ef876bb775908f35aa012e344206.
+- Seven-case mixed denominators stay intact: baseline2/7 exact versus candidate1/7. Same-run
+  zeros; incompatible source2/no deltas; isolated corrupt copy1. Unknown resource coverage stays
+  explicit. No application/provider/command rerun, new tests or actual corpus scoring.
+- Only final learner implementation review remains before T034 closure; no more Terminal steps.
+ 33/40 tasks closed; seven remain. Guided execution observed; explanation unassessed.

@@ -784,3 +784,10 @@ permanent learner drill/readback/final review remain pending. Understanding rema
 Both cases pass with only the expected exit comparator changed; AST inspection verifies no other
 test semantics changed. Production scoring stays fixed. Record1,686 regression passes plus two
 targeted passes as separate runs. Learner permanent drill and independent explanation are pending.
+
+
+2026-10-22 learner executed nine synthetic evaluation/comparison commands; mentor verified93 saved
+file hashes and current identities plus typed complete-denominator joins. Candidate was worse2/7
+to1/7 while comparison completed0. Source mismatch and isolated corruption were rejected, without
+provider/scorer reruns or modifying retained results. This is guided software-contract evidence;
+no real model improvement or independent learner explanation is claimed. Final review pending.

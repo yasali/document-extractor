@@ -684,3 +684,14 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   deterministic cases across runs; no single1,688-pass run is claimed. Permanent nine-command
   learner drill/readback/final review remain pending, path absent; T034 unchecked. No broader test,
   scorer, label, provider, runtime, corpus or T035 scope is authorized by this exception.
+
+
+- T034 learner permanent nine-command synthetic drill completed on2026-10-22. Mentor read-only
+  verification accepts READY657f218efa2b9d232d4e183196d82e1f2415ef876bb775908f35aa012e344206:
+  all93 member hashes/exact membership, current CLI/evaluation/support/lock identities, five typed
+  saved report/input joins and all nine expected exits. Same-run zeros, candidate2/7 to1/7 exact
+  with denominator7 intact, changed-source rejection2 and isolated corrupt-copy rejection1 match.
+  Known zero/unknown resource coverage preserved; synthetic_only and quality not_assessed remain.
+  No commands/providers/scorer rerun or source/test/runtime edits. Only final learner implementation
+  review remains; no further Terminal checks needed. T034 unchecked; T035 onward unapproved.
+  Guided learner execution observed, independent explanation unassessed. See T034.md for details.

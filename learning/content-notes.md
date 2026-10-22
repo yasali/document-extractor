@@ -825,3 +825,10 @@ permanent learner drill/readback/final review remain pending. Understanding rema
 values1, while raw scorer execution and accuracy measurements are unchanged. Both controlled
 cases pass. Test completion establishes this command contract; corpus quality is still unmeasured
 by T034. Next inspect saved same-run deltas versus rejected source identities in the learner drill.
+
+
+2026-10-22 learner T034 drill gives a concrete distinction: changed-run comparison returns0 while
+exact correctness drops2/7 to1/7. Its operation completed; the synthetic candidate got worse. A
+changed source identity returns2 with null deltas because the cases are incompatible. All93 hashes
+and joins verify; known zero differs from six unknown measurements. Guided execution is observed;
+independent explanation and actual corpus quality are unassessed. Final T034 review remains.
