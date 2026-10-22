@@ -778,3 +778,9 @@ checks and both legacy wrong-value CLI parametrizations. Earlier focused run alr
 correct-value case; wrong-value exit expectation remains a real protected-test conflict awaiting
 explicit permission. No all-selected full green run is claimed. No source/test changes followed;
 permanent learner drill/readback/final review remain pending. Understanding remains unassessed.
+
+
+2026-10-22 resolved the protected CLI test conflict through a narrow explicit learner exception.
+Both cases pass with only the expected exit comparator changed; AST inspection verifies no other
+test semantics changed. Production scoring stays fixed. Record1,686 regression passes plus two
+targeted passes as separate runs. Learner permanent drill and independent explanation are pending.

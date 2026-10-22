@@ -1417,3 +1417,13 @@ checks and both legacy wrong-value CLI parametrizations. Earlier focused run alr
 correct-value case; wrong-value exit expectation remains a real protected-test conflict awaiting
 explicit permission. No all-selected full green run is claimed. No source/test changes followed;
 permanent learner drill/readback/final review remain pending. Understanding remains unassessed.
+
+
+## 2026-10-22 — T034 CLI expectation exception approved and verified
+
+- Learner explicitly approved the requested single comparator change. Correct and wrong-value
+  cases now pass (2 in2.99s); lint/format pass after assertion layout formatting. AST comparison
+  proves only the approved semantic change; production/scorer/lock hashes remain unchanged.
+- Earlier1,686-pass selection plus these two cases cover deterministic checks across separate
+  runs. No new all-selected full run is claimed. Permanent nine-command learner drill/readback
+  and final review remain; T034 stays open,33/40 closed. T035 remains unapproved.

@@ -1184,3 +1184,10 @@ checks and both legacy wrong-value CLI parametrizations. Earlier focused run alr
 correct-value case; wrong-value exit expectation remains a real protected-test conflict awaiting
 explicit permission. No all-selected full green run is claimed. No source/test changes followed;
 permanent learner drill/readback/final review remain pending. Understanding remains unassessed.
+
+
+2026-10-22 learner explicitly approved the one protected interface-test comparator exception.
+Applied ==int(wrong) with formatter wrapping; both cases pass2.99s. AST verification isolates
+that semantic change from all other assertions. Keep scorer-v1 and label policy frozen; this
+exception only aligns CLI exit expectations with already approved T034 behavior. No production
+change or repeat full regression needed; permanent learner drill and final review remain.

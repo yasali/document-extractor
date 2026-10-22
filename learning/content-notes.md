@@ -819,3 +819,9 @@ checks and both legacy wrong-value CLI parametrizations. Earlier focused run alr
 correct-value case; wrong-value exit expectation remains a real protected-test conflict awaiting
 explicit permission. No all-selected full green run is claimed. No source/test changes followed;
 permanent learner drill/readback/final review remain pending. Understanding remains unassessed.
+
+
+2026-10-22 approved T034 interface expectation now distinguishes correct evaluation0 from wrong
+values1, while raw scorer execution and accuracy measurements are unchanged. Both controlled
+cases pass. Test completion establishes this command contract; corpus quality is still unmeasured
+by T034. Next inspect saved same-run deltas versus rejected source identities in the learner drill.

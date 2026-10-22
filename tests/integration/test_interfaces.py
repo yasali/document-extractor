@@ -965,22 +965,19 @@ def test_eval_completed_report_keeps_wrong_values_scored(workbench, tmp_path, ca
     manifest["predictions_file_sha256"] = hashlib.sha256(payload).hexdigest()
     (root / "manifest.json").write_text(json.dumps(manifest))
     output = tmp_path / "completed-report"
-    assert (
-        main(
-            [
-                "eval",
-                "--split",
-                "smoke",
-                "--config",
-                str(ROOT / "configs/extract-rules.toml"),
-                "--input",
-                str(root),
-                "--output",
-                str(output),
-            ]
-        )
-        == 0
-    )
+    assert main(
+        [
+            "eval",
+            "--split",
+            "smoke",
+            "--config",
+            str(ROOT / "configs/extract-rules.toml"),
+            "--input",
+            str(root),
+            "--output",
+            str(output),
+        ]
+    ) == int(wrong)
     receipt = json.loads(capsys.readouterr().out)
     report = json.loads((output / f"{receipt['report_artifact_id']}.json").read_text())
     assert report["cases"][0]["result"]["exact_document_correct"] is (not wrong)

@@ -674,3 +674,13 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   remains unchanged pending explicit permission. No all-selected full green run is claimed. Source/
   test hashes are in T034.md; no code/test changes followed. The nine-command permanent synthetic
   drill remains learner-run and absent, T034 unchecked and T035 onward unapproved.
+
+
+- On2026-10-22 learner answered Approve to the single protected CLI expectation exception for
+  test_eval_completed_report_keeps_wrong_values_scored. Only its comparator is changed to
+  ==int(wrong), with formatter layout adjustment. Both cases pass2.99s and lint/format pass;
+  AST comparison proves every other interface-test semantic unchanged. Production/scorer/lock
+  identities unchanged. Prior1,686 regression passes plus these two separate passes cover the
+  deterministic cases across runs; no single1,688-pass run is claimed. Permanent nine-command
+  learner drill/readback/final review remain pending, path absent; T034 unchecked. No broader test,
+  scorer, label, provider, runtime, corpus or T035 scope is authorized by this exception.
