@@ -1685,3 +1685,26 @@ T036 protected40/access/independent-label-value audit and SC-007 remain deferred
 tasks are closed; open tasks are T036, T038, T039 and T040. T038–T040 implementation remains
 separately unapproved. Learner review acceptance and guided execution are recorded; independent
 conceptual mastery remains unassessed. No push, release or system/account change is authorized.
+
+
+## 2026-10-22 — T038 approved and technically verified locally
+
+- Learner replied “approve” after the next named T038 automated-check task. Mentor added only
+  the new GitHub workflow and scoped evidence/task/learning records. Existing pyproject strict
+  real-provider markers suffice; no dependency, lock, old-source/test or actual artifact change.
+- Single macos-15 job pins Python3.12.14/uv0.12.5 and reviewed full action commits; installs
+  locked core+dev only, preserves the editable-project build exception and runs offline/no-sync
+  static checks plus all deterministic tests. Full history supplies existing adapter provenance
+  comparisons. No provider assets, protected corpus, shared caches/artifact uploads or write token required.
+- YAML/shell/selection checks and non-mutating offline sync dry-run passed.1843 of1847 test nodes
+  selected; four real providers excluded. Full local run1840 passed/three sandbox permission
+  failures in271.46s. The exact three unchanged owned socket/process fixtures then passed with
+  sandbox permission in4.70s. All1843 have passing observations, not one green full invocation.
+  Ruff passes/70 formatted/strict mypy26 pass. No new mirrored workflow tests or dependencies.
+- Initial uv commands failed before checks because the default cache was outside writable roots;
+  a disposable task cache resolved local tool execution without changing the learner environment.
+  Hosted workflow also uses runner.temp cache. Core-only sync was a dry-run, not a fresh install;
+  current local optional extras remain. No actual GitHub/bootstrap execution is claimed.
+- T038 implementation ready for final learner review; still unchecked,36/40 closed. T036/SC-007
+  deferred/unmet; T039 onward unapproved. Exact0/80 and0/10/undefined support unchanged.
+  Guided approval/mentor verification recorded; independent understanding remains unassessed.

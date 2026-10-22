@@ -915,3 +915,9 @@ establish extraction readiness or independent learner mastery.
 T037 final learner review accepted2026-10-22:measurement completion and product readiness are
 separate. Zero-candidate semantic coverage has no assessed denominator; retain not_assessed.
 Recorded guided execution/review does not demonstrate independent conceptual explanation.
+
+
+T038 CI runs software-contract/fault controls in a fresh declared core environment after future
+authorized push/dispatch. A passing workflow cannot prove real provider compatibility, source
+semantic support or independent held-out accuracy. Excluded tests are unverified, not passed.
+Local sandbox socket/process denials and narrow permission reruns must remain visible in evidence.

@@ -892,3 +892,27 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   Protected/independent-label/SC-007 gates deferred/unmet. T038 onward separately unapproved;
   no further approval is needed to close T037 itself. Guided execution/review accepted; independent
   understanding unassessed. Local evidence commit authorized; no push, system setup or release.
+
+
+- After T037 closure, the learner replied “approve” to the next named T038 automated-check task
+  on2026-10-22. T038 implementation is approved; concrete bounded design is in T038.md. Add only
+  .github/workflows/checks.yml and named task/evidence/learning records. Existing pyproject strict
+  provider markers suffice and remain unchanged; protect source/old tests/lock/profiles/all actual
+  assets and reports. Mentor installed-tool deterministic/static checks and owned disposable
+  subprocess/socket/test-DB regressions are within this approved verification scope. No sync of
+  the working environment, acquisition of providers, account/system setup, push, dispatch or
+  hosted-run claim. Full-history checkout is needed for existing historical-definition controls.
+  Local verification in progress; task remains open for verification/final learner review.
+
+
+- T038 workflow is implemented/technically verified on2026-10-22. .github/workflows/checks.yml
+  uses reviewed full action commits; macos-15/Python3.12.14/uv0.12.5; core+dev locked sync with
+  project-only source-build exception; no optional extras; full-history checkout for old adapter
+  checks; read-only token/no persistent credentials/cache/artifact upload. Existing pyproject
+  markers and all old source/tests/lock remain unchanged. Local full suite1840 passed/four real
+  provider exclusions/three sandbox PermissionErrors (two socket binds and owned-helper ps).
+  Narrow permission-approved rerun of those three passed4.70s; broad run271.46s, no single green
+  full invocation claimed. Ruff/format70/mypy26 and YAML/shell/selection/dry-run checks pass.
+  No real model/OCR, runtime/corpus work, system/account setup, push or dispatch. Hosted bootstrap
+  and CI run remain unmeasured. Final learner review pending; T038 unchecked,36/40 closed.
+  No redundant local rerun is needed; T036/SC-007 stay open and T039 onward unapproved.

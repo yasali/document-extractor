@@ -871,3 +871,10 @@ controls and verified retained identities and outcomes. Exact-document correctne
 and0/10; zero proposals meant semantic support was undefined. Learner accepted final review
 on2026-10-22. This demonstrates audited project execution; independent understanding and full
 protected-evaluation readiness remain unassessed/unmet.
+
+
+T038 — Added a bounded deterministic GitHub workflow with pinned tooling/actions, reviewed lock
+and explicit provider exclusions. Inspection found an existing test needed historical adapter
+commits, so the workflow fetches full history. Local1840 passes plus three sandbox-permitted
+fixture passes and static checks verify configuration/contracts; no hosted run has happened.
+Mentor implementation/verification under learner task approval; independent explanation unassessed.

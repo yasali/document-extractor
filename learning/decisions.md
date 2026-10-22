@@ -1287,3 +1287,10 @@ T037 unchecked until its actual measurement and semantic review are complete.
 retaining exact-document0/80 and0/10 and undefined semantic support. Task closure describes
 verified measurement, not a passing product gate. Keep T036/SC-007 deferred/unmet and T038 onward
 separately scoped; no expected-error waiver, recognition tuning or fabricated empty review.
+
+
+2026-10-22 implement T038 as one pinned macOS deterministic workflow with the reviewed lock,
+core+dev only and explicit real-provider exclusions. Preserve existing marker settings and
+project-only build exception. Fetch history required by existing audit controls. Keep1840 broad
+passes plus three permission-rerun passes separate from a green full invocation and from any
+actual hosted run. No CI result can waive T037's zero-success extraction or open SC-007 gates.
