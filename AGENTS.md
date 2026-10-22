@@ -845,3 +845,12 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   separate scoring and semantic review remain learner-run and pending; T037 stays unchecked.
   The 259 focused/static checks and code are unchanged; protected/system work stays deferred,
   SC-007 open and T038 onward unapproved.
+
+
+- T037 learner native80 batch is observed and mentor read-only verified on2026-10-22:
+  var/t037-native-development-v1, READY13be7f10ef4695436bb5663cd1b307f5d0286089190f1e357cdce786330de465;
+  all325 pack members and saved artifact/journal/attempt/profile joins match.80 failed predictions:
+  40 unclassifiable_document/40 no_usable_text; zero candidates/model calls.121 workers returned0
+  and were reaped;85 pages retained (81 native/four unobserved). No labels read or provider rerun
+  in mentor readback. Separate learner preparation/scoring/semantic accounting remains pending;
+  all80/ten smoke retained, no zero-field perfect support claim. T037/SC-007 remain open.

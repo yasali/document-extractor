@@ -1565,3 +1565,28 @@ permanent learner drill/readback/final review remain pending. Understanding rema
   authorized, with no push. Code and 259 focused/static results are unchanged.
 - Actual eighty-case execution/scoring/semantic audit remain pending learner execution; T037
   remains open. Protected/system work remains deferred; no new account or approval question.
+
+
+## 2026-10-22 — Learner all-eighty native run verified
+
+Learner executed var/t037-native-development-v1 at code e916bff and supplied the final summary:
+exit1, execution_complete true,80 intended/80 retained predictions, ten smoke members. Mentor
+read-only load_batch verified all325 hashed pack members,80 source/prediction/attempt/profile/
+version joins, saved originals and524 pipeline artifact records/bytes. Read-only SQLite joins
+match80 documents/80 failed attempts,85 observations,604 artifact records, zero candidates and
+zero model calls. All121 worker receipts returned0, were reaped and were not terminated.
+
+Batch bce83eaa-0dd9-4785-81b2-5b07e4719f41; READY.json SHA256
+13be7f10ef4695436bb5663cd1b307f5d0286089190f1e357cdce786330de465.
+Predictions SHA256726b3ffa42f7edef7cbe15df068d37f7b694fad8fb9914e3f4191db0ca16a9f6.
+Current frozen support/scorer/lock/profile identities match. Failure counts are40
+unclassifiable_document and40 no_usable_text; no dropped cases/unpredicted IDs, no candidate.
+Page methods are81 native/four unobserved; these are acquisition methods, not usable-text or
+successful-document counts. Sum of per-case durations59.7909s; peak memory/token usage unknown.
+No actual labels, OCR or model were read/invoked by this mentor verification. No extraction was
+rerun and no saved run bytes changed. Native-only scan failures remain in the denominator.
+
+Next is separate learner prepare with the exact saved READY pin, then dev/smoke scoring and
+source-semantic accounting. Prepared output var/t037-native-evaluation-input-v1 is absent.
+Quality remains not_assessed; zero proposed fields cannot yield a perfect semantic-support rate.
+T037 stays unchecked; T036 protected/independent-label gaps and SC-007 remain open.
