@@ -854,3 +854,12 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   and were reaped;85 pages retained (81 native/four unobserved). No labels read or provider rerun
   in mentor readback. Separate learner preparation/scoring/semantic accounting remains pending;
   all80/ten smoke retained, no zero-field perfect support claim. T037/SC-007 remain open.
+
+
+- T037 learner separate preparation succeeded on2026-10-22:80 cases/80 unchanged predictions/
+  ten smoke members. Mentor verified84 member hashes, original/projected label digests, metadata
+  membership/lineage and no expected-error waivers; no expectation values displayed or evaluated.
+  Prepared READY4b9d7bed4bfdc7fe94d2d8f04eac9c78abcfdde9aced7a0ce7df3e2f9b364a5d;
+  dataset bba5b633bd27e6d91927d3b2d134ef7b77af6cb82ea562350086a8de6c1dbe27.
+  Both report roots absent. Learner dev/smoke eval next; reports/semantic accounting pending.
+  T037 stays unchecked and SC-007/protected/independent-label limitations remain open.

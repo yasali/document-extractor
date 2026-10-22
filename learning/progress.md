@@ -1590,3 +1590,23 @@ Next is separate learner prepare with the exact saved READY pin, then dev/smoke 
 source-semantic accounting. Prepared output var/t037-native-evaluation-input-v1 is absent.
 Quality remains not_assessed; zero proposed fields cannot yield a perfect semantic-support rate.
 T037 stays unchecked; T036 protected/independent-label gaps and SC-007 remain open.
+
+
+## 2026-10-22 — Learner preparation verified
+
+Learner separately prepared var/t037-native-evaluation-input-v1 successfully:80 cases,80
+unchanged predictions and ten original smoke members. Mentor read-only metadata/hash checks
+verified all84 members, full ordered dev-001–080 membership, four20-case families,40 native/40
+scanned cases, original/projected label-digest joins and initial12/smoke10 lineage. Prediction
+bytes are identical to the frozen native run; saved evaluation manifest matches its code/profile
+and contains no expected-error waivers. No expectation values were displayed, reinterpreted or
+scored during this readback; independent label visual audit remains not_attested.
+
+Prepared READY.json SHA2564b9d7bed4bfdc7fe94d2d8f04eac9c78abcfdde9aced7a0ce7df3e2f9b364a5d;
+dataset identity bba5b633bd27e6d91927d3b2d134ef7b77af6cb82ea562350086a8de6c1dbe27;
+dataset file8da004a40ee964e6741cc9f5cb717ef4cc25b69d6c285fc116f7c49878d7f09e;
+predictions726b3ffa42f7edef7cbe15df068d37f7b694fad8fb9914e3f4191db0ca16a9f6;
+projection73b94c1c8e1243fe049d29aeb723dd503d5227f0d81f08f748a5452ab98b123b.
+Frozen support/scorer/lock/profile identities match. Both intended report output roots are absent.
+Next is learner dev/smoke eval using the unchanged prepared inputs; actual reports and semantic
+accounting remain pending. No extraction/provider rerun occurred. T037 and SC-007 remain open.
