@@ -1312,3 +1312,10 @@ history. Preserve unsupported app/provider behavior and negative corpus evidence
 Retain the distinction between learner15-case execution and mentor native/helper/temporary retry
 verification.38/40 closed; T036 and T040 remain open. Operator documentation approval does not
 certify real-document accuracy or waive missing independent evaluation/milestone gates.
+
+
+2026-10-22 T040 review decision:keep Extract open, with T036 and T040 unchecked. Reconcile all
+requirements/criteria using retained scoped evidence rather than task counts. The live audited
+OCR policy correctly rejects a changed lock; preserve its historical geometry acceptance and
+stale current authorization separately. Saved labelled model proof binding is not live service
+readiness. No invented accuracy threshold or waived protected/independent-learning gate.

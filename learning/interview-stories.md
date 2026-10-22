@@ -896,3 +896,10 @@ T039 final learner review accepted2026-10-22. The learner ran the fifteen-case n
 walkthrough and the mentor verified immutable members/artifacts and retained attempt identities.
 Document the result as a usable verified operator guide, with mentor assistance and the negative
 corpus/readiness limits explicit. Independent conceptual explanation remains unassessed.
+
+
+T040 — Audited the accumulated evidence against all24 requirements/eight acceptance criteria.
+Retained negative0/80 and0/10 default-native results, zero-field undefined support and the open
+protected-evaluation gate. Verified stored labelled proof and diagnosed the OCR policy's stale
+lock without changing evidence or running inference. Report is a candid open-gap assessment;
+milestone/task remains open and independent teach-back is pending, not supplied by the mentor.

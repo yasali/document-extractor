@@ -1812,3 +1812,52 @@ corpus exact0/80 and0/10, undefined semantic support, unmeasured hosted CI and f
 readiness gaps remain unchanged. No release, push, new provider/corpus work, existing runtime
 migration or account/system setup is authorized. Task approval does not approve the Extract
 milestone or later Validate/Review/Evolve work.
+
+
+## 2026-10-22 — Read-only milestone reconciliation recorded; mandatory gaps remain open
+
+Prepared docs/evaluation/extract-milestone-review.md with a disposition, all24 EXT requirements,
+all eight SC criteria, seven named gap categories, learner-independence ledger and exact known
+pack/report provenance. Required review outcome is keep Extract open. T036 and T040 remain
+unchecked;38/40 engineering tasks closed. No document acceptance can fill absent corpus/proof/
+learning results or certify business approval. No accuracy/latency threshold was invented.
+
+Read-only verification rehashed694 declared members across ten explicitly known calibration/
+source-prediction/audit/operator packs. These include duplicate copies and are not694 independent
+examples. All six initial/full-development report packs validate through the existing report-only
+loader, retaining12/10 or80/10 cases and no expected-error waivers. The four T035 command-wrapper
+READY digests match the accepted comparison guide and bind their nested report READY bytes.
+No independent label or expected-value dataset body was opened; no scorer was rerun.
+
+Current load_audit rejects audit_geometry_stale. All compared geometry files match the original
+accepted collection; only uv.lock differs:historical45a3dd91fa2c5791c55c8433be92d18d1a9938f1e041483b8d35bfafded8e343
+versus current c041113db29de99789205b725cf5e693a5caff599dbb28276aea4018daea1401.
+Original review cb28ac8b0455536f3fe7843c32e99b8fc9c357d775b5cbed5cc431e6174d63d6
+and collection1ecb0d35433de045aefb5296699b852d9dc7b3a4447bd7c908ff71ff209d8588 remain intact.
+This is a current authorization rejection, not a newly observed geometric displacement. Do not
+refresh/bypass the gate or relabel historical captures as current executions.
+
+T031's saved labelled proof5594f2cf6100ad710f2f2d791407fb9faf4f1ec1f9bb0950f012ed80c9a05f65
+passes current verify_compatibility with quotes-v3/labelled-table-v2, recorded identity and eight
+requests. This is on-disk source-bound proof validation, not current live service inspection or
+new inference. Prior T026 probes remain historical; backend compute-stop stays unknown.
+
+Development manifest ce932373169a82e03007a7f6963066fde12a274028847ddc9d77e769ed1b69e3
+and accepted source-review manifest c2183a59608960185eb1f74e16502a05a091e38b39c85d1e7f56409b58617b0b
+/result096fc1b762d1577927b9b6b7997741a7c1a37e3e0343fbefcb4e33d50f3a3ead match.
+The review explicitly covers85 source/overlay pages; independent_label_value_audit not_performed
+and labels_and_overlays_reviewed false remain unchanged. Full public120-source manifest is absent.
+No actual held-out path/layout/seed/value was sought or opened; deferred system/account work was
+not restarted. No existing runtime migration, provider/asset acquisition, hosted CI or release.
+
+Latest code/test/dependency/workflow diff since T038780ec8c is empty at review base
+1072a1185128f9cb28ec3e12bcc1830a11ad1d9a. Reuse the1840 broad passes plus three permission
+rerun passes/four real-provider exclusions and static70/26 checks without claiming one green
+full invocation or repeating the suite for this report. Documentation validation covers8 SC rows,
+24 EXT rows and9 resolving local links; no new tests/dependencies. Original hooks absent.
+
+A concise semantic-evidence/approval teach-back question was asked asynchronously. No independent
+answer is recorded at this checkpoint, so concepts stay pending/unassessed rather than failed
+or passed. Prior guided execution/delegated inspection/approvals remain accepted without a new
+mastery claim. Final report review can acknowledge these gaps; T040 cannot close with missing
+required corpus/gate/learner evidence. No later milestone or remediation implementation begins.

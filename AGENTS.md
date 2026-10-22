@@ -965,3 +965,18 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   native exact0/80 and0/10/undefined support and unmeasured hosted CI unchanged. T040 is next
   separately scoped final review, not automatically authorized or eligible for full completion
   with missing gates. Local closure commit authorized; no push/release/system/account changes.
+
+
+- Learner approved next named T040 evidence review with “Approve” on2026-10-22. Allowed new
+  docs/evaluation/extract-milestone-review.md/T040 evidence and scoped task/learning records only.
+  Report now reconciles24 requirements/eight SC criteria and recommends keeping Extract open.
+  Mentor read-only694 known-member hashes/six report loaders/four original wrapper pins/source
+  review bindings verify. No actual gold dataset/label body, protected path or live service read.
+  Current saved T031 labelled proof validates8 requests; current OCR audit rejects
+  audit_geometry_stale solely for the changed lock (geometry file hashes unchanged). Original
+  captures/review/profiles/lock untouched; no provider rerun, gate refresh, source/test change,
+  environment/account setup, migration, hosted dispatch or release. Existing T038 regression
+  remains relevant; do not repeat it for this report. Independent teach-back requested, no answer
+  recorded yet; no mastery claim.38/40 closed, T036 and T040 unchecked; SC-007 unmet and corpus
+  exact0/80/0/10/undefined support unchanged. Review-document acceptance cannot close missing
+  gates or authorize Validate/Review/Evolve. No remediation implementation included.

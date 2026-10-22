@@ -937,3 +937,10 @@ retry keep sealed evidence intact; relative paths must be resolved for ArtifactS
 T039 review accepted2026-10-22:an operation's documented exit and retained IDs can be verified
 without claiming independent understanding or general extraction accuracy. Final operator-guide
 acceptance is separate from the later milestone readiness review and its unresolved gates.
+
+
+T040 distinguishes historical measurement from current enablement. Unchanged source geometry
+can coexist with a stale strict lock-bound audit gate; rejecting that authorization does not
+retroactively invalidate old pixels. A saved labelled model proof can validate on disk without
+new inference or a live runtime check. Completed engineering tasks and matched boxes cannot
+substitute for semantic, protected-corpus or independently demonstrated learning evidence.
