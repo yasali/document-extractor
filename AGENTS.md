@@ -741,3 +741,15 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   expanded denominator200 and source diagnosis. Mentor field/row inspection and trace IDs recorded
   in the guide; independent explanation/semantic audit unassessed. Two comparisons remain learner-
   run, roots absent. T035 unchecked pending those measured results/final review; T036 unapproved.
+
+
+- T035 learner comparisons completed on2026-10-22, both exits0/compatible with12/10 cases retained.
+  Mentor verified six saved comparison member hashes plus two READY, exact argv/run IDs and prior
+  four report hashes/current identities; all50 metrics/18 slices per split and per-case field/row/
+  provenance deltas agree. Dev READY6ebb20363c3c972be15ce55b1a592104d68be3eb9e5447b898e3a631596b4f50;
+  smoke1507e34829d4b23a2dd7ce703b3a9b8be0a8fa5be889d2d3220993bf2e6b226f. Exact-document delta0;
+  fields+95/+75, denominator+8/0, unsupported+8/0; null precision/token deltas preserved. Recorded
+  policy/version/timing differences remain confounders. No actual label bodies, command/scorer/
+  provider rerun, source/test change or repeated regression. Only final learner review remains;
+  no more Terminal checks required, T035 unchecked and T036 onward unapproved. Guided execution/
+  mentor diagnosis observed; independent explanation and comprehensive semantic support unassessed.

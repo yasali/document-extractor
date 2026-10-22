@@ -1228,3 +1228,10 @@ additional dev fields from unmatched row predictions. Source inspection explains
 vendor and row descriptions without changing labels or the matcher. Retain undefined rules
 row precision and unknown usage; differing timing/policy scopes prevent causal speed/model claims.
 Two learner-run comparisons are next; no new source/testing work is needed for this readback.
+
+
+2026-10-22 accept T035 learner comparisons after verifying six member hashes, operand identities
+and all saved metric/slice/case deltas. Operation0 means comparison completed; exact correctness
+remains zero while field counts rise and dev row-union denominator grows. Preserve null baseline
+precision/token deltas and policy/version/timing confounders. No isolated model-effect or speed
+claim follows. All execution/readback checkpoints complete; await final task review only.

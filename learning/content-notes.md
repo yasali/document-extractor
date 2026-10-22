@@ -860,3 +860,10 @@ Seven/five accepted proposals all have vendor mismatches. Dev-012's Returned/Del
 rest of printed descriptions; frozen row correspondence counts two unmatched predicted rows,
 eight unsupported filled fields and a larger field denominator. This metric is distinct from
 independently audited hallucination. Source text and valid references still need full field meaning.
+
+
+2026-10-22 T035 comparison succeeds with exact-document delta0. Dev field+95 also adds eight
+denominator fields from unmatched predicted rows; smoke field+75 has unchanged denominator.
+Baseline row precision is undefined0/0, so its ratio delta is null. Different mapper-schema, lock,
+source-plan and processing versions remain provenance even with frozen scoring dataset/labels.
+Measured partial agreement and comparison completion do not establish ready extraction or mastery.

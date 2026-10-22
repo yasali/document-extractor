@@ -820,3 +820,10 @@ without opening independent labels or rerunning the scorer. Model yielded partia
 with zero complete correct documents; traced a shortened supplier name and shortened row labels
 to source/call identities. Preserved expanded denominators and failures rather than adjusting
 matching policy. Actual comparison operations and final review remain; understanding unassessed.
+
+
+2026-10-22 learner completed both T035 comparisons; mentor verified saved hashes, identities,
+50 metrics and18 slices per split plus case deltas. Kept the negative exact-document result and
+expanded row denominator, and documented concrete vendor/row errors with source traces. Readback
+used permitted reports without independent label bodies or scorer/provider reruns. Only final
+review remains; no independent learner explanation or controlled model-improvement claim.

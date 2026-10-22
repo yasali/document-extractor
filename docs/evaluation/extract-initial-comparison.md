@@ -3,8 +3,8 @@
 **Status, 2026-10-22**: T035 approved; operator support and synthetic controls implemented.
 Learner preparation and all four saved-input reports are verified. Both methods retain0/12
 development and0/10 smoke exact-document correctness. Individual model fields/rows have measured
-correct outcomes, with failures and unsupported fills retained. The two learner-run comparisons
-and final review remain pending; no full readiness or causal model-improvement claim is made.
+correct outcomes, with failures and unsupported fills retained. Both learner-run comparisons and mentor readback are verified;
+only final learner implementation review remains; no full readiness or causal model-improvement claim is made.
 
 ## Frozen experiment and attribution limits
 
@@ -95,8 +95,9 @@ Return receipts for mentor report/prediction/metadata readback without exposing 
 
 ## Checkpoint 3 — compare verified report pairs
 
-Four report readbacks are complete. Use these explicit report roots. The support resolves only their
-recorded UUIDs and calls T034 compare; it retains actual argv/UUIDs/stdout/stderr/exit in new roots.
+Completed history: learner ran both comparison commands below, each with actual_exit0. Mentor
+verified saved members, run/report/READY joins and all metric/slice/per-case deltas. Preserve these
+existing output roots; no further Terminal command is needed before final review.
 
 ```sh
 uv run --locked --no-sync python tests/integration/test_baseline_accounting.py compare \
@@ -197,8 +198,51 @@ configuration/execution-code/version manifests differ and remain recorded confou
   report READY `bf275ad088d1f672941641d8149f88c83ac160a4d9be457a580c124577094a9c`.
   Full fields/rows/traces: `var/t035-model-smoke-v1/report/8d768f69-9d69-4e42-8a40-1e73fb0cadfe.json`.
 
-Comparison UUIDs/argv/results will be recorded after checkpoint3 learner execution. Do not reuse
-the existing evaluation outputs. No formal comparison command has yet been run by mentor.
+### Verified comparison operations
+
+Both saved operations are compatible with reasons=[], preserve12/10 complete case/source/label/
+scorer joins and return0. Each has three hashed members: command.json, stdout.json and empty
+stderr.txt, plus final READY. No evaluation score pack is created by compare, so its wrapper's
+report_published=false coexists with the successfully retained comparison in stdout.json.
+
+- dev: baseline run `ea02814f-c5d1-4d13-a041-4ec524167c30` → candidate run `f9b144db-de7c-4d94-b274-24408c3e0670`.
+  Comparison command READY `6ebb20363c3c972be15ce55b1a592104d68be3eb9e5447b898e3a631596b4f50`;
+  stdout result SHA256 `ad9b19d73e6ddf92e9c4db7e6b07469ea412aee23a9e491e128864382359d5e6`.
+  Invocation/output: `var/t035-compare-dev-v1/command.json` and `stdout.json`.
+- smoke: baseline run `3c666ba6-bcf3-4626-b676-53ce59eec10a` → candidate run `10cb0ed6-3300-400c-ae8d-27dba21f35bb`.
+  Comparison command READY `1507e34829d4b23a2dd7ce703b3a9b8be0a8fa5be889d2d3220993bf2e6b226f`;
+  stdout result SHA256 `b1aa3eb09e7465724509b7b8727d772fe16d2d3b59066c6c103384698dc11e37`.
+  Invocation/output: `var/t035-compare-smoke-v1/command.json` and `stdout.json`.
+
+| Recorded delta | Development | Smoke |
+| --- | --- | --- |
+| Correct exact documents | 0 | 0 |
+| Correct fields | +95 | +75 |
+| Field denominator | +8 | 0 |
+| Correct statuses | +102 | +80 |
+| Correct eligible values | +94 | +74 |
+| Unsupported filled fields | +8 | 0 |
+| Correct-row precision ratio delta | Undefined | Undefined |
+| Aggregate input/output token delta | Unknown | Unknown |
+
+Mentor verified all50 count records and all18 slices in each comparison, along with every case's
+field/row change and document/attempt/trace/version joins against the saved reports. Baseline row
+precision is0/0, so a precision-ratio delta stays null even when candidate precision is defined.
+Known saved-duration arithmetic deltas are93.947345s dev and63.466294s smoke; their differing stage
+scopes prevent interpreting them as controlled speed changes. Token deltas remain null.
+
+Changes explicitly include configuration_sha256, code_identity, mode and all12/10 per-case
+provenance records. Differing version components include code/configuration, lock, model, prompt,
+tokenizer, normalizer, mapper schema, OCR policy and the model source plan. The model manifest's
+component named dataset refers to that source plan; independent scoring dataset/label identities
+remain unchanged. Mapper payload schema identities differ from the frozen scorer/label versions.
+A missing OCR component in the model manifest does not undo reuse of the frozen OCR observations.
+These are recorded pipeline differences, not a single-variable causal model experiment.
+
+No scorer/provider/extraction or comparison command was rerun by mentor, and no labels, source,
+expectations, thresholds or code were changed during readback. All artifacts and failures remain
+preserved. The comparisons complete successfully while exact-document correctness stays zero.
+
 
 ### Source-backed field and row findings
 
@@ -226,4 +270,6 @@ a guided source diagnosis, not an independent learner explanation or full semant
 
 Quality remains not_assessed; no acceptance threshold, held-out result or business approval is
 created. Guided execution/mentor explanation are distinct from independent learner understanding.
-T035 remains open for the two measured comparisons and final learner review; T036 is out of scope.
+All required meaningful command executions and mentor saved/source reviews are observed. Only
+final learner implementation review remains before T035 closure; no more Terminal checks are
+required. Independent conceptual explanation remains unassessed. T036 is outside this task.

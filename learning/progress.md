@@ -1479,3 +1479,14 @@ permanent learner drill/readback/final review remain pending. Understanding rema
   Vendor incompleteness and row correspondence explained against permitted source text/traces.
 - No scorer/provider rerun or code/test change; token usage unknown and timing scopes differ.
   Two learner comparisons/final review remain. T035 open; independent explanation unassessed.
+
+
+## 2026-10-22 — T035 learner comparisons and complete readback verified
+
+- Both operations exit0/compatible; six member hashes and two READY match actual run IDs/current
+  identities. All50 metrics/18 slices per split and per-case field/row/provenance changes match
+  retained reports. Exact documents remain0/12 and0/10; correct fields increase95/75 with dev
+  denominator+8 and unsupported+8. Undefined precision and unknown token deltas remain null.
+- Preparation/four scores/two comparisons and mentor field/row source diagnosis are observed.
+  No provider/scorer/command rerun, label-body access, code/test changes or redundant tests.
+  Only final T035 learner review remains;34/40 tasks closed. Independent explanation unassessed.
