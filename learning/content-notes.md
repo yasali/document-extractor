@@ -874,3 +874,11 @@ task without repairing extraction accuracy. Next proposed T036 expands the bench
 initial inspection. Original generator identity and initial bytes stay fixed. Protected-layout
 preparation must occur outside ordinary readable context, with public hashes/counts and actual
 access-control evidence. No expanded dataset or enforced boundary exists merely from this plan.
+
+
+2026-10-22 T036 content note: twelve immutable source records can be copied into a larger version
+without changing their generator identity. A parent/source digest and family/split membership can
+be checked without reading expected field values. Those joins do not prove an external access
+boundary: actual canary/principal/policy observations require separate retained evidence, and a
+public validator still trusts the external operator. Temporary fake40-case assertions test the
+validator only. Actual generation/visual/access checks and independent explanation remain pending.

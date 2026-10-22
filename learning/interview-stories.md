@@ -834,3 +834,11 @@ results. Closed without redundant tests or source changes. Found that editing th
 fixture module would invalidate its frozen whole-file reference; proposed a separate T036 corpus
 module and copy-preserved lineage before requesting implementation approval. No held-out layout
 or private path was accessed. Independent explanation and protected preparation remain unassessed.
+
+
+2026-10-22 T036 candidate story, not an independently demonstrated skill: expanded corpus tooling
+preserves the original generator/reference and twelve sources while adding bounded development
+fixtures.76 new/94 focused controls exercise immutable copying, derivatives and public split
+attestations. Actual80+40 preparation/access/visual evidence is pending; no independent label
+bodies or protected layouts were opened and no quality improvement is claimed. Learner conceptual
+explanation remains unassessed; do not present simulated access receipts as enforced isolation.

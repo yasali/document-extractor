@@ -764,3 +764,21 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   initial12/10 bytes and requires actual80 development plus independently prepared40 protected
   records and access-boundary evidence. No T036 code/generation, protected path lookup, new tests,
   private context operation, model/scorer change or later implementation authorized by T035 review.
+
+
+- Learner explicitly approved T036 on2026-10-22. New corpus.py, fixtures-full-dev.toml,
+  test_corpus_manifest.py and extract-split-audit.md implement copy-preserved initial12/10 lineage,
+  68 development additions, finite generic renderer, restricted preparation/export and public
+  count/hash/lineage/access-attestation assembly.76 new/94 focused deterministic passes; Ruff,
+  format69 files and mypy26 source files pass. Frozen fixtures.py/reference/configuration,
+  scorer/CLI/lock/T035 support unchanged. Software-control40 cases and fabricated boundary/review
+  receipts are not actual protected preparation/access/visual evidence. No actual independent
+  label bodies or held-out paths/layouts/seeds were inspected. No permanent T036 generation yet.
+  Meaningful80-source generation/visual audit and restricted40-source preparation/canary checks
+  remain learner-run unless safely explicitly delegated. Accept only intentionally exported
+  non-sensitive protected metadata here; no private path/content request or access attempt.
+  Do not treat .gitignore or another same-permission chat as enforced isolation; do not create
+  accounts/change ACLs/mounts. Public validator trusts external learner attestation and cannot
+  independently prove external controls/label correctness. T036 and SC-007 stay open pending actual
+  generation/review/public export/boundary evidence/combined measured manifest/final learner review.
+ 35/40 closed; T037 onward unapproved; independent explanation unassessed. See T036.md and guide.

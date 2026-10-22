@@ -1,0 +1,684 @@
+# Adds 68 records; accepted initial 12 are copied, never regenerated.
+schema_version = "extract-full-development-v1"
+label_version = "observable-labels-v1"
+render_dpi = 144
+
+[[cases]]
+record_id = "dev-013"
+family = "dev-a"
+split = "development"
+seed = 20270013
+source_format = "native_pdf"
+document_type = "invoice"
+variant = "ordinary"
+smoke = false
+
+[[cases]]
+record_id = "dev-014"
+family = "dev-a"
+split = "development"
+seed = 20270014
+source_format = "native_pdf"
+document_type = "quotation"
+variant = "missing_tax"
+smoke = false
+
+[[cases]]
+record_id = "dev-015"
+family = "dev-a"
+split = "development"
+seed = 20270015
+source_format = "native_pdf"
+document_type = "invoice"
+variant = "zero_tax"
+smoke = false
+
+[[cases]]
+record_id = "dev-016"
+family = "dev-a"
+split = "development"
+seed = 20270016
+source_format = "native_pdf"
+document_type = "quotation"
+variant = "ambiguous_date"
+smoke = false
+
+[[cases]]
+record_id = "dev-017"
+family = "dev-a"
+split = "development"
+seed = 20270017
+source_format = "native_pdf"
+document_type = "invoice"
+variant = "wrong_total"
+smoke = false
+
+[[cases]]
+record_id = "dev-018"
+family = "dev-a"
+split = "development"
+seed = 20270018
+source_format = "native_pdf"
+document_type = "quotation"
+variant = "unreadable_total"
+smoke = false
+
+[[cases]]
+record_id = "dev-019"
+family = "dev-a"
+split = "development"
+seed = 20270019
+source_format = "native_pdf"
+document_type = "invoice"
+variant = "decimal_comma"
+smoke = false
+
+[[cases]]
+record_id = "dev-020"
+family = "dev-a"
+split = "development"
+seed = 20270020
+source_format = "raster_pdf"
+document_type = "quotation"
+variant = "negative"
+smoke = false
+
+[[cases]]
+record_id = "dev-021"
+family = "dev-a"
+split = "development"
+seed = 20270021
+source_format = "raster_pdf"
+document_type = "invoice"
+variant = "multi_page"
+smoke = false
+
+[[cases]]
+record_id = "dev-022"
+family = "dev-a"
+split = "development"
+seed = 20270022
+source_format = "jpeg"
+document_type = "quotation"
+variant = "ordinary"
+smoke = false
+
+[[cases]]
+record_id = "dev-023"
+family = "dev-a"
+split = "development"
+seed = 20270023
+source_format = "raster_pdf"
+document_type = "invoice"
+variant = "missing_tax"
+smoke = false
+
+[[cases]]
+record_id = "dev-024"
+family = "dev-a"
+split = "development"
+seed = 20270024
+source_format = "png"
+document_type = "quotation"
+variant = "zero_tax"
+smoke = false
+
+[[cases]]
+record_id = "dev-025"
+family = "dev-a"
+split = "development"
+seed = 20270025
+source_format = "jpeg"
+document_type = "invoice"
+variant = "ambiguous_date"
+smoke = false
+
+[[cases]]
+record_id = "dev-026"
+family = "dev-a"
+split = "development"
+seed = 20270026
+source_format = "raster_pdf"
+document_type = "quotation"
+variant = "wrong_total"
+smoke = false
+
+[[cases]]
+record_id = "dev-027"
+family = "dev-a"
+split = "development"
+seed = 20270027
+source_format = "png"
+document_type = "invoice"
+variant = "unreadable_total"
+smoke = false
+
+[[cases]]
+record_id = "dev-028"
+family = "dev-a"
+split = "development"
+seed = 20270028
+source_format = "jpeg"
+document_type = "quotation"
+variant = "decimal_comma"
+smoke = false
+
+[[cases]]
+record_id = "dev-029"
+family = "dev-a"
+split = "development"
+seed = 20270029
+source_format = "raster_pdf"
+document_type = "invoice"
+variant = "negative"
+smoke = false
+
+[[cases]]
+record_id = "dev-030"
+family = "dev-b"
+split = "development"
+seed = 20270030
+source_format = "native_pdf"
+document_type = "quotation"
+variant = "ordinary"
+smoke = false
+
+[[cases]]
+record_id = "dev-031"
+family = "dev-b"
+split = "development"
+seed = 20270031
+source_format = "native_pdf"
+document_type = "invoice"
+variant = "missing_tax"
+smoke = false
+
+[[cases]]
+record_id = "dev-032"
+family = "dev-b"
+split = "development"
+seed = 20270032
+source_format = "native_pdf"
+document_type = "quotation"
+variant = "zero_tax"
+smoke = false
+
+[[cases]]
+record_id = "dev-033"
+family = "dev-b"
+split = "development"
+seed = 20270033
+source_format = "native_pdf"
+document_type = "invoice"
+variant = "ambiguous_date"
+smoke = false
+
+[[cases]]
+record_id = "dev-034"
+family = "dev-b"
+split = "development"
+seed = 20270034
+source_format = "native_pdf"
+document_type = "quotation"
+variant = "wrong_total"
+smoke = false
+
+[[cases]]
+record_id = "dev-035"
+family = "dev-b"
+split = "development"
+seed = 20270035
+source_format = "native_pdf"
+document_type = "invoice"
+variant = "unreadable_total"
+smoke = false
+
+[[cases]]
+record_id = "dev-036"
+family = "dev-b"
+split = "development"
+seed = 20270036
+source_format = "native_pdf"
+document_type = "quotation"
+variant = "decimal_comma"
+smoke = false
+
+[[cases]]
+record_id = "dev-037"
+family = "dev-b"
+split = "development"
+seed = 20270037
+source_format = "native_pdf"
+document_type = "invoice"
+variant = "negative"
+smoke = false
+
+[[cases]]
+record_id = "dev-038"
+family = "dev-b"
+split = "development"
+seed = 20270038
+source_format = "raster_pdf"
+document_type = "quotation"
+variant = "multi_page"
+smoke = false
+
+[[cases]]
+record_id = "dev-039"
+family = "dev-b"
+split = "development"
+seed = 20270039
+source_format = "png"
+document_type = "invoice"
+variant = "ordinary"
+smoke = false
+
+[[cases]]
+record_id = "dev-040"
+family = "dev-b"
+split = "development"
+seed = 20270040
+source_format = "jpeg"
+document_type = "quotation"
+variant = "missing_tax"
+smoke = false
+
+[[cases]]
+record_id = "dev-041"
+family = "dev-b"
+split = "development"
+seed = 20270041
+source_format = "raster_pdf"
+document_type = "invoice"
+variant = "zero_tax"
+smoke = false
+
+[[cases]]
+record_id = "dev-042"
+family = "dev-b"
+split = "development"
+seed = 20270042
+source_format = "png"
+document_type = "quotation"
+variant = "ambiguous_date"
+smoke = false
+
+[[cases]]
+record_id = "dev-043"
+family = "dev-b"
+split = "development"
+seed = 20270043
+source_format = "jpeg"
+document_type = "invoice"
+variant = "wrong_total"
+smoke = false
+
+[[cases]]
+record_id = "dev-044"
+family = "dev-b"
+split = "development"
+seed = 20270044
+source_format = "raster_pdf"
+document_type = "quotation"
+variant = "unreadable_total"
+smoke = false
+
+[[cases]]
+record_id = "dev-045"
+family = "dev-b"
+split = "development"
+seed = 20270045
+source_format = "png"
+document_type = "invoice"
+variant = "decimal_comma"
+smoke = false
+
+[[cases]]
+record_id = "dev-046"
+family = "dev-b"
+split = "development"
+seed = 20270046
+source_format = "jpeg"
+document_type = "quotation"
+variant = "negative"
+smoke = false
+
+[[cases]]
+record_id = "dev-047"
+family = "dev-c"
+split = "development"
+seed = 20270047
+source_format = "native_pdf"
+document_type = "invoice"
+variant = "ordinary"
+smoke = false
+
+[[cases]]
+record_id = "dev-048"
+family = "dev-c"
+split = "development"
+seed = 20270048
+source_format = "native_pdf"
+document_type = "quotation"
+variant = "missing_tax"
+smoke = false
+
+[[cases]]
+record_id = "dev-049"
+family = "dev-c"
+split = "development"
+seed = 20270049
+source_format = "native_pdf"
+document_type = "invoice"
+variant = "zero_tax"
+smoke = false
+
+[[cases]]
+record_id = "dev-050"
+family = "dev-c"
+split = "development"
+seed = 20270050
+source_format = "native_pdf"
+document_type = "quotation"
+variant = "ambiguous_date"
+smoke = false
+
+[[cases]]
+record_id = "dev-051"
+family = "dev-c"
+split = "development"
+seed = 20270051
+source_format = "native_pdf"
+document_type = "invoice"
+variant = "wrong_total"
+smoke = false
+
+[[cases]]
+record_id = "dev-052"
+family = "dev-c"
+split = "development"
+seed = 20270052
+source_format = "native_pdf"
+document_type = "quotation"
+variant = "unreadable_total"
+smoke = false
+
+[[cases]]
+record_id = "dev-053"
+family = "dev-c"
+split = "development"
+seed = 20270053
+source_format = "native_pdf"
+document_type = "invoice"
+variant = "decimal_comma"
+smoke = false
+
+[[cases]]
+record_id = "dev-054"
+family = "dev-c"
+split = "development"
+seed = 20270054
+source_format = "native_pdf"
+document_type = "quotation"
+variant = "negative"
+smoke = false
+
+[[cases]]
+record_id = "dev-055"
+family = "dev-c"
+split = "development"
+seed = 20270055
+source_format = "raster_pdf"
+document_type = "invoice"
+variant = "multi_page"
+smoke = false
+
+[[cases]]
+record_id = "dev-056"
+family = "dev-c"
+split = "development"
+seed = 20270056
+source_format = "png"
+document_type = "quotation"
+variant = "ordinary"
+smoke = false
+
+[[cases]]
+record_id = "dev-057"
+family = "dev-c"
+split = "development"
+seed = 20270057
+source_format = "jpeg"
+document_type = "invoice"
+variant = "missing_tax"
+smoke = false
+
+[[cases]]
+record_id = "dev-058"
+family = "dev-c"
+split = "development"
+seed = 20270058
+source_format = "raster_pdf"
+document_type = "quotation"
+variant = "zero_tax"
+smoke = false
+
+[[cases]]
+record_id = "dev-059"
+family = "dev-c"
+split = "development"
+seed = 20270059
+source_format = "png"
+document_type = "invoice"
+variant = "ambiguous_date"
+smoke = false
+
+[[cases]]
+record_id = "dev-060"
+family = "dev-c"
+split = "development"
+seed = 20270060
+source_format = "jpeg"
+document_type = "quotation"
+variant = "wrong_total"
+smoke = false
+
+[[cases]]
+record_id = "dev-061"
+family = "dev-c"
+split = "development"
+seed = 20270061
+source_format = "raster_pdf"
+document_type = "invoice"
+variant = "unreadable_total"
+smoke = false
+
+[[cases]]
+record_id = "dev-062"
+family = "dev-c"
+split = "development"
+seed = 20270062
+source_format = "png"
+document_type = "quotation"
+variant = "decimal_comma"
+smoke = false
+
+[[cases]]
+record_id = "dev-063"
+family = "dev-c"
+split = "development"
+seed = 20270063
+source_format = "jpeg"
+document_type = "invoice"
+variant = "negative"
+smoke = false
+
+[[cases]]
+record_id = "dev-064"
+family = "dev-d"
+split = "development"
+seed = 20270064
+source_format = "native_pdf"
+document_type = "quotation"
+variant = "ordinary"
+smoke = false
+
+[[cases]]
+record_id = "dev-065"
+family = "dev-d"
+split = "development"
+seed = 20270065
+source_format = "native_pdf"
+document_type = "invoice"
+variant = "missing_tax"
+smoke = false
+
+[[cases]]
+record_id = "dev-066"
+family = "dev-d"
+split = "development"
+seed = 20270066
+source_format = "native_pdf"
+document_type = "quotation"
+variant = "zero_tax"
+smoke = false
+
+[[cases]]
+record_id = "dev-067"
+family = "dev-d"
+split = "development"
+seed = 20270067
+source_format = "native_pdf"
+document_type = "invoice"
+variant = "ambiguous_date"
+smoke = false
+
+[[cases]]
+record_id = "dev-068"
+family = "dev-d"
+split = "development"
+seed = 20270068
+source_format = "native_pdf"
+document_type = "quotation"
+variant = "wrong_total"
+smoke = false
+
+[[cases]]
+record_id = "dev-069"
+family = "dev-d"
+split = "development"
+seed = 20270069
+source_format = "native_pdf"
+document_type = "invoice"
+variant = "unreadable_total"
+smoke = false
+
+[[cases]]
+record_id = "dev-070"
+family = "dev-d"
+split = "development"
+seed = 20270070
+source_format = "native_pdf"
+document_type = "quotation"
+variant = "decimal_comma"
+smoke = false
+
+[[cases]]
+record_id = "dev-071"
+family = "dev-d"
+split = "development"
+seed = 20270071
+source_format = "native_pdf"
+document_type = "invoice"
+variant = "negative"
+smoke = false
+
+[[cases]]
+record_id = "dev-072"
+family = "dev-d"
+split = "development"
+seed = 20270072
+source_format = "raster_pdf"
+document_type = "quotation"
+variant = "multi_page"
+smoke = false
+
+[[cases]]
+record_id = "dev-073"
+family = "dev-d"
+split = "development"
+seed = 20270073
+source_format = "png"
+document_type = "invoice"
+variant = "ordinary"
+smoke = false
+
+[[cases]]
+record_id = "dev-074"
+family = "dev-d"
+split = "development"
+seed = 20270074
+source_format = "jpeg"
+document_type = "quotation"
+variant = "missing_tax"
+smoke = false
+
+[[cases]]
+record_id = "dev-075"
+family = "dev-d"
+split = "development"
+seed = 20270075
+source_format = "raster_pdf"
+document_type = "invoice"
+variant = "zero_tax"
+smoke = false
+
+[[cases]]
+record_id = "dev-076"
+family = "dev-d"
+split = "development"
+seed = 20270076
+source_format = "png"
+document_type = "quotation"
+variant = "ambiguous_date"
+smoke = false
+
+[[cases]]
+record_id = "dev-077"
+family = "dev-d"
+split = "development"
+seed = 20270077
+source_format = "jpeg"
+document_type = "invoice"
+variant = "wrong_total"
+smoke = false
+
+[[cases]]
+record_id = "dev-078"
+family = "dev-d"
+split = "development"
+seed = 20270078
+source_format = "raster_pdf"
+document_type = "quotation"
+variant = "unreadable_total"
+smoke = false
+
+[[cases]]
+record_id = "dev-079"
+family = "dev-d"
+split = "development"
+seed = 20270079
+source_format = "png"
+document_type = "invoice"
+variant = "decimal_comma"
+smoke = false
+
+[[cases]]
+record_id = "dev-080"
+family = "dev-d"
+split = "development"
+seed = 20270080
+source_format = "jpeg"
+document_type = "quotation"
+variant = "negative"
+smoke = false

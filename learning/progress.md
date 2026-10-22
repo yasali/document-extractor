@@ -1500,3 +1500,16 @@ permanent learner drill/readback/final review remain pending. Understanding rema
   reference binds fixtures.py bytes. Preserve initial12/10; prepare80 development and externally
   restricted40 protected sources with actual boundary evidence. No implementation/generation or
   protected path/template lookup. Guided execution observed; independent explanation unassessed.
+
+
+## 2026-10-22 — T036 approved; corpus tooling technically verified
+
+- Mentor implemented separate opt-in corpus tooling,68-case additions and public-only split audit
+  guide.76 new/94 focused passes including unchanged18 fixture cases; Ruff/69-file formatting and
+  strict26-source mypy pass. Initial generator/reference and all existing source/tests/lock remain
+  unchanged. Red diagnostic/type failures were corrected; no full-regression/provider claim.
+- Temporary80-case development generation and fabricated40-case export/boundary/review controls
+  establish software behavior only. Actual permanent80 generation/label visual audit and restricted
+ 40 preparation/canary/public evidence remain learner-owned and unobserved. No actual protected
+  content/path or independent labels opened. T036/SC-007 open;35/40 closed; T037 onward unapproved.
+  Independent explanation unassessed. Next: learner fresh development command from split-audit guide.

@@ -1242,3 +1242,13 @@ partial-field measurements distinct. Propose T036 in new corpus.py: initial fixt
 hash-bound, so leave it/reference/tests unchanged and copy-preserve initial lineage. Require
 actual restricted protected preparation and public boundary attestation before120/80–40 readiness;
 a folder or synthetic test cannot substitute. T036 remains unapproved; no private path is sought.
+
+
+2026-10-22 implement only approved T036 using a new corpus module; retain the frozen initial
+whole-file generator/reference and copy initial source/preview/label bytes. Publish an80-source
+interim manifest only as protected_unverified. Separate generic restricted preparation from
+public export and final assembly; accept structural/count/hash evidence without bringing actual
+private layouts/seeds/labels/locations into ordinary context. External boundary attestations
+remain a learner trust dependency, never an agent-observed access-control result. No tracked full
+manifest or T036/SC-007 closure before actual80+40 preparation, visual/access evidence and review.
+76 new/94 focused controls and static checks are mentor software verification, not learner mastery.
