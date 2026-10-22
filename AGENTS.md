@@ -782,3 +782,15 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   independently prove external controls/label correctness. T036 and SC-007 stay open pending actual
   generation/review/public export/boundary evidence/combined measured manifest/final learner review.
  35/40 closed; T037 onward unapproved; independent explanation unassessed. See T036.md and guide.
+
+
+- T036 learner actual development generation observed on2026-10-22. Mentor guarded saved readback
+  verifies READY ce932373169a82e03007a7f6963066fde12a274028847ddc9d77e769ed1b69e3, current
+  generator/configuration,80 distinct source identities/seeds and85 pages,20 per family/10+10 formats,
+ 332 source/preview/label-digest/overlay/gallery files and unchanged initial12/10 lineage. Twelve
+  original source files/thirteen previews/twelve label digests also rechecked. Actual independent
+  label/gallery expected-value bodies were not parsed or displayed; hash-only verification is not
+  visual or semantic acceptance. Review template remains unreviewed/null/false. No rerun/test/
+  provider/scorer/runtime operation. Actual learner85-page visual/label/overlay audit and separately
+  restricted40 preparation/access/public-export evidence remain pending; T036/SC-007 open and T037
+  onward unapproved. Guided generation observed; independent explanation unassessed.

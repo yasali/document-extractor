@@ -1252,3 +1252,10 @@ private layouts/seeds/labels/locations into ordinary context. External boundary 
 remain a learner trust dependency, never an agent-observed access-control result. No tracked full
 manifest or T036/SC-007 closure before actual80+40 preparation, visual/access evidence and review.
 76 new/94 focused controls and static checks are mentor software verification, not learner mastery.
+
+
+2026-10-22 accept actual T03680-source preparation after learner execution and guarded332-file
+hash/public-lineage readback, preserving original12/10. Check actual independent label/gallery
+bytes only by digest; do not expose expected bodies or infer visual/semantic correctness from
+hashes. Keep review unreviewed and protected_unverified. Next is learner85-page visual/status/
+overlay audit; actual restricted40/access evidence and final review still required for closure.

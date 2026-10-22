@@ -882,3 +882,10 @@ be checked without reading expected field values. Those joins do not prove an ex
 boundary: actual canary/principal/policy observations require separate retained evidence, and a
 public validator still trusts the external operator. Temporary fake40-case assertions test the
 validator only. Actual generation/visual/access checks and independent explanation remain pending.
+
+
+2026-10-22 T036 measured preparation now has80 distinct sources and85 pages; page previews and
+scan rendering masters are not extra source records. Each development family has20 sources with
+10+10 formats.332 hash checks establish retained bytes/lineage, not correct labels or extraction.
+Actual visual audit and restricted40/access evidence remain pending; independent explanation
+unassessed. Initial twelve/ten baseline membership is unchanged.

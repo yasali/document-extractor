@@ -842,3 +842,10 @@ fixtures.76 new/94 focused controls exercise immutable copying, derivatives and 
 attestations. Actual80+40 preparation/access/visual evidence is pending; no independent label
 bodies or protected layouts were opened and no quality improvement is claimed. Learner conceptual
 explanation remains unassessed; do not present simulated access receipts as enforced isolation.
+
+
+2026-10-22 T036 evidence update: learner ran80-source preparation; mentor verified85 pages,
+332 file hashes,20-per-family10+10 distribution and unchanged initial12/10. This establishes guided
+execution and reproducible provenance. Actual label/gallery bodies were not parsed in mentor
+context; visual/access/semantic acceptance is not established. Restricted40 preparation and
+independent conceptual explanation remain pending; do not present full120 readiness as achieved.

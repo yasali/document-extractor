@@ -1513,3 +1513,15 @@ permanent learner drill/readback/final review remain pending. Understanding rema
  40 preparation/canary/public evidence remain learner-owned and unobserved. No actual protected
   content/path or independent labels opened. T036/SC-007 open;35/40 closed; T037 onward unapproved.
   Independent explanation unassessed. Next: learner fresh development command from split-audit guide.
+
+
+## 2026-10-22 — T036 learner80-source generation verified
+
+- Learner executed fresh development preparation; saved READY
+  ce932373169a82e03007a7f6963066fde12a274028847ddc9d77e769ed1b69e3 matches. Mentor verifies
+ 80 distinct source records/seeds,85 pages,20 per family/10+10 formats,332 file hashes and unchanged
+  initial12/10. Original12 source/13 preview/12 label digests also rechecked; current code/config match.
+- Actual label/gallery expected-value bodies remain outside mentor parsing/display; no visual or
+  semantic acceptance, generation/scorer/provider/test rerun. Learner visual audit of all85 pages
+  and restricted40 preparation/access/public-export evidence remain pending. T036/SC-007 open;
+ 35/40 closed; T037 onward unapproved. Guided generation observed; independent explanation unassessed.

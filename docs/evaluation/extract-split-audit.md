@@ -1,24 +1,30 @@
 # Extract corpus preparation and split audit — T036
 
 Date: 2026-10-22. Requirements: EXT-021–022, SC-007. T036 is approved and its tooling is
-implemented. Actual preparation and visual/access evidence are pending. T037 is not authorized.
+implemented. Learner80-source preparation and mentor saved hash/lineage readback are verified.
+Actual visual/access evidence and restricted40 preparation remain pending. T037 is not authorized.
 
 ## Current measured state
 
 The accepted initial corpus remains twelve sources and ten smoke members. Its generator,
 configuration, public reference, source/preview/label bytes and all prior evaluation versions are
-protected. The full-development configuration adds 68 cases; it is not evidence of their actual
-preparation. Temporary software controls generate 80 development records and fabricate the
+protected. The full-development configuration adds 68 cases. The learner executed actual development preparation; saved readback
+verifies80 distinct sources/85 pages and20 records with10+10 formats in each family. Temporary software controls generate 80 development records and fabricate the
 40-record public export. Those controls establish software behavior only. They are not a real
 protected corpus, independent visual audit, access-control test or extraction-quality measurement.
 
-No permanent T036 root or `data/manifests/extract-full.json` exists yet. No actual protected path,
+The actual root is `var/t036-full-development-v1`; manifest/READY is
+`ce932373169a82e03007a7f6963066fde12a274028847ddc9d77e769ed1b69e3`.
+Source/preview/label/overlay/gallery hashes and unchanged12/10 lineage are verified.
+`data/manifests/extract-full.json` remains absent pending actual protected preparation/evidence. No actual protected path,
 layout, seed, label body or source was requested or opened. Do not fill the tracked full manifest
 with placeholders. Keep T036 and SC-007 open until the actual checkpoints below are observed.
 
 ## Development preparation
 
-Run in Terminal, in this repository. This uses the existing locked environment and a **new** root.
+The learner already ran the following command successfully on2026-10-22. Do not rerun it against
+the same root. It is retained here as execution provenance. It uses the existing locked environment
+and requires a **new** root.
 The accepted initial root must retain its original `manifest.json`, `READY`, sources, previews and
 labels. The command verifies and copies their bytes; it does not regenerate the original twelve.
 
@@ -161,7 +167,8 @@ included in T036.
 ## Audit ledger
 
 - Tooling: mentor implementation and temporary software controls, 2026-10-22; see T036 evidence.
-- Actual development generation/READY: pending learner execution.
+- Actual development generation/READY: learner executed; mentor332-member hash/public-lineage
+  readback verified80 sources/85 pages and unchanged12/10 on2026-10-22; see T036 evidence.
 - Actual 80-source visual and independent observable-label review: pending.
 - Actual restricted forty-source preparation/private-provenance digest: not observed.
 - Actual canary/policy receipt and public boundary attestation: not observed.
