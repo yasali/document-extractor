@@ -101,6 +101,11 @@ def _parser() -> argparse.ArgumentParser:
     evaluate.add_argument("--config", type=Path, required=True)
     evaluate.add_argument("--input", type=Path, required=True)
     evaluate.add_argument("--output", type=Path, required=True)
+    compare = commands.add_parser("compare", help="Compare two compatible saved evaluation runs")
+    compare.add_argument("--baseline", type=UUID, required=True)
+    compare.add_argument("--candidate", type=UUID, required=True)
+    compare.add_argument("--baseline-dir", type=Path, required=True)
+    compare.add_argument("--candidate-dir", type=Path, required=True)
     serve = commands.add_parser("serve", help="Start the loopback JSON API and HTML preview")
     serve.add_argument("--port", type=int, default=8001)
     serve.add_argument("--config", type=Path, default=ROOT / "configs/extract-rules.toml")
@@ -145,12 +150,22 @@ def _execute(args: argparse.Namespace) -> int:
         )
         _print({"generated": True, "output": str(output), "case_count": len(manifest["records"])})
         return 0
-    from extraction_workbench.api import Workbench, create_app, evaluate_saved, fail
+    from extraction_workbench.api import Workbench, create_app, fail
 
-    if args.command == "eval":
-        receipt, exit_code = evaluate_saved(
-            args.input, args.output, args.split, load_profile(args.config)
-        )
+    if args.command in {"eval", "compare"}:
+        from extraction_workbench.evaluation import ReportError, compare_runs, evaluate_retained
+
+        try:
+            if args.command == "eval":
+                receipt, exit_code = evaluate_retained(
+                    args.input, args.output, args.split, load_profile(args.config)
+                )
+            else:
+                receipt, exit_code = compare_runs(
+                    args.baseline_dir, args.candidate_dir, args.baseline, args.candidate
+                )
+        except ReportError as error:
+            raise fail(error.code, exit_code=error.exit_code, stage="evaluation") from None
         _print(receipt)
         return exit_code
     if args.command == "serve" and not 1 <= args.port <= 65535:

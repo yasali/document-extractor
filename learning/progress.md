@@ -1399,3 +1399,21 @@
   synthetic/native scope. Corpus quality and independent conceptual explanation remain unassessed.
 -33/40 Extract tasks closed; seven remain. Next exact step: review T034 reporting/comparison
   proposal, preserving frozen scorer v1. No T034 implementation or real corpus scoring has begun.
+
+
+## 2026-10-22 — T034 approved and additive reporting implemented
+
+-39 new reporting controls and47 unchanged scorer controls pass (86 in12.56s); static66/25 checks
+  pass. All30 original scorer definitions/constants are AST-identical. New CLI drill support saves
+  nine genuine commands using fabricated inputs, complete mixed-state denominators and unknowns.
+- Broader focused run171 passes plus known sandbox socket failure and the protected old wrong-value
+  exit0 expectation. Approved exit1 behavior is retained; one-assertion scope approval requested.
+  Full regression excludes that test pending decision. Permanent meaningful learner pack not run.
+- T034 unchecked pending decision/regression/drill/readback/final review.33/40 closed, seven remain.
+  T035 real initial comparison is unapproved; no labels or providers used. Understanding unassessed.
+
+2026-10-22 T034 restricted regression passes1,686 tests in211.90s; six deselected are four real-provider
+checks and both legacy wrong-value CLI parametrizations. Earlier focused run already passed the
+correct-value case; wrong-value exit expectation remains a real protected-test conflict awaiting
+explicit permission. No all-selected full green run is claimed. No source/test changes followed;
+permanent learner drill/readback/final review remain pending. Understanding remains unassessed.

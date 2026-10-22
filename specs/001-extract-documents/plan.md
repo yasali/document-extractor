@@ -351,3 +351,21 @@ manual retries. Only after acquiring ownership may prior unfinished attempts be 
 no stage replay, lock-inode deletion, orphan adoption or automatic recovery is introduced. Adapter
 source changes require a new learner-run source-bound compatibility proof; all old proofs and
 actual extraction outcomes remain immutable. No model/prompt/schema/profile/limit/lock changes.
+
+
+## Approved T034 reporting amendment (2026-10-21)
+
+Append explicit saved-report I/O/view/compare helpers around the unchanged frozen scorer. CLI eval
+reuses api.evaluate_saved in a new score-v1/ subpack, preserves an identical report-ID root copy for
+legacy readers and publishes report-v1.json plus outer READY last. Partial/reused outputs cannot
+become complete. Keep original input/scorer/operation identities separate from reporting-code
+identity; do not recompute row matches or change existing metrics. Aggregate only known duration/
+usage with coverage/unknown identities; semantic support remains unassessed.
+
+CLI compare adds explicit --baseline-dir/--candidate-dir locators alongside required run UUIDs.
+Read only verified report/provenance members, not labels or extraction inputs. Match complete
+source/case/split/label/scorer identity; report intentional configuration/provider/model/code and
+observation differences. Same-run deltas are zero; unknown quantities have null deltas. Compare
+never mutates a saved run or infers a controlled experiment from different provenance. Detailed
+exit/report contracts are recorded in contracts/interfaces.md and T034.md. All new tests use
+independent synthetic records; actual initial evaluation/comparison remains learner-owned T035.

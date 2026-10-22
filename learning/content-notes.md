@@ -806,3 +806,16 @@ findings stay verified under existing scope, without implying field accuracy. T0
 retain complete-denominator reports and compare compatible saved runs while preserving the row
 matcher and label/scorer policy. This next reporting behavior is design only, not implemented or
 measured evaluation. Independent learner explanation remains unassessed.
+
+
+2026-10-22 T034 shows why report publication, extraction execution and exact-document correctness
+are separate measurements. A wrong successful proposal keeps scorer execution0 but CLI evaluation1;
+a comparison may complete0 even when the candidate is worse. Unknown usage remains null with
+coverage, while a measured zero remains zero.39 new controls and frozen scorer checks are synthetic
+software evidence; real corpus quality and independent learner explanation remain unassessed.
+
+2026-10-22 T034 restricted regression passes1,686 tests in211.90s; six deselected are four real-provider
+checks and both legacy wrong-value CLI parametrizations. Earlier focused run already passed the
+correct-value case; wrong-value exit expectation remains a real protected-test conflict awaiting
+explicit permission. No all-selected full green run is claimed. No source/test changes followed;
+permanent learner drill/readback/final review remain pending. Understanding remains unassessed.

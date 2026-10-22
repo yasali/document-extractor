@@ -215,3 +215,26 @@ inherited reference; supervisor death alone does not release a still-live helper
 Current adapter readiness needs a fresh source-bound proof after this addition. Historical proofs
 and runs remain unchanged; backend compute-stop, automatic replay and exactly-once processing are
 not established by lock inheritance.
+
+
+## Approved T034 additive reporting/compare interface (2026-10-21)
+
+CLI eval keeps its existing explicit input/output/split/config options. The new private output
+root contains unchanged legacy score-v1/ publication, an identical root-level report-ID JSON for
+existing readers, additive report-v1.json and a last-written outer READY. Scorer-v1 classes,
+matcher, counts and execution status remain unchanged. Command outcome additionally fails ordinary
+wrong/missing fields/rows as exit1, retains required unavailability3 and invalid input2, and honors
+only explicit matching expected-error controls without calling failed extraction successful.
+Report generation/command outcome/quality remain distinct; quality_gate stays not_assessed.
+
+compare --baseline RUN_ID --candidate RUN_ID --baseline-dir DIR --candidate-dir DIR resolves only
+those explicit roots, verifies IDs and report/provenance member hashes and prints structured JSON.
+It performs no label lookup, scoring, extraction, provider call, filesystem search or input write.
+Both legacy receipts and additive receipts are accepted. Validation scope is report/provenance
+members, not a claim that compare independently revalidated label-file bodies. Compatibility uses
+selected dataset/split, complete case/source/family/source-kind/smoke and label-version/digest joins,
+scorer/metric semantics. Configuration/code/model/prompt/provider/normalizer/observation changes
+are explicit differences/confounders, not required identical. Missing resource metadata stays null
+with coverage counts. Incompatible identities return2 and reasons/no deltas; corrupt/read/hash
+failures return1; a completed compatible comparison returns0 even for a worse candidate. No new
+accuracy pass, approval or semantic evidence certification follows.

@@ -6,11 +6,16 @@ candidate's evidence is structurally validated; semantic support is never inferr
 
 import hashlib
 import json
+import os
+import re
 from collections import defaultdict, deque
-from typing import Annotated, Final, Literal, Self
+from collections.abc import Sequence
+from dataclasses import dataclass
+from pathlib import Path, PurePosixPath
+from typing import TYPE_CHECKING, Annotated, Any, Final, Literal, Self, cast
 from uuid import UUID
 
-from pydantic import Field, model_validator
+from pydantic import Field, TypeAdapter, model_validator
 
 from extraction_workbench.contracts import (
     MAX_DOCUMENT_ROWS,
@@ -27,6 +32,9 @@ from extraction_workbench.contracts import (
     Usage,
     VersionManifest,
 )
+
+if TYPE_CHECKING:
+    from extraction_workbench.config import ProcessingProfile
 
 SCORER_VERSION: Final = "extract-scorer-v1"
 LABEL_VERSION: Final = "observable-labels-v1"
@@ -595,3 +603,536 @@ def score(
         semantic_evidence_support=None,
         evaluation_exit_code=exit_code,
     )
+
+
+# Explicit T034 reporting boundary. All frozen v1 definitions above remain unchanged.
+_REPORT_VERSION: Final = "extract-retained-report-v1"
+_VIEW_VERSION: Final = "extract-report-v1"
+_REPORT_BYTES: Final = 50_000_000
+_ReportJSON = dict[str, Any]
+
+
+class ReportError(ValueError):
+    """Fixed safe reporting code/exit; never includes input data or paths."""
+
+    def __init__(self, code: str, exit_code: int = 1) -> None:
+        self.code, self.exit_code = code, exit_code
+        super().__init__(code)
+
+
+def _report_encode(value: Any) -> bytes:
+    return json.dumps(
+        value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False
+    ).encode()
+
+
+def _report_hash(value: bytes) -> str:
+    return hashlib.sha256(value).hexdigest()
+
+
+def _report_member(root: Path, name: str) -> Path:
+    part = PurePosixPath(name)
+    if (
+        not name
+        or "\\" in name
+        or part.is_absolute()
+        or str(part) != name
+        or any(x in {".", ".."} for x in part.parts)
+    ):
+        raise ReportError("invalid_report_member")
+    path = root
+    for item in part.parts:
+        path = path / item
+        if path.is_symlink():
+            raise ReportError("invalid_report_member")
+    return path
+
+
+def _report_read(root: Path, name: str, hashes: _ReportJSON | None = None) -> bytes:
+    with _report_member(root, name).open("rb") as stream:
+        data = stream.read(_REPORT_BYTES + 1)
+    if len(data) > _REPORT_BYTES:
+        raise ReportError("report_input_too_large")
+    if hashes is not None and (name not in hashes or _report_hash(data) != hashes[name]):
+        raise ReportError("report_hash_mismatch")
+    return data
+
+
+def _report_object(data: bytes) -> _ReportJSON:
+    value = json.loads(data)
+    if not isinstance(value, dict):
+        raise ReportError("invalid_report_pack")
+    return cast(_ReportJSON, value)
+
+
+def _report_write(root: Path, name: str, data: bytes) -> None:
+    if len(data) > _REPORT_BYTES:
+        raise ReportError("report_output_too_large")
+    path = _report_member(root, name)
+    with path.open("xb") as stream:
+        stream.write(data)
+        stream.flush()
+        os.fsync(stream.fileno())
+    path.chmod(0o400)
+
+
+def _report_sync(root: Path) -> None:
+    descriptor = os.open(root, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(descriptor)
+    finally:
+        os.close(descriptor)
+
+
+def _report_resources(cases: tuple[CaseScore, ...]) -> _ReportJSON:
+    dimensions: dict[str, Sequence[float | int | None]] = {
+        "duration_seconds": [c.result.duration for c in cases],
+        "input_tokens": [c.result.usage.input_tokens for c in cases],
+        "output_tokens": [c.result.usage.output_tokens for c in cases],
+    }
+    result: _ReportJSON = {}
+    for name, values in dimensions.items():
+        known = [v for v in values if v is not None]
+        result[name] = dict(
+            known_total=sum(known) if known else None,
+            known_case_count=len(known),
+            case_count=len(cases),
+            unknown_case_ids=[c.case_id for c, v in zip(cases, values, strict=True) if v is None],
+            complete=len(known) == len(cases) and bool(cases),
+        )
+    return result
+
+
+def _report_view(report: ScoreReport, receipt: _ReportJSON) -> _ReportJSON:
+    return dict(
+        version=_VIEW_VERSION,
+        run_id=str(report.run.run_id),
+        report_artifact_id=str(report.run.report_artifact_id),
+        split=receipt["split"],
+        dataset_sha256=report.run.dataset_sha256,
+        input_dataset_sha256=receipt["input_dataset_sha256"],
+        configuration_sha256=report.run.configuration_sha256,
+        code_identity=report.run.code_identity,
+        mode=report.run.mode,
+        scorer_version=report.scorer_version,
+        label_version=report.label_version,
+        cases=[c.model_dump(mode="json") for c in report.cases],
+        counts=[c.model_dump(mode="json") for c in report.run.counts],
+        slices=[s.model_dump(mode="json") for s in report.slices],
+        resources=_report_resources(report.cases),
+        unsupported_fills=report.unsupported_fills,
+        real_adapter_execution_successes=report.real_adapter_successes,
+        semantic_evidence_support=None,
+        quality_gate="not_assessed",
+        proposal_only=True,
+        approval_available=False,
+        expected_error_checks=receipt["expected_error_checks"],
+    )
+
+
+def _report_gate(report: ScoreReport, checks: list[_ReportJSON]) -> int:
+    selected = {c["case_id"]: c for c in checks}
+    cases = {c.case_id: c for c in report.cases}
+    if len(selected) != len(checks) or not set(selected).issubset(cases):
+        raise ReportError("invalid_report_error_policy")
+    code = 0
+    for case in report.cases:
+        check = selected.get(case.case_id)
+        if check is not None:
+            matched = bool(
+                case.result.state != "succeeded"
+                and case.result.error is not None
+                and case.result.error.code == check["expected_error"]
+                and case.saved_prediction_sha256 is not None
+            )
+            if type(check["passed"]) is not bool or check["passed"] != matched:
+                raise ReportError("invalid_report_error_policy")
+            if matched:
+                continue
+        if case.result.state == "unavailable":
+            code = 3
+        elif check is not None or not case.result.exact_document_correct:
+            code = max(code, 1)
+    return code
+
+
+@dataclass(frozen=True)
+class _ReportPack:
+    receipt: _ReportJSON
+    report: ScoreReport
+    view: _ReportJSON
+    ready_sha256: str
+
+
+def _load_report_pack(root: Path, *, allow_outer: bool = True) -> _ReportPack:
+    """Validate report/provenance members only. Never open labels or expected-value datasets."""
+    try:
+        root = root.resolve()
+        ready_bytes = _report_read(root, "READY.json")
+        receipt = _report_object(ready_bytes)
+        hashes = receipt["files"]
+        if (
+            not isinstance(hashes, dict)
+            or not isinstance(receipt.get("expected_error_checks"), list)
+            or any(not isinstance(c, dict) for c in receipt["expected_error_checks"])
+        ):
+            raise ReportError("invalid_report_pack")
+        for name, value in hashes.items():
+            _report_member(root, name)
+            if not isinstance(value, str) or not re.fullmatch("[a-f0-9]{64}", value):
+                raise ReportError("invalid_report_pack")
+        if "version" in receipt and receipt["version"] != _REPORT_VERSION:
+            raise ReportError("unsupported_report_version", 2)
+        if receipt.get("version") == _REPORT_VERSION and not allow_outer:
+            raise ReportError("invalid_report_pack")
+        report_name = str(UUID(receipt["report_artifact_id"])) + ".json"
+        raw = _report_read(root, report_name, hashes)
+        data = _report_object(raw)
+        if data.get("scorer_version") != SCORER_VERSION:
+            raise ReportError("scorer_version", 2)
+        if data.get("label_version") != LABEL_VERSION:
+            raise ReportError("label_version", 2)
+        report = ScoreReport.model_validate_json(raw)
+        if (
+            str(report.run.run_id) != receipt["run_id"]
+            or str(report.run.report_artifact_id) != receipt["report_artifact_id"]
+            or report.run.dataset_sha256 != receipt["dataset_sha256"]
+            or type(receipt["case_count"]) is not int
+            or not report.cases
+            or len(report.cases) != receipt["case_count"]
+            or report.run.case_outcomes != tuple(c.result for c in report.cases)
+            or report.run.counts != _aggregate(report.cases)
+            or len({c.case_id for c in report.cases}) != len(report.cases)
+            or receipt["split"] not in {"dev", "smoke"}
+            or receipt["scorer_exit_code"] != report.evaluation_exit_code
+            or receipt["proposal_only"] is not True
+            or receipt["approval_available"] is not False
+            or receipt["quality_gate"] != "not_assessed"
+        ):
+            raise ReportError("invalid_report_identity")
+        prefix = "score-v1/" if receipt.get("version") == _REPORT_VERSION else ""
+        manifest = _report_object(_report_read(root, prefix + "input-manifest.json", hashes))
+        if (
+            manifest["version"] != "extract-saved-eval-v1"
+            or not isinstance(manifest.get("expected_errors", {}), dict)
+            or manifest["configuration_sha256"] != report.run.configuration_sha256
+            or manifest["code_identity"] != report.run.code_identity
+            or manifest["mode"] != report.run.mode
+        ):
+            raise ReportError("invalid_report_provenance")
+        predictions = TypeAdapter(tuple[SavedPrediction, ...]).validate_json(
+            _report_read(root, prefix + "predictions.json", hashes)
+        )
+        saved = {p.case_id: p for p in predictions}
+        cases = {c.case_id: c for c in report.cases}
+        if len(saved) != len(predictions) or not set(saved).issubset(cases):
+            raise ReportError("invalid_report_provenance")
+        for case in report.cases:
+            prediction = saved.get(case.case_id)
+            if prediction is None:
+                if (
+                    case.saved_prediction_sha256 is not None
+                    or case.result.state != "interrupted"
+                    or case.result.error is None
+                    or case.result.error.code != "prediction_missing"
+                    or case.execution_kind is not None
+                    or case.version_manifest is not None
+                    or case.result.document_id is not None
+                    or case.result.attempt_id is not None
+                    or case.extraction_id is not None
+                    or case.result.duration is not None
+                    or case.result.usage.input_tokens is not None
+                    or case.result.usage.output_tokens is not None
+                    or case.result.trace_artifact_ids
+                ):
+                    raise ReportError("invalid_report_provenance")
+                continue
+            if (
+                case.saved_prediction_sha256
+                != _report_hash(_report_encode(prediction.model_dump(mode="json")))
+                or prediction.source_sha256 != case.result.source_sha256
+                or prediction.configuration_sha256 != report.run.configuration_sha256
+                or prediction.code_identity != report.run.code_identity
+                or prediction.mode != report.run.mode
+                or prediction.execution_kind != case.execution_kind
+                or prediction.version_manifest != case.version_manifest
+                or prediction.document_id != case.result.document_id
+                or prediction.attempt_id != case.result.attempt_id
+                or prediction.state != case.result.state
+                or prediction.error != case.result.error
+                or prediction.duration != case.result.duration
+                or prediction.usage != case.result.usage
+                or prediction.trace_artifact_ids != case.result.trace_artifact_ids
+                or case.extraction_id
+                != (prediction.candidate.extraction_id if prediction.candidate else None)
+            ):
+                raise ReportError("invalid_report_provenance")
+        policy = {c["case_id"]: c["expected_error"] for c in receipt["expected_error_checks"]}
+        if policy != {k: v for k, v in manifest.get("expected_errors", {}).items() if k in cases}:
+            raise ReportError("invalid_report_error_policy")
+        _report_gate(report, receipt["expected_error_checks"])
+        view = _report_view(report, receipt)
+        if receipt.get("version") == _REPORT_VERSION:
+            base_ready = _report_read(root, "score-v1/READY.json", hashes)
+            base = _load_report_pack(root / "score-v1", allow_outer=False)
+            if (
+                receipt.get("report_publication_complete") is not True
+                or base.ready_sha256 != receipt["base_ready_sha256"]
+                or _report_hash(base_ready) != base.ready_sha256
+                or base.report != report
+                or base.receipt["evaluation_exit_code"] != receipt["base_evaluation_exit_code"]
+                or receipt["evaluation_exit_code"]
+                != _report_gate(report, receipt["expected_error_checks"])
+                or _report_read(root, "report-v1.json", hashes) != _report_encode(view)
+            ):
+                raise ReportError("invalid_report_identity")
+        return _ReportPack(receipt, report, view, _report_hash(ready_bytes))
+    except ReportError:
+        raise
+    except (OSError, ValueError, TypeError, KeyError):
+        raise ReportError("invalid_report_pack") from None
+
+
+def evaluate_retained(
+    input_root: Path, output: Path, split: str, profile: "ProcessingProfile"
+) -> tuple[_ReportJSON, int]:
+    """Explicit evaluator-only wrapper; keep frozen scorer/base publication immutable."""
+    from extraction_workbench.api import ServiceError, evaluate_saved
+
+    try:
+        output = output.resolve()
+        output.mkdir(mode=0o700)  # no reused or partial roots
+        base, _ = evaluate_saved(input_root, output / "score-v1", split, profile)
+        pack = _load_report_pack(output / "score-v1")
+        code = _report_gate(pack.report, base["expected_error_checks"])
+        report_name = str(pack.report.run.report_artifact_id) + ".json"
+        _report_write(
+            output, report_name, _report_read(output / "score-v1", report_name, base["files"])
+        )
+        _report_write(output, "report-v1.json", _report_encode(pack.view))
+        files = {f"score-v1/{name}": value for name, value in base["files"].items()}
+        files["score-v1/READY.json"] = pack.ready_sha256
+        for name in [report_name, "report-v1.json"]:
+            files[name] = _report_hash(_report_read(output, name))
+        receipt = {
+            **base,
+            "version": _REPORT_VERSION,
+            "files": files,
+            "base_ready_sha256": pack.ready_sha256,
+            "base_evaluation_exit_code": base["evaluation_exit_code"],
+            "evaluation_exit_code": code,
+            "report_publication_complete": True,
+            "reporting_identity": {
+                "version": _VIEW_VERSION,
+                "code_sha256": _report_hash(Path(__file__).read_bytes()),
+            },
+        }
+        _report_sync(output)
+        _report_write(output, "READY.json", _report_encode(receipt))
+        _report_sync(output)
+        return receipt, code
+    except (ServiceError, ReportError):
+        raise
+    except Exception:
+        raise ReportError("report_publication_failed") from None
+
+
+def _report_difference(before: Any, after: Any) -> Any:
+    return None if before is None or after is None else after - before
+
+
+def _report_metric_deltas(
+    before: tuple[EvaluationCount, ...], after: tuple[EvaluationCount, ...]
+) -> list[_ReportJSON]:
+    a = {x.name: x for x in before}
+    b = {x.name: x for x in after}
+    result = []
+    for name in sorted(set(a) | set(b)):
+        x = a.get(name, EvaluationCount(name=name, correct=0, denominator=0))
+        y = b.get(name, EvaluationCount(name=name, correct=0, denominator=0))
+        xr = x.correct / x.denominator if x.correct is not None and x.denominator else None
+        yr = y.correct / y.denominator if y.correct is not None and y.denominator else None
+        result.append(
+            dict(
+                name=name,
+                baseline_correct=x.correct,
+                candidate_correct=y.correct,
+                baseline_denominator=x.denominator,
+                candidate_denominator=y.denominator,
+                delta_correct=_report_difference(x.correct, y.correct),
+                delta_denominator=y.denominator - x.denominator,
+                baseline_ratio=xr,
+                candidate_ratio=yr,
+                delta_ratio=_report_difference(xr, yr),
+            )
+        )
+    return result
+
+
+def _report_changed_items(
+    before: list[_ReportJSON], after: list[_ReportJSON], keys: tuple[str, ...]
+) -> list[_ReportJSON]:
+    a = {_report_encode([x[k] for k in keys]): x for x in before}
+    b = {_report_encode([x[k] for k in keys]): x for x in after}
+    return [
+        dict(baseline=a.get(k), candidate=b.get(k))
+        for k in sorted(set(a) | set(b))
+        if a.get(k) != b.get(k)
+    ]
+
+
+def compare_runs(
+    baseline_root: Path, candidate_root: Path, baseline_id: UUID, candidate_id: UUID
+) -> tuple[_ReportJSON, int]:
+    """Read two explicit saved reports; no label reads, rescoring, providers or input writes."""
+    result: _ReportJSON = dict(
+        version="extract-comparison-v1",
+        compatible=False,
+        reasons=[],
+        deltas=None,
+        baseline_run_id=str(baseline_id),
+        candidate_run_id=str(candidate_id),
+        quality_gate="not_assessed",
+        semantic_evidence_support=None,
+        proposal_only=True,
+        approval_available=False,
+        validation_scope="report_and_provenance_members_without_label_lookup",
+    )
+    try:
+        a = _load_report_pack(baseline_root)
+        b = _load_report_pack(candidate_root)
+    except ReportError as error:
+        if error.exit_code == 2:
+            result["reasons"] = [error.code]
+            return result, 2
+        raise
+    reasons = []
+    if str(a.report.run.run_id) != str(baseline_id):
+        reasons.append("baseline_run_id")
+    if str(b.report.run.run_id) != str(candidate_id):
+        reasons.append("candidate_run_id")
+    for key in ["dataset_sha256", "split", "scorer_version", "label_version"]:
+        if a.view[key] != b.view[key]:
+            reasons.append(key)
+
+    def membership(pack: _ReportPack) -> list[tuple[Any, ...]]:
+        return sorted(
+            (c.case_id, c.result.source_sha256, c.label_sha256, c.family, c.source_kind, c.smoke)
+            for c in pack.report.cases
+        )
+
+    if membership(a) != membership(b):
+        reasons.append("case_membership")
+    if {x.name for x in a.report.run.counts} != {x.name for x in b.report.run.counts}:
+        reasons.append("metric_semantics")
+    result.update(baseline_ready_sha256=a.ready_sha256, candidate_ready_sha256=b.ready_sha256)
+    for key, pack in [("baseline_identity", a), ("candidate_identity", b)]:
+        result[key] = {
+            name: pack.view[name]
+            for name in [
+                "run_id",
+                "report_artifact_id",
+                "dataset_sha256",
+                "configuration_sha256",
+                "code_identity",
+                "mode",
+                "scorer_version",
+                "label_version",
+            ]
+        }
+    if reasons:
+        result["reasons"] = reasons
+        return result, 2
+    changes: _ReportJSON = {
+        key: dict(baseline=a.view[key], candidate=b.view[key])
+        for key in ["configuration_sha256", "code_identity", "mode", "input_dataset_sha256"]
+        if a.view[key] != b.view[key]
+    }
+    ac = {c.case_id: c for c in a.report.cases}
+    bc = {c.case_id: c for c in b.report.cases}
+    cases = []
+    provenance = []
+    for identity in sorted(ac):
+        x, y = ac[identity], bc[identity]
+        xd = x.model_dump(mode="json")
+        yd = y.model_dump(mode="json")
+        cases.append(
+            dict(
+                case_id=identity,
+                baseline_state=x.result.state,
+                candidate_state=y.result.state,
+                baseline_exact_document=x.result.exact_document_correct,
+                candidate_exact_document=y.result.exact_document_correct,
+                field_changes=_report_changed_items(
+                    xd["fields"], yd["fields"], ("role", "expected_path", "predicted_path")
+                ),
+                row_changes=_report_changed_items(
+                    xd["rows"], yd["rows"], ("expected_index", "predicted_index")
+                ),
+            )
+        )
+        old = dict(
+            execution_kind=x.execution_kind,
+            version_manifest=xd["version_manifest"],
+            document_id=str(x.result.document_id) if x.result.document_id else None,
+            attempt_id=str(x.result.attempt_id) if x.result.attempt_id else None,
+            trace_artifact_ids=[str(k) for k in x.result.trace_artifact_ids],
+        )
+        new = dict(
+            execution_kind=y.execution_kind,
+            version_manifest=yd["version_manifest"],
+            document_id=str(y.result.document_id) if y.result.document_id else None,
+            attempt_id=str(y.result.attempt_id) if y.result.attempt_id else None,
+            trace_artifact_ids=[str(k) for k in y.result.trace_artifact_ids],
+        )
+        if old != new:
+            provenance.append(dict(case_id=identity, baseline=old, candidate=new))
+    if provenance:
+        changes["provenance"] = provenance
+    if a.receipt.get("reporting_identity") != b.receipt.get("reporting_identity"):
+        changes["reporting_identity"] = dict(
+            baseline=a.receipt.get("reporting_identity"),
+            candidate=b.receipt.get("reporting_identity"),
+        )
+
+    def policy(p: _ReportPack) -> _ReportJSON:
+        return {c["case_id"]: c["expected_error"] for c in p.receipt["expected_error_checks"]}
+
+    if policy(a) != policy(b):
+        changes["expected_error_policy"] = dict(baseline=policy(a), candidate=policy(b))
+    resources = {}
+    for key in a.view["resources"]:
+        x, y = a.view["resources"][key], b.view["resources"][key]
+        resources[key] = dict(
+            baseline=x,
+            candidate=y,
+            delta_known_total=_report_difference(x["known_total"], y["known_total"])
+            if x["complete"] and y["complete"]
+            else None,
+        )
+    slices = []
+    ass = {s.name: s for s in a.report.slices}
+    bss = {s.name: s for s in b.report.slices}
+    for name in sorted(set(ass) | set(bss)):
+        aa, bb = ass.get(name), bss.get(name)
+        slices.append(
+            dict(
+                name=name,
+                baseline_case_count=aa.case_count if aa else 0,
+                candidate_case_count=bb.case_count if bb else 0,
+                counts=_report_metric_deltas(aa.counts if aa else (), bb.counts if bb else ()),
+            )
+        )
+    result.update(
+        compatible=True,
+        changes=changes,
+        deltas=dict(
+            counts=_report_metric_deltas(a.report.run.counts, b.report.run.counts),
+            cases=cases,
+            slices=slices,
+            resources=resources,
+            unsupported_fills=b.report.unsupported_fills - a.report.unsupported_fills,
+        ),
+        attribution="Observed differences only; configuration and provenance may be confounded.",
+    )
+    return result, 0

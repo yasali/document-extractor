@@ -764,3 +764,17 @@ and mentor diagnosis are observed, independent learner explanation is not yet de
 checks. Closed the task with its evidence/attribution intact; no new tests or runtime operations.
 Next proposed T034 concerns provenance and fair comparison around a frozen matcher. Do not claim
 new evaluation quality, model improvement or independent learner mastery from that proposal.
+
+
+2026-10-22 T034 implementation preserves30 frozen scorer definitions/constants while adding saved
+report verification and compatible comparisons. Report/label identities must match; model/prompt/
+configuration differences remain explicit confounders.39 new/86 focused controls and static checks
+pass. Found a legacy CLI expectation conflicting with approved behavior; asked for a single-test
+exception instead of changing scoring semantics. Regression and learner drill/review pending; no
+independent learner explanation or measured corpus improvement is claimed.
+
+2026-10-22 T034 restricted regression passes1,686 tests in211.90s; six deselected are four real-provider
+checks and both legacy wrong-value CLI parametrizations. Earlier focused run already passed the
+correct-value case; wrong-value exit expectation remains a real protected-test conflict awaiting
+explicit permission. No all-selected full green run is claimed. No source/test changes followed;
+permanent learner drill/readback/final review remain pending. Understanding remains unassessed.

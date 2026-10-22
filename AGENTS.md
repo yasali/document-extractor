@@ -655,3 +655,22 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   repeated checks at closure. Guided execution/final review are observed; independent explanation
   unassessed. T034 concrete proposal is in docs/evidence/extract/T034.md, including explicit run
   locators and additive reporting/gates; no implementation or actual corpus evaluation authorized.
+
+
+- Learner explicitly approved T034 then requested continuation. On2026-10-22 additive helpers in
+  evaluation.py, CLI wiring, new test_evaluation_reports.py and approved plan/interface amendments
+  are implemented.39 new/86 scorer-report focused passes and Ruff/format66/mypy25 checks observed;
+  original30 scorer definitions/constants are AST-identical. No api/provider/label/lock changes.
+  The protected old wrong-value CLI exit0 expectation conflicts with approved exit1; mentor asked
+  explicit permission for the single ==int(wrong) assertion, leaving the old test unchanged pending
+  answer. Broader regression, meaningful nine-command synthetic learner drill/readback and final
+  review pending; T034 stays open. Mentor deterministic/disposable/owned-process-socket checks are
+  delegated; permanent drill remains learner-run unless delegated. No real corpus/provider work,
+  protected label lookup, T035 implementation or subagents. See docs/evidence/extract/T034.md.
+
+- T034 final restricted regression passes1,686 tests in211.90s with owned-process/socket permission;
+  six exclusions are four real-provider checks and both legacy CLI wrong-value parametrizations.
+  Correct-value parametrization already passed the earlier focused run; wrong-value expectation
+  remains unchanged pending explicit permission. No all-selected full green run is claimed. Source/
+  test hashes are in T034.md; no code/test changes followed. The nine-command permanent synthetic
+  drill remains learner-run and absent, T034 unchecked and T035 onward unapproved.

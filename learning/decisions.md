@@ -1170,3 +1170,17 @@ run directories rather than an implicit filesystem search/index. Fair quality co
 matching dataset/source/label/scorer identities; configuration/model changes are reported, not
 silently required identical. New output/CLI gate semantics must be explicit before implementation;
 no real corpus scoring or label access is authorized by T033 closure.
+
+
+2026-10-22 implement explicitly approved T034 as additive helpers around the unchanged scorer/base
+publisher, with explicit run directories and last-written report READY. Keep matching-label/source/
+scorer identities mandatory and configuration/version differences visible.39 controls and86 focused
+passes support software behavior; no extraction-quality claim. A protected interface test expects
+wrong-value exit0 despite approved exit1: request one narrow assertion exception before editing it.
+Do not alter frozen scorer expectations or silently hide the conflicting test.
+
+2026-10-22 T034 restricted regression passes1,686 tests in211.90s; six deselected are four real-provider
+checks and both legacy wrong-value CLI parametrizations. Earlier focused run already passed the
+correct-value case; wrong-value exit expectation remains a real protected-test conflict awaiting
+explicit permission. No all-selected full green run is claimed. No source/test changes followed;
+permanent learner drill/readback/final review remain pending. Understanding remains unassessed.
