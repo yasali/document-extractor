@@ -2,7 +2,8 @@
 
 Date: 2026-10-22. Requirements: EXT-021–022, SC-007. T036 is approved and its tooling is
 implemented. Learner80-source preparation and mentor saved hash/lineage readback are verified.
-Actual visual/access evidence and restricted40 preparation remain pending. T037 is not authorized.
+Mentor source/overlay review of all85 pages is accepted under explicit learner delegation and
+approval. Independent label-value audit and restricted40 preparation/access evidence remain pending. T037 is not authorized.
 
 ## Current measured state
 
@@ -53,7 +54,13 @@ ordinary, missing-tax, zero-tax, ambiguous-date, incorrect-printed-total, unread
 decimal-comma, negative and multi-page cases. They deliberately do not create new held-out layouts.
 Original generator/reference identity is preserved by the separate `corpus.py` module.
 
-## Visual review belongs to the learner
+## Visual review and its recorded scope
+
+The learner subsequently delegated review and approved from their side. Mentor completed the
+source/overlay review of all85 pages, with no visible defects found. That source review is accepted
+and does not need repeating. Independent actual label-value audit remains pending: the approved
+boundary keeps those label contents outside ordinary mentor context. The following checklist
+describes the separate complete label audit; do not mark it satisfied by source-only review.
 
 After successful generation, open the learner-only gallery locally:
 
@@ -169,7 +176,10 @@ included in T036.
 - Tooling: mentor implementation and temporary software controls, 2026-10-22; see T036 evidence.
 - Actual development generation/READY: learner executed; mentor332-member hash/public-lineage
   readback verified80 sources/85 pages and unchanged12/10 on2026-10-22; see T036 evidence.
-- Actual 80-source visual and independent observable-label review: pending.
+- Actual source/overlay review: all85 pages/80 records accepted through explicitly delegated mentor
+  inspection and learner approval; review READY
+  c2183a59608960185eb1f74e16502a05a091e38b39c85d1e7f56409b58617b0b.
+- Independent observable-label-value audit: not performed; full-development receipt not created.
 - Actual restricted forty-source preparation/private-provenance digest: not observed.
 - Actual canary/policy receipt and public boundary attestation: not observed.
 - Actual combined public manifest/READY and tracked measured provenance: not published.

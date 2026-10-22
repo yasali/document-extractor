@@ -889,3 +889,10 @@ scan rendering masters are not extra source records. Each development family has
 10+10 formats.332 hash checks establish retained bytes/lineage, not correct labels or extraction.
 Actual visual audit and restricted40/access evidence remain pending; independent explanation
 unassessed. Initial twelve/ten baseline membership is unchanged.
+
+
+2026-10-22 T036 review note: all85 source pages and visible overlays can be inspected without
+opening independent actual label JSON. Boxes enclosing visible values and consistent two-page
+continuations establish a source/overlay visual result. They do not show whether stored expected
+values/statuses are semantically correct. Accepted delegated review and label-value audit require
+separate evidence; no independent learner conceptual explanation was demonstrated.

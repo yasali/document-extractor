@@ -1259,3 +1259,10 @@ hash/public-lineage readback, preserving original12/10. Check actual independent
 bytes only by digest; do not expose expected bodies or infer visual/semantic correctness from
 hashes. Keep review unreviewed and protected_unverified. Next is learner85-page visual/status/
 overlay audit; actual restricted40/access evidence and final review still required for closure.
+
+
+2026-10-22 accept delegated T036 source/overlay review after mentor inspection of all85 pages
+and learner preauthorization. Keep receipt scope explicit: visual source/box agreement is not
+independent actual label-value verification. Do not fabricate combined labels_and_overlays_reviewed
+acceptance or claim120-source/access readiness. Preserve the actual corpus and create a separate
+hash-bound source-only review pack; independent labels/protected contents stay outside context.

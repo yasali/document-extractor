@@ -1525,3 +1525,16 @@ permanent learner drill/readback/final review remain pending. Understanding rema
   semantic acceptance, generation/scorer/provider/test rerun. Learner visual audit of all85 pages
   and restricted40 preparation/access/public-export evidence remain pending. T036/SC-007 open;
  35/40 closed; T037 onward unapproved. Guided generation observed; independent explanation unassessed.
+
+
+## 2026-10-22 — T036 delegated source/overlay visual review accepted
+
+- Learner delegated review and approved from their side. Mentor inspected11 indexed sheets/all85
+  pages across80 records, plus full original dev-001; no visual defects found. Pixel joins show
+  only overlay-color differences; all170 source/overlay hashes and11 sheets/receipt/READY rechecked.
+  Review READY c2183a59608960185eb1f74e16502a05a091e38b39c85d1e7f56409b58617b0b.
+- Source/overlay checkpoint accepted; no repeat review needed. Actual independent label values
+  remained outside ordinary context; label audit not_performed and no full Review receipt created.
+  Restricted40/access/public-export evidence pending; environment availability question pending.
+  T036/SC-007 open;35/40 closed; T037 unapproved; independent understanding unassessed. No source/
+  test/provider/scorer/generator changes or reruns; original corpus untouched.

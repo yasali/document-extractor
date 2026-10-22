@@ -849,3 +849,9 @@ explanation remains unassessed; do not present simulated access receipts as enfo
 execution and reproducible provenance. Actual label/gallery bodies were not parsed in mentor
 context; visual/access/semantic acceptance is not established. Restricted40 preparation and
 independent conceptual explanation remain pending; do not present full120 readiness as achieved.
+
+
+2026-10-22 T036 delegated-review evidence: mentor inspected85 pages via11 source-only sheets,
+verified overlay pixels/hashes and found no visual defects, with learner authorization/approval.
+Source/overlay checkpoint accepted. This is delegated mentor evidence, not learner-independent
+label audit, concept mastery or real protected40/access readiness. Full T036 remains incomplete.

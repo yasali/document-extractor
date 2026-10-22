@@ -794,3 +794,18 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   provider/scorer/runtime operation. Actual learner85-page visual/label/overlay audit and separately
   restricted40 preparation/access/public-export evidence remain pending; T036/SC-007 open and T037
   onward unapproved. Guided generation observed; independent explanation unassessed.
+
+
+- Learner explicitly delegated T036 review and approved from their side on2026-10-22. Mentor
+  inspected all85 source/overlay pages across80 records using11 indexed source-only contact sheets
+  and full original dev-001, with no visual defects found. Pixel joins verify only overlay-color
+  pixels changed;170 source/overlay hashes and11 sheets bind to accepted development READY.
+  Source/overlay checkpoint accepted; do not ask to repeat delegated source review. New separate
+  review pack READY c2183a59608960185eb1f74e16502a05a091e38b39c85d1e7f56409b58617b0b and
+  result096fc1b762d1577927b9b6b7997741a7c1a37e3e0343fbefcb4e33d50f3a3ead retain exact scope.
+  Independent actual labels were not opened; label-value audit remains not_performed and combined
+  labels_and_overlays_reviewed false; no full-development Review acceptance fabricated. No existing
+  corpus/source/test/runtime or labels edited; no provider/scorer/generation/test rerun. Actual
+  restricted40 preparation/access/public-export and independent label audit remain pending;
+  environment availability asked without private paths/content. T036/SC-007 open, T037 onward
+  unapproved; learner independent understanding unassessed.
