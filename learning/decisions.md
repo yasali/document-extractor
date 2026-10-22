@@ -1319,3 +1319,8 @@ requirements/criteria using retained scoped evidence rather than task counts. Th
 OCR policy correctly rejects a changed lock; preserve its historical geometry acceptance and
 stale current authorization separately. Saved labelled model proof binding is not live service
 readiness. No invented accuracy threshold or waived protected/independent-learning gate.
+
+
+2026-10-22 record learner acceptance of the T040 open-gap report. Preserve its keep-open
+disposition and all missing gates; approval does not convert unknown evidence into a pass
+or authorize remediation. T036 and T040 remain unchecked; 38/40 tasks closed.

@@ -231,3 +231,12 @@ honest. No extra full regression, provider acquisition, account setup or protect
 is needed to document this decision. No milestone completion, release, push or later feature is
 approved. A future decision should address named gaps through explicit bounded work rather than
 changing the meaning of existing evidence.
+
+
+## Learner review acceptance — 2026-10-22
+
+The learner replied “approve” to this open-gap assessment. The review is accepted with its
+recorded limitations: 38 of 40 tasks are closed; T036 and T040 remain open. This acceptance
+does not supply missing evaluation or teach-back evidence, establish Extract readiness or
+authorize remediation implementation or a later milestone. Independent teach-back remains
+unassessed.

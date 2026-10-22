@@ -1861,3 +1861,11 @@ answer is recorded at this checkpoint, so concepts stay pending/unassessed rathe
 or passed. Prior guided execution/delegated inspection/approvals remain accepted without a new
 mastery claim. Final report review can acknowledge these gaps; T040 cannot close with missing
 required corpus/gate/learner evidence. No later milestone or remediation implementation begins.
+
+
+## 2026-10-22 — Open-gap review accepted
+
+Learner “approve” accepts the T040 report and its keep-open disposition. Review and learning
+records updated; no software or saved measurement changed. 38/40 tasks remain closed, with
+T036/T040 open. Independent teach-back remains unassessed. No terminal command is needed for
+this approval record; missing gates need separately scoped work before milestone closure.

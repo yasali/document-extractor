@@ -980,3 +980,10 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   recorded yet; no mastery claim.38/40 closed, T036 and T040 unchecked; SC-007 unmet and corpus
   exact0/80/0/10/undefined support unchanged. Review-document acceptance cannot close missing
   gates or authorize Validate/Review/Evolve. No remediation implementation included.
+
+
+- On 2026-10-22 the learner replied “approve” to the completed T040 open-gap assessment.
+  Report/disposition accepted; 38/40 tasks closed, T036 and T040 remain unchecked. This is
+  not Extract milestone acceptance or a waiver of missing corpus/SC-007/current gate/learner
+  evidence. Independent teach-back remains unassessed. Record approval locally; no remediation
+  implementation, later milestone, provider execution or system/account setup is authorized.

@@ -944,3 +944,8 @@ can coexist with a stale strict lock-bound audit gate; rejecting that authorizat
 retroactively invalidate old pixels. A saved labelled model proof can validate on disk without
 new inference or a live runtime check. Completed engineering tasks and matched boxes cannot
 substitute for semantic, protected-corpus or independently demonstrated learning evidence.
+
+
+T040 report accepted on 2026-10-22. Acceptance of an evidence assessment can coexist with an
+open milestone. The learner's approval acknowledges the report; independent explanation of
+semantic correctness, geometry and approval boundaries remains unassessed.

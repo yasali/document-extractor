@@ -903,3 +903,8 @@ Retained negative0/80 and0/10 default-native results, zero-field undefined suppo
 protected-evaluation gate. Verified stored labelled proof and diagnosed the OCR policy's stale
 lock without changing evidence or running inference. Report is a candid open-gap assessment;
 milestone/task remains open and independent teach-back is pending, not supplied by the mentor.
+
+
+T040 review acceptance — 2026-10-22. Learner accepted the mentor's open-gap assessment,
+retaining failed/unknown results and 38/40 closed tasks. Describe this as assisted evidence
+review and learner acceptance; no independent teach-back or milestone completion is claimed.
