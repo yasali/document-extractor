@@ -863,3 +863,12 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   dataset bba5b633bd27e6d91927d3b2d134ef7b77af6cb82ea562350086a8de6c1dbe27.
   Both report roots absent. Learner dev/smoke eval next; reports/semantic accounting pending.
   T037 stays unchecked and SC-007/protected/independent-label limitations remain open.
+
+
+- T037 learner dev/smoke reports are published and mentor read-only verified on2026-10-22:
+  91/21 member hashes plus typed provenance/prediction joins, exact80/10 membership, unchanged
+  input manifest and retained predictions. All operation/base/scorer exits1, no error waivers;
+  exact_document0/80 and0/10. Dev failures40 unclassifiable_document/40 no_usable_text; smoke7/3.
+  All50 metric correct counts zero;18 slices per split. Zero candidates/unsupported fills does
+  not establish semantic support; rate undefined. No scorer/provider rerun or label values opened
+  in report readback. Source-only audit queue next; T037 and SC-007 stay open, T038 unapproved.

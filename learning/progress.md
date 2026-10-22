@@ -1610,3 +1610,32 @@ projection73b94c1c8e1243fe049d29aeb723dd503d5227f0d81f08f748a5452ab98b123b.
 Frozen support/scorer/lock/profile identities match. Both intended report output roots are absent.
 Next is learner dev/smoke eval using the unchanged prepared inputs; actual reports and semantic
 accounting remain pending. No extraction/provider rerun occurred. T037 and SC-007 remain open.
+
+
+## 2026-10-22 — Learner development/smoke scoring verified
+
+Learner ran both separate frozen eval commands. Both command/evaluation/base/scorer exits are1
+and both reports are fully published. Mentor read-only verification checked91 dev/21 smoke
+pack-member hashes, typed report/provenance/prediction joins, unchanged input-manifest bytes,
+original label-digest membership and exact retained split membership. Dev dataset/prediction bytes
+match prepared inputs; smoke retains exactly dev-001–010 and their original prediction records.
+No label values were opened or evaluated by this report readback; no scorer/provider was rerun.
+
+Development:80 failed cases,40 unclassifiable_document/40 no_usable_text; exact_document0/80.
+Smoke:10 failed cases,seven unclassifiable_document/three no_usable_text; exact_document0/10.
+All50 aggregate metrics have zero correct counts, with18 slices per split and no expected-error
+waivers. Native/scanned slice sizes are40/40 on dev,7/3 on smoke; each dev family retains20 cases.
+Row recall is0/160 dev and0/20 smoke. Row precision has zero denominator and is undefined.
+Unsupported fills0 reflects zero proposals, not positive extraction or semantic correctness.
+Per-case duration coverage is complete (sum59.7909s dev/8.7514s smoke); token/memory usage unknown.
+Semantic evidence support remains null and quality_gate not_assessed.
+
+Dev command READY c20e7aec78b04168dc32eb237cfaff1d1168c087d734fbc44467b0115a341cce;
+dev report READY a65ea6cc6db37396cdb71db7db4edc0cebbe626fa5888069c95214a8fa462c4d.
+Smoke command READY f967e17de7e0a6b8d7594a7f01491f96f02edba73c6dd1ae094f24c50247c2aa;
+smoke report READY13f7bd80380b710854908b5efd80a8d9f3145484f5cffa5cfcfa794060f446da.
+These measure default native rules behavior only; no OCR/model eighty-case result or improvement
+comparison is established. Next is the separate source-only audit queue, expected to retain80
+failed cases/zero proposed fields. Its empty-field support rate must stay undefined. Audit root
+var/t037-semantic-audit-v1 is absent. T037 review/semantic accounting remain pending; no SC-007
+or independent label-audit claim and no T038 implementation.

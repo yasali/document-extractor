@@ -127,8 +127,8 @@ visual acceptance remain different records.
   attempt only. See T037 evidence for retained red/failure history and scope limits.
 - Actual source-only preflight: mentor verified80 sources/ten smoke members against pinned
   accepted development READY on2026-10-22; no output/provider/independent label-body parse.
-- Actual80-case native batch, READY/profile/code/pipeline/artifact joins: not executed yet.
-- Actual80/10 prepared scoring reports and metrics: unmeasured.
+- Actual learner native batch and mentor readback:80 failed predictions,40 unclassifiable_document/40 no_usable_text;325 pack members and saved source/artifact/journal joins verified;121 workers returned0/reaped. See T037 evidence for pinned identities.
+- Actual learner separate preparation and dev/smoke reports verified:80/10 cases retained, exact_document0/80 and0/10, all command/scorer exits1, no error waivers.50 metrics/18 slices per split; row recall0/160 and0/20; row precision undefined. Zero unsupported fills accompanies zero proposals. Frozen native behavior has no successful extraction; no eighty-case model/OCR comparison is established.
 - Actual source-based semantic review: not_assessed; independent label-value audit not_attested.
 - Actual protected40/access/public export: deferred/unverified. Full Extract readiness unestablished.
 - Independent learner conceptual explanation: unassessed; do not infer it from command execution.
