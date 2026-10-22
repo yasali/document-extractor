@@ -941,3 +941,16 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   No OCR/model or corpus call, existing runtime migration, system/account setup or hosted
   execution. Learner var/t039-operator-smoke-v1 and interactive root absent; learner walkthrough/
   inspection/final review next.37/40 closed; T039 unchecked; T036/SC-007 open and T040 unapproved.
+
+
+- T039 learner quickstart15-case run is observed/mentor read-only verified on2026-10-22:
+  var/t039-operator-smoke-v1 READYdbbd074fa92c3e876cdc3365770b5a60706fb0714e254830aa700b93facd3cf7;
+  35 pack-member hashes/21 registered artifacts/current CLI-support-lock/typed source-attempt
+  joins/SQLite checks match. Three documents/attempts retain succeeded/failed/interrupted; one
+  candidate, zero model calls. Five workers reaped (four0 and controlled cancellation-15).
+  Learner drill includes inspect-incomplete0 retaining its failure. Mentor also ran exact
+  quickstart native receipt-derived inspection0; all journal logical rows and pack hashes stayed
+  unchanged, printed999.00 proposal/approval-unavailable flags match. No real provider or corpus
+  rerun; interactive scratch remains temporary mentor verification only. Final learner guide
+  review pending; no extra command needed. T039 unchecked,37/40 closed; T036/SC-007 open and
+  T040 unapproved. Independent understanding unassessed; negative corpus results unchanged.

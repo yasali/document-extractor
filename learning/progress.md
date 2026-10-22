@@ -1747,3 +1747,46 @@ regression is needed for this documentation-only approval record.
 - Next is learner quickstart15-case command and read-only identity inspection/readback; T039 final
   review pending.37/40 closed; T036/SC-007 deferred/unmet, T040 unapproved. Independent explanation
   unassessed; mentor temporary rehearsal is not learner execution or quality improvement.
+
+
+## 2026-10-22 — Learner walkthrough observed; saved readback verified
+
+Learner ran the quickstart's fresh15-case synthetic drill into var/t039-operator-smoke-v1 and
+supplied all fifteen expected exits plus the final successful harness summary. The plan and
+outcomes match in order:0 metadata/native operations;1 invalid/incomplete inputs;2 usage and
+unsupported review/export/recover;3 unsupported public model mode;4 busy;130 interruption;
+inspect-incomplete returns0 while retaining the failed extraction. No actual OCR/model ran.
+
+READY.json SHA256 dbbd074fa92c3e876cdc3365770b5a60706fb0714e254830aa700b93facd3cf7.
+Mentor read-only verification checked all35 pack members/current CLI-support-lock hashes, all21
+registered artifact sizes/hashes/locators, typed ingestion/attempt/pipeline/source joins and
+SQLite integrity/foreign keys. The initial verifier used strict Python-mode validation on JSON
+values; corrected only the one-off verifier to model_validate_json, preserving all contracts
+and actual bytes. No source/test change or extraction/drill rerun occurred.
+
+Journal has three documents/three attempts, two source objects (native bytes reused by two documents), one candidate,
+four page observations, zero model calls,20 stage events and22 attempt-artifact links. Outcomes
+are succeeded/failed/interrupted as declared. Five worker receipts are reaped:four return0 and
+the intentionally cancelled helper returns-15, with public command exit130. No failure is hidden.
+
+Native document46743be7-d151-43eb-8e3f-9383c54df6b4,
+attempt effaa2df-6d45-44bb-899b-f15b510f6437: succeeded.
+Incomplete document f4b5c2da-6e98-4cde-8c64-e7abd63882ea,
+attempt3822adf5-0d6d-4fb0-9b92-3654050d98ea: failed/no candidate.
+Cancellation document2f355fb4-0007-449f-8468-8a517d9202ce,
+attempt4b387247-4c6d-4754-bff1-c0c925c46c80: interrupted/no candidate.
+
+Mentor executed the exact quickstart step3 read-only helper against these actual receipt IDs.
+Inspection returned0, matched the succeeded native document/attempt, preserved printed999.00
+and proposal_only/approval_available=false flags. All logical rows across nine journal tables
+and all35 pack-member hashes were unchanged afterward. Learner execution already includes
+inspect-incomplete within the fifteen-case walkthrough; native helper execution is specifically
+mentor verification, not independent learner demonstration.
+
+The separate interactive scratch recipe is verified only through the earlier temporary mentor
+rehearsal; no new learner browser or interactive runtime is claimed. Documentation/walkthrough
+verification is complete, with final learner guide review pending. No extra local command is
+needed solely to repeat verified controls or to fabricate conceptual mastery. T039 remains
+unchecked until that review;37/40 closed. T036/SC-007 deferred/unmet, T040 unapproved, native
+corpus exact0/80 and0/10/undefined support unchanged. This synthetic lifecycle proof is not an
+extraction-quality improvement.
