@@ -904,3 +904,9 @@ field correctness, mechanically valid references and manually judged semantic su
 Interrupted/unknown publication leaves missing predictions while the dataset denominator remains80.
 Development progress can continue with an explicitly deferred independent evaluation gate; it cannot
 claim that gate passed. No account/system setup is required for this development measurement.
+
+
+T037 measured default-native failure baseline:complete80-case execution and valid saved reports
+coexist with0/80 correct documents. Zero unsupported fills with zero proposals offers no positive
+semantic evidence; an empty support denominator is undefined. Accepted task measurement does not
+establish extraction readiness or independent learner mastery.

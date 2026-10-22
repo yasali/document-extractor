@@ -129,6 +129,17 @@ visual acceptance remain different records.
   accepted development READY on2026-10-22; no output/provider/independent label-body parse.
 - Actual learner native batch and mentor readback:80 failed predictions,40 unclassifiable_document/40 no_usable_text;325 pack members and saved source/artifact/journal joins verified;121 workers returned0/reaped. See T037 evidence for pinned identities.
 - Actual learner separate preparation and dev/smoke reports verified:80/10 cases retained, exact_document0/80 and0/10, all command/scorer exits1, no error waivers.50 metrics/18 slices per split; row recall0/160 and0/20; row precision undefined. Zero unsupported fills accompanies zero proposals. Frozen native behavior has no successful extraction; no eighty-case model/OCR comparison is established.
-- Actual source-based semantic review: not_assessed; independent label-value audit not_attested.
+- Actual learner source-only audit verified:88 files,80 failed-case sections,85 exact source-preview copies and zero proposed fields. No per-field semantic judgments are possible. Supported rate is undefined and semantic_support stays not_assessed; original reviewer-null/empty-decision template is preserved. Independent label-value audit remains not_attested.
 - Actual protected40/access/public export: deferred/unverified. Full Extract readiness unestablished.
 - Independent learner conceptual explanation: unassessed; do not infer it from command execution.
+
+
+## Final task review
+
+T037's development-only measurement is verified: native exact-document correctness0/80 and
+smoke0/10, all failures retained without waivers. The source-only audit has zero proposed fields;
+there is no field-level semantic claim to approve. This is a reproducible negative baseline and
+leaves native recognition unresolved. It establishes neither eighty-case OCR/model capability
+nor full Extract readiness. Final learner review accepts the measurement and its limitations;
+it cannot convert these failures into successful extraction. No extra terminal command or
+empty semantic-review submission is needed. See T037 evidence for immutable pack identities.

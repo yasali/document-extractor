@@ -872,3 +872,13 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   All50 metric correct counts zero;18 slices per split. Zero candidates/unsupported fills does
   not establish semantic support; rate undefined. No scorer/provider rerun or label values opened
   in report readback. Source-only audit queue next; T037 and SC-007 stay open, T038 unapproved.
+
+
+- T037 learner source audit is verified on2026-10-22:READY
+  4ce81ac8a05e3a4fe6f747e9ff8fa478e070c183b4f39b11365ce321962d74fe,88 hashed files,
+  exact80 failed-case coverage and85 byte-identical source previews. Zero proposed fields means
+  no field-by-field semantic review is possible; rate undefined, support not_assessed. Original
+  reviewer-null/empty-decision template stays untouched; do not fabricate a passing empty review.
+  Measurement/tooling checks are complete; final learner task review pending, T037 unchecked.
+  No further terminal command is needed for this negative native baseline:exact0/80 and0/10,
+  recognition unresolved.35/40 closed; T036/SC-007 open, T038 onward unapproved; mastery unassessed.
