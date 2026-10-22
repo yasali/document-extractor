@@ -1438,3 +1438,12 @@ permanent learner drill/readback/final review remain pending. Understanding rema
   explicit. No application/provider/command rerun, new tests or actual corpus scoring.
 - Only final learner implementation review remains before T034 closure; no more Terminal steps.
  33/40 tasks closed; seven remain. Guided execution observed; explanation unassessed.
+
+
+## 2026-10-22 — T034 complete; T035 proposed
+
+- Learner accepted final review as Approve T034. Closed after guided nine-command execution and
+  verified93-member readback; no extra tests, source edits or runtime operations at closure.
+-34/40 Extract tasks closed; six remain. T035 proposed separately: evaluate/compare the retained
+  rules and model runs on the unchanged12/10 subset with all failures and policy confounders.
+  No implementation or actual scoring has begun. Independent explanation remains unassessed.

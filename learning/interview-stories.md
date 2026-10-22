@@ -791,3 +791,10 @@ file hashes and current identities plus typed complete-denominator joins. Candid
 to1/7 while comparison completed0. Source mismatch and isolated corruption were rejected, without
 provider/scorer reruns or modifying retained results. This is guided software-contract evidence;
 no real model improvement or independent learner explanation is claimed. Final review pending.
+
+
+2026-10-22 learner accepted T034 after meaningful guided execution and mentor saved integrity
+verification. Closed the reporting task with scorer semantics and failed-control evidence intact.
+Proposed T035 for actual retained initial rules/model reports, preserving failures and stating
+confounders rather than promising improvement. No new tests or evaluation occurred at closure;
+independent learner mastery remains unassessed.

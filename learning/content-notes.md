@@ -832,3 +832,10 @@ exact correctness drops2/7 to1/7. Its operation completed; the synthetic candida
 changed source identity returns2 with null deltas because the cases are incompatible. All93 hashes
 and joins verify; known zero differs from six unknown measurements. Guided execution is observed;
 independent explanation and actual corpus quality are unassessed. Final T034 review remains.
+
+
+2026-10-22 T034 final review accepted after verified synthetic accounting. The next proposed
+T035 measures actual retained initial runs; seven accepted model proposals are still not seven
+correct documents. Preserved source/label/scorer identities support comparison, while different
+boundary/processing policies limit attribution. No new accuracy measurement or independent
+learner explanation is claimed during proposal drafting.

@@ -695,3 +695,13 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   No commands/providers/scorer rerun or source/test/runtime edits. Only final learner implementation
   review remains; no further Terminal checks needed. T034 unchecked; T035 onward unapproved.
   Guided learner execution observed, independent explanation unassessed. See T034.md for details.
+
+
+- Learner explicitly accepted final review as Approve T034 on2026-10-22. T034 complete after
+  observed nine-command learner execution and mentor93-member/current-identity/readback. Prior
+  39 new/86 focused,1,686 restricted regression plus two targeted cases and static66/25 results
+  retain their limitations; no repeated checks or source changes at closure.34/40 tasks closed,
+  six remain; guided execution/final review observed and independent explanation unassessed.
+  Concrete unapproved T035 proposal is docs/evidence/extract/T035.md: bounded saved-input support
+  and documentation only, fixed12/10 cases, preserved predictions/labels/scorer and explicit policy
+  confounders. No T035 code, actual scoring, label-body access, provider run or later task authorized.

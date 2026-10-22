@@ -1198,3 +1198,10 @@ hash/current-identity and typed report/input verification. Compare completion0 c
 with candidate accuracy declining2/7 to1/7; changed source identity rejects2 without deltas. Preserve
 all cases and unknown resource coverage. Only final implementation review remains; do not repeat
 commands or start T035 actual evaluation without its separate bounded approval.
+
+
+2026-10-22 close T034 on explicit final learner approval after saved verification. Propose T035
+using byte-identical existing model predictions and rules development expectations, separate
+learner-side preparation and T034 reporting. Compare fixed source observations while recording
+boundary/code/normalization differences as confounders. Do not rerun extraction, change labels
+or attribute every delta to the model. T035 remains unapproved; no measured scoring added.
