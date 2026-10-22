@@ -910,3 +910,8 @@ T037 measured default-native failure baseline:complete80-case execution and vali
 coexist with0/80 correct documents. Zero unsupported fills with zero proposals offers no positive
 semantic evidence; an empty support denominator is undefined. Accepted task measurement does not
 establish extraction readiness or independent learner mastery.
+
+
+T037 final learner review accepted2026-10-22:measurement completion and product readiness are
+separate. Zero-candidate semantic coverage has no assessed denominator; retain not_assessed.
+Recorded guided execution/review does not demonstrate independent conceptual explanation.

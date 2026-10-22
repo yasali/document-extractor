@@ -121,7 +121,7 @@ visual acceptance remain different records.
 ## Evidence ledger
 
 - Scope change: learner declined account/system setup and instructed continuation; protected work
-  deferred/unmet, requirements not rewritten as passing. T036 remains open, with35/40 tasks closed.
+  deferred/unmet, requirements not rewritten as passing. T036 remains open, with36/40 tasks closed after learner final T037 approval on2026-10-22.
 - Software verification:43 new/259 focused passes in63.63s; Ruff,70-file formatting and mypy26
   source files pass. Temporary fabricated corpora/predictions/decisions and one finite owned native
   attempt only. See T037 evidence for retained red/failure history and scope limits.
@@ -143,3 +143,9 @@ leaves native recognition unresolved. It establishes neither eighty-case OCR/mod
 nor full Extract readiness. Final learner review accepts the measurement and its limitations;
 it cannot convert these failures into successful extraction. No extra terminal command or
 empty semantic-review submission is needed. See T037 evidence for immutable pack identities.
+
+
+Learner explicitly accepted final task review on2026-10-22 with “Approve T037”. T037 is complete
+as a development-only measurement task. Its zero-success results and undefined semantic support
+remain unchanged; T036/SC-007 and full Extract readiness remain open. No later implementation
+is included in that approval.

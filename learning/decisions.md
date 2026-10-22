@@ -1281,3 +1281,9 @@ actual read-only preflight are not a measured80-source quality result or indepen
 implementation. Retry the direct local commit with that authorization, preserving the earlier
 automatic-review rejection as history. Keep meaningful extraction/scoring learner-run and
 T037 unchecked until its actual measurement and semantic review are complete.
+
+
+2026-10-22 accept learner's explicit final T037 review. Mark the measurement task complete while
+retaining exact-document0/80 and0/10 and undefined semantic support. Task closure describes
+verified measurement, not a passing product gate. Keep T036/SC-007 deferred/unmet and T038 onward
+separately scoped; no expected-error waiver, recognition tuning or fabricated empty review.

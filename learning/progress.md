@@ -1667,3 +1667,21 @@ recognition remains unresolved; no eighty-case OCR/model behavior or improvement
 Protected40/access/independent-label-value audit and SC-007 remain deferred/unmet, T036 open.
 35/40 tasks closed; T038 onward remains unapproved. Independent understanding unassessed.
 No further terminal command or empty-review submission is needed for this T037 measurement.
+
+
+## 2026-10-22 — Final learner review accepted; T037 complete
+
+Learner explicitly replied “Approve T037” after reviewing the verified80/10 reports and
+zero-proposal audit outcome. Close T037 within its approved development-only measurement scope.
+Observed evidence:259 focused software checks/static checks; learner80-case native execution,
+separate preparation/scoring, exact_document0/80 and0/10 with all failures/no waivers, plus
+source-only audit88-file/85-preview/80-failed-case coverage and zero proposed fields. Original
+reviewer-null/empty-decision template is unchanged; no semantic-field review was fabricated.
+Semantic support remains undefined/not_assessed, quality_gate not_assessed.
+
+This accepts reproducible measurement of failed native extraction, not product accuracy or
+readiness. Native recognition remains unresolved; no eighty-case OCR/model success is claimed.
+T036 protected40/access/independent-label-value audit and SC-007 remain deferred/unmet.36/40
+tasks are closed; open tasks are T036, T038, T039 and T040. T038–T040 implementation remains
+separately unapproved. Learner review acceptance and guided execution are recorded; independent
+conceptual mastery remains unassessed. No push, release or system/account change is authorized.

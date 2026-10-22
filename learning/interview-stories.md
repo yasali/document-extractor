@@ -863,3 +863,11 @@ without changing the frozen scorer or historical baselines.43 new/259 focused so
 cover complete failure/cancellation accounting, separate projection and explicit semantic review;
 actual source-only preflight passes. Full80-case results and independent understanding remain
 unmeasured. Do not present a deferred SC-007 gate, simulated outcomes or null support as success.
+
+
+T037 — Preserved a negative development baseline across all80 documents and ten smoke cases.
+Learner executed the separate extraction/preparation/scoring/audit steps; mentor implemented
+controls and verified retained identities and outcomes. Exact-document correctness stayed0/80
+and0/10; zero proposals meant semantic support was undefined. Learner accepted final review
+on2026-10-22. This demonstrates audited project execution; independent understanding and full
+protected-evaluation readiness remain unassessed/unmet.
