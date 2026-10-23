@@ -712,3 +712,8 @@ The following is a verbatim snapshot of the approved [data-model.md](data-model.
   verification and learning checkpoint are in docs/evidence/extract/T046.md. The new
   hash-bound 18-overlay review replaces only the launcher's current audit selection;
   historical reviews and the default native-only `serve` remain unchanged.
+
+- [x] T047 Explain failed classification in the browser, including why no field findings
+  appear without a candidate. Requirements, design, alternative, allowed/protected files,
+  verification and learning checkpoint are in docs/evidence/extract/T047.md. Preserve
+  all extraction behavior and the current hash-bound audit.

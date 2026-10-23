@@ -190,9 +190,11 @@
       extractionKey = key;
       $('proposal-fields').replaceChildren(); $('findings').replaceChildren();
       if (!complete) {
-        const message = outcome === 'Processing' ? 'The proposal appears only after all required pages and units complete.' : 'Incomplete work is diagnostic only. No complete proposal is available.';
+        const message = outcome === 'Processing' ? 'The proposal appears only after all required pages and units complete.' :
+          result.attempt.reason?.code === 'unclassifiable_document' ? 'No fields were proposed. This attempt could not identify a supported English invoice or quotation; receipts are outside the current Extract scope.' :
+          'Incomplete work is diagnostic only. No complete proposal is available.';
         $('proposal-fields').append(el('p',message,'empty-state'));
-        $('findings').append(el('li','No complete proposal findings available.')); return;
+        $('findings').append(el('li',outcome === 'Processing' ? 'Field findings appear after a complete proposal.' : 'No field findings exist because no complete candidate was produced. Review the attempt outcome above.')); return;
       }
       const candidate = result.candidate;
       const lookup = new Map(Object.entries(result.evidence_references).map(([key,ref]) => [stable(ref),key]));
@@ -219,7 +221,8 @@
       text($('outcome-label'),outcome);
       const observed = result.pages.filter(p => p.state === 'observed').length;
       let status = complete ? 'All required pages and units completed. Field correctness has not been validated.' : active ? `${observed} / ${pageCount} pages observed. Processing is active.` : 'Required work did not complete. No complete proposal is available.';
-      if (result.attempt.reason) status += ` ${result.attempt.reason.code}: ${result.attempt.reason.message}`;
+      if (result.attempt.reason?.code === 'unclassifiable_document') status = 'unclassifiable_document: The upload was accepted, but this attempt could not identify a supported English invoice or quotation. No extraction proposal was made.';
+      else if (result.attempt.reason) status += ` ${result.attempt.reason.code}: ${result.attempt.reason.message}`;
       if (result.execution_error) status += ` Execution outcome needs inspection: ${result.execution_error.code}.`;
       text($('attempt-status'),status);
       const progress = [];
