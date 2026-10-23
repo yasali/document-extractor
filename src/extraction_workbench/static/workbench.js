@@ -363,8 +363,9 @@
     window.addEventListener('pagehide',() => { stopPoll(); epoch++; imageEpoch++; clearEvidence(); });
     try {
       const report = await bootstrap();
+      const modeLabel = report.processing_mode === 'audited-native-and-ocr' ? ' · native + reviewed OCR' : ' · native rules';
       $('profile-select').replaceChildren(...report.profiles.map(profile => {
-        const option = new Option(`${profile.profile_id}${profiles.has(profile.profile_id) ? ' · native rules' : ' · unavailable'}`,profile.profile_id);
+        const option = new Option(`${profile.profile_id}${profiles.has(profile.profile_id) ? modeLabel : ' · unavailable'}`,profile.profile_id);
         option.disabled = !profiles.has(profile.profile_id); return option;
       }));
       $('profile-select').disabled = false;

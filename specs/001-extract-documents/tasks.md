@@ -699,3 +699,9 @@ The following is a verbatim snapshot of the approved [data-model.md](data-model.
 - [x] T044 Robust stacked source structure; user delegated implementation/review2026-10-23.
   Requirements/design/alternative/files/protected artifacts/verification/learning in
   docs/evidence/extract/T044.md. Depends on frozen T043 run; preserve original policies.
+
+- [x] T045 Make the reviewed native/OCR extraction path usable from the local browser UI.
+  User requested implementation and shortcomings on 2026-10-23. Requirements, design,
+  alternative, allowed/protected files, verification and learning checkpoint are in
+  docs/evidence/extract/T045.md. Default `serve` remains native-only; the local launcher
+  selects the hash-bound review and a separate UI runtime.

@@ -1,9 +1,15 @@
 # Extract local operator runbook
 
-Checked against implemented CLI/services and retained task evidence on 2026-10-22. Commands below
+Checked against implemented CLI/services and retained task evidence through 2026-10-23. Commands below
 assume the repository root. The supported target is the existing ARM64 macOS/Python 3.12 machine.
 Use [quickstart](../specs/001-extract-documents/quickstart.md) first for the finite synthetic drill.
 Keep earlier accepted corpora, audit packs and runtime roots as reference evidence.
+
+For the current provisioned local UI, use `./start-local-ui.sh` from the repository root and open
+http://127.0.0.1:8001/. Upload a PDF, PNG or JPEG, then choose **Start new attempt**. This launcher
+selects the reviewed `stacked-v2` native/OCR pipeline and creates only `var/local-ui-v1` on first
+use. The plain `serve` command below still starts in legacy native-only mode. See the README for
+current development results and limitations.
 
 ## Environment and installation
 
@@ -44,9 +50,9 @@ uv run --locked --no-sync extract-workbench serve --help
 | doctor | Optional `--config`; metadata/asset hashes only, no storage initialization or inference |
 | fixtures | `--split dev`, optional new `--output` under var; reviewed initial 12 generator only |
 | ingest | `--file`, optional rules config; valid container is not a classified business document |
-| process | `--document UUID --config PATH`, optional `--retry-of UUID` and `--native-layout legacy|stacked-v1`; public native rules only |
+| process | `--document UUID --config PATH`, optional `--retry-of UUID`, `--native-layout legacy|stacked-v1|stacked-v2` and explicit reviewed OCR audit flags |
 | inspect | `--document UUID`, optional `--attempt UUID`; history/diagnostics and any proposal |
-| serve | Optional `--config`, `--port`; loopback browser/API; default 8001 |
+| serve | Optional `--config`, `--port` and the same explicit layout/audit flags; loopback browser/API; default 8001 and legacy layout |
 | eval | `--input PATH --config PATH --split dev|smoke --output NEW_PATH`; saved predictions only |
 | compare | `--baseline UUID --candidate UUID --baseline-dir PATH --candidate-dir PATH` |
 
@@ -55,11 +61,12 @@ var/workbench.sqlite3 and var/artifacts, but **nothing initializes or migrates t
 implicitly**. Use the fresh scratch recipe below. There is no init-db, approve, review, export or
 recover command. Original proposal inspection is not an approved export.
 
-The public application remains native-only even with optional packages/assets installed. A model-
-mode process request returns `3` before runtime access; this does not contradict a separately passed
-labelled local-model probe. Doctor reports OCR/model available=false/compatibility=unverified by
-design; matching package versions/assets do not certify inference. Standalone routed/model tools
-have their own recorded prerequisites; changing the public profile cannot enable that wiring.
+The reviewed OCR path is opt-in through the trusted CLI/launcher, with all audit flags required;
+ordinary `serve` remains native-only. A model-mode process request returns `3` before runtime
+access; there is no model fallback in the UI. Doctor is a read-only inventory, so its static OCR/
+model availability fields are not a health result for an explicitly configured live session.
+The UI labels its selected processing mode separately. Matching package versions/assets alone do
+not certify accuracy on a new document.
 
 Defaults in configs/extract-rules.toml are inclusive: 20,000,000 bytes, 10 pages, 12,000,000 rendered
 pixels/page and 6000 pixels/side, with one attempt/worker, 60s/page-worker and 900s/attempt budgets.

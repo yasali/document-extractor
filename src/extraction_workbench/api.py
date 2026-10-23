@@ -50,7 +50,13 @@ from extraction_workbench.contracts import (
 )
 from extraction_workbench.evidence import EvidenceResolver
 from extraction_workbench.ingestion import Ingester, IngestionError, IngestionResult
-from extraction_workbench.pipeline import NativePipeline, PipelineError, PipelineRun
+from extraction_workbench.pipeline import (
+    AuditedStackedRoutedPipeline,
+    NativePipeline,
+    PipelineError,
+    PipelineRun,
+    RobustAuditedRoutedPipeline,
+)
 from extraction_workbench.storage import Journal, JournalError, journal_engine
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -557,6 +563,9 @@ def create_app(service: Workbench, *, port: int = 8001, nonce: str | None = None
     token = nonce if nonce is not None else secrets.token_urlsafe(32)
     authority = f"127.0.0.1:{port}"
     origin = "http://" + authority
+    audited_ocr = isinstance(
+        service.pipeline, (AuditedStackedRoutedPipeline, RobustAuditedRoutedPipeline)
+    )
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -576,7 +585,9 @@ def create_app(service: Workbench, *, port: int = 8001, nonce: str | None = None
     @app.get("/", response_class=HTMLResponse)
     def index_page() -> HTMLResponse:
         return HTMLResponse(
-            templates.get_template("index.html").render(limits=service.default_profile.limits)
+            templates.get_template("index.html").render(
+                limits=service.default_profile.limits, audited_ocr=audited_ocr
+            )
         )
 
     @app.get("/documents/{document_id}", response_class=HTMLResponse)
@@ -600,6 +611,7 @@ def create_app(service: Workbench, *, port: int = 8001, nonce: str | None = None
                 record=record,
                 view=preview_context(snapshot, record["source"]["page_count"]),
                 selected_id=str(selected) if selected else "",
+                audited_ocr=audited_ocr,
             )
         )
 
@@ -669,6 +681,7 @@ def create_app(service: Workbench, *, port: int = 8001, nonce: str | None = None
             **FLAGS,
             "session_nonce": token,
             "profiles": [p.redacted_summary() for p in service.profiles.values()],
+            "processing_mode": "audited-native-and-ocr" if audited_ocr else "native-only",
         }
 
     @app.post("/api/documents", status_code=201)

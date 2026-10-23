@@ -118,6 +118,12 @@ def _parser() -> argparse.ArgumentParser:
     serve = commands.add_parser("serve", help="Start the loopback JSON API and HTML preview")
     serve.add_argument("--port", type=int, default=8001)
     serve.add_argument("--config", type=Path, default=ROOT / "configs/extract-rules.toml")
+    serve.add_argument(
+        "--native-layout", choices=("legacy", "stacked-v1", "stacked-v2"), default="legacy"
+    )
+    serve.add_argument("--ocr-audit", type=Path)
+    serve.add_argument("--ocr-review", type=Path)
+    serve.add_argument("--ocr-review-sha256")
     for command in (ingest, process, inspect, serve):
         command.add_argument("--database", type=Path, default=ROOT / "var/workbench.sqlite3")
         command.add_argument("--artifacts", type=Path, default=ROOT / "var/artifacts")
@@ -184,7 +190,7 @@ def _execute(args: argparse.Namespace) -> int:
         if hasattr(args, "config")
         else load_profile(ROOT / "configs/extract-rules.toml")
     )
-    if args.command == "process":
+    if args.command == "process" or (args.command == "serve" and args.native_layout != "legacy"):
         # The public command supports native rules only. Check its declared prerequisites
         # before opening runtime storage; package presence is not a compatibility proof.
         if profile.mode != "rules":
@@ -196,7 +202,7 @@ def _execute(args: argparse.Namespace) -> int:
         if not installed:
             raise fail("provider_unavailable", exit_code=3)
     audit = None
-    if args.command == "process":
+    if args.command in {"process", "serve"}:
         audit_inputs = (args.ocr_audit, args.ocr_review, args.ocr_review_sha256)
         if any(v is not None for v in audit_inputs):
             if not all(v is not None for v in audit_inputs) or args.native_layout == "legacy":
@@ -213,7 +219,7 @@ def _execute(args: argparse.Namespace) -> int:
             except AuditGateError:
                 raise fail("audit_gate_rejected", exit_code=3) from None
     with Workbench(args.database, args.artifacts, (profile,)) as service:
-        if args.command == "process" and args.native_layout != "legacy":
+        if args.command in {"process", "serve"} and args.native_layout != "legacy":
             from extraction_workbench.pipeline import (
                 AuditedStackedRoutedPipeline,
                 RobustAuditedRoutedPipeline,

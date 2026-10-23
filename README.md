@@ -4,26 +4,40 @@ A local learning workbench that proposes invoice and quotation fields with sourc
 It includes a CLI, a loopback browser preview, immutable artifacts, attempt history and separate
 saved-result evaluation. Approval, saved corrections and final export belong to later milestones.
 
-The public CLI and browser currently use **native PDF text and deterministic rules**. OCR and
-local-model adapters have separate, explicitly provisioned experiment tools; installing an extra
-does not enable them in `process` or `serve`.
+The local browser can use native text and the reviewed OCR path. It remains an inspection
+workbench: extracted fields are proposals, not approved records.
 
 ## Current evidence
 
-The opt-in stacked-native path now matches the unchanged labels exactly on **35/80 development
-documents (43.75%)**, including **35/40 digital documents**, and **6/10 smoke cases**. The remaining
-45 failures are 40 scanned inputs without usable native text, four unresolved values and one
-unresolved multi-page structure. These are actual full-extraction results, not only a text replay.
-The original legacy scores of 0/80 and 0/10 remain preserved. See the
-[scored stacked-native measurement](docs/evaluation/extract-stacked-development.md).
+The reviewed native/OCR rules matched the unchanged labels on **80/80 development documents** and
+**10/10 smoke cases** in the saved T044 run. A live local UI check uploaded and processed a digital
+PDF and a scanned PNG; both returned complete proposals, and the scan recorded `paddleocr` as its
+page method. These results establish the current development path, not accuracy on new documents.
 
-The protected evaluation split and independent label-value audit remain incomplete. This is a
-working prototype with recorded limitations, not an accepted Extract milestone or production tool.
-See the [development measurement](docs/evaluation/extract-development-audit.md).
+The protected 40-case evaluation split and independent 80-label visual audit remain incomplete.
+Unfamiliar layouts, languages or poor scans can fail or return incorrect proposals. There is no
+model fallback, human correction workflow, approval or final export. Check every value and source
+highlight before relying on it. See [T044 evidence](docs/evidence/extract/T044.md).
 
-Use `process --native-layout stacked-v1` to select the new policy explicitly; omitted options
-and browser processing retain legacy behavior. Supplier-heading inference carries source-backed
-warnings. See the [stacked-layout instructions](docs/extract-runbook.md#opt-in-stacked-native-fields).
+## Try it in the browser
+
+On this provisioned machine, run one command from the repository root:
+
+```sh
+./start-local-ui.sh
+```
+
+Open [http://127.0.0.1:8001/](http://127.0.0.1:8001/), add a PDF, PNG or JPEG containing one
+invoice or quotation, then select **Start new attempt**. The page shows the proposal beside the
+source; choose a **Source** button to inspect a field's evidence. Press Ctrl-C in the launcher
+terminal to stop the server. The ignored `var/local-ui-v1/` directory keeps this UI's local
+documents and attempt history across restarts; it does not touch saved evaluation runs.
+
+The launcher uses the existing local Python/OCR environment, pinned profile and hash-bound T043
+review. If any is missing or stale, startup fails rather than silently switching extraction modes.
+The ordinary `extract-workbench serve` command still defaults to legacy native-only behavior;
+this launcher opts into `stacked-v2` with the reviewed OCR audit. No account or hosted service is
+needed.
 
 ## Start here
 
