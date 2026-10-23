@@ -109,6 +109,7 @@ class RulesRequest(StrictRecord):
 
 class StackedRulesRequest(StrictRecord):
     operation: Literal["stacked_rules"]
+    native_layout: Literal["stacked-v1", "stacked-v2"] = "stacked-v1"
     source: SourceObject
     document: Document
     attempt: Attempt
@@ -128,6 +129,7 @@ class AuditedRulesRequest(StrictRecord):
 
 class AuditedStackedRulesRequest(AuditedRulesRequest):
     operation: Literal["audited_stacked_rules"]  # type: ignore[assignment]
+    native_layout: Literal["stacked-v1", "stacked-v2"] = "stacked-v1"
 
 
 class NativeReply(StrictRecord):
@@ -406,7 +408,7 @@ def _execute(request: Request) -> Reply:
     if isinstance(request, StackedRulesRequest):
         return RulesReply(
             kind="rules",
-            result=RulesMapper(request.profile, native_layout="stacked-v1").map(
+            result=RulesMapper(request.profile, native_layout=request.native_layout).map(
                 request.source, request.document, request.attempt, request.observations
             ),
         )
@@ -415,7 +417,7 @@ def _execute(request: Request) -> Reply:
             audited_result = RulesMapper(
                 request.profile,
                 audit=request.audit,
-                native_layout="stacked-v1"
+                native_layout=request.native_layout
                 if isinstance(request, AuditedStackedRulesRequest)
                 else "legacy",
             ).map(request.source, request.document, request.attempt, request.observations)

@@ -74,6 +74,8 @@ from extraction_workbench.mapping import (
     AUDITED_RULES_VERSION,
     BOUNDARY_VERSION,
     LABEL_PAIR_VERSION,
+    ROBUST_PAIR_VERSION,
+    ROBUST_RULES_VERSION,
     RULES_VERSION,
     STACKED_OCR_RULES_VERSION,
     STACKED_RULES_VERSION,
@@ -208,6 +210,7 @@ def _manifest(
     pipeline_version: str = PIPELINE_VERSION,
     audit: AuditAuthorization | None = None,
     stacked: bool = False,
+    robust: bool = False,
 ) -> VersionManifest:
     if audit is not None:
         verify_audit(audit, profile)
@@ -238,14 +241,20 @@ def _manifest(
                     else AUDITED_WORKER_VERSION
                     if audit is not None
                     else WORKER_VERSION,
-                    STACKED_OCR_RULES_VERSION
+                    ROBUST_RULES_VERSION
+                    if robust
+                    else STACKED_OCR_RULES_VERSION
                     if stacked and audit is not None
                     else STACKED_RULES_VERSION
                     if stacked
                     else AUDITED_RULES_VERSION
                     if audit is not None
                     else RULES_VERSION,
-                    VERTICAL_PAIR_VERSION if stacked else BOUNDARY_VERSION,
+                    ROBUST_PAIR_VERSION
+                    if robust
+                    else VERTICAL_PAIR_VERSION
+                    if stacked
+                    else BOUNDARY_VERSION,
                 )
             ),
             content_sha256=code.hexdigest(),
@@ -725,14 +734,21 @@ class NativePipeline:
             if self.pipeline_version in {
                 STACKED_PIPELINE_VERSION,
                 STACKED_OCR_PIPELINE_VERSION,
+                "extract-stacked-native-pipeline-v2",
+                "extract-audited-stacked-routed-pipeline-v2",
             } and (
                 mapped.rules_version
                 != (
-                    STACKED_OCR_RULES_VERSION
+                    ROBUST_RULES_VERSION
+                    if getattr(self, "robust", False)
+                    else STACKED_OCR_RULES_VERSION
                     if self.pipeline_version == STACKED_OCR_PIPELINE_VERSION
                     else STACKED_RULES_VERSION
                 )
-                or mapped.boundary.policy_version != VERTICAL_PAIR_VERSION
+                or mapped.boundary.policy_version
+                != (
+                    ROBUST_PAIR_VERSION if getattr(self, "robust", False) else VERTICAL_PAIR_VERSION
+                )
             ):
                 raise WorkerError("invalid_worker_response")
             if (
@@ -1040,11 +1056,16 @@ class NativePipeline:
 class StackedNativePipeline(NativePipeline):
     """Explicit native-layout policy; API/UI and omitted CLI option remain legacy."""
 
+    robust = False
     pipeline_version = STACKED_PIPELINE_VERSION
 
     def _version_manifest(self, profile: ProcessingProfile) -> VersionManifest:
         return _manifest(
-            profile, self.project_root, pipeline_version=self.pipeline_version, stacked=True
+            profile,
+            self.project_root,
+            pipeline_version=self.pipeline_version,
+            stacked=True,
+            robust=self.robust,
         )
 
     def _rules_request(
@@ -1057,6 +1078,7 @@ class StackedNativePipeline(NativePipeline):
     ) -> Request:
         return StackedRulesRequest(
             operation="stacked_rules",
+            native_layout="stacked-v2" if self.robust else "stacked-v1",
             source=source,
             document=document,
             attempt=attempt,
@@ -1294,6 +1316,7 @@ class AuditedRoutedPipeline(RoutedPipeline):
 class AuditedStackedRoutedPipeline(AuditedRoutedPipeline):
     """Current hash-bound review plus stacked layout, explicitly selected by operator."""
 
+    robust = False
     pipeline_version = STACKED_OCR_PIPELINE_VERSION
 
     def _version_manifest(self, profile: ProcessingProfile) -> VersionManifest:
@@ -1303,6 +1326,7 @@ class AuditedStackedRoutedPipeline(AuditedRoutedPipeline):
             pipeline_version=self.pipeline_version,
             audit=self.audit,
             stacked=True,
+            robust=self.robust,
         )
 
     def _rules_request(
@@ -1316,6 +1340,7 @@ class AuditedStackedRoutedPipeline(AuditedRoutedPipeline):
         self._preflight(profile)
         return AuditedStackedRulesRequest(
             operation="audited_stacked_rules",
+            native_layout="stacked-v2" if self.robust else "stacked-v1",
             source=source,
             document=document,
             attempt=attempt,
@@ -1323,6 +1348,16 @@ class AuditedStackedRoutedPipeline(AuditedRoutedPipeline):
             observations=observations,
             audit=self.audit,
         )
+
+
+class RobustNativePipeline(StackedNativePipeline):
+    robust = True
+    pipeline_version = "extract-stacked-native-pipeline-v2"
+
+
+class RobustAuditedRoutedPipeline(AuditedStackedRoutedPipeline):
+    robust = True
+    pipeline_version = "extract-audited-stacked-routed-pipeline-v2"
 
 
 class ModelMappingStage:

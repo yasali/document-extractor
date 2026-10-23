@@ -55,6 +55,8 @@ from extraction_workbench.pipeline import (
     AuditedStackedRoutedPipeline,
     NativePipeline,
     PipelineRun,
+    RobustAuditedRoutedPipeline,
+    RobustNativePipeline,
     RoutedPipeline,
     StackedNativePipeline,
     _manifest,
@@ -128,7 +130,7 @@ def extract_development(
         "stacked-ocr",
     }:
         raise BaselineError("explicit_rules_pipeline_required")
-    if (pipeline == "stacked-ocr") != (audit is not None):
+    if (pipeline in {"stacked-ocr", "robust-ocr"}) != (audit is not None):
         raise BaselineError("explicit_ocr_audit_required")
     manifest, payload = development_manifest(root, corpus_ready)
     identity = code_identity()
@@ -137,13 +139,16 @@ def extract_development(
         "routed": RoutedPipeline,
         "stacked-native": StackedNativePipeline,
         "stacked-ocr": AuditedStackedRoutedPipeline,
+        "robust-native": RobustNativePipeline,
+        "robust-ocr": RobustAuditedRoutedPipeline,
     }[pipeline]
     version = _manifest(
         profile,
         ROOT,
         pipeline_version=klass.pipeline_version,
-        stacked=pipeline in {"stacked-native", "stacked-ocr"},
+        stacked=pipeline in {"stacked-native", "stacked-ocr", "robust-native", "robust-ocr"},
         audit=audit,
+        robust=pipeline.startswith("robust-"),
     )
     output = new_root(output, (root,))
     hashes = {}
@@ -864,7 +869,14 @@ def main(argv=None):
         if name == "extract":
             p.add_argument(
                 "--pipeline",
-                choices=("native", "routed", "stacked-native", "stacked-ocr"),
+                choices=(
+                    "native",
+                    "routed",
+                    "stacked-native",
+                    "stacked-ocr",
+                    "robust-native",
+                    "robust-ocr",
+                ),
                 default="native",
             )
             p.add_argument("--ocr-audit", type=Path)
@@ -904,7 +916,7 @@ def main(argv=None):
         status = 0
         if args.command == "extract":
             audit = None
-            if args.pipeline == "stacked-ocr":
+            if args.pipeline in {"stacked-ocr", "robust-ocr"}:
                 from extraction_workbench.audit_gate import load_audit
 
                 if not all((args.ocr_audit, args.ocr_review, args.ocr_review_sha256)):

@@ -407,3 +407,12 @@ review. Keep the strict audit gate and historical packs intact. Add an explicitl
 AuditedStackedRoutedPipeline and audited_stacked_rules owned worker using stacked field
 association plus current audit identity. Legacy routes/defaults remain stable. No source
 box is subdivided from character guesses: span references retain their actual provider box.
+
+
+## T044 delegated robust stacked-v2 policy (2026-10-23)
+
+Explicit stacked-v2 uses boundary label-pair-v4, excludes recognized field labels from
+competing identifier runs, allows vertical OCR box overlap up to one quarter of the smaller
+text height, retains unreadable monetary labels as null with evidence/finding, and treats
+prose beside an actual pagination marker in the bottom10% margin as context. Original
+stacked-v1 and legacy remain selectable; no source or label/scorer changes.

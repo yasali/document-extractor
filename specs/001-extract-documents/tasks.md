@@ -691,7 +691,11 @@ The following is a verbatim snapshot of the approved [data-model.md](data-model.
   explicit batch selector only; preserve old source/tests/labels/scorer/runs. No OCR/model.
 
 
-- [ ] T043 Current-environment audited stacked OCR mapping.
+- [x] T043 Current-environment audited stacked OCR mapping.
   - Requirements/design/alternative/allowed files/protected artifacts/verification/learning:
     docs/evidence/extract/T043.md. User delegated implementation and mentor review2026-10-23.
   - Depends on T041/T042 and fresh current OCR qualification; no intermediate document approval.
+
+- [ ] T044 Robust stacked source structure; user delegated implementation/review2026-10-23.
+  Requirements/design/alternative/files/protected artifacts/verification/learning in
+  docs/evidence/extract/T044.md. Depends on frozen T043 run; preserve original policies.

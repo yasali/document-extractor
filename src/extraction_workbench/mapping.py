@@ -66,9 +66,13 @@ from extraction_workbench.provider_contracts import (
 
 BOUNDARY_VERSION: Final = "extract-boundary-v1"
 LABEL_PAIR_VERSION: Final = "extract-boundary-label-pair-v2"
+ROBUST_PAIR_VERSION: Final = "extract-boundary-label-pair-v4"
 VERTICAL_PAIR_VERSION: Final = "extract-boundary-label-pair-v3"
 BoundaryPolicy = Literal[
-    "extract-boundary-v1", "extract-boundary-label-pair-v2", "extract-boundary-label-pair-v3"
+    "extract-boundary-v1",
+    "extract-boundary-label-pair-v2",
+    "extract-boundary-label-pair-v3",
+    "extract-boundary-label-pair-v4",
 ]
 DocumentType = Literal["invoice", "quotation"]
 _TYPE = r"(?P<type>tax\s+invoice|invoice|quotation|quote)"
@@ -403,6 +407,63 @@ def _scan_vertical_pairs(lines: tuple[_Line, ...]) -> tuple[BoundaryAnchor, ...]
     )
 
 
+def _scan_robust_pairs(lines: tuple[_Line, ...]) -> tuple[BoundaryAnchor, ...]:
+    """Explicit v3: a remote unique heading plus an isolated immediate vertical pair.
+
+    Preserve v2 recognition and every other unresolved/type/identity/pagination anchor.
+    Source pairing uses existing adjacency and grammar, not model or expected-value facts.
+    """
+    anchors = _scan_label_pairs(lines)
+    headings = [(line, match) for line in lines if (match := _HEADING.fullmatch(line.text))]
+    if len(headings) != 1:
+        return anchors
+    heading, match = headings[0]
+    empty = re.compile(rf"(?:(?:document\s+)?{_LABEL})\s*:?", re.I)
+    bands = _boundary_bands(lines)
+    replacements: dict[tuple[UUID, ...], BoundaryAnchor] = {}
+
+    def isolated(band: list[_Line]) -> bool:
+        first = band[0].pieces[0]
+        return len(band) == 1 and all(
+            abs(p.center - first.center) <= min(p.height, first.height) / 2 for p in band[0].pieces
+        )
+
+    for index, band in enumerate(bands[:-1]):
+        if not isolated(band) or not empty.fullmatch(band[0].text):
+            continue
+        label = band[0]
+        following = bands[index + 1]
+        if not isolated(following):
+            continue
+        value = following[0]
+        combined = _Line(label.pieces + value.pieces)
+        number = _GENERIC_NUMBER.fullmatch(combined.text)
+        if number is None or not _adjacent(label, value):
+            continue
+        # A second immediately following eligible run is competing evidence, not a tie-break.
+        if index + 2 < len(bands) and any(
+            _empty_role(other) is None
+            and _inline_metadata(other) is None
+            and _adjacent(label, other)
+            and _GENERIC_NUMBER.fullmatch(_Line(label.pieces + other.pieces).text)
+            for other in bands[index + 2]
+        ):
+            continue
+        replacements[tuple(ref.region_id for ref in label.evidence)] = _anchor(
+            "identity",
+            combined,
+            document_type=_document_type(match["type"]),
+            number=number["number"],
+            preceding=heading,
+        )
+    return tuple(
+        replacements.get(tuple(ref.region_id for ref in anchor.evidence), anchor)
+        if anchor.kind == "unresolved"
+        else anchor
+        for anchor in anchors
+    )
+
+
 def _failure(
     document: Document,
     attempt: Attempt,
@@ -563,6 +624,7 @@ def check_document_boundary(
         BOUNDARY_VERSION: _scan,
         LABEL_PAIR_VERSION: _scan_label_pairs,
         VERTICAL_PAIR_VERSION: _scan_vertical_pairs,
+        ROBUST_PAIR_VERSION: _scan_robust_pairs,
     }
     if policy not in scanners:
         raise BoundaryError("invalid_boundary_policy")
@@ -581,6 +643,7 @@ RULES_VERSION: Final = "extract-native-rules-v2"
 AUDITED_RULES_VERSION: Final = "extract-audited-ocr-rules-v1"
 STACKED_RULES_VERSION: Final = "extract-stacked-native-rules-v1"
 STACKED_OCR_RULES_VERSION: Final = "extract-audited-stacked-rules-v1"
+ROBUST_RULES_VERSION: Final = "extract-stacked-rules-v2"
 CoveragePurpose = Literal["field", "heading", "context", "table_header", "row"]
 _SCALAR_HEADER_ROLES: tuple[Role, ...] = (
     "document_number",
@@ -682,6 +745,7 @@ class RulesMappingResult(StrictRecord):
         "extract-audited-ocr-rules-v1",
         "extract-stacked-native-rules-v1",
         "extract-audited-stacked-rules-v1",
+        "extract-stacked-rules-v2",
     ]
     configuration_sha256: Sha256
     pipeline_id: Sha256
@@ -823,7 +887,7 @@ def _inline_metadata(line: _Line) -> _Metadata | None:
 
 
 def _stacked_metadata(
-    lines: tuple[_Line, ...], page: PageObservation
+    lines: tuple[_Line, ...], page: PageObservation, *, robust: bool = False
 ) -> tuple[dict[tuple[UUID, ...], _Metadata], tuple[Finding, ...]]:
     """Associate source lines without editing text, regions, tokens, or trusted geometry.
 
@@ -880,12 +944,38 @@ def _stacked_metadata(
                 abs(p.center - a.center) <= min(p.height, a.height) / 2 for p in value.pieces
             )
             right = same_baseline and 0 <= b.left - label.pieces[-1].right <= 12 * height
-            below = (
-                0 <= b.top - max(p.bottom for p in label.pieces) <= 3 * height
-                and abs(b.left - a.left) <= 2 * height
-            )
+            below = (-min(a.height, b.height) / 4 if robust else 0) <= b.top - max(
+                p.bottom for p in label.pieces
+            ) <= 3 * height and abs(b.left - a.left) <= 2 * height
+            if (
+                robust
+                and below
+                and any(
+                    other is not label
+                    and a.bottom <= other.pieces[0].top < b.top
+                    and abs(other.pieces[0].left - a.left) <= 2 * height
+                    for other, _ in labels
+                )
+            ):
+                below = False
             if right or below:
                 candidates.append(value)
+        if robust and not candidates and role in _MONEY_ROLES:
+            metadata[_line_key(label)] = (role, (0, len(_rule_text(label))), "field")
+            findings.append(
+                Finding(
+                    code="unreadable_labelled_value",
+                    severity="warning",
+                    field_paths=(role,),
+                    page_numbers=(page.page_number,),
+                    evidence=label.evidence,
+                    explanation=(
+                        "Printed monetary label is present, but no uniquely associated "
+                        "value was acquired; no value is inferred."
+                    ),
+                )
+            )
+            continue
         if len(candidates) != 1:
             raise RulesMappingError(
                 "ambiguous_field_pair" if candidates else "unresolved_field_value",
@@ -901,6 +991,33 @@ def _stacked_metadata(
         metadata[_line_key(label)] = (None, None, "context")
         metadata[key] = (role, (0, len(_rule_text(value))), "field")
         finding("stacked_field_association", label.evidence + value.evidence, role)
+
+    if robust and page.geometry is not None:
+        for line in lines:
+            if re.fullmatch(r"table continues on (?:the )?next page\.?", line.text, re.I):
+                pagination_matches = [
+                    m for candidate in lines if (m := _PAGE.fullmatch(candidate.text))
+                ]
+                if len(pagination_matches) == 1 and str(page.page_number) in pagination_matches[
+                    0
+                ].group(0):
+                    metadata[_line_key(line)] = (None, None, "context")
+        for band in _rule_bands(lines):
+            markers = [segment for segment in band.segments if _PAGE.fullmatch(segment.text)]
+            if (
+                len(markers) != 1
+                or min(p.top for p in markers[0].pieces) < 0.9 * page.geometry.bitmap_height
+            ):
+                continue
+            for segment in band.segments:
+                if (
+                    _line_key(segment) not in metadata
+                    and _CONTEXT_PROSE.fullmatch(segment.text)
+                    and len(segment.text.split()) >= 3
+                    and not _FIELD_WORD.search(segment.text)
+                ):
+                    metadata[_line_key(segment)] = (None, None, "context")
+                    finding("unmapped_source_context", segment.evidence, None)
 
     # A repeated supplier may occur on each page, but must be unique on that page.
     # A label/value line, table cell or unknown body line cannot be selected as a supplier.
@@ -1124,13 +1241,17 @@ class RulesMapper:
 
     profile: ProcessingProfile
     audit: AuditAuthorization | None = None
-    native_layout: Literal["legacy", "stacked-v1"] = "legacy"
+    native_layout: Literal["legacy", "stacked-v1", "stacked-v2"] = "legacy"
     _normalizer: Normalizer = dataclass_field(init=False, repr=False)
 
     def __post_init__(self) -> None:
         try:
             selected = ProcessingProfile.model_validate(self.profile)
-            if selected.mode != "rules" or self.native_layout not in {"legacy", "stacked-v1"}:
+            if selected.mode != "rules" or self.native_layout not in {
+                "legacy",
+                "stacked-v1",
+                "stacked-v2",
+            }:
                 raise RulesMappingError("invalid_rules_profile")
             object.__setattr__(self, "profile", selected)
             object.__setattr__(
@@ -1155,8 +1276,11 @@ class RulesMapper:
         "extract-audited-ocr-rules-v1",
         "extract-stacked-native-rules-v1",
         "extract-audited-stacked-rules-v1",
+        "extract-stacked-rules-v2",
     ]:
-        if self.native_layout == "stacked-v1":
+        if self.native_layout == "stacked-v2":
+            return ROBUST_RULES_VERSION
+        if self.native_layout != "legacy":
             return STACKED_OCR_RULES_VERSION if self.audit is not None else STACKED_RULES_VERSION
         return AUDITED_RULES_VERSION if self.audit is not None else RULES_VERSION
 
@@ -1241,8 +1365,10 @@ class RulesMapper:
                 document,
                 attempt,
                 observations,
-                policy=VERTICAL_PAIR_VERSION
-                if self.native_layout == "stacked-v1"
+                policy=ROBUST_PAIR_VERSION
+                if self.native_layout == "stacked-v2"
+                else VERTICAL_PAIR_VERSION
+                if self.native_layout != "legacy"
                 else BOUNDARY_VERSION,
             )
         except (ValueError, TypeError):
@@ -1311,8 +1437,10 @@ class RulesMapper:
                 if problem:
                     raise RulesMappingError(problem)
                 overrides: dict[tuple[UUID, ...], _Metadata] = {}
-                if self.native_layout == "stacked-v1":
-                    overrides, associations = _stacked_metadata(lines, page)
+                if self.native_layout != "legacy":
+                    overrides, associations = _stacked_metadata(
+                        lines, page, robust=self.native_layout == "stacked-v2"
+                    )
                     findings.extend(associations)
                 token_index = {t.token_id: t for t in page.tokens}
                 tokens_by_region: dict[UUID, list[UUID]] = {r.region_id: [] for r in page.regions}
@@ -1405,7 +1533,11 @@ class RulesMapper:
                     role,
                     values,
                     coverage_complete=True,
-                    unreadable=_corrupt(values),
+                    unreadable=_corrupt(values)
+                    or any(
+                        f.code == "unreadable_labelled_value" and role in f.field_paths
+                        for f in findings
+                    ),
                     currency=currency if role in _MONEY_ROLES else None,
                 )
                 fields[role] = normalized.field

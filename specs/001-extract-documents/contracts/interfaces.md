@@ -277,3 +277,12 @@ are required together; invalid/stale audit fails before processing. Without audi
 stacked remains native-only. New worker operation `audited_stacked_rules` binds audit plus
 source/document/attempt/profile/observations. Both parent and worker validate current audit
 and distinct rules/boundary version. No API/browser selection change.
+
+
+## T044 delegated robust stacked-v2 policy (2026-10-23)
+
+Explicit stacked-v2 uses boundary label-pair-v4, excludes recognized field labels from
+competing identifier runs, allows vertical OCR box overlap up to one quarter of the smaller
+text height, retains unreadable monetary labels as null with evidence/finding, and treats
+prose beside an actual pagination marker in the bottom10% margin as context. Original
+stacked-v1 and legacy remain selectable; no source or label/scorer changes.
