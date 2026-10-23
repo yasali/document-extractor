@@ -267,3 +267,13 @@ amounts. Existing old policies, tests, corpora, profiles, gates and failed runs 
 Use independent synthetic layouts for new tests and the existing deterministic/static checks.
 Replay all80 saved native observations without reading expected labels or publishing candidates.
 No full corpus accuracy claim or actual provider inference follows from this diagnosis.
+
+
+## T043 explicit audited stacked routing (2026-10-23)
+
+`process --native-layout stacked-v1 --ocr-audit COLLECTION --ocr-review REVIEW
+--ocr-review-sha256 SHA` selects the audited stacked routed pipeline. All three audit inputs
+are required together; invalid/stale audit fails before processing. Without audit arguments,
+stacked remains native-only. New worker operation `audited_stacked_rules` binds audit plus
+source/document/attempt/profile/observations. Both parent and worker validate current audit
+and distinct rules/boundary version. No API/browser selection change.

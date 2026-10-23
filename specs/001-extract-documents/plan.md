@@ -398,3 +398,12 @@ amounts. Existing old policies, tests, corpora, profiles, gates and failed runs 
 Use independent synthetic layouts for new tests and the existing deterministic/static checks.
 Replay all80 saved native observations without reading expected labels or publishing candidates.
 No full corpus accuracy claim or actual provider inference follows from this diagnosis.
+
+
+## T043 delegated remediation — audited stacked OCR (2026-10-23)
+
+Requalify current OCR using new actual geometry/routing packs and a separate delegated mentor
+review. Keep the strict audit gate and historical packs intact. Add an explicitly selected
+AuditedStackedRoutedPipeline and audited_stacked_rules owned worker using stacked field
+association plus current audit identity. Legacy routes/defaults remain stable. No source
+box is subdivided from character guesses: span references retain their actual provider box.

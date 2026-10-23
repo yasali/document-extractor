@@ -1039,3 +1039,15 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   compatible; old1,557 files unchanged.263 focused/static73/26 checks pass. Actual execution/
   scoring is mentor-delegated, not learner-run or independent label review. T042 final review
   pending; T036/T040 remain open. No further rerun needed; no workflow/provider/push.
+
+
+- On2026-10-23 the user explicitly delegated fixing and reviewing the remaining work,
+  asking for no further document reviews until the work is finished. This supersedes
+  intermediate learner-review pauses for the remediation sequence. Mentor may implement
+  one bounded task at a time, run existing local OCR assets, new disposable/dedicated runtimes,
+  full development extraction and separate frozen scoring, inspect source evidence and
+  record mentor review accurately. Preserve old results, labels/scorer/profiles/assets/lock,
+  provider guards and held-out isolation. No account setup, hosted workflows, downloads,
+  push or release. Independent learner mastery/label audit must not be fabricated.
+  First task T043: fresh current-environment geometry/routing qualification and explicitly
+  audited stacked OCR mapping, followed by measured development extraction.

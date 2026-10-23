@@ -52,6 +52,7 @@ from extraction_workbench.evaluation import (
 from extraction_workbench.evidence import EvidenceResolver
 from extraction_workbench.ingestion import IngestionResult
 from extraction_workbench.pipeline import (
+    AuditedStackedRoutedPipeline,
     NativePipeline,
     PipelineRun,
     RoutedPipeline,
@@ -116,19 +117,33 @@ def _failure(code, document_id=None, attempt_id=None):
     )
 
 
-def extract_development(root, output, profile, *, corpus_ready, pipeline="native", cancelled=None):
+def extract_development(
+    root, output, profile, *, corpus_ready, pipeline="native", cancelled=None, audit=None
+):
     """Explicit operation in a fresh runtime; select native, routed or stacked-native."""
-    if profile.mode != "rules" or pipeline not in {"native", "routed", "stacked-native"}:
+    if profile.mode != "rules" or pipeline not in {
+        "native",
+        "routed",
+        "stacked-native",
+        "stacked-ocr",
+    }:
         raise BaselineError("explicit_rules_pipeline_required")
+    if (pipeline == "stacked-ocr") != (audit is not None):
+        raise BaselineError("explicit_ocr_audit_required")
     manifest, payload = development_manifest(root, corpus_ready)
     identity = code_identity()
     klass = {
         "native": NativePipeline,
         "routed": RoutedPipeline,
         "stacked-native": StackedNativePipeline,
+        "stacked-ocr": AuditedStackedRoutedPipeline,
     }[pipeline]
     version = _manifest(
-        profile, ROOT, pipeline_version=klass.pipeline_version, stacked=pipeline == "stacked-native"
+        profile,
+        ROOT,
+        pipeline_version=klass.pipeline_version,
+        stacked=pipeline in {"stacked-native", "stacked-ocr"},
+        audit=audit,
     )
     output = new_root(output, (root,))
     hashes = {}
@@ -155,7 +170,11 @@ def extract_development(root, output, profile, *, corpus_ready, pipeline="native
     methods = Counter()
     with Workbench(output / "journal.sqlite", output / "artifacts", (profile,)) as service:
         if pipeline != "native":
-            service.pipeline = klass(service.journal, service.files)
+            service.pipeline = (
+                klass(service.journal, service.files, audit=audit)
+                if audit is not None
+                else klass(service.journal, service.files)
+            )
         for record in manifest["records"]:
             case_id = record["record_id"]
             prefix = f"cases/{case_id}"
@@ -844,8 +863,13 @@ def main(argv=None):
             p.add_argument("--config", type=Path, required=True)
         if name == "extract":
             p.add_argument(
-                "--pipeline", choices=("native", "routed", "stacked-native"), default="native"
+                "--pipeline",
+                choices=("native", "routed", "stacked-native", "stacked-ocr"),
+                default="native",
             )
+            p.add_argument("--ocr-audit", type=Path)
+            p.add_argument("--ocr-review", type=Path)
+            p.add_argument("--ocr-review-sha256")
         if name in {"prepare", "audit-queue"}:
             p.add_argument("--run", type=Path, required=True)
             p.add_argument("--run-ready", required=True)
@@ -879,6 +903,20 @@ def main(argv=None):
             raise BaselineError("output_must_be_under_project_var")
         status = 0
         if args.command == "extract":
+            audit = None
+            if args.pipeline == "stacked-ocr":
+                from extraction_workbench.audit_gate import load_audit
+
+                if not all((args.ocr_audit, args.ocr_review, args.ocr_review_sha256)):
+                    raise BaselineError("explicit_ocr_audit_required")
+                audit = load_audit(
+                    args.ocr_audit,
+                    args.ocr_review,
+                    load_profile(args.config),
+                    expected_review_sha256=args.ocr_review_sha256,
+                )
+            elif any((args.ocr_audit, args.ocr_review, args.ocr_review_sha256)):
+                raise BaselineError("explicit_ocr_audit_required")
             stopped = threading.Event()
             old = signal.signal(signal.SIGINT, lambda *_: stopped.set())
             try:
@@ -889,6 +927,7 @@ def main(argv=None):
                     corpus_ready=args.corpus_ready,
                     pipeline=args.pipeline,
                     cancelled=stopped,
+                    **({"audit": audit} if audit is not None else {}),
                 )
             finally:
                 signal.signal(signal.SIGINT, old)

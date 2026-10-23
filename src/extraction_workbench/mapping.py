@@ -580,6 +580,7 @@ def check_document_boundary(
 RULES_VERSION: Final = "extract-native-rules-v2"
 AUDITED_RULES_VERSION: Final = "extract-audited-ocr-rules-v1"
 STACKED_RULES_VERSION: Final = "extract-stacked-native-rules-v1"
+STACKED_OCR_RULES_VERSION: Final = "extract-audited-stacked-rules-v1"
 CoveragePurpose = Literal["field", "heading", "context", "table_header", "row"]
 _SCALAR_HEADER_ROLES: tuple[Role, ...] = (
     "document_number",
@@ -680,6 +681,7 @@ class RulesMappingResult(StrictRecord):
         "extract-native-rules-v2",
         "extract-audited-ocr-rules-v1",
         "extract-stacked-native-rules-v1",
+        "extract-audited-stacked-rules-v1",
     ]
     configuration_sha256: Sha256
     pipeline_id: Sha256
@@ -1128,11 +1130,7 @@ class RulesMapper:
     def __post_init__(self) -> None:
         try:
             selected = ProcessingProfile.model_validate(self.profile)
-            if (
-                selected.mode != "rules"
-                or self.native_layout not in {"legacy", "stacked-v1"}
-                or (self.audit is not None and self.native_layout != "legacy")
-            ):
+            if selected.mode != "rules" or self.native_layout not in {"legacy", "stacked-v1"}:
                 raise RulesMappingError("invalid_rules_profile")
             object.__setattr__(self, "profile", selected)
             object.__setattr__(
@@ -1153,10 +1151,13 @@ class RulesMapper:
     def rules_version(
         self,
     ) -> Literal[
-        "extract-native-rules-v2", "extract-audited-ocr-rules-v1", "extract-stacked-native-rules-v1"
+        "extract-native-rules-v2",
+        "extract-audited-ocr-rules-v1",
+        "extract-stacked-native-rules-v1",
+        "extract-audited-stacked-rules-v1",
     ]:
         if self.native_layout == "stacked-v1":
-            return STACKED_RULES_VERSION
+            return STACKED_OCR_RULES_VERSION if self.audit is not None else STACKED_RULES_VERSION
         return AUDITED_RULES_VERSION if self.audit is not None else RULES_VERSION
 
     def _text(

@@ -689,3 +689,9 @@ The following is a verbatim snapshot of the approved [data-model.md](data-model.
   Requirements EXT-004/007–019/021–024, SC-006; design/alternative, allowed files, protected
   artifacts, verification and learning checkpoint in `docs/evidence/extract/T042.md`. Narrow
   explicit batch selector only; preserve old source/tests/labels/scorer/runs. No OCR/model.
+
+
+- [ ] T043 Current-environment audited stacked OCR mapping.
+  - Requirements/design/alternative/allowed files/protected artifacts/verification/learning:
+    docs/evidence/extract/T043.md. User delegated implementation and mentor review2026-10-23.
+  - Depends on T041/T042 and fresh current OCR qualification; no intermediate document approval.

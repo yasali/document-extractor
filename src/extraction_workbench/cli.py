@@ -97,6 +97,9 @@ def _parser() -> argparse.ArgumentParser:
         default="legacy",
         help="Explicit native rules layout policy (default: legacy; no OCR/model fallback)",
     )
+    process.add_argument("--ocr-audit", type=Path)
+    process.add_argument("--ocr-review", type=Path)
+    process.add_argument("--ocr-review-sha256")
     inspect = commands.add_parser("inspect", help="Inspect proposal/diagnostic records")
     inspect.add_argument("--document", type=UUID, required=True)
     inspect.add_argument("--attempt", type=UUID)
@@ -192,11 +195,35 @@ def _execute(args: argparse.Namespace) -> int:
             installed = False
         if not installed:
             raise fail("provider_unavailable", exit_code=3)
+    audit = None
+    if args.command == "process":
+        audit_inputs = (args.ocr_audit, args.ocr_review, args.ocr_review_sha256)
+        if any(v is not None for v in audit_inputs):
+            if not all(v is not None for v in audit_inputs) or args.native_layout != "stacked-v1":
+                raise fail("invalid_ocr_audit_selection", exit_code=2)
+            from extraction_workbench.audit_gate import AuditGateError, load_audit
+
+            try:
+                audit = load_audit(
+                    args.ocr_audit,
+                    args.ocr_review,
+                    profile,
+                    expected_review_sha256=args.ocr_review_sha256,
+                )
+            except AuditGateError:
+                raise fail("audit_gate_rejected", exit_code=3) from None
     with Workbench(args.database, args.artifacts, (profile,)) as service:
         if args.command == "process" and args.native_layout == "stacked-v1":
-            from extraction_workbench.pipeline import StackedNativePipeline
+            from extraction_workbench.pipeline import (
+                AuditedStackedRoutedPipeline,
+                StackedNativePipeline,
+            )
 
-            service.pipeline = StackedNativePipeline(service.journal, service.files)
+            service.pipeline = (
+                AuditedStackedRoutedPipeline(service.journal, service.files, audit=audit)
+                if audit is not None
+                else StackedNativePipeline(service.journal, service.files)
+            )
         if args.command == "ingest":
             with args.file.open("rb") as stream:
                 _print(

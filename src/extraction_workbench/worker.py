@@ -39,6 +39,7 @@ from extraction_workbench.mapping import RulesMapper, RulesMappingError, RulesMa
 WORKER_VERSION = "extract-owned-worker-v1"
 AUDITED_WORKER_VERSION = "extract-owned-audited-rules-worker-v1"
 STACKED_WORKER_VERSION = "extract-owned-stacked-rules-worker-v1"
+STACKED_OCR_WORKER_VERSION = "extract-owned-audited-stacked-worker-v1"
 # Cleanup is separate from the processing deadline and bounded even after leader exit.
 _TERM_GRACE_SECONDS = 0.2
 _KILL_GRACE_SECONDS = 1.0
@@ -125,6 +126,10 @@ class AuditedRulesRequest(StrictRecord):
     audit: AuditAuthorization
 
 
+class AuditedStackedRulesRequest(AuditedRulesRequest):
+    operation: Literal["audited_stacked_rules"]  # type: ignore[assignment]
+
+
 class NativeReply(StrictRecord):
     kind: Literal["native"]
     acquisition_id: UUID
@@ -158,7 +163,13 @@ class ErrorReply(StrictRecord):
     observed_value: int | None
 
 
-Request = NativeRequest | RulesRequest | AuditedRulesRequest | StackedRulesRequest
+Request = (
+    NativeRequest
+    | RulesRequest
+    | AuditedRulesRequest
+    | StackedRulesRequest
+    | AuditedStackedRulesRequest
+)
 Reply = NativeReply | RulesReply | ErrorReply
 # Pydantic accepts discriminated Annotated unions at runtime; its static constructor is narrower.
 _REQUEST: TypeAdapter[Request] = TypeAdapter(Annotated[Request, Field(discriminator="operation")])  # type: ignore[arg-type]
@@ -401,9 +412,13 @@ def _execute(request: Request) -> Reply:
         )
     if isinstance(request, AuditedRulesRequest):
         try:
-            audited_result = RulesMapper(request.profile, audit=request.audit).map(
-                request.source, request.document, request.attempt, request.observations
-            )
+            audited_result = RulesMapper(
+                request.profile,
+                audit=request.audit,
+                native_layout="stacked-v1"
+                if isinstance(request, AuditedStackedRulesRequest)
+                else "legacy",
+            ).map(request.source, request.document, request.attempt, request.observations)
         except (AuditGateError, RulesMappingError):
             raise WorkerError("invalid_worker_request") from None
         return RulesReply(kind="rules", result=audited_result)

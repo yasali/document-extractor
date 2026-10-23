@@ -75,6 +75,7 @@ from extraction_workbench.mapping import (
     BOUNDARY_VERSION,
     LABEL_PAIR_VERSION,
     RULES_VERSION,
+    STACKED_OCR_RULES_VERSION,
     STACKED_RULES_VERSION,
     VERTICAL_PAIR_VERSION,
     BoundaryPolicy,
@@ -107,9 +108,11 @@ from extraction_workbench.storage import Journal, JournalError
 from extraction_workbench.tracing import TraceRecorder, build_manifest
 from extraction_workbench.worker import (
     AUDITED_WORKER_VERSION,
+    STACKED_OCR_WORKER_VERSION,
     STACKED_WORKER_VERSION,
     WORKER_VERSION,
     AuditedRulesRequest,
+    AuditedStackedRulesRequest,
     ErrorReply,
     NativeReply,
     NativeRequest,
@@ -126,6 +129,7 @@ from extraction_workbench.worker import (
 
 PIPELINE_VERSION = "extract-native-pipeline-v1"
 STACKED_PIPELINE_VERSION = "extract-stacked-native-pipeline-v1"
+STACKED_OCR_PIPELINE_VERSION = "extract-audited-stacked-routed-pipeline-v1"
 _ROLES = (
     "vendor_name",
     "document_number",
@@ -205,8 +209,6 @@ def _manifest(
     audit: AuditAuthorization | None = None,
     stacked: bool = False,
 ) -> VersionManifest:
-    if stacked and audit is not None:
-        raise PipelineError("invalid_pipeline_request")
     if audit is not None:
         verify_audit(audit, profile)
         if (
@@ -229,12 +231,16 @@ def _manifest(
             version="/".join(
                 (
                     pipeline_version,
-                    STACKED_WORKER_VERSION
+                    STACKED_OCR_WORKER_VERSION
+                    if stacked and audit is not None
+                    else STACKED_WORKER_VERSION
                     if stacked
                     else AUDITED_WORKER_VERSION
                     if audit is not None
                     else WORKER_VERSION,
-                    STACKED_RULES_VERSION
+                    STACKED_OCR_RULES_VERSION
+                    if stacked and audit is not None
+                    else STACKED_RULES_VERSION
                     if stacked
                     else AUDITED_RULES_VERSION
                     if audit is not None
@@ -716,8 +722,16 @@ class NativePipeline:
             if not isinstance(reply, RulesReply):
                 raise WorkerError("invalid_worker_response")
             mapped = reply.result
-            if self.pipeline_version == STACKED_PIPELINE_VERSION and (
-                mapped.rules_version != STACKED_RULES_VERSION
+            if self.pipeline_version in {
+                STACKED_PIPELINE_VERSION,
+                STACKED_OCR_PIPELINE_VERSION,
+            } and (
+                mapped.rules_version
+                != (
+                    STACKED_OCR_RULES_VERSION
+                    if self.pipeline_version == STACKED_OCR_PIPELINE_VERSION
+                    else STACKED_RULES_VERSION
+                )
                 or mapped.boundary.policy_version != VERTICAL_PAIR_VERSION
             ):
                 raise WorkerError("invalid_worker_response")
@@ -1268,6 +1282,40 @@ class AuditedRoutedPipeline(RoutedPipeline):
         self._preflight(profile)
         return AuditedRulesRequest(
             operation="audited_rules",
+            source=source,
+            document=document,
+            attempt=attempt,
+            profile=profile,
+            observations=observations,
+            audit=self.audit,
+        )
+
+
+class AuditedStackedRoutedPipeline(AuditedRoutedPipeline):
+    """Current hash-bound review plus stacked layout, explicitly selected by operator."""
+
+    pipeline_version = STACKED_OCR_PIPELINE_VERSION
+
+    def _version_manifest(self, profile: ProcessingProfile) -> VersionManifest:
+        return _manifest(
+            profile,
+            self.project_root,
+            pipeline_version=self.pipeline_version,
+            audit=self.audit,
+            stacked=True,
+        )
+
+    def _rules_request(
+        self,
+        source: SourceObject,
+        document: Document,
+        attempt: Attempt,
+        profile: ProcessingProfile,
+        observations: tuple[PageObservation, ...],
+    ) -> Request:
+        self._preflight(profile)
+        return AuditedStackedRulesRequest(
+            operation="audited_stacked_rules",
             source=source,
             document=document,
             attempt=attempt,
