@@ -10,9 +10,10 @@ workbench: extracted fields are proposals, not approved records.
 ## Current evidence
 
 The reviewed native/OCR rules matched the unchanged labels on **80/80 development documents** and
-**10/10 smoke cases** in the saved T044 run. A live local UI check uploaded and processed a digital
-PDF and a scanned PNG; both returned complete proposals, and the scan recorded `paddleocr` as its
-page method. These results establish the current development path, not accuracy on new documents.
+**10/10 smoke cases** in the saved T044 run. A live browser check uploaded and processed a digital
+PDF; a scanned PNG was processed through the same live local API and inspected in the browser.
+Both returned complete proposals, and the scan recorded `paddleocr` as its page method. These
+results establish the current development path, not accuracy on new documents.
 
 The protected 40-case evaluation split and independent 80-label visual audit remain incomplete.
 Unfamiliar layouts, languages or poor scans can fail or return incorrect proposals. There is no
