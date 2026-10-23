@@ -5,6 +5,12 @@ See [data model](../data-model.md) for records and [research](../research.md) fo
 
 ## Shared service boundary
 
+**Swedish-invoice amendment (2026-10-23):** The existing `invoice` candidate type also admits
+a versioned Swedish invoice rule result. The classification must retain printed type/number
+evidence, reject conflicting page identities and receipts, and preserve source-backed
+normalization rules for Swedish month dates, decimal-comma money and printed SEK words. The
+HTTP and CLI shapes do not change. An unsupported layout remains an explicit failed attempt.
+
 Both CLI and HTTP use extraction-owned services for ingest, attempt creation, bounded processing,
 inspection, preview resolution and capability reporting. The extraction runner accepts document IDs,
 an immutable resolved profile and source artifacts. It accepts no label directory, hidden fixture IDs,

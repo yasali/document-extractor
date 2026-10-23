@@ -738,16 +738,28 @@ class NativePipeline:
                 "extract-audited-stacked-routed-pipeline-v2",
             } and (
                 mapped.rules_version
-                != (
-                    ROBUST_RULES_VERSION
-                    if getattr(self, "robust", False)
-                    else STACKED_OCR_RULES_VERSION
-                    if self.pipeline_version == STACKED_OCR_PIPELINE_VERSION
-                    else STACKED_RULES_VERSION
+                not in (
+                    (
+                        ROBUST_RULES_VERSION
+                        if getattr(self, "robust", False)
+                        else STACKED_OCR_RULES_VERSION
+                        if self.pipeline_version == STACKED_OCR_PIPELINE_VERSION
+                        else STACKED_RULES_VERSION
+                    ),
+                    "extract-swedish-invoice-rules-v1",
                 )
                 or mapped.boundary.policy_version
-                != (
-                    ROBUST_PAIR_VERSION if getattr(self, "robust", False) else VERTICAL_PAIR_VERSION
+                not in (
+                    (
+                        ROBUST_PAIR_VERSION
+                        if getattr(self, "robust", False)
+                        else VERTICAL_PAIR_VERSION
+                    ),
+                    "extract-boundary-swedish-invoice-v1",
+                )
+                or (
+                    (mapped.rules_version == "extract-swedish-invoice-rules-v1")
+                    != (mapped.boundary.policy_version == "extract-boundary-swedish-invoice-v1")
                 )
             ):
                 raise WorkerError("invalid_worker_response")

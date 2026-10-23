@@ -11,6 +11,8 @@ from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass
 from dataclasses import field as dataclass_field
+from datetime import date
+from decimal import Decimal, InvalidOperation
 from typing import Final, Literal, cast
 from uuid import UUID, uuid5
 
@@ -67,12 +69,14 @@ from extraction_workbench.provider_contracts import (
 BOUNDARY_VERSION: Final = "extract-boundary-v1"
 LABEL_PAIR_VERSION: Final = "extract-boundary-label-pair-v2"
 ROBUST_PAIR_VERSION: Final = "extract-boundary-label-pair-v4"
+SWEDISH_INVOICE_BOUNDARY_VERSION: Final = "extract-boundary-swedish-invoice-v1"
 VERTICAL_PAIR_VERSION: Final = "extract-boundary-label-pair-v3"
 BoundaryPolicy = Literal[
     "extract-boundary-v1",
     "extract-boundary-label-pair-v2",
     "extract-boundary-label-pair-v3",
     "extract-boundary-label-pair-v4",
+    "extract-boundary-swedish-invoice-v1",
 ]
 DocumentType = Literal["invoice", "quotation"]
 _TYPE = r"(?P<type>tax\s+invoice|invoice|quotation|quote)"
@@ -644,6 +648,7 @@ AUDITED_RULES_VERSION: Final = "extract-audited-ocr-rules-v1"
 STACKED_RULES_VERSION: Final = "extract-stacked-native-rules-v1"
 STACKED_OCR_RULES_VERSION: Final = "extract-audited-stacked-rules-v1"
 ROBUST_RULES_VERSION: Final = "extract-stacked-rules-v2"
+SWEDISH_INVOICE_RULES_VERSION: Final = "extract-swedish-invoice-rules-v1"
 CoveragePurpose = Literal["field", "heading", "context", "table_header", "row"]
 _SCALAR_HEADER_ROLES: tuple[Role, ...] = (
     "document_number",
@@ -746,6 +751,7 @@ class RulesMappingResult(StrictRecord):
         "extract-stacked-native-rules-v1",
         "extract-audited-stacked-rules-v1",
         "extract-stacked-rules-v2",
+        "extract-swedish-invoice-rules-v1",
     ]
     configuration_sha256: Sha256
     pipeline_id: Sha256
@@ -1369,6 +1375,15 @@ class RulesMapper:
             )
             resolver = EvidenceResolver(source, document, attempt, observations)
             pages = tuple(sorted(observations, key=lambda p: p.page_number))
+            if (
+                self.native_layout == "stacked-v2"
+                and pages
+                and any(
+                    (region.text or "").strip().casefold() == "faktura"
+                    for region in pages[0].regions
+                )
+            ):
+                return _map_swedish_invoice(self, source, document, attempt, pages, resolver)
             boundary = check_document_boundary(
                 source,
                 document,
@@ -2077,3 +2092,396 @@ def merge_model_units(
     return RulesProposal.model_validate(
         dict(line_items=tuple(items), **{r: f.model_dump() for r, f in fields.items()})
     ), tuple(findings)
+
+
+_SV_MONTHS: Final = {
+    "januari": 1,
+    "februari": 2,
+    "mars": 3,
+    "april": 4,
+    "maj": 5,
+    "juni": 6,
+    "juli": 7,
+    "augusti": 8,
+    "september": 9,
+    "oktober": 10,
+    "november": 11,
+    "december": 12,
+}
+_SV_AMOUNT = re.compile(r"[+-]?[0-9]+(?:[ \u00a0\u202f][0-9]{3})*,[0-9]{2}")
+_SV_DATE = re.compile(r"([0-9]{1,2})\s+([A-Za-zåäöÅÄÖ]+)\s+([0-9]{4})")
+
+
+def _map_swedish_invoice(
+    mapper: RulesMapper,
+    source: SourceObject,
+    document: Document,
+    attempt: Attempt,
+    pages: tuple[PageObservation, ...],
+    resolver: EvidenceResolver,
+) -> RulesMappingResult:
+    """Bounded source-only invoice path; its trigger cannot classify a receipt."""
+    anchors: list[BoundaryAnchor] = []
+    links: list[BoundaryPageLink] = []
+    coverage: list[RulesCoverage] = []
+    findings: list[Finding] = []
+
+    def result(
+        boundary: BoundaryDecision,
+        proposal: RulesProposal | None = None,
+        failure: Failure | None = None,
+    ) -> RulesMappingResult:
+        return RulesMappingResult(
+            rules_version=SWEDISH_INVOICE_RULES_VERSION,
+            configuration_sha256=mapper.profile.configuration_sha256,
+            pipeline_id=attempt.version_manifest.pipeline_id,
+            source_sha256=source.content_sha256,
+            document_id=document.document_id,
+            attempt_id=attempt.attempt_id,
+            boundary=boundary,
+            proposal=proposal,
+            coverage=tuple(coverage),
+            findings=tuple(findings),
+            failure=failure,
+        )
+
+    def rejected(code: str, diagnostic: str) -> RulesMappingResult:
+        boundary = _failure(document, attempt, code, (diagnostic,), tuple(anchors))
+        return result(
+            boundary.model_copy(update={"policy_version": SWEDISH_INVOICE_BOUNDARY_VERSION}),
+            failure=boundary.failure,
+        )
+
+    if (
+        attempt.profile_id != mapper.profile.profile_id
+        or attempt.configuration_sha256 != mapper.profile.configuration_sha256
+        or (
+            mapper.audit is not None
+            and audit_identity(mapper.audit) not in attempt.version_manifest.identities
+        )
+        or len(pages) != source.page_count
+        or tuple(p.page_number for p in pages) != tuple(range(1, source.page_count + 1))
+        or any(p.state != "observed" for p in pages)
+    ):
+        return rejected("unclassifiable_document", "incomplete_or_mismatched_source")
+
+    page_bands: list[tuple[PageObservation, tuple[_Band, ...]]] = []
+    try:
+        for page in pages:
+            _bound(len(page.regions), mapper.profile.limits.max_page_regions, "max_page_regions")
+            _bound(len(page.tokens), mapper.profile.limits.max_page_tokens, "max_page_tokens")
+            _bound(
+                len(page.text or ""),
+                mapper.profile.limits.max_page_characters,
+                "max_page_characters",
+            )
+            if page.method != "native" and not (
+                mapper.audit is not None and page.method == mapper.profile.ocr.engine == "paddleocr"
+            ):
+                return rejected("unclassifiable_document", "unsupported_observation_method")
+            lines, problem = _lines(source, page, resolver)
+            if problem:
+                return rejected("unclassifiable_document", problem)
+            page_bands.append((page, _rule_bands(lines)))
+    except (EvidenceError, RulesMappingError, ValueError):
+        return rejected("invalid_evidence", "swedish_source_resolution_failed")
+
+    def span(
+        page: PageObservation, line: _Line, start: int, end: int
+    ) -> tuple[ResolvedEvidence, ...]:
+        return _rule_slice(line, start, end, resolver, {t.token_id: t for t in page.tokens})
+
+    def labelled(
+        page: PageObservation,
+        bands: tuple[_Band, ...],
+        label: str,
+        grammar: re.Pattern[str],
+    ) -> tuple[_Line, _Line] | None:
+        matches: list[tuple[_Line, _Line]] = []
+        for index, band in enumerate(bands):
+            for position, segment in enumerate(band.segments):
+                if segment.text.strip().casefold() != label:
+                    continue
+                candidates = [
+                    item
+                    for item in band.segments[position + 1 :]
+                    if grammar.fullmatch(item.text.strip())
+                ]
+                if not candidates and index + 1 < len(bands):
+                    candidates = [
+                        item
+                        for item in bands[index + 1].segments
+                        if grammar.fullmatch(item.text.strip())
+                        and abs(item.pieces[0].left - segment.pieces[0].left)
+                        <= 8 * max(item.pieces[0].height, segment.pieces[0].height)
+                    ]
+                if len(candidates) == 1:
+                    matches.append((segment, candidates[0]))
+                else:
+                    return None
+        return matches[0] if len(matches) == 1 else None
+
+    heading = [
+        line
+        for band in page_bands[0][1]
+        for line in band.segments
+        if line.text.strip().casefold() == "faktura"
+    ]
+    if len(heading) != 1 or any(
+        "kvitto" in (region.text or "").casefold() for page in pages for region in page.regions
+    ):
+        return rejected("unclassifiable_document", "invoice_heading_not_unique")
+    anchors.append(_anchor("type", heading[0], document_type="invoice"))
+    number_lines: list[tuple[PageObservation, _Line]] = []
+    numbers: set[str] = set()
+    for page, bands in page_bands:
+        pair = labelled(page, bands, "fakturanummer", re.compile(r"[0-9]{5,20}"))
+        if pair is None:
+            return rejected("unclassifiable_document", "missing_page_invoice_number")
+        label, value = pair
+        number = value.text.strip()
+        numbers.add(number)
+        number_lines.append((page, value))
+        anchor = _anchor("identity", value, document_type="invoice", number=number, preceding=label)
+        anchors.append(anchor)
+        links.append(
+            BoundaryPageLink(
+                page_number=page.page_number, relationship="identity", evidence=anchor.evidence
+            )
+        )
+    if len(numbers) != 1:
+        return rejected("multiple_documents", "conflicting_invoice_numbers")
+    boundary = BoundaryDecision(
+        policy_version=SWEDISH_INVOICE_BOUNDARY_VERSION,
+        document_type="invoice",
+        document_number=next(iter(numbers)),
+        anchors=tuple(anchors),
+        page_links=tuple(links),
+        diagnostics=("swedish_invoice_identity_established",),
+        failure=None,
+    )
+
+    def mapping_failure(code: str) -> RulesMappingResult:
+        failure = Failure(
+            code=code,
+            message="Swedish invoice structure could not be mapped safely.",
+            stage="mapping",
+            document_id=document.document_id,
+            attempt_id=attempt.attempt_id,
+            page_number=None,
+            unit_id=None,
+            limit_name=None,
+            configured_limit=None,
+            observed_value=None,
+            retryable=False,
+        )
+        return result(boundary, failure=failure)
+
+    page1, bands1 = page_bands[0]
+    date_pair = labelled(page1, bands1, "fakturadatum", _SV_DATE)
+    if date_pair is None:
+        return mapping_failure("unsupported_swedish_invoice_layout")
+    date_line = date_pair[1]
+    date_match = _SV_DATE.fullmatch(date_line.text.strip())
+    assert date_match is not None
+    try:
+        month = _SV_MONTHS[date_match[2].casefold()]
+        normalized_date = date(int(date_match[3]), month, int(date_match[1])).isoformat()
+    except (KeyError, ValueError):
+        return mapping_failure("unsupported_swedish_date")
+
+    vendor_matches = [
+        band.segments[0]
+        for band in bands1
+        if len(band.segments) >= 2
+        and any(segment.text.lstrip().startswith("Org:") for segment in band.segments[1:])
+        and re.fullmatch(r"[^:]{2,100}\s+(?:AB|HB|KB)", band.segments[0].text)
+    ]
+    if len(vendor_matches) != 1:
+        return mapping_failure("unresolved_swedish_vendor")
+    vendor_line = vendor_matches[0]
+
+    total_matches: list[tuple[PageObservation, _Line]] = []
+    for page, bands in page_bands:
+        pair = labelled(page, bands, "summa att betala", _SV_AMOUNT)
+        if pair is not None:
+            total_matches.append((page, pair[1]))
+    if len(total_matches) != 1:
+        return mapping_failure("unresolved_swedish_total")
+    total_page, total_line = total_matches[0]
+    amount_sources: dict[str, tuple[ResolvedEvidence, ...]] = {
+        "printed_total": span(total_page, total_line, 0, len(total_line.text))
+    }
+    currency_candidates: list[tuple[ResolvedEvidence, ...]] = []
+    for band in bands1:
+        total_band = any("summa att betala" in segment.text.casefold() for segment in band.segments)
+        for segment in band.segments:
+            text = segment.text
+            tax_match = re.search(r"Varav moms\s+([0-9]+,[0-9]{2})\s+kr", text, re.I)
+            if tax_match:
+                if "printed_tax" in amount_sources:
+                    return mapping_failure("ambiguous_swedish_tax")
+                amount_sources["printed_tax"] = span(page1, segment, *tax_match.span(1))
+            word = re.search(r"\bkronor\b", text, re.I)
+            if word and total_band:
+                currency_candidates.append(span(page1, segment, *word.span()))
+    for page, bands in page_bands:
+        for band in bands:
+            for segment in band.segments:
+                match = re.search(
+                    r"underlag exkl\. moms\s+([0-9]+,[0-9]{2})\s+kr", segment.text, re.I
+                )
+                if "underlag exkl. moms" in segment.text.casefold() and match is None:
+                    return mapping_failure("unsupported_swedish_subtotal")
+                if match:
+                    if "printed_subtotal" in amount_sources:
+                        return mapping_failure("ambiguous_swedish_subtotal")
+                    amount_sources["printed_subtotal"] = span(page, segment, *match.span(1))
+    if len(currency_candidates) != 1 or "SEK" not in {
+        c.code for c in mapper.profile.conventions.currencies
+    }:
+        return mapping_failure("unresolved_swedish_currency")
+    currency_sources = currency_candidates[0]
+
+    def amount(role: Role, sources: tuple[ResolvedEvidence, ...]) -> MoneyField:
+        if not sources:
+            return MoneyField.model_validate(
+                mapper._normalizer.normalize(role, (), coverage_complete=True).field.model_dump()
+            )
+        raw = "".join(source.raw_text or "" for source in sources)
+        if not _SV_AMOUNT.fullmatch(raw):
+            raise RulesMappingError("unsupported_swedish_amount")
+        try:
+            normalized = format(
+                Decimal(
+                    raw.replace(" ", "")
+                    .replace("\u00a0", "")
+                    .replace("\u202f", "")
+                    .replace(",", ".")
+                ),
+                ".2f",
+            )
+        except InvalidOperation:
+            raise RulesMappingError("unsupported_swedish_amount") from None
+        return MoneyField(
+            value=normalized,
+            status="extracted",
+            raw_text=raw,
+            evidence=tuple(source.reference for source in sources),
+            normalization_rule=f"{SWEDISH_INVOICE_RULES_VERSION}/decimal-comma/{canonical_sha256(mapper.profile.conventions)}",
+        )
+
+    rows: list[LineItem] = []
+    table_seen = False
+    try:
+        for page, bands in page_bands:
+            for band in bands:
+                text = " ".join(segment.text for segment in band.segments)
+                if "Tjänst" in text and "Summa inkl. moms" in text:
+                    table_seen = True
+                    continue
+                if not table_seen or len(band.segments) != 2:
+                    continue
+                description_line, value_line = band.segments
+                if (
+                    description_line.text.strip().casefold() == "avgift"
+                    and value_line.text.strip().casefold() == "och öppn. avg."
+                ):
+                    continue  # Split continuation of the observed table heading.
+                if not _SV_AMOUNT.fullmatch(value_line.text.strip()):
+                    raise RulesMappingError("unsupported_swedish_row")
+                if description_line.text.strip().casefold() == "totalt":
+                    continue  # Printed category summary, not another charged item.
+                description_sources = span(page, description_line, 0, len(description_line.text))
+                value_sources = span(page, value_line, 0, len(value_line.text))
+                if not description_sources or not value_sources:
+                    raise RulesMappingError("unsupported_swedish_row")
+                description, description_findings = mapper._text(
+                    "description", (description_sources,), f"line_items[{len(rows)}].description"
+                )
+                findings.extend(description_findings)
+                missing_quantity = mapper._normalizer.normalize(
+                    "quantity", (), coverage_complete=True
+                ).field.model_dump()
+                missing_unit_price = mapper._normalizer.normalize(
+                    "unit_price", (), coverage_complete=True
+                ).field.model_dump()
+                refs = description_line.evidence + value_line.evidence
+                ordinal = len(rows)
+                rows.append(
+                    LineItem.model_validate(
+                        dict(
+                            row_id=uuid5(
+                                attempt.attempt_id,
+                                f"{SWEDISH_INVOICE_RULES_VERSION}/{ordinal}/"
+                                + "/".join(str(r.region_id) for r in refs),
+                            ),
+                            source_order=ordinal,
+                            page_numbers=(page.page_number,),
+                            evidence=refs,
+                            description=description,
+                            quantity=missing_quantity,
+                            unit_price=missing_unit_price,
+                            printed_line_total=amount("printed_line_total", value_sources),
+                        )
+                    )
+                )
+        if not table_seen or not rows:
+            return mapping_failure("unsupported_swedish_table")
+        number_page, number_line = number_lines[0]
+        number_sources = span(number_page, number_line, 0, len(number_line.text))
+        date_sources = span(page1, date_line, 0, len(date_line.text))
+        vendor_sources = span(page1, vendor_line, 0, len(vendor_line.text))
+        if not number_sources or not date_sources or not vendor_sources:
+            return mapping_failure("invalid_evidence")
+        proposal = RulesProposal(
+            vendor_name=VendorField.model_validate(
+                mapper._text("vendor_name", (vendor_sources,), "vendor_name")[0].model_dump()
+            ),
+            document_number=DocumentNumberField.model_validate(
+                mapper._normalizer.normalize("document_number", number_sources).field.model_dump()
+            ),
+            document_date=DocumentDateField(
+                value=normalized_date,
+                status="extracted",
+                raw_text=date_line.text,
+                evidence=tuple(s.reference for s in date_sources),
+                normalization_rule=f"{SWEDISH_INVOICE_RULES_VERSION}/sv-month-date",
+            ),
+            currency=CurrencyField(
+                value="SEK",
+                status="extracted",
+                raw_text="".join(s.raw_text or "" for s in currency_sources),
+                evidence=tuple(s.reference for s in currency_sources),
+                normalization_rule=f"{SWEDISH_INVOICE_RULES_VERSION}/printed-kronor",
+            ),
+            line_items=tuple(rows),
+            printed_subtotal=amount("printed_subtotal", amount_sources.get("printed_subtotal", ())),
+            printed_tax=amount("printed_tax", amount_sources.get("printed_tax", ())),
+            printed_total=amount("printed_total", amount_sources["printed_total"]),
+        )
+        field_ids = {ref.region_id for field in proposal.fields() for ref in field.evidence}
+        row_ids = {ref.region_id for row in rows for ref in row.evidence}
+        for page in pages:
+            tokens: dict[UUID, list[UUID]] = {r.region_id: [] for r in page.regions}
+            for token in page.tokens:
+                tokens[token.region_id].append(token.token_id)
+            for region in page.regions:
+                coverage.append(
+                    RulesCoverage(
+                        observation_id=page.observation_id,
+                        page_number=page.page_number,
+                        region_id=region.region_id,
+                        token_ids=tuple(tokens[region.region_id]),
+                        purpose="row"
+                        if region.region_id in row_ids
+                        else "field"
+                        if region.region_id in field_ids
+                        else "context",
+                    )
+                )
+        return result(boundary, proposal)
+    except (RulesMappingError, ValueError) as error:
+        return mapping_failure(
+            str(error) if isinstance(error, RulesMappingError) else "invalid_swedish_mapping_output"
+        )

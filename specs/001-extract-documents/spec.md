@@ -194,12 +194,20 @@ report's accounting; real extraction quality requires separate real-adapter runs
 
 ### Functional Requirements
 
-- **EXT-001**: Accept English-language quotations and invoices as PDF, PNG or JPEG after inspecting
+- **EXT-001**: Accept English-language quotations and invoices and explicitly supported Swedish-language invoices as PDF, PNG or JPEG after inspecting
   actual content. Reject corrupt, password-protected, unsupported and unclassifiable documents with
   a stated reason. Accept one business document per upload; reject bundles containing separate
   invoices or quotations with a clear request for separate uploads. Do not automatically split or
   merge business documents. Images count as one page; multi-page and mixed native/scanned PDFs
   belonging to a single business document are supported.
+
+  The Swedish invoice extension is invoice-only: a receipt headed `Kvitto` or `Kvittokopia`
+  remains unclassifiable. It recognizes source-printed `Faktura`/`Fakturanummer`, Swedish
+  month dates, decimal-comma amounts and printed SEK expressions without assuming a currency
+  from locale. Multi-page identity must be joined by the same printed invoice number. Unknown
+  invoice layouts may remain unclassifiable; support for one layout is not a universal accuracy
+  claim. This extension was requested by the learner after a two-page Telenor invoice failed on
+  2026-10-23.
 - **EXT-002**: Enforce inclusive limits of 20,000,000 upload bytes and ten pages. Enforce a declared
   rendered-pixel limit before accepting a rendered page; expose its configured value and rejection
   reason. Never silently truncate inputs to meet a bound.

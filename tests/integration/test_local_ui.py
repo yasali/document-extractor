@@ -110,5 +110,5 @@ def test_unsupported_receipt_explains_empty_proposal(context):
             assert result["candidate"] is None
             page = client.get(f"/documents/{document_id}")
             assert page.status_code == 200
-            assert "could not identify a supported English invoice or quotation" in page.text
+            assert "could not identify a supported invoice or quotation" in page.text
             assert "No field findings exist because no complete candidate was produced" in page.text

@@ -12,6 +12,16 @@ template was inspected directly and reused without rerunning their setup command
 
 ## Summary
 
+**2026-10-23 Swedish-invoice amendment:** Add an explicit, versioned native rules path for
+Swedish invoices with printed `Faktura` and matching `Fakturanummer` on each page. Parse only
+uniquely source-backed header fields and rows; retain the payment slip as source context. The
+existing English and audited OCR rules, saved runs and receipts remain unchanged. A rejected
+alternative is translating `Faktura` to an English invoice heading and passing the whole source
+through the English table grammar: its page join, Swedish dates and service rows would still be
+unresolved, and it could mislabel receipts. The local UI may select the new rules automatically
+only after an exact Swedish invoice heading is observed. Verification includes synthetic
+positive/negative fixtures and a fresh attempt on the learner's retained PDF.
+
 Build a local pipeline that preserves an uploaded original, observes each page through native text
 or OCR, maps bounded source units into typed proposed fields, and shows those fields with source
 highlights and explicit errors. Start with deterministic rules and 12 development documents before
