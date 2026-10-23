@@ -718,7 +718,9 @@ The following is a verbatim snapshot of the approved [data-model.md](data-model.
   verification and learning checkpoint are in docs/evidence/extract/T047.md. Preserve
   all extraction behavior and the current hash-bound audit.
 
-- [ ] T048 Support source-backed Swedish invoices in the local UI while excluding receipts.
+- [x] T048 Support source-backed Swedish invoices in the local UI while excluding receipts.
   Learner requested this after the two-page Telenor invoice failed on 2026-10-23. Requirements,
   design, alternative, allowed/protected files, verification and learning checkpoint are in
-  docs/evidence/extract/T048.md.
+  docs/evidence/extract/T048.md. Technical implementation and mentor-delegated source review
+  are complete; learner visual/content acceptance and general Swedish-invoice accuracy are
+  not claimed.
