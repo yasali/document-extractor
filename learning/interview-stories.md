@@ -938,3 +938,12 @@ source documents through owned workers in fresh storage, froze predictions and s
 scored unchanged labels. Exact matches rose from0/80 to35/80 and smoke0/10 to6/10; failures
 and input/report hashes remain intact. This is an observed development improvement under
 mentor execution, with independent learner explanation/label audit still unassessed.
+
+
+T043/T044 mentor evidence: Demonstrated an iterative local extraction correction with
+frozen negative baselines: current OCR geometry/routing proved, then real80-source run
+showed35/80, a bounded structural policy produced75/80, and visual source review found
+five hatched totals. A narrow unreadable status correction produced80/80 exact on unchanged
+development labels. 1,910 deterministic checks passed and actual80-case artifacts were
+verified. This is mentor-executed evidence; learner explanation and independent held-out
+performance are not established.

@@ -1927,3 +1927,15 @@ Separate preparation preserves all80 label hashes/dataset bytes; dev exact35/80 
 versus0/80 and0/10, with no waivers. Both saved comparisons compatible;1,557 old files unchanged.
 Independent label/semantic review remains unassessed; this measures stored development-reference
 correctness. T042 implementation/execution review pending; no additional run or command needed.
+
+
+## 2026-10-23 — Delegated Extract remediation reviewed
+
+The user delegated fixing/review until work finished. Mentor requalified current OCR with
+actual six-case geometry, mixed routing and ten visually reviewed primary overlays. A new
+explicit OCR mapper first scored35/80; robust field/page handling scored75/80; visual
+inspection of five hatch-masked totals led to null/unreadable values with retained evidence.
+Final real run retains80 proposals; separate unchanged-label scoring gives80/80 development,
+10/10 smoke,1280/1280 field/status and160/160 rows. Final full regression1910 passed/four
+real-provider tests deselected; actual OCR runs separately observed. Historical runs retained.
+Independent80-label audit, protected40-case split, and learner teach-back remain unassessed.

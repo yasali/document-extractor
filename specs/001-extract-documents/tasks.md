@@ -684,7 +684,7 @@ The following is a verbatim snapshot of the approved [data-model.md](data-model.
   behavior, labels, previous baselines and all original T036/T040 gates. No workflow automation.
 
 
-- [ ] T042 Run full stacked-native extraction and separate frozen scoring on all80 development
+- [x] T042 Run full stacked-native extraction and separate frozen scoring on all80 development
   documents/ten smoke cases. Actual run/scoring verified:35/80 exact development,6/10 smoke; all80 predictions/45 failures retained, same label/dataset hashes and compatible comparisons.263 focused/static73/26 checks pass. Final learner review pending. Learner authorized and delegated with “do it” on2026-10-23.
   Requirements EXT-004/007–019/021–024, SC-006; design/alternative, allowed files, protected
   artifacts, verification and learning checkpoint in `docs/evidence/extract/T042.md`. Narrow
@@ -696,6 +696,6 @@ The following is a verbatim snapshot of the approved [data-model.md](data-model.
     docs/evidence/extract/T043.md. User delegated implementation and mentor review2026-10-23.
   - Depends on T041/T042 and fresh current OCR qualification; no intermediate document approval.
 
-- [ ] T044 Robust stacked source structure; user delegated implementation/review2026-10-23.
+- [x] T044 Robust stacked source structure; user delegated implementation/review2026-10-23.
   Requirements/design/alternative/files/protected artifacts/verification/learning in
   docs/evidence/extract/T044.md. Depends on frozen T043 run; preserve original policies.

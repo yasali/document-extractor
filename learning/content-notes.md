@@ -978,3 +978,11 @@ fresh run produces35 candidates; separate frozen scoring confirms all35 match st
 exactly. Full-denominator correctness is35/80, even though native-only digital correctness is
 35/40 and row precision70/70. Forty scans and five digital failures remain; row recall70/160
 and independent semantic/label-review gaps must accompany any success claim.
+
+
+T043/T044: The learner requested mentor review until work finished. OCR acquisition alone
+did not improve exact results: the first audited run stayed35/80. Boundary and pairing
+logic then constructed80 proposals; five mask OCR results required a source-image check.
+All five printed total areas were visibly hatched. Final stored-label score80/80 after
+marking these null/unreadable and preserving source references. Independent explanation
+and protected test remain unassessed.

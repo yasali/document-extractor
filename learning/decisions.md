@@ -1352,3 +1352,11 @@ freeze predictions and invoke the existing separate label consumer/scorer. Prese
 cases and byte-identical expectations. Report35/80 development and6/10 smoke exact matches
 with45 retained failures and compatible baseline comparisons, not a universal accuracy claim.
 No label/scorer/default-policy change or OCR substitution is used to increase the result.
+
+
+2026-10-23 delegated T043/T044: Accept current hash-bound OCR audit after mentor visual
+inspection, and select opt-in robust stacked-v2 mapping. Preserve raw provider regions and
+status evidence. Hatch-masked totals are unreadable when raw OCR is exclusively confusable
+stroke glyphs with at least two bars; unrelated invalid numerals stay ambiguous. Do not
+derive masked totals from row arithmetic. Development exact80/80 is a measured result,
+not a protected-test or release verdict.

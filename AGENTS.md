@@ -1051,3 +1051,21 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   push or release. Independent learner mastery/label audit must not be fabricated.
   First task T043: fresh current-environment geometry/routing qualification and explicitly
   audited stacked OCR mapping, followed by measured development extraction.
+
+
+- T043/T044 remediation completed under 2026-10-23 user delegation to fix and mentor-review
+  until work finished. Fresh actual six-case geometry and mixed routing passed; current
+  ten-primary overlay collection reviewed by mentor with hash-bound record, without
+  modifying historical audit. T043 first actual OCR run scored35/80 dev and6/10 smoke,
+  preserving its structure failures. T044 robust source policy corrected label competition,
+  bounded OCR vertical overlap, footer context and unreadable monetary labels. First robust
+  run scored75/80 and9/10; five hatch-masked totals were independently source-inspected.
+  Final b207e26 corrected only OCR hatch-glyph status; fresh80-case run published80
+  candidates and scored80/80 dev/10/10 smoke, field/status1280/1280, rows160/160.
+  209 workers returned0/reaped,325 pack members verified, all1,557 prior files unchanged.
+  Full deterministic regression1910 passed/four real-provider exclusions with permission
+  for owned process/socket checks; Ruff/format/mypy pass. T042 native measurement reviewed
+  as preserved baseline and closed; T043/T044 mentor-reviewed and closed. Independent
+  development-label visual audit, protected40-case split, original SC-007/T036/T040 and
+  learner teach-back remain open; do not call the full Extract milestone released.
+  Workflow remains deleted; no account setup or push.
