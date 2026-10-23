@@ -931,3 +931,10 @@ T041 final learner review accepted2026-10-23. Describe the work as mentor-implem
 verified under learner task approval, followed by explicit implementation-review acceptance.
 The opt-in CLI repair has passing software evidence; independent semantics/mastery remain
 unassessed and original negative baseline reports remain intact.
+
+
+T042 — Learner delegated a full evaluation after reviewing the opt-in mapper. Mentor ran80
+source documents through owned workers in fresh storage, froze predictions and separately
+scored unchanged labels. Exact matches rose from0/80 to35/80 and smoke0/10 to6/10; failures
+and input/report hashes remain intact. This is an observed development improvement under
+mentor execution, with independent learner explanation/label audit still unassessed.

@@ -1028,3 +1028,14 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   comparison are authorized. Scoring processes may read unchanged development labels; do not
   display expected-value bodies in ordinary context. Preserve all old inputs/runs/reports.
   No OCR/model, held-out access, account setup, workflow restoration or push is included.
+
+
+- T042 delegated measurement is verified on2026-10-23 at97c06e2:80 fresh stacked-native
+  attempts/predictions,35 candidates and45 failures (40 no_usable_text/four unresolved_field_value/
+  one unsupported_split_value),121 return0/reaped workers and valid journal/artifact joins.
+  All80 acquisition signatures match the old run after ID rebinding. Separate authorized prep
+  preserves dataset/all80 projected-label hashes; dev/smoke frozen reports score35/80 and6/10
+  exact (digital35/40,scanned0/40), with560/1280 field/status and70/160 row recall. Comparisons
+  compatible; old1,557 files unchanged.263 focused/static73/26 checks pass. Actual execution/
+  scoring is mentor-delegated, not learner-run or independent label review. T042 final review
+  pending; T036/T040 remain open. No further rerun needed; no workflow/provider/push.

@@ -1914,3 +1914,16 @@ static checks accepted.35 replayed structures remain unscored,45 failures retain
 conceptual explanation remains unassessed; approvals are review ownership, not mastery.
 39/41 closed dispositions including withdrawn T038; T036/T040 open. This is documentation-only
 closure; no further terminal command or unchanged-test rerun is needed.
+
+
+## 2026-10-23 — T042 actual stacked-native extraction and scoring
+
+Learner “do it” delegated full80 source processing/fresh runtime and separate scoring. Mentor
+added only explicit batch selection and four controls, committed97c06e2;263 focused passes and
+Ruff/format73/mypy26 pass. All23 earlier test bodies remain unchanged; production is T041.
+Actual80 predictions retained:35 successes/45 failures,121 successful reaped workers,35 persisted
+candidates, valid journal/artifacts. Native text/geometry/token signatures match old inputs.
+Separate preparation preserves all80 label hashes/dataset bytes; dev exact35/80 and smoke6/10
+versus0/80 and0/10, with no waivers. Both saved comparisons compatible;1,557 old files unchanged.
+Independent label/semantic review remains unassessed; this measures stored development-reference
+correctness. T042 implementation/execution review pending; no additional run or command needed.

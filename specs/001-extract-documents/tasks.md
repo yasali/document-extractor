@@ -685,7 +685,7 @@ The following is a verbatim snapshot of the approved [data-model.md](data-model.
 
 
 - [ ] T042 Run full stacked-native extraction and separate frozen scoring on all80 development
-  documents/ten smoke cases. Learner authorized and delegated with “do it” on2026-10-23.
+  documents/ten smoke cases. Actual run/scoring verified:35/80 exact development,6/10 smoke; all80 predictions/45 failures retained, same label/dataset hashes and compatible comparisons.263 focused/static73/26 checks pass. Final learner review pending. Learner authorized and delegated with “do it” on2026-10-23.
   Requirements EXT-004/007–019/021–024, SC-006; design/alternative, allowed files, protected
   artifacts, verification and learning checkpoint in `docs/evidence/extract/T042.md`. Narrow
   explicit batch selector only; preserve old source/tests/labels/scorer/runs. No OCR/model.

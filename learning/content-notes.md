@@ -971,3 +971,10 @@ using hidden generator facts or dropping content.
 T041 review accepted2026-10-23: an approved implementation can deliver a bounded layout
 capability while broader independent evaluation remains open.35 constructed structures are
 not an accuracy score; learner review acceptance does not independently demonstrate the concept.
+
+
+T042 distinguishes software controls, diagnostic replay and actual measured extraction. The
+fresh run produces35 candidates; separate frozen scoring confirms all35 match stored labels
+exactly. Full-denominator correctness is35/80, even though native-only digital correctness is
+35/40 and row precision70/70. Forty scans and five digital failures remain; row recall70/160
+and independent semantic/label-review gaps must accompany any success claim.

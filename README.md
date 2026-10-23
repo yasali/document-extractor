@@ -10,20 +10,20 @@ does not enable them in `process` or `serve`.
 
 ## Current evidence
 
-The accepted 80-document development run produced **0/80 exact-document successes**; the ten-case
-smoke subset produced **0/10**. Forty documents failed classification and forty had no usable text.
-There were no field proposals, so semantic support is undefined. A small supported synthetic
-layout does produce a proposal; it does not establish general extraction accuracy.
+The opt-in stacked-native path now matches the unchanged labels exactly on **35/80 development
+documents (43.75%)**, including **35/40 digital documents**, and **6/10 smoke cases**. The remaining
+45 failures are 40 scanned inputs without usable native text, four unresolved values and one
+unresolved multi-page structure. These are actual full-extraction results, not only a text replay.
+The original legacy scores of 0/80 and 0/10 remain preserved. See the
+[scored stacked-native measurement](docs/evaluation/extract-stacked-development.md).
 
 The protected evaluation split and independent label-value audit remain incomplete. This is a
 working prototype with recorded limitations, not an accepted Extract milestone or production tool.
 See the [development measurement](docs/evaluation/extract-development-audit.md).
 
-The opt-in `process --native-layout stacked-v1` path supports labelled stacked native fields
-and a conservatively inferred supplier heading, with source-backed findings. Its T041 saved-text
-diagnostic constructs 35 proposals across the same 80 cases; 40 lack usable native pages and
-five still fail mapping. This is not a new scored accuracy result. See the
-[stacked-layout instructions](docs/extract-runbook.md#opt-in-stacked-native-fields).
+Use `process --native-layout stacked-v1` to select the new policy explicitly; omitted options
+and browser processing retain legacy behavior. Supplier-heading inference carries source-backed
+warnings. See the [stacked-layout instructions](docs/extract-runbook.md#opt-in-stacked-native-fields).
 
 ## Start here
 

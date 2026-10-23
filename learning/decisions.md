@@ -1345,3 +1345,10 @@ approval; do not call the35 diagnostic structures an independently verified accu
 2026-10-23 accept final T041 learner implementation review and close that task. Preserve
 explicit stacked-v1 selection, legacy defaults, source-backed warnings, all saved failures and
 unscored quality status. T036/T040 remain open; no later work or workflow restoration follows.
+
+
+2026-10-23 T042: execute the selected pipeline on original source bytes before scoring, then
+freeze predictions and invoke the existing separate label consumer/scorer. Preserve all80
+cases and byte-identical expectations. Report35/80 development and6/10 smoke exact matches
+with45 retained failures and compatible baseline comparisons, not a universal accuracy claim.
+No label/scorer/default-policy change or OCR substitution is used to increase the result.

@@ -155,11 +155,13 @@ layout carry `inferred_supplier_heading` warnings. Non-field prose retained afte
 content and incomplete pages do not become a successful subset. This remains native-only: no
 OCR/model is enabled. A successful proposal is not a correctness or approval decision.
 
-T041 verifies the full CLI/owned-worker path on new synthetic controls. Its separate all80
+T041 verifies the full CLI/owned-worker path on new synthetic controls. Its separate all 80
 saved-observation diagnostic constructs35 proposals, with40 incomplete native inputs, four
 unresolved field values and one unsupported split value. No gold labels were read, no scorer
-ran, and no candidates were published by that diagnostic. Original0/80 and0/10 scored baselines
-and their runtimes remain unchanged. See [T041 evidence](evidence/extract/T041.md).
+ran, and no candidates were published by that diagnostic. Original0/80 and 0/10 scored baselines
+and their runtimes remain unchanged. See [T041 evidence](evidence/extract/T041.md). The subsequent
+[full T042 run](evaluation/extract-stacked-development.md) scores 35/80 development and6/10 smoke
+exact matches against unchanged labels, with all 45 failures retained.
 
 ## Browser preview and progress
 
@@ -264,14 +266,19 @@ These are existing local reference packs, with their original run/code identitie
 | `var/t037-native-dev-report-v1/report` | Exact-document correctness 0/80 |
 | `var/t037-native-smoke-report-v1/report` | Original ten smoke cases; correctness 0/10 |
 | `var/t037-semantic-audit-v1` | Eighty failed cases; zero proposed fields; support undefined |
+| `var/t042-stacked-development-v1` | Eighty fresh stacked-native attempts; 35 proposals/45 failures |
+| `var/t042-stacked-dev-report-v1/report` | Exact matches against unchanged labels 35/80 |
+| `var/t042-stacked-smoke-report-v1/report` | Original ten smoke cases; exact matches 6/10 |
 
 They are local ignored artifacts, not files supplied by a clean checkout. Use the tracked evidence
 reports for their pinned hashes/provenance; keep the actual roots unchanged. A documentation
 update does not rerun those experiments or change their historical code identities.
 
-Current accepted native development measurement is exact 0/80, smoke 0/10, 40 classification failures
+The original legacy native development baseline is exact 0/80, smoke 0/10, 40 classification failures
 and 40 no_usable_text failures, zero proposals. Its semantic-audit rate is undefined/not_assessed.
-No expected-error waiver removes those failures. The synthetic control's printed 999.00 proposal
+The new explicit stacked-native path scores 35/80 and6/10, as recorded in the
+[T042 measurement](evaluation/extract-stacked-development.md); independent semantic support remains
+unassessed. No expected-error waiver removes failures. The synthetic control's printed 999.00 proposal
 is not an improvement result, arithmetic validation or a release grade.
 
 Optional actual-provider history: [OCR compatibility](evidence/extract/T020.md),
