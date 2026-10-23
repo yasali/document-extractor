@@ -80,6 +80,22 @@ def test_actual_content_and_source_identity_ignore_filenames(data, media):
     assert info.byte_count == len(data) and info.page_count == 1
 
 
+def test_fractional_media_edges_survive_pdfium_rounding():
+    output = io.BytesIO()
+    canvas = Canvas(output, pagesize=(595.28, 841.89), invariant=1)
+    for number in (1, 2):
+        canvas.drawString(72, 700, f"Invoice page {number}")
+        canvas.showPage()
+    canvas.save()
+
+    data = output.getvalue()
+    info = inspect_container(data, limits())
+    assert info.page_count == 2
+    assert all(page.source_width == 595.28 for page in info.pages)
+    assert all(page.source_height == 841.89 for page in info.pages)
+    assert "Invoice page 1" in observe(data).observation.text
+
+
 @pytest.mark.parametrize(
     "data,code",
     [

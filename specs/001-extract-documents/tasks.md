@@ -705,3 +705,10 @@ The following is a verbatim snapshot of the approved [data-model.md](data-model.
   alternative, allowed/protected files, verification and learning checkpoint are in
   docs/evidence/extract/T045.md. Default `serve` remains native-only; the local launcher
   selects the hash-bound review and a separate UI runtime.
+
+- [x] T046 Repair fractional PDF MediaBox ingestion in the local UI. The user's actual
+  two-page PDF now passes container validation and live loopback upload; no extraction
+  correctness is claimed. Requirements, design, alternative, allowed/protected files,
+  verification and learning checkpoint are in docs/evidence/extract/T046.md. The new
+  hash-bound 18-overlay review replaces only the launcher's current audit selection;
+  historical reviews and the default native-only `serve` remain unchanged.

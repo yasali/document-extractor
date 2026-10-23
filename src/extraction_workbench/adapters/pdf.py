@@ -192,6 +192,21 @@ def _image_geometry(image: Image.Image, limits: ResourceLimits) -> tuple[PageGeo
     ), orientation
 
 
+def _reconcile_pdf_crop(crop: Box, source_width: float, source_height: float) -> Box:
+    """Snap only PDFium's near-boundary float rounding to the parsed MediaBox."""
+    x0, y0, x1, y1 = crop
+    tolerance = {"rel_tol": 1e-7, "abs_tol": 1e-5}
+    if x0 < 0 and math.isclose(x0, 0, **tolerance):
+        x0 = 0.0
+    if y0 < 0 and math.isclose(y0, 0, **tolerance):
+        y0 = 0.0
+    if x1 > source_width and math.isclose(x1, source_width, **tolerance):
+        x1 = source_width
+    if y1 > source_height and math.isclose(y1, source_height, **tolerance):
+        y1 = source_height
+    return x0, y0, x1, y1
+
+
 def _pdf_info(
     data: bytes, limits: ResourceLimits
 ) -> tuple[tuple[PageGeometry, ...], tuple[Box, ...], tuple[Box, ...]]:
@@ -244,6 +259,7 @@ def _pdf_info(
                         float(v - origin)
                         for v, origin in zip(page.get_bbox(), (mx, my, mx, my), strict=True)
                     )
+                    crop = _reconcile_pdf_crop(crop, width, height)
                     rotation = page.get_rotation()
                     if rotation != native.rotation:
                         raise ObservationError("invalid_geometry")

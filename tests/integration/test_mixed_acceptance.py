@@ -577,7 +577,7 @@ def write_collection(output, entries, payloads, provenance):
     return receipt
 
 
-def history_check():
+def history_check(*, pdf_precision_fix=False):
     """Read trusted local Git objects only; never execute historical code."""
     records = {}
     for relative, commit, names in (
@@ -613,6 +613,14 @@ def history_check():
         checked = set(old_defs) if names is None else set(old_defs) & names
         if relative == "adapters/ocr.py":
             checked = set(old_defs) - {"OCRProbe", "run_trials", "_worker"}
+        if relative == "adapters/pdf.py" and pdf_precision_fix:
+            changed = {name for name in old_defs if old_defs[name] != new_defs.get(name)}
+            added = set(new_defs) - set(old_defs)
+            require(
+                changed == {"_pdf_info"} and added == {"_reconcile_pdf_crop"},
+                "unexpected_pdf_change",
+            )
+            checked.remove("_pdf_info")
         require(
             checked and all(old_defs[n] == new_defs.get(n) for n in checked),
             "geometry_implementation_changed",
@@ -622,6 +630,7 @@ def history_check():
             historical_sha256=digest(old),
             current_sha256=digest(current),
             unchanged_definitions=sorted(checked),
+            reviewed_precision_fix=relative == "adapters/pdf.py" and pdf_precision_fix,
         )
     return records
 
@@ -632,6 +641,7 @@ def main(argv=None):
     parser.add_argument("--ocr", type=Path, required=True)
     parser.add_argument("--mixed", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--pdf-precision-fix", action="store_true")
     args = parser.parse_args(argv)
     try:
         destination = args.output.absolute()
@@ -644,22 +654,37 @@ def main(argv=None):
                 and destination not in source.parents,
                 "overlapping_output",
             )
-        history = history_check()
+        history = history_check(pdf_precision_fix=args.pdf_precision_fix)
         entries, payloads, provenance = inventory(
             args.native,
             args.ocr,
             args.mixed,
-            expected={
-                "native": "91ff57e81a807d9a2c201f777e24345708c589d25d65be7b2b68297694b78fab",
-                "ocr": "c73fbfe9ed9679583e5b763ab29b5f03a7fa72c6e1dd8910a3524e5107d81180",
-                "mixed": "c1287fb1c69bcd895cab7077aab0cb1c61602b313fe4ff04786cc20a6c44addc",
-            },
+            expected=(
+                {
+                    "native": "546ffc15f0bcc34065a401d0de88a77f1ff18521eea9ddc349f79c99ba19b8cf",
+                    "ocr": "edcd675ad624f801c2259cb28e1815a2625ac8275e1ffbbe6da75b59e4f05ae2",
+                    "mixed": "59165a7884ce3c4d3eed43045d0475af9a2ee092f6a33ac2273179a11e73e2e3",
+                }
+                if args.pdf_precision_fix
+                else {
+                    "native": "91ff57e81a807d9a2c201f777e24345708c589d25d65be7b2b68297694b78fab",
+                    "ocr": "c73fbfe9ed9679583e5b763ab29b5f03a7fa72c6e1dd8910a3524e5107d81180",
+                    "mixed": "c1287fb1c69bcd895cab7077aab0cb1c61602b313fe4ff04786cc20a6c44addc",
+                }
+            ),
         )
-        require(
-            history["adapters/pdf.py"]["current_sha256"]
-            == history["adapters/pdf.py"]["historical_sha256"],
-            "native_code_changed",
-        )
+        if args.pdf_precision_fix:
+            require(
+                history["adapters/pdf.py"]["current_sha256"]
+                == "6dd8b8b5770832429b0b7451750329f50953a5adda8ad6bc91607f11f03b5442",
+                "unreviewed_pdf_change",
+            )
+        else:
+            require(
+                history["adapters/pdf.py"]["current_sha256"]
+                == history["adapters/pdf.py"]["historical_sha256"],
+                "native_code_changed",
+            )
         require(
             history["adapters/ocr.py"]["current_sha256"]
             == provenance["mixed"]["original_receipt"]["code_sha256"]["adapters/ocr.py"],
@@ -1004,6 +1029,7 @@ def test_operator_argument_path_in_disposable_simulation(
         str(mixed),
         "--output",
         str(destination),
+        "--pdf-precision-fix",
     ]
     assert main(args) == 0
     summary = json.loads(capsys.readouterr().out)
