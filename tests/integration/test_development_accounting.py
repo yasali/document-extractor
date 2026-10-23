@@ -51,7 +51,13 @@ from extraction_workbench.evaluation import (
 )
 from extraction_workbench.evidence import EvidenceResolver
 from extraction_workbench.ingestion import IngestionResult
-from extraction_workbench.pipeline import NativePipeline, PipelineRun, RoutedPipeline, _manifest
+from extraction_workbench.pipeline import (
+    NativePipeline,
+    PipelineRun,
+    RoutedPipeline,
+    StackedNativePipeline,
+    _manifest,
+)
 from extraction_workbench.storage import journal_engine
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -111,13 +117,19 @@ def _failure(code, document_id=None, attempt_id=None):
 
 
 def extract_development(root, output, profile, *, corpus_ready, pipeline="native", cancelled=None):
-    """Explicit learner operation, own new runtime only. Native and routed are separate choices."""
-    if profile.mode != "rules" or pipeline not in {"native", "routed"}:
+    """Explicit operation in a fresh runtime; select native, routed or stacked-native."""
+    if profile.mode != "rules" or pipeline not in {"native", "routed", "stacked-native"}:
         raise BaselineError("explicit_rules_pipeline_required")
     manifest, payload = development_manifest(root, corpus_ready)
     identity = code_identity()
-    klass = NativePipeline if pipeline == "native" else RoutedPipeline
-    version = _manifest(profile, ROOT, pipeline_version=klass.pipeline_version)
+    klass = {
+        "native": NativePipeline,
+        "routed": RoutedPipeline,
+        "stacked-native": StackedNativePipeline,
+    }[pipeline]
+    version = _manifest(
+        profile, ROOT, pipeline_version=klass.pipeline_version, stacked=pipeline == "stacked-native"
+    )
     output = new_root(output, (root,))
     hashes = {}
     for name, data in [
@@ -142,8 +154,8 @@ def extract_development(root, output, profile, *, corpus_ready, pipeline="native
     exit_code = 0
     methods = Counter()
     with Workbench(output / "journal.sqlite", output / "artifacts", (profile,)) as service:
-        if pipeline == "routed":
-            service.pipeline = RoutedPipeline(service.journal, service.files)
+        if pipeline != "native":
+            service.pipeline = klass(service.journal, service.files)
         for record in manifest["records"]:
             case_id = record["record_id"]
             prefix = f"cases/{case_id}"
@@ -831,7 +843,9 @@ def main(argv=None):
         if name in {"extract", "prepare"}:
             p.add_argument("--config", type=Path, required=True)
         if name == "extract":
-            p.add_argument("--pipeline", choices=("native", "routed"), default="native")
+            p.add_argument(
+                "--pipeline", choices=("native", "routed", "stacked-native"), default="native"
+            )
         if name in {"prepare", "audit-queue"}:
             p.add_argument("--run", type=Path, required=True)
             p.add_argument("--run-ready", required=True)

@@ -682,3 +682,10 @@ The following is a verbatim snapshot of the approved [data-model.md](data-model.
   EXT-021–024. Design/alternative, allowed files, protected artifacts, verification and learning
   checkpoint: `docs/evidence/extract/T041.md`; approved plan/interfaces addendum. Preserve legacy
   behavior, labels, previous baselines and all original T036/T040 gates. No workflow automation.
+
+
+- [ ] T042 Run full stacked-native extraction and separate frozen scoring on all80 development
+  documents/ten smoke cases. Learner authorized and delegated with “do it” on2026-10-23.
+  Requirements EXT-004/007–019/021–024, SC-006; design/alternative, allowed files, protected
+  artifacts, verification and learning checkpoint in `docs/evidence/extract/T042.md`. Narrow
+  explicit batch selector only; preserve old source/tests/labels/scorer/runs. No OCR/model.

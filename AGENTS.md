@@ -1018,3 +1018,13 @@ are not ready. No application tests exist in T001; do not report a pytest pass.
   no independent mastery inferred.39/41 closed dispositions including withdrawn T038; T036/T040
   remain open. Approval records only: no rerun, workflow restoration, new provider/runtime work,
   push, release or automatic next implementation.
+
+
+- On2026-10-23 user explicitly delegated running full stacked-native extraction and frozen
+  scoring against unchanged labels with “do it”. T042 scope/evidence names narrow additive
+  selector changes in test_development_accounting.py and new test_stacked_accounting.py only,
+  plus records.23 old test bodies unchanged;263 focused passes and static73/26 checks pass.
+  Fresh runtime migration/full80 extraction, separate prepare/dev-smoke eval/compatible report
+  comparison are authorized. Scoring processes may read unchanged development labels; do not
+  display expected-value bodies in ordinary context. Preserve all old inputs/runs/reports.
+  No OCR/model, held-out access, account setup, workflow restoration or push is included.
