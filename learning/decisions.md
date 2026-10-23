@@ -1340,3 +1340,8 @@ all old labels/reports/expectations and do not refresh historical provider gates
 T041 software verification accepted as mentor evidence:1,880 passed in one deterministic run,
 four real-provider exclusions, static checks pass. Keep task final review distinct from scope
 approval; do not call the35 diagnostic structures an independently verified accuracy score.
+
+
+2026-10-23 accept final T041 learner implementation review and close that task. Preserve
+explicit stacked-v1 selection, legacy defaults, source-backed warnings, all saved failures and
+unscored quality status. T036/T040 remain open; no later work or workflow restoration follows.

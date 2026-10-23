@@ -925,3 +925,9 @@ and real corpus quality remain unassessed. Full regression/final implementation 
 T041 technical work is verified:1,880 deterministic passes/four real-provider exclusions and
 static checks. The explicit CLI control succeeds with retained source evidence and immutable
 retry history. Mentor execution, final learner review pending; no independent mastery claim.
+
+
+T041 final learner review accepted2026-10-23. Describe the work as mentor-implemented and
+verified under learner task approval, followed by explicit implementation-review acceptance.
+The opt-in CLI repair has passing software evidence; independent semantics/mastery remain
+unassessed and original negative baseline reports remain intact.

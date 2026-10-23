@@ -966,3 +966,8 @@ T041 final regression verifies controlled software behavior across1,880 passing 
 not fill the excluded real-provider or independent corpus gates. The diagnostic retains four
 Total labels with no native-text value and one unresolved multi-page structure instead of
 using hidden generator facts or dropping content.
+
+
+T041 review accepted2026-10-23: an approved implementation can deliver a bounded layout
+capability while broader independent evaluation remains open.35 constructed structures are
+not an accuracy score; learner review acceptance does not independently demonstrate the concept.
