@@ -1136,6 +1136,15 @@ def _corrupt(sources: tuple[ResolvedEvidence, ...]) -> bool:
     return any("\ufffd" in (s.raw_text or "") or "(cid:" in (s.raw_text or "") for s in sources)
 
 
+def _occluded_numeric(sources: tuple[ResolvedEvidence, ...]) -> bool:
+    """OCR hatch-mask glyphs indicate a printed but unreadable number, not a value."""
+    return len(sources) == 1 and bool(
+        (text := (sources[0].raw_text or "").strip())
+        and text.count("|") >= 2
+        and re.fullmatch(r"[|Il1]+", text)
+    )
+
+
 def _bound(size: int, maximum: int, name: str, code: str = "original_text_limit_exceeded") -> None:
     if size > maximum:
         raise RulesMappingError(
@@ -1534,6 +1543,11 @@ class RulesMapper:
                     values,
                     coverage_complete=True,
                     unreadable=_corrupt(values)
+                    or (
+                        self.native_layout == "stacked-v2"
+                        and role in _MONEY_ROLES
+                        and _occluded_numeric(values)
+                    )
                     or any(
                         f.code == "unreadable_labelled_value" and role in f.field_paths
                         for f in findings

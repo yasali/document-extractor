@@ -416,3 +416,9 @@ competing identifier runs, allows vertical OCR box overlap up to one quarter of 
 text height, retains unreadable monetary labels as null with evidence/finding, and treats
 prose beside an actual pagination marker in the bottom10% margin as context. Original
 stacked-v1 and legacy remain selectable; no source or label/scorer changes.
+
+
+T044 masked-number amendment: Source visual inspection identified hatch-masked totals OCR
+reads as bars/l/I. In robust stacked mapping only, two or more bars with exclusively OCR
+confusable stroke glyphs yield unreadable/null with preserved raw evidence. Invalid other
+number text remains ambiguous; no arithmetic fills a printed value.

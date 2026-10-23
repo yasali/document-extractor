@@ -46,3 +46,18 @@ def test_footer_context_requires_bottom_margin_page_marker(y, expected):
 def test_unpaired_currency_remains_failure():
     r = run([x for x in layout() if x[0] != "USD"])
     assert not r.mapped and r.failure.code == "unresolved_field_value"
+
+
+@pytest.mark.parametrize("glyphs", ["l|l||", "|IIIIIIII|", "|||||||", "||"])
+def test_masked_total_glyphs_are_unreadable_with_raw_source(glyphs):
+    r = run([(glyphs if t == "999.00" else t, x, y) for t, x, y in layout()])
+    assert r.mapped, r.failure
+    total = r.proposal.printed_total
+    assert total.status == "unreadable" and total.value is None
+    assert total.raw_text == glyphs and total.evidence
+
+
+def test_unrelated_invalid_total_stays_ambiguous():
+    r = run([("not-a-number" if t == "999.00" else t, x, y) for t, x, y in layout()])
+    assert r.mapped, r.failure
+    assert r.proposal.printed_total.status == "ambiguous"
