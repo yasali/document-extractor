@@ -128,6 +128,8 @@ def extract_development(
         "routed",
         "stacked-native",
         "stacked-ocr",
+        "robust-native",
+        "robust-ocr",
     }:
         raise BaselineError("explicit_rules_pipeline_required")
     if (pipeline in {"stacked-ocr", "robust-ocr"}) != (audit is not None):
