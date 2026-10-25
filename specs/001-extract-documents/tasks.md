@@ -724,3 +724,16 @@ The following is a verbatim snapshot of the approved [data-model.md](data-model.
   docs/evidence/extract/T048.md. Technical implementation and mentor-delegated source review
   are complete; learner visual/content acceptance and general Swedish-invoice accuracy are
   not claimed.
+
+- [x] T049 Document the implemented solution architecture on a dedicated branch.
+  **Authorization:** User request on 2026-10-25 to create a branch and explain the whole solution,
+  especially AI/LLM use, problem/approach and shortcomings. **Requirements:** documentation of
+  EXT-001–024 and current milestone boundaries, without changing their acceptance status.
+  **Design:** source-grounded `docs/architecture.md`, linked from README, with current rules/OCR
+  and experimental model flows shown separately. **Alternative:** reproducing the original plan
+  alone would obscure implemented behavior and later amendments. **Allowed files:** architecture,
+  README and this ledger. **Protected:** application code, tests, profiles/assets, labels, runtime,
+  historical evidence and unrelated closure draft. **Verification:** source/evidence cross-check,
+  local Markdown-link and diagram-structure checks, and whitespace/diff review; no provider run.
+  **Learning checkpoint:** distinguish OCR recognition, LLM role mapping, evidence membership and
+  semantic correctness. No independent learner understanding or new quality result is claimed.

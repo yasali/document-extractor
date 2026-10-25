@@ -7,6 +7,9 @@ saved-result evaluation. Approval, saved corrections and final export belong to 
 The local browser can use native text and the reviewed OCR path. It remains an inspection
 workbench: extracted fields are proposals, not approved records.
 
+The [solution architecture](docs/architecture.md) explains the problem, processing flow,
+components, experimental local LLM path, evidence guarantees and current limitations.
+
 ## Current evidence
 
 The reviewed native/OCR rules matched the unchanged labels on **80/80 development documents** and
