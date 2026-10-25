@@ -37,7 +37,8 @@ A versioned `document` mapping unit covers every observed region/token across al
 (up to ten). Older header/table/totals units retain their adjacent-page restrictions. There is no
 manual source plan, header/table segmentation or invoice-label association before the model.
 
-The model receives JSON source entries with compact IDs, page numbers, canonical boxes and text.
+Host preparation keeps compact IDs, page numbers, canonical boxes and exact source mappings.
+The prompt receives page-ordered lines containing run-ID/text pairs; geometry remains host-owned.
 Nearby words are joined into geometric source runs with exact mappings back to original regions.
 It must classify an invoice, quotation, unsupported document (including receipts), or multiple
 business documents. Its output contains all required header fields, source-ordered item rows,
@@ -89,3 +90,19 @@ reuses text/polygons, not PP-StructureV3 document parsing or a vision-language m
 The older experimental model batch and newer rules development results remain historical evidence;
 neither establishes this new path's accuracy. T036/T040/SC-007 and independent evaluation remain
 open. Current finite verification is recorded in [T050](evidence/extract/T050.md).
+
+## Verification at implementation commit 1045306
+
+The full deterministic regression passed: **1,949 passed, four real-provider tests deselected**
+in 369.15 seconds. Ruff/format (83 files), strict mypy (28 source files), JavaScript and shell
+syntax checks passed. The 29 new focused cases include model failures and request retention.
+Real local checks are separate: one synthetic invoice in native-PDF and scanned-image forms,
+plus the retained Telenor PDF. Both synthetic forms produced the expected fields/one row;
+all selected evidence endpoints returned 200. In-app browser selection of printed total999.00
+highlighted the actual printed digits.
+
+Telenor remains semantically imperfect: its proposal has unresolved currency/dependent amounts,
+a missing subtotal and an extra summary row. The synthetic native result also cited more text
+than needed for document classification. Exact source matching does not certify these meanings.
+These results are limited implementation evidence, not a held-out score or release approval.
+Detailed retained identities and worker/hash readback are in [T050](evidence/extract/T050.md).

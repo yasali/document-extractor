@@ -1948,5 +1948,5 @@ explicit native/OCR-to-Qwen extraction, automatic geometric source runs, exact p
 anchoring, retained requests/calls and browser inspection on codex/llm-extraction.29 focused
 checks/static checks pass. Real synthetic scan has expected fields/row and working highlights;
 Telenor v4 is structurally complete but retains ambiguous monetary fields and a summary-row
-semantic defect. Earlier failures remain saved. Full regression/final review pending. No merge,
+semantic defect. Earlier failures remain saved. Full regression passed 1,949 / four provider exclusions in 369.15s; browser source selection verified. User review/merge deferred. No merge,
 release, held-out measurement or independent learner understanding claim.

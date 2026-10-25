@@ -739,8 +739,13 @@ The following is a verbatim snapshot of the approved [data-model.md](data-model.
   semantic correctness. No independent learner understanding or new quality result is claimed.
 
 
-- [ ] T050 Implement the explicit live local LLM extraction path in the browser and CLI on
+- [x] T050 Implement the explicit live local LLM extraction path in the browser and CLI on
   `codex/llm-extraction`. User authorized implementation/new branch and deferred review/merge.
   Requirements, design/alternative, allowed/protected files, verification, learning checkpoint
   and measured limitations are in docs/evidence/extract/T050.md. Existing rules and historical
   experiments remain separate; no fallback, model download, held-out access, push or merge.
+
+  Implementation at 1045306 and mentor verification complete: 29 focused / 1,949 full deterministic
+  passes (four provider exclusions), static checks, separate actual native/OCR model checks and
+  browser source selection. Telenor semantic defects remain documented. User review/merge later;
+  no full milestone/release or independent learner-understanding claim.
