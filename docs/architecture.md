@@ -50,34 +50,22 @@ but recognizing page text with PaddleOCR is a different operation from asking a 
 to assign invoice fields. A rules failure in the browser does not trigger Ollama.
 
 ```mermaid
-flowchart TD
-    U[Local operator] --> UI[Browser UI]
-    U --> CLI[CLI]
-    UI --> API[FastAPI / Workbench]
-    CLI --> APP[Application services]
-    API --> APP
-    APP --> ING[Ingestion and source identity]
-    ING --> FS[Private artifact store]
-    ING --> DB[SQLite journal]
-    APP --> PIPE[Selected rules pipeline]
-    PIPE --> WORK[Owned worker supervision]
-    WORK --> OBS[Native extraction and page rendering]
-    OBS --> ROUTE[Per-page routing]
-    ROUTE --> N[Usable native text]
-    ROUTE --> O[Local PaddleOCR when enabled and needed]
-    N --> RULES[Boundary and rules mapping]
-    O --> RULES
-    RULES --> CHECK[Evidence resolution and normalization]
-    CHECK --> PUB[Candidate publication]
-    PUB --> FS
-    PUB --> DB
-    DB --> API
-    FS --> API
-    SAVED[Explicit saved observations and source plan] --> LLM[Experimental ModelMappingStage]
-    LLM --> OLLAMA[Local Ollama runtime]
-    OLLAMA --> HOST[Host quote anchoring and merge]
-    HOST --> PUB
+flowchart LR
+    UI["Browser UI<br/>Upload invoice or quotation"] --> API["Python API<br/>Manage processing"]
+    API --> TEXT["Text reader<br/>Native PDF text or PaddleOCR"]
+    TEXT --> MAP["Field mapper<br/>Deterministic rules"]
+    MAP --> CHECK["Evidence checks<br/>Normalize source values"]
+    CHECK --> RESULT["Browser result<br/>Fields and source highlights"]
+    API --- STORE[("Local storage<br/>SQLite and artifact files")]
 ```
+
+Read left to right: upload a document, read its text, assign fields, check the source references,
+and display the proposal. Local storage retains the original, attempts and results. This is a
+document extraction flow; it does not accept a conversational query.
+
+**AI in this flow:** PaddleOCR recognizes text when a page needs OCR. The Qwen/Ollama language
+model is a separate experiment described in section 6; the browser does not call it.
+
 
 ## 3. Main components and responsibilities
 
@@ -315,28 +303,16 @@ Exact anchoring prevents fabricated locations; it cannot prove that the selected
 vendor rather than a nearby customer name.
 
 ```mermaid
-sequenceDiagram
-    participant H as ModelMappingStage
-    participant P as Owned model helper
-    participant O as Local Ollama
-    participant V as Host validation and merge
-    H->>H: Verify compatibility, boundary, source declarations and coverage
-    H->>P: Frozen unit, expected identities, deadline and lock
-    P->>P: Verify assets, render and count full prompt
-    P->>O: Stream schema-constrained generation
-    O-->>P: JSON text, stop reason and usage
-    P-->>H: Bounded result, preparation events and worker receipt
-    H->>V: Recheck identities, exact quote anchoring and contracts
-    alt Eligible syntax/schema failure on first call
-        H->>P: One repair on the same unit under remaining budget
-        P->>O: Counted repair request
-        O-->>P: Second response
-        P-->>H: Retained result and receipt
-        H->>V: Validate again
-    end
-    V-->>H: Complete merged proposal or explicit failure
-    H->>H: Publish candidate only if all required units succeed
+flowchart LR
+    INPUT["Saved text<br/>Explicit source groups"] --> MODEL["Local LLM<br/>Qwen through Ollama"]
+    MODEL --> HOST["Host checks<br/>Exact quotes and normalization"]
+    HOST --> OUTPUT["Proposed fields<br/>Or explicit failure"]
 ```
+
+This experimental path is launched explicitly through development tooling, separately from the
+browser's rules path. The model assigns field roles; host code controls source references and
+publication.
+
 
 ### 6.6 Bounded repair, ownership and traces
 
