@@ -1,6 +1,12 @@
 # Document Extractor: solution architecture
 
 **Snapshot:** 2026-10-25, application commit `0a120ec530c9abd909cef80361a12aea03a9cfe5`.
+**Branch update:** T050 adds an explicit live LLM browser path; see
+[the current LLM component diagram and operating guide](llm-extraction.md). It automatically
+supplies native/OCR observations to Qwen and retains checked source quotes. The original rules
+launcher and historical experiments remain available. The sections below describe the earlier
+snapshot unless explicitly stated otherwise.
+
 This describes the implemented local Extract workbench, its experimental LLM path, and the
 remaining gaps. It is an architecture explanation, not a release or accuracy certification.
 

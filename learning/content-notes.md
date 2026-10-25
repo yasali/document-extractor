@@ -986,3 +986,8 @@ logic then constructed80 proposals; five mask OCR results required a source-imag
 All five printed total areas were visibly hatched. Final stored-label score80/80 after
 marking these null/unreadable and preserving source references. Independent explanation
 and protected test remain unassessed.
+
+
+T050 teaching note: OCR recognizes text; LLM chooses document fields/rows; host code owns
+geometry, exact source matching, normalization, limits and publication. A valid highlighted
+proposal can still include a summary as a row. No independent learner explanation was assessed.

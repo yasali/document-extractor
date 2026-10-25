@@ -77,6 +77,7 @@ BoundaryPolicy = Literal[
     "extract-boundary-label-pair-v3",
     "extract-boundary-label-pair-v4",
     "extract-boundary-swedish-invoice-v1",
+    "extract-document-llm-boundary-v1",
 ]
 DocumentType = Literal["invoice", "quotation"]
 _TYPE = r"(?P<type>tax\s+invoice|invoice|quotation|quote)"
@@ -752,6 +753,7 @@ class RulesMappingResult(StrictRecord):
         "extract-audited-stacked-rules-v1",
         "extract-stacked-rules-v2",
         "extract-swedish-invoice-rules-v1",
+        "extract-document-llm-v1",
     ]
     configuration_sha256: Sha256
     pipeline_id: Sha256

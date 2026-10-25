@@ -292,3 +292,16 @@ competing identifier runs, allows vertical OCR box overlap up to one quarter of 
 text height, retains unreadable monetary labels as null with evidence/finding, and treats
 prose beside an actual pagination marker in the bottom10% margin as context. Original
 stacked-v1 and legacy remain selectable; no source or label/scorer changes.
+
+
+## T050 — Explicit live LLM extraction (2026-10-25)
+
+User authorized a local LLM browser solution on `codex/llm-extraction`, with later review/merge.
+Add an explicit model pipeline consuming all native/OCR page observations automatically. One
+document-scoped unit may cover all accepted pages (at most ten); legacy adjacent-unit constraints
+remain unchanged. The model classifies invoice/quotation versus unsupported/bundled input and
+selects source-backed fields/ordered rows, without invoice-layout mapping rules. Host code owns
+exact quote anchoring, geometry, normalization, identities, full-input budgets and publication.
+No automatic rules fallback, semantic retries, approval or export. Retain request/response/call
+evidence and explicit failures. Reuse existing local assets; no downloads or hidden-label input.
+See [T050 evidence](../../../docs/evidence/extract/T050.md).

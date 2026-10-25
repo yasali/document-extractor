@@ -356,3 +356,16 @@ report's accounting; real extraction quality requires separate real-adapter runs
   Validate, Review and Evolve scope described in the guide. Extending this scope requires review.
 - This is an approved requirements specification. It approves no implementation task or release, and its quality
   checklist cannot establish application correctness or independent learner mastery.
+
+
+## T050 — Explicit live LLM extraction (2026-10-25)
+
+User authorized a local LLM browser solution on `codex/llm-extraction`, with later review/merge.
+Add an explicit model pipeline consuming all native/OCR page observations automatically. One
+document-scoped unit may cover all accepted pages (at most ten); legacy adjacent-unit constraints
+remain unchanged. The model classifies invoice/quotation versus unsupported/bundled input and
+selects source-backed fields/ordered rows, without invoice-layout mapping rules. Host code owns
+exact quote anchoring, geometry, normalization, identities, full-input budgets and publication.
+No automatic rules fallback, semantic retries, approval or export. Retain request/response/call
+evidence and explicit failures. Reuse existing local assets; no downloads or hidden-label input.
+See [T050 evidence](../../docs/evidence/extract/T050.md).

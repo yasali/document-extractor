@@ -1939,3 +1939,14 @@ Final real run retains80 proposals; separate unchanged-label scoring gives80/80 
 10/10 smoke,1280/1280 field/status and160/160 rows. Final full regression1910 passed/four
 real-provider tests deselected; actual OCR runs separately observed. Historical runs retained.
 Independent80-label audit, protected40-case split, and learner teach-back remain unassessed.
+
+
+## 2026-10-25 — T050 local LLM implementation branch
+
+User requested the LLM solution on a new branch, with review/merge later. Mentor implemented
+explicit native/OCR-to-Qwen extraction, automatic geometric source runs, exact page/quote
+anchoring, retained requests/calls and browser inspection on codex/llm-extraction.29 focused
+checks/static checks pass. Real synthetic scan has expected fields/row and working highlights;
+Telenor v4 is structurally complete but retains ambiguous monetary fields and a summary-row
+semantic defect. Earlier failures remain saved. Full regression/final review pending. No merge,
+release, held-out measurement or independent learner understanding claim.

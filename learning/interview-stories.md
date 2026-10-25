@@ -947,3 +947,10 @@ five hatched totals. A narrow unreadable status correction produced80/80 exact o
 development labels. 1,910 deterministic checks passed and actual80-case artifacts were
 verified. This is mentor-executed evidence; learner explanation and independent held-out
 performance are not established.
+
+
+T050 mentor implementation: Connected local OCR/native observations to Qwen without manual
+header/table declarations. Model-generated source IDs failed; explicit page/text occurrence
+quotes plus host span mapping removed that interface failure. A real synthetic scan worked;
+Telenor still showed semantic limitations despite passing structural checks. This demonstrates
+the difference between trustworthy references and trustworthy field meaning, not learner mastery.

@@ -432,3 +432,16 @@ T044 masked-number amendment: Source visual inspection identified hatch-masked t
 reads as bars/l/I. In robust stacked mapping only, two or more bars with exclusively OCR
 confusable stroke glyphs yield unreadable/null with preserved raw evidence. Invalid other
 number text remains ambiguous; no arithmetic fills a printed value.
+
+
+## T050 — Explicit live LLM extraction (2026-10-25)
+
+User authorized a local LLM browser solution on `codex/llm-extraction`, with later review/merge.
+Add an explicit model pipeline consuming all native/OCR page observations automatically. One
+document-scoped unit may cover all accepted pages (at most ten); legacy adjacent-unit constraints
+remain unchanged. The model classifies invoice/quotation versus unsupported/bundled input and
+selects source-backed fields/ordered rows, without invoice-layout mapping rules. Host code owns
+exact quote anchoring, geometry, normalization, identities, full-input budgets and publication.
+No automatic rules fallback, semantic retries, approval or export. Retain request/response/call
+evidence and explicit failures. Reuse existing local assets; no downloads or hidden-label input.
+See [T050 evidence](../../docs/evidence/extract/T050.md).

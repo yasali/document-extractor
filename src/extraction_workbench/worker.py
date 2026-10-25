@@ -18,7 +18,7 @@ import tempfile
 import time
 from pathlib import Path
 from threading import Event
-from typing import Annotated, Literal, Self
+from typing import Annotated, Any, Literal, Self
 from uuid import UUID
 
 from pydantic import Field, TypeAdapter
@@ -132,6 +132,18 @@ class AuditedStackedRulesRequest(AuditedRulesRequest):
     native_layout: Literal["stacked-v1", "stacked-v2"] = "stacked-v1"
 
 
+class DocumentLLMRequest(StrictRecord):
+    operation: Literal["document_llm"]
+    profile: ProcessingProfile
+    evidence: list[dict[str, Any]]
+    deadline: float
+
+
+class DocumentLLMReply(StrictRecord):
+    kind: Literal["document_llm"]
+    result: dict[str, Any]
+
+
 class NativeReply(StrictRecord):
     kind: Literal["native"]
     acquisition_id: UUID
@@ -171,8 +183,9 @@ Request = (
     | AuditedRulesRequest
     | StackedRulesRequest
     | AuditedStackedRulesRequest
+    | DocumentLLMRequest
 )
-Reply = NativeReply | RulesReply | ErrorReply
+Reply = NativeReply | RulesReply | ErrorReply | DocumentLLMReply
 # Pydantic accepts discriminated Annotated unions at runtime; its static constructor is narrower.
 _REQUEST: TypeAdapter[Request] = TypeAdapter(Annotated[Request, Field(discriminator="operation")])  # type: ignore[arg-type]
 _REPLY: TypeAdapter[Reply] = TypeAdapter(Annotated[Reply, Field(discriminator="kind")])  # type: ignore[arg-type]
@@ -405,6 +418,13 @@ class OwnedWorker:
 
 
 def _execute(request: Request) -> Reply:
+    if isinstance(request, DocumentLLMRequest):
+        from extraction_workbench.document_llm import generate
+
+        return DocumentLLMReply(
+            kind="document_llm",
+            result=generate(request.profile, request.evidence, request.deadline),
+        )
     if isinstance(request, StackedRulesRequest):
         return RulesReply(
             kind="rules",

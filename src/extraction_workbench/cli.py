@@ -124,6 +124,11 @@ def _parser() -> argparse.ArgumentParser:
     serve.add_argument("--ocr-audit", type=Path)
     serve.add_argument("--ocr-review", type=Path)
     serve.add_argument("--ocr-review-sha256")
+    for command in (process, serve):
+        command.add_argument("--extractor", choices=("rules", "llm"), default="rules")
+        command.add_argument(
+            "--ocr-config", type=Path, help="Reviewed OCR observation profile for LLM extraction"
+        )
     for command in (ingest, process, inspect, serve):
         command.add_argument("--database", type=Path, default=ROOT / "var/workbench.sqlite3")
         command.add_argument("--artifacts", type=Path, default=ROOT / "var/artifacts")
@@ -190,7 +195,25 @@ def _execute(args: argparse.Namespace) -> int:
         if hasattr(args, "config")
         else load_profile(ROOT / "configs/extract-rules.toml")
     )
-    if args.command == "process" or (args.command == "serve" and args.native_layout != "legacy"):
+    live_llm = args.command in {"process", "serve"} and args.extractor == "llm"
+    observation_profile = None
+    if live_llm:
+        if profile.mode != "model":
+            raise fail("invalid_model_configuration", exit_code=2)
+        if args.ocr_config is not None:
+            observation_profile = load_profile(args.ocr_config)
+            if observation_profile.mode != "rules":
+                raise fail("invalid_ocr_configuration", exit_code=2)
+            profile = type(profile).model_validate(
+                {
+                    **profile.model_dump(),
+                    "ocr": observation_profile.ocr,
+                    "routing": observation_profile.routing,
+                }
+            )
+    if not live_llm and (
+        args.command == "process" or (args.command == "serve" and args.native_layout != "legacy")
+    ):
         # The public command supports native rules only. Check its declared prerequisites
         # before opening runtime storage; package presence is not a compatibility proof.
         if profile.mode != "rules":
@@ -205,7 +228,9 @@ def _execute(args: argparse.Namespace) -> int:
     if args.command in {"process", "serve"}:
         audit_inputs = (args.ocr_audit, args.ocr_review, args.ocr_review_sha256)
         if any(v is not None for v in audit_inputs):
-            if not all(v is not None for v in audit_inputs) or args.native_layout == "legacy":
+            if not all(v is not None for v in audit_inputs) or (
+                args.native_layout == "legacy" and not live_llm
+            ):
                 raise fail("invalid_ocr_audit_selection", exit_code=2)
             from extraction_workbench.audit_gate import AuditGateError, load_audit
 
@@ -213,13 +238,23 @@ def _execute(args: argparse.Namespace) -> int:
                 audit = load_audit(
                     args.ocr_audit,
                     args.ocr_review,
-                    profile,
+                    observation_profile
+                    if live_llm and observation_profile is not None
+                    else profile,
                     expected_review_sha256=args.ocr_review_sha256,
                 )
             except AuditGateError:
                 raise fail("audit_gate_rejected", exit_code=3) from None
+    if live_llm and ((observation_profile is None) != (audit is None)):
+        raise fail("invalid_ocr_audit_selection", exit_code=2)
     with Workbench(args.database, args.artifacts, (profile,)) as service:
-        if args.command in {"process", "serve"} and args.native_layout != "legacy":
+        if live_llm:
+            from extraction_workbench.llm_pipeline import LiveLLMPipeline
+
+            service.pipeline = LiveLLMPipeline(
+                service.journal, service.files, observation_profile=observation_profile, audit=audit
+            )
+        if not live_llm and args.command in {"process", "serve"} and args.native_layout != "legacy":
             from extraction_workbench.pipeline import (
                 AuditedStackedRoutedPipeline,
                 RobustAuditedRoutedPipeline,

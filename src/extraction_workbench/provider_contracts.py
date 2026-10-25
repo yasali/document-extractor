@@ -388,6 +388,8 @@ def quote_schema(unit: FrozenUnit) -> dict[str, Any]:
 
 def provider_schema(unit: FrozenUnit, revision: PromptRevision = "v1") -> dict[str, Any]:
     prompt_template(revision, "initial")
+    if unit.unit.kind == "document":
+        raise UnitContractError("unsupported_unit_kind")
     return quote_schema(unit) if revision == "quotes-v3" else compact_schema(unit.unit.kind)
 
 
