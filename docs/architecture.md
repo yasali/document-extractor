@@ -1,7 +1,7 @@
 # Document Extractor: solution architecture
 
 **Snapshot:** 2026-10-25, application commit `0a120ec530c9abd909cef80361a12aea03a9cfe5`.
-**Branch update (2026-10-26):** Sections 2–3 and the current diagram include the live LLM browser path; see
+**Main update (2026-10-26):** The live LLM changes are merged. Sections 2–3 and the current diagram include that browser path; see
 [the current LLM component diagram and operating guide](llm-extraction.md). It automatically
 supplies native/OCR observations to Qwen and retains checked source quotes. The original rules
 launcher and historical experiments remain available. The sections below describe the earlier

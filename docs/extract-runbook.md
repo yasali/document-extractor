@@ -1,5 +1,10 @@
 # Extract local operator runbook
 
+For a fresh clone, use [the README quickstart](../README.md#quickstart) and
+[public LLM setup guide](getting-started.md). This older runbook retains historical command
+and experiment details; its native-only/model-unavailable statements describe the earlier
+default path. Current `serve --extractor llm` explicitly enables the merged local LLM path.
+
 Checked against implemented CLI/services and retained task evidence through 2026-10-23. Commands below
 assume the repository root. The supported target is the existing ARM64 macOS/Python 3.12 machine.
 Use [quickstart](../specs/001-extract-documents/quickstart.md) first for the finite synthetic drill.

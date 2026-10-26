@@ -765,3 +765,10 @@ The following is a verbatim snapshot of the approved [data-model.md](data-model.
   and learning checkpoint: docs/evidence/extract/T052.md. Include named libraries, page-level
   routing, preview path, text-only model input, checks/storage/failures and actual situations.
   Documentation only; no application/runtime behavior change or merge.
+
+- [x] T053 Improve the README after the user merged LLM work into main. Include a real
+  synthetic-only screenshot, an included demo invoice, verified first-clone commands, separate
+  local LLM setup, explicit OCR/launcher prerequisites and shortcomings. Requirements,
+  design/alternative, allowed/protected files, delegated checks and learning checkpoint are
+  recorded in docs/evidence/extract/T053.md. Documentation/demo assets only; no app change,
+  model acquisition, hosted automation or remote Git action.

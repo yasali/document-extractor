@@ -1969,3 +1969,12 @@ User requested named components and conditional routing arrows. Updated current 
 and LLM guide with pdfplumber/PDFium/Pillow, per-page native/OCR decision, text-only Qwen input,
 host checks, preview/persistence and failures. Historical manual-unit experiment is labelled.
 Documentation checked against code; no new inference or independent learner mastery claim.
+
+## 2026-10-26 — T053 public first-run documentation
+
+User confirmed the LLM merge into main and requested README/screenshot/public setup. Mentor
+created a synthetic invoice and real LLM source-highlight screenshot, verified a cached fresh
+core-only install plus migration/ingest/process/inspect, and documented separate model setup
+without maintainer paths. Both native and local LLM sample results match expected printed
+fields/row. OCR provisioning and semantic-quality limits stay explicit. No app changes,
+downloads, protected evaluation or independent learner-understanding claim.

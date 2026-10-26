@@ -1,6 +1,8 @@
 # Local LLM extraction
 
-Implemented on `codex/llm-extraction` for later review and merge. This path uses the existing
+Merged into `main` (confirmed 2026-10-26). For a fresh clone, follow
+[the public setup guide](getting-started.md); the launcher below assumes a provisioned host.
+This path uses the existing
 local Qwen model to select invoice/quotation fields and rows. No invoice-layout rules mapper
 is called, and no rules fallback substitutes a result when the model fails.
 

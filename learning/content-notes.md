@@ -1004,3 +1004,8 @@ and quotes, and host checks locate evidence. A routing pass is not proof of fiel
 T052 diagram revision: user found the in-chat flow easier to follow. Documentation now embeds
 a shared SVG with fixed box positions and right-angle connectors; storage/failure details stay
 in prose. Clarity of the diagram does not establish independent learner mastery.
+
+T053 public onboarding: a clone contains code and examples, not ignored model/OCR assets or
+local audit packs. Separate the runnable core demo from optional local LLM provisioning and
+manual OCR qualification. Use synthetic documents for public screenshots. One controlled
+sample succeeding in two modes is not an independent accuracy benchmark.
