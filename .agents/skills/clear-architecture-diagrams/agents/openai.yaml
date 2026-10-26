@@ -1,0 +1,4 @@
+interface:
+  display_name: "Clear Architecture Diagrams"
+  short_description: "Simple component flows with straight connectors"
+  default_prompt: "Use $clear-architecture-diagrams to document this project with a simple component flow, named technologies, explicit branches and straight right-angle arrows."

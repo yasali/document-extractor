@@ -724,3 +724,44 @@ The following is a verbatim snapshot of the approved [data-model.md](data-model.
   docs/evidence/extract/T048.md. Technical implementation and mentor-delegated source review
   are complete; learner visual/content acceptance and general Swedish-invoice accuracy are
   not claimed.
+
+- [x] T049 Document the implemented solution architecture on a dedicated branch.
+  **Authorization:** User request on 2026-10-25 to create a branch and explain the whole solution,
+  especially AI/LLM use, problem/approach and shortcomings. **Requirements:** documentation of
+  EXT-001–024 and current milestone boundaries, without changing their acceptance status.
+  **Design:** source-grounded `docs/architecture.md`, linked from README, with current rules/OCR
+  and experimental model flows shown separately. **Alternative:** reproducing the original plan
+  alone would obscure implemented behavior and later amendments. **Allowed files:** architecture,
+  README and this ledger. **Protected:** application code, tests, profiles/assets, labels, runtime,
+  historical evidence and unrelated closure draft. **Verification:** source/evidence cross-check,
+  local Markdown-link and diagram-structure checks, and whitespace/diff review; no provider run.
+  **Learning checkpoint:** distinguish OCR recognition, LLM role mapping, evidence membership and
+  semantic correctness. No independent learner understanding or new quality result is claimed.
+
+
+- [x] T050 Implement the explicit live local LLM extraction path in the browser and CLI on
+  `codex/llm-extraction`. User authorized implementation/new branch and deferred review/merge.
+  Requirements, design/alternative, allowed/protected files, verification, learning checkpoint
+  and measured limitations are in docs/evidence/extract/T050.md. Existing rules and historical
+  experiments remain separate; no fallback, model download, held-out access, push or merge.
+
+  Implementation at 1045306 and mentor verification complete: 29 focused / 1,949 full deterministic
+  passes (four provider exclusions), static checks, separate actual native/OCR model checks and
+  browser source selection. Telenor semantic defects remain documented. User review/merge later;
+  no full milestone/release or independent learner-understanding claim.
+
+- [x] T051 Repair the exact browser failure after the local Ollama runtime changed from
+  0.40.3 to 0.40.11. Scope, requirements, design/alternative, protected artifacts, delegated
+  verification and learning checkpoint: docs/evidence/extract/T051.md. Update only the live
+  profile's explicit runtime pin after qualification; preserve strict guards and old attempts.
+  No semantic field-selection changes or merge are included.
+  Mentor verification: 135 focused checks/static checks pass; actual same-document retry and
+  synthetic control completed with strict counts/identity checks, all source endpoints200 and
+  47 artifact hashes verified. Old failure retained. Semantic shortcomings and branch review
+  remain separate; no full Extract readiness claim.
+
+- [x] T052 Document current LLM component usage and conditional native/OCR flow, explicitly
+  requested by the user. Requirements, design/alternative, allowed/protected files, verification
+  and learning checkpoint: docs/evidence/extract/T052.md. Include named libraries, page-level
+  routing, preview path, text-only model input, checks/storage/failures and actual situations.
+  Documentation only; no application/runtime behavior change or merge.

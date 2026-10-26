@@ -7,6 +7,13 @@ saved-result evaluation. Approval, saved corrections and final export belong to 
 The local browser can use native text and the reviewed OCR path. It remains an inspection
 workbench: extracted fields are proposals, not approved records.
 
+The [solution architecture](docs/architecture.md) explains the problem, processing flow,
+components, experimental local LLM path, evidence guarantees and current limitations.
+
+The reusable [clear architecture diagrams skill](.agents/skills/clear-architecture-diagrams/SKILL.md)
+is included in this repository. Ask Codex: `Use $clear-architecture-diagrams to explain this project.`
+Copy its folder into another project's `.agents/skills/` to reuse the same diagram style there.
+
 ## Current evidence
 
 The reviewed native/OCR rules matched the unchanged labels on **80/80 development documents** and
@@ -20,7 +27,14 @@ Unfamiliar layouts, languages or poor scans can fail or return incorrect proposa
 model fallback, human correction workflow, approval or final export. Check every value and source
 highlight before relying on it. See [T044 evidence](docs/evidence/extract/T044.md).
 
-## Try it in the browser
+## LLM extraction on this branch
+
+The new [LLM browser path](docs/llm-extraction.md) uses local Qwen to extract fields from native
+PDF text or reviewed PaddleOCR output, with exact source quotes checked by host code.
+Run `./start-llm-ui.sh` and open http://127.0.0.1:8766/. This uses separate local storage;
+the rules launcher below remains available. Review and merge into main are pending.
+
+## Try the existing rules path in the browser
 
 On this provisioned machine, run one command from the repository root:
 

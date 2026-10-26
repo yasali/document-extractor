@@ -43,6 +43,7 @@ from extraction_workbench.contracts import (
     CurrencySupport,
     Failure,
     MappingUnit,
+    ModelCall,
     NonemptyText,
     PageObservation,
     Sha256,
@@ -50,6 +51,7 @@ from extraction_workbench.contracts import (
 )
 from extraction_workbench.evidence import EvidenceResolver
 from extraction_workbench.ingestion import Ingester, IngestionError, IngestionResult
+from extraction_workbench.llm_pipeline import LiveLLMPipeline
 from extraction_workbench.pipeline import (
     AuditedStackedRoutedPipeline,
     NativePipeline,
@@ -246,7 +248,7 @@ class Workbench:
         selected = self.profiles.get(request.profile_id)
         if selected is None:
             raise fail("unknown_profile", status=422, exit_code=2)
-        if selected.mode != "rules":
+        if selected.mode != self.pipeline.processing_mode:
             raise fail("provider_unavailable", exit_code=3)
         values = selected.conventions.model_dump(mode="json")
         for key in ("number_convention", "date_convention", "currencies"):
@@ -270,7 +272,7 @@ class Workbench:
         on_started: Callable[[Attempt], None] | None = None,
         cancelled: threading.Event | None = None,
     ) -> PipelineRun:
-        if profile.mode != "rules":
+        if profile.mode != self.pipeline.processing_mode:
             raise fail("provider_unavailable", exit_code=3)
         try:
             return self.pipeline.process(
@@ -376,6 +378,12 @@ class Workbench:
                 ).scalars()
             )
             units = tuple(MappingUnit.model_validate_json(row) for row in unit_records)
+            call_records: tuple[str, ...] = tuple(
+                connection.execute(
+                    text("SELECT record FROM model_calls WHERE attempt_id=:id ORDER BY rowid"),
+                    {"id": str(identity)},
+                ).scalars()
+            )
             artifacts: tuple[str, ...] = tuple(
                 connection.execute(
                     text(
@@ -395,6 +403,9 @@ class Workbench:
             "attempt": attempt.model_dump(mode="json"),
             "pages": [p.model_dump(mode="json") for p in self.pages(identity)],
             "units": [u.model_dump(mode="json") for u in units],
+            "model_calls": [
+                ModelCall.model_validate_json(r).model_dump(mode="json") for r in call_records
+            ],
             "candidate": candidate.model_dump(mode="json") if candidate else None,
             "evidence_references": refs,
             "artifact_ids": artifacts,
@@ -442,7 +453,30 @@ class Workbench:
         )
         if ref is None:
             raise fail("unknown_reference", status=404, attempt_id=identity)
-        resolved = EvidenceResolver(source, document, attempt, self.pages(identity)).resolve(ref)
+        resolver = EvidenceResolver(source, document, attempt, self.pages(identity))
+        if ref.unit_id is None:
+            resolved = resolver.resolve(ref)
+        else:
+            from extraction_workbench.document_llm import resolve_document_reference
+
+            unit = next(
+                MappingUnit.model_validate_json(json.dumps(u))
+                for u in snapshot["units"]
+                if u["unit_id"] == str(ref.unit_id)
+            )
+            with self.journal.engine.connect() as connection:
+                record: str = connection.execute(
+                    text("SELECT record FROM model_calls WHERE call_id=:id"),
+                    {"id": str(ref.call_id)},
+                ).scalar_one()
+            call = ModelCall.model_validate_json(record)
+            roles = {role for role, refs in candidate.mapping_fields() if ref in refs}
+            role = next(iter(roles), unit.expected_roles[0])
+            resolved = (
+                resolve_document_reference(resolver, ref, unit, call, role)
+                if unit.kind == "document"
+                else resolver.resolve_model(ref, unit=unit, call=call, role=role)
+            )
         return {**FLAGS, "reference_id": reference_id, **resolved.model_dump(mode="json")}
 
 
@@ -563,9 +597,11 @@ def create_app(service: Workbench, *, port: int = 8001, nonce: str | None = None
     token = nonce if nonce is not None else secrets.token_urlsafe(32)
     authority = f"127.0.0.1:{port}"
     origin = "http://" + authority
-    audited_ocr = isinstance(
-        service.pipeline, (AuditedStackedRoutedPipeline, RobustAuditedRoutedPipeline)
-    )
+    llm_enabled = isinstance(service.pipeline, LiveLLMPipeline)
+    audited_ocr = (
+        isinstance(service.pipeline, LiveLLMPipeline)
+        and service.pipeline.observation_profile is not None
+    ) or isinstance(service.pipeline, (AuditedStackedRoutedPipeline, RobustAuditedRoutedPipeline))
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -586,7 +622,9 @@ def create_app(service: Workbench, *, port: int = 8001, nonce: str | None = None
     def index_page() -> HTMLResponse:
         return HTMLResponse(
             templates.get_template("index.html").render(
-                limits=service.default_profile.limits, audited_ocr=audited_ocr
+                limits=service.default_profile.limits,
+                audited_ocr=audited_ocr,
+                llm_enabled=llm_enabled,
             )
         )
 
@@ -612,6 +650,7 @@ def create_app(service: Workbench, *, port: int = 8001, nonce: str | None = None
                 view=preview_context(snapshot, record["source"]["page_count"]),
                 selected_id=str(selected) if selected else "",
                 audited_ocr=audited_ocr,
+                llm_enabled=llm_enabled,
             )
         )
 
@@ -681,7 +720,12 @@ def create_app(service: Workbench, *, port: int = 8001, nonce: str | None = None
             **FLAGS,
             "session_nonce": token,
             "profiles": [p.redacted_summary() for p in service.profiles.values()],
-            "processing_mode": "audited-native-and-ocr" if audited_ocr else "native-only",
+            "processing_mode": "local-llm"
+            if llm_enabled
+            else "audited-native-and-ocr"
+            if audited_ocr
+            else "native-only",
+            "llm_enabled": llm_enabled,
         }
 
     @app.post("/api/documents", status_code=201)

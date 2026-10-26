@@ -1,0 +1,100 @@
+version = "extract-profile-v1"
+profile_id = "extract-live-model-v1"
+mode = "model"
+schema_version = "extract-v1"
+
+# Inclusive R7/U1 policy defaults; exceeded limits fail rather than trim.
+[limits]
+version = "extract-limits-v1"
+max_upload_bytes = 20000000
+max_pages = 10
+render_dpi = 200
+max_page_pixels = 12000000
+max_pixel_side = 6000
+concurrent_attempts = 1
+concurrent_workers = 1
+page_deadline_seconds = 60.0
+orientation_trials = 4
+attempt_deadline_seconds = 900.0
+model_call_seconds = 180.0
+connect_seconds = 2.0
+write_seconds = 10.0
+pool_seconds = 2.0
+context_tokens = 16384
+output_reserve_tokens = 4096
+evidence_tokens_per_unit = 11000
+provider_response_bytes = 262144
+shape_repairs_per_unit = 1
+max_vendor_characters = 512
+max_document_number_characters = 128
+max_description_characters = 4096
+max_raw_text_characters = 16384
+max_page_characters = 200000
+max_page_regions = 10000
+max_page_tokens = 50000
+max_document_rows = 1000
+
+[conventions]
+version = "extract-conventions-v1"
+currency_resolution = "source_only"
+number_convention = "unambiguous_only"
+date_convention = "unambiguous_only"
+currencies = [
+    {code = "USD", minor_units = 2},
+    {code = "EUR", minor_units = 2},
+    {code = "GBP", minor_units = 2},
+    {code = "SEK", minor_units = 2},
+]
+
+[routing]
+version = "native-routing-v1"
+minimum_nonwhitespace_characters = 20
+minimum_words = 3
+minimum_printable_fraction = 0.98
+require_valid_boxes = true
+reject_corrupt_text = true
+
+# No installed OCR/version/assets are claimed. Provision explicitly in T020.
+# A page needing this unavailable capability must fail visibly.
+[ocr]
+state = "unprovisioned"
+engine = "paddleocr"
+language = "en"
+device = "cpu"
+nonlinear_unwarping = false
+
+# Declared candidate identities from the existing local manifest, not a readiness pass.
+# T026/T027 must recheck versions, hashes, extraction schema, counts and termination.
+# Loading this file performs no asset reads, network requests or acquisition.
+[model]
+provider = "ollama"
+endpoint = "http://127.0.0.1:11434"
+# Explicitly requalified against the installed local runtime on 2026-10-26 (T051).
+expected_runtime_version = "0.40.11"
+model_tag = "qwen3:4b-instruct-2507-q4_K_M"
+model_digest = "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0"
+tokenizer_repository = "Qwen/Qwen3-4B-Instruct-2507"
+tokenizer_revision = "cdbee75f17c01a7cc42f958dc650907174af0554"
+tokenizer_implementation = "tokenizers"
+tokenizer_version = "0.23.3"
+temperature = 0.0
+
+[[model.assets]]
+name = "tokenizer.json"
+path = "/Users/Yasir.Ali/yasir_docs/docs-assistant/data/models/qwen3-4b-instruct-2507/cdbee75f17c01a7cc42f958dc650907174af0554/tokenizer.json"
+sha256 = "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+
+[[model.assets]]
+name = "tokenizer_config.json"
+path = "/Users/Yasir.Ali/yasir_docs/docs-assistant/data/models/qwen3-4b-instruct-2507/cdbee75f17c01a7cc42f958dc650907174af0554/tokenizer_config.json"
+sha256 = "a62ff0a2472a0fa1b8eaabcb57c59b58afa42a22831dc141400b6e0cf2b65ce3"
+
+[[model.assets]]
+name = "config.json"
+path = "/Users/Yasir.Ali/yasir_docs/docs-assistant/data/models/qwen3-4b-instruct-2507/cdbee75f17c01a7cc42f958dc650907174af0554/config.json"
+sha256 = "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba"
+
+[[model.assets]]
+name = "LICENSE"
+path = "/Users/Yasir.Ali/yasir_docs/docs-assistant/data/models/qwen3-4b-instruct-2507/cdbee75f17c01a7cc42f958dc650907174af0554/LICENSE"
+sha256 = "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"

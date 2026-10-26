@@ -986,3 +986,21 @@ logic then constructed80 proposals; five mask OCR results required a source-imag
 All five printed total areas were visibly hatched. Final stored-label score80/80 after
 marking these null/unreadable and preserving source references. Independent explanation
 and protected test remain unassessed.
+
+
+T050 teaching note: OCR recognizes text; LLM chooses document fields/rows; host code owns
+geometry, exact source matching, normalization, limits and publication. A valid highlighted
+proposal can still include a summary as a row. No independent learner explanation was assessed.
+
+T051 teaching note: Diagnose the exact document and attempt first. An identity rejection before
+generation produces no model-extracted fields; it is different from a completed proposal with
+missing or ambiguous values. Runtime updates need explicit compatibility qualification.
+
+T052 explanation: native extraction reads embedded PDF text/positions with pdfplumber; PDFium
+still renders the preview. Only pages failing native usability go to PaddleOCR. PNG/JPEG use
+Pillow then OCR; mixed PDFs combine both methods. Qwen receives ordered text, selects fields
+and quotes, and host checks locate evidence. A routing pass is not proof of field correctness.
+
+T052 diagram revision: user found the in-chat flow easier to follow. Documentation now embeds
+a shared SVG with fixed box positions and right-angle connectors; storage/failure details stay
+in prose. Clarity of the diagram does not establish independent learner mastery.

@@ -1,0 +1,15 @@
+%%{init: {"flowchart": {"curve": "linear"}}}%%
+flowchart TD
+    UI["Browser UI<br/>Upload invoice or quotation"] --> API["FastAPI / Workbench<br/>Check file, retain original, start attempt"]
+    API --> TYPE{"File type?"}
+    TYPE -->|PDF| PDF["PDF components<br/>pdfplumber: embedded words and positions<br/>PDFium: page image for preview / OCR"]
+    TYPE -->|PNG / JPEG| IMAGE["Pillow<br/>Decode image"]
+    PDF --> ROUTE{"For each page:<br/>Is embedded text usable?"}
+    ROUTE -->|"YES: skip PaddleOCR"| OBS["Common page observations<br/>Text, page numbers and source locations"]
+    ROUTE -->|"NO: use page image"| OCR["PaddleOCR<br/>Recognize text and polygons from pixels"]
+    IMAGE --> OCR
+    OCR --> OBS
+    OBS --> PREP["Host prompt preparation<br/>Arrange pages / lines; check token budget"]
+    PREP -->|Text + instructions + JSON schema| LLM["Local Qwen through Ollama<br/>Classify document; select fields and rows<br/>Return exact source quotes"]
+    LLM --> CHECK["Host checks<br/>Locate quotes in the original source<br/>Normalize dates, amounts and currency"]
+    CHECK --> RESULT["Browser result<br/>Proposed fields, rows and findings<br/>Clickable original-page highlights"]

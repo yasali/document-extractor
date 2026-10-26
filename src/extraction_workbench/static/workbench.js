@@ -36,7 +36,7 @@
     const report = await api('/api/capabilities');
     if (typeof report.session_nonce !== 'string' || !report.session_nonce) throw new Error('A local write session is unavailable.');
     nonce = report.session_nonce;
-    profiles = new Set(report.profiles.filter(p => p.mode === 'rules' && report.native.installed).map(p => p.profile_id));
+    profiles = new Set(report.profiles.filter(p => (p.mode === 'rules' || (p.mode === 'model' && report.llm_enabled)) && report.native.installed).map(p => p.profile_id));
     return report;
   }
 
@@ -221,8 +221,10 @@
       text($('outcome-label'),outcome);
       const observed = result.pages.filter(p => p.state === 'observed').length;
       let status = complete ? 'All required pages and units completed. Field correctness has not been validated.' : active ? `${observed} / ${pageCount} pages observed. Processing is active.` : 'Required work did not complete. No complete proposal is available.';
+      if (active && observed === pageCount && result.attempt.version_manifest.identities.some(v => v.component === 'model')) status = 'All pages read. The local model is extracting fields; this can take several minutes.';
       if (result.attempt.reason?.code === 'unclassifiable_document') status = 'unclassifiable_document: The upload was accepted, but this attempt could not identify a supported invoice or quotation. No extraction proposal was made.';
       else if (result.attempt.reason) status += ` ${result.attempt.reason.code}: ${result.attempt.reason.message}`;
+      if (result.attempt.reason?.code === 'model_incompatible') status += ' The local model failed compatibility checks. Check the installed Ollama version and model against the selected configuration, then restart the local app after correcting it. No extraction proposal was published.';
       if (result.execution_error) status += ` Execution outcome needs inspection: ${result.execution_error.code}.`;
       text($('attempt-status'),status);
       const progress = [];
@@ -238,6 +240,12 @@
       pair(details,'Attempt ID',result.attempt.attempt_id); pair(details,'Profile',result.attempt.profile_id);
       pair(details,'Configuration SHA-256',result.attempt.configuration_sha256);
       pair(details,'Pipeline identity',result.attempt.version_manifest.pipeline_id);
+      const model = result.attempt.version_manifest.identities.find(v => v.component === 'model');
+      if (model) {
+        pair(details,'Local model',model.version);
+        pair(details,'Model call attempts',(result.model_calls || []).length);
+        (result.model_calls || []).forEach(call => pair(details,`Call ${call.call_number}`,`${call.error?.code || 'completed'} · input tokens ${call.usage.input_tokens ?? 'unknown'} · output tokens ${call.usage.output_tokens ?? 'unknown'}`));
+      }
       pair(details,'Document type',complete ? result.candidate.document_type : 'Not established');
       pair(details,'Candidate ID',complete ? result.candidate.extraction_id : 'None');
       pair(details,'Trace/artifact identities',result.artifact_ids.join('\n') || 'None recorded');
@@ -366,7 +374,7 @@
     window.addEventListener('pagehide',() => { stopPoll(); epoch++; imageEpoch++; clearEvidence(); });
     try {
       const report = await bootstrap();
-      const modeLabel = report.processing_mode === 'audited-native-and-ocr' ? ' · native + reviewed OCR' : ' · native rules';
+      const modeLabel = report.llm_enabled ? ' · local LLM extraction' : report.processing_mode === 'audited-native-and-ocr' ? ' · native + reviewed OCR' : ' · native rules';
       $('profile-select').replaceChildren(...report.profiles.map(profile => {
         const option = new Option(`${profile.profile_id}${profiles.has(profile.profile_id) ? modeLabel : ' · unavailable'}`,profile.profile_id);
         option.disabled = !profiles.has(profile.profile_id); return option;

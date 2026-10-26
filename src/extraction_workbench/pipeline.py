@@ -115,6 +115,7 @@ from extraction_workbench.worker import (
     WORKER_VERSION,
     AuditedRulesRequest,
     AuditedStackedRulesRequest,
+    DocumentLLMRequest,
     ErrorReply,
     NativeReply,
     NativeRequest,
@@ -190,7 +191,7 @@ def _failure(
 ) -> Failure:
     return Failure(
         code=code,
-        message="Native processing failed; inspect its linked diagnostics.",
+        message="Document processing failed; inspect its linked diagnostics.",
         stage=stage,
         document_id=attempt.document_id,
         attempt_id=attempt.attempt_id,
@@ -329,6 +330,7 @@ def _publication_guard(
 class NativePipeline:
     pipeline_version = PIPELINE_VERSION
     routed = False
+    processing_mode: Literal["rules", "model"] = "rules"
 
     def __init__(
         self,
@@ -387,7 +389,7 @@ class NativePipeline:
     ) -> PipelineRun:
         try:
             selected = ProcessingProfile.model_validate(profile)
-            if selected.mode != "rules" or not isinstance(document_id, UUID):
+            if selected.mode != self.processing_mode or not isinstance(document_id, UUID):
                 raise ValueError
         except (ValueError, TypeError):
             raise PipelineError("invalid_pipeline_request") from None
@@ -500,7 +502,12 @@ class NativePipeline:
                 )
             else:
                 artifact = trace.store_artifact(
-                    (data,), kind="trace_diagnostic", media_type=media, max_bytes=record_budget
+                    (data,),
+                    kind=cast(Literal["model_request", "model_response", "trace_diagnostic"], kind)
+                    if kind in {"model_request", "model_response"}
+                    else "trace_diagnostic",
+                    media_type=media,
+                    max_bytes=record_budget,
                 )
             artifacts.append(artifact)
             check()
@@ -516,7 +523,11 @@ class NativePipeline:
             if page_deadline is not None:
                 job_deadline = min(job_deadline, page_deadline)
             name = (
-                "attempt_deadline_seconds" if job_deadline == deadline else "page_deadline_seconds"
+                "attempt_deadline_seconds"
+                if job_deadline == deadline
+                else "model_call_seconds"
+                if isinstance(request, DocumentLLMRequest)
+                else "page_deadline_seconds"
             )
             allowance = getattr(profile.limits, name)
             if self.routed and name == "page_deadline_seconds":
@@ -724,70 +735,14 @@ class NativePipeline:
                 )
             stage, current_page = "mapping", None
             trace.emit(stage, "started")
-            reply = run(
-                self._rules_request(source, document, attempt, profile, tuple(pages)),
-                page=False,
+            mapped, units, model_calls = self._map_observations(
+                source, document, attempt, profile, tuple(pages), run, store, deadline=deadline
             )
-            if not isinstance(reply, RulesReply):
-                raise WorkerError("invalid_worker_response")
-            mapped = reply.result
-            if self.pipeline_version in {
-                STACKED_PIPELINE_VERSION,
-                STACKED_OCR_PIPELINE_VERSION,
-                "extract-stacked-native-pipeline-v2",
-                "extract-audited-stacked-routed-pipeline-v2",
-            } and (
-                mapped.rules_version
-                not in (
-                    (
-                        ROBUST_RULES_VERSION
-                        if getattr(self, "robust", False)
-                        else STACKED_OCR_RULES_VERSION
-                        if self.pipeline_version == STACKED_OCR_PIPELINE_VERSION
-                        else STACKED_RULES_VERSION
-                    ),
-                    "extract-swedish-invoice-rules-v1",
-                )
-                or mapped.boundary.policy_version
-                not in (
-                    (
-                        ROBUST_PAIR_VERSION
-                        if getattr(self, "robust", False)
-                        else VERTICAL_PAIR_VERSION
-                    ),
-                    "extract-boundary-swedish-invoice-v1",
-                )
-                or (
-                    (mapped.rules_version == "extract-swedish-invoice-rules-v1")
-                    != (mapped.boundary.policy_version == "extract-boundary-swedish-invoice-v1")
-                )
-            ):
-                raise WorkerError("invalid_worker_response")
-            if (
-                mapped.source_sha256,
-                mapped.document_id,
-                mapped.attempt_id,
-                mapped.pipeline_id,
-                mapped.configuration_sha256,
-            ) != (
-                source.content_sha256,
-                document.document_id,
-                attempt.attempt_id,
-                attempt.version_manifest.pipeline_id,
-                profile.configuration_sha256,
-            ):
-                raise WorkerError("invalid_worker_response")
             mapping_artifact = store(mapped.model_dump_json().encode())
-            if not mapped.mapped or mapped.proposal is None:
-                reason = mapped.failure
-                raise WorkerError(reason.code if reason else "invalid_worker_response")
-            units = self._units(attempt, tuple(pages), mapped)
-            for unit in units:
-                self.journal.save_unit(unit.model_copy(update={"state": "pending"}))
-                self.journal.save_unit(unit.model_copy(update={"state": "mapping"}))
-                self.journal.save_unit(unit)
             trace.emit(stage, "succeeded", artifact_ids=(mapping_artifact.artifact_id,))
             stage = "candidate"
+            if mapped.proposal is None:
+                raise WorkerError("invalid_worker_response")
             trace.emit(stage, "started")
             candidate = CandidateExtraction.model_validate(
                 {
@@ -823,7 +778,25 @@ class NativePipeline:
             resolver = EvidenceResolver(source, document, attempt, tuple(pages))
             for ref in candidate.all_evidence():
                 check()
-                resolver.resolve(ref)
+                if ref.unit_id is None:
+                    resolver.resolve(ref)
+                else:
+                    unit = next(u for u in units if u.unit_id == ref.unit_id)
+                    call = next(c for c in model_calls if c.call_id == ref.call_id)
+                    roles = {role for role, refs in candidate.mapping_fields() if ref in refs}
+                    if unit.kind == "document":
+                        from extraction_workbench.document_llm import resolve_document_reference
+
+                        resolve_document_reference(
+                            resolver, ref, unit, call, next(iter(roles), unit.expected_roles[0])
+                        )
+                    else:
+                        resolver.resolve_model(
+                            ref,
+                            unit=unit,
+                            call=call,
+                            role=next(iter(roles), unit.expected_roles[0]),
+                        )
             check()
             artifact = self.files.put(
                 (candidate.model_dump_json().encode(),),
@@ -841,8 +814,8 @@ class NativePipeline:
                 attempt=terminal,
                 observations=tuple(pages),
                 units=units,
-                model_calls=(),
-                mode="rules",
+                model_calls=model_calls,
+                mode=self.processing_mode,
                 currency_policy=profile.currency_policy,
                 candidate_record=Candidate(
                     candidate_id=candidate.extraction_id,
@@ -972,6 +945,77 @@ class NativePipeline:
                 workers=tuple(receipts),
                 artifacts=tuple(artifacts),
             )
+
+    def _map_observations(
+        self,
+        source: SourceObject,
+        document: Document,
+        attempt: Attempt,
+        profile: ProcessingProfile,
+        pages: tuple[PageObservation, ...],
+        run: Callable[..., Reply],
+        store: Callable[..., Artifact],
+        *,
+        deadline: float,
+    ) -> tuple[RulesMappingResult, tuple[MappingUnit, ...], tuple[ModelCall, ...]]:
+        reply = run(
+            self._rules_request(source, document, attempt, profile, pages),
+            page=False,
+        )
+        if not isinstance(reply, RulesReply):
+            raise WorkerError("invalid_worker_response")
+        mapped = reply.result
+        if self.pipeline_version in {
+            STACKED_PIPELINE_VERSION,
+            STACKED_OCR_PIPELINE_VERSION,
+            "extract-stacked-native-pipeline-v2",
+            "extract-audited-stacked-routed-pipeline-v2",
+        } and (
+            mapped.rules_version
+            not in (
+                (
+                    ROBUST_RULES_VERSION
+                    if getattr(self, "robust", False)
+                    else STACKED_OCR_RULES_VERSION
+                    if self.pipeline_version == STACKED_OCR_PIPELINE_VERSION
+                    else STACKED_RULES_VERSION
+                ),
+                "extract-swedish-invoice-rules-v1",
+            )
+            or mapped.boundary.policy_version
+            not in (
+                (ROBUST_PAIR_VERSION if getattr(self, "robust", False) else VERTICAL_PAIR_VERSION),
+                "extract-boundary-swedish-invoice-v1",
+            )
+            or (
+                (mapped.rules_version == "extract-swedish-invoice-rules-v1")
+                != (mapped.boundary.policy_version == "extract-boundary-swedish-invoice-v1")
+            )
+        ):
+            raise WorkerError("invalid_worker_response")
+        if (
+            mapped.source_sha256,
+            mapped.document_id,
+            mapped.attempt_id,
+            mapped.pipeline_id,
+            mapped.configuration_sha256,
+        ) != (
+            source.content_sha256,
+            document.document_id,
+            attempt.attempt_id,
+            attempt.version_manifest.pipeline_id,
+            profile.configuration_sha256,
+        ):
+            raise WorkerError("invalid_worker_response")
+        if not mapped.mapped or mapped.proposal is None:
+            reason = mapped.failure
+            raise WorkerError(reason.code if reason else "invalid_worker_response")
+        units = self._units(attempt, pages, mapped)
+        for unit in units:
+            self.journal.save_unit(unit.model_copy(update={"state": "pending"}))
+            self.journal.save_unit(unit.model_copy(update={"state": "mapping"}))
+            self.journal.save_unit(unit)
+        return mapped, units, ()
 
     def _preflight(self, profile: ProcessingProfile) -> None:
         pass

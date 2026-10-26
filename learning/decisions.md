@@ -1360,3 +1360,14 @@ status evidence. Hatch-masked totals are unreadable when raw OCR is exclusively 
 stroke glyphs with at least two bars; unrelated invalid numerals stay ambiguous. Do not
 derive masked totals from row arithmetic. Development exact80/80 is a measured result,
 not a protected-test or release verdict.
+
+
+2026-10-25 T050: Use a separate live model entry and isolated UI storage; preserve rules and
+historical experiments. After model-ID copying failures, change the new provider contract to
+exact source text/page/occurrence and let host code locate original spans. Keep ambiguous
+currency and semantic row defects visible; do not repair them from rule answers or labels.
+User defers review/merge into main.
+
+2026-10-26 T051: Requalify the live profile against the actually installed runtime instead of
+removing the exact version guard. Preserve the failed attempt and retry as a new configuration-
+bound attempt on the same document. A runtime repair does not establish semantic accuracy.

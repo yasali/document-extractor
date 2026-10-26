@@ -336,8 +336,8 @@ class MappingUnit(StrictRecord):
     unit_id: UUID
     attempt_id: UUID
     primary_page: PageNumber
-    page_numbers: Annotated[tuple[PageNumber, ...], Field(min_length=1, max_length=3)]
-    kind: Literal["header", "table", "totals"]
+    page_numbers: Annotated[tuple[PageNumber, ...], Field(min_length=1, max_length=MAX_PAGES)]
+    kind: Literal["header", "table", "totals", "document"]
     expected_roles: Annotated[tuple[NonemptyText, ...], Field(min_length=1)]
     primary_region_ids: Annotated[tuple[UUID, ...], Field(min_length=1)]
     primary_token_ids: tuple[UUID, ...]
@@ -352,7 +352,10 @@ class MappingUnit(StrictRecord):
             raise ValueError("unit page numbers must be sorted and unique")
         if self.primary_page not in self.page_numbers:
             raise ValueError("primary page is absent from unit pages")
-        if any(abs(page - self.primary_page) > 1 for page in self.page_numbers):
+        if self.kind != "document" and (
+            len(self.page_numbers) > 3
+            or any(abs(page - self.primary_page) > 1 for page in self.page_numbers)
+        ):
             raise ValueError("only adjacent continuation context is allowed")
         for ids in (self.primary_region_ids, self.primary_token_ids, self.context_token_ids):
             if len(set(ids)) != len(ids):
@@ -768,6 +771,8 @@ class CandidateEnvelope(StrictRecord):
         if len(tokens) != sum(len(page.tokens) for page in self.observations):
             raise ValueError("token identity reused across pages")
         units = {unit.unit_id: unit for unit in self.units}
+        if self.mode == "rules" and any(unit.kind == "document" for unit in self.units):
+            raise ValueError("document model units require model mode")
         if len(units) != len(self.units):
             raise ValueError("duplicate unit identity")
         region_coverage: Counter[UUID] = Counter()
@@ -778,9 +783,10 @@ class CandidateEnvelope(StrictRecord):
             if not set(unit.page_numbers) <= expected_pages:
                 raise ValueError("unit references an unknown page")
             for region_id in unit.primary_region_ids:
-                if (
-                    region_id not in regions
-                    or regions[region_id][0].page_number != unit.primary_page
+                if region_id not in regions or (
+                    regions[region_id][0].page_number not in unit.page_numbers
+                    if unit.kind == "document"
+                    else regions[region_id][0].page_number != unit.primary_page
                 ):
                     raise ValueError("primary region is outside the unit primary page")
             for token_id in unit.primary_token_ids:

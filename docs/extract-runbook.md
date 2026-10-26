@@ -301,3 +301,12 @@ verification was 1840 broad passes plus three permission-dependent rerun passes,
 it was not one green full invocation. Hosted bootstrap/execution remains unmeasured. See
 [T038](evidence/extract/T038.md). Protected40 preparation/access, independent label-value audit,
 SC-007 and full milestone readiness remain open. Later Validate/Review/Evolve work is separate.
+
+
+## T050: Explicit local LLM browser
+
+Use `./start-llm-ui.sh` for the separate local Qwen extractor on port 8766. It initializes only
+`var/local-llm-ui-v1/` when absent and reuses existing model/tokenizer/OCR assets; no download.
+Follow [the LLM guide](llm-extraction.md) for processing, source inspection, limits and failure
+semantics. The existing rules launcher and all historical attempts remain unchanged. No model
+accuracy, approval or release claim follows from selecting this path.
