@@ -30,6 +30,13 @@ and reviewed T046 collection/review. The launcher initializes only a new local r
 is absent: `var/local-llm-ui-v1/`. This is local private storage, not a portable deployment bundle.
 If the local Ollama service is unavailable or its identity differs, processing fails explicitly.
 
+The live profile was requalified for Ollama **0.40.11** on 2026-10-26 (T051); historical
+experiment profiles retain their original pins. An Ollama update can therefore stop extraction
+before generation with `model_incompatible`. Check the installed version against
+`configs/extract-live-model.toml`, verify compatibility before changing its explicit pin, then
+restart this app. Existing failed attempts stay failed; **Retry selected attempt** creates a new
+attempt using the loaded configuration. No need to upload the same invoice again.
+
 ## How model extraction works
 
 The new `LiveLLMPipeline` reuses observation, ownership, deadlines, history and candidate publication.

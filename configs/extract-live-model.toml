@@ -69,7 +69,8 @@ nonlinear_unwarping = false
 [model]
 provider = "ollama"
 endpoint = "http://127.0.0.1:11434"
-expected_runtime_version = "0.40.3"
+# Explicitly requalified against the installed local runtime on 2026-10-26 (T051).
+expected_runtime_version = "0.40.11"
 model_tag = "qwen3:4b-instruct-2507-q4_K_M"
 model_digest = "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0"
 tokenizer_repository = "Qwen/Qwen3-4B-Instruct-2507"

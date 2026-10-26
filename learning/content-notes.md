@@ -991,3 +991,7 @@ and protected test remain unassessed.
 T050 teaching note: OCR recognizes text; LLM chooses document fields/rows; host code owns
 geometry, exact source matching, normalization, limits and publication. A valid highlighted
 proposal can still include a summary as a row. No independent learner explanation was assessed.
+
+T051 teaching note: Diagnose the exact document and attempt first. An identity rejection before
+generation produces no model-extracted fields; it is different from a completed proposal with
+missing or ambiguous values. Runtime updates need explicit compatibility qualification.

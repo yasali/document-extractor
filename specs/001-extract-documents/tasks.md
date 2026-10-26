@@ -749,3 +749,13 @@ The following is a verbatim snapshot of the approved [data-model.md](data-model.
   passes (four provider exclusions), static checks, separate actual native/OCR model checks and
   browser source selection. Telenor semantic defects remain documented. User review/merge later;
   no full milestone/release or independent learner-understanding claim.
+
+- [x] T051 Repair the exact browser failure after the local Ollama runtime changed from
+  0.40.3 to 0.40.11. Scope, requirements, design/alternative, protected artifacts, delegated
+  verification and learning checkpoint: docs/evidence/extract/T051.md. Update only the live
+  profile's explicit runtime pin after qualification; preserve strict guards and old attempts.
+  No semantic field-selection changes or merge are included.
+  Mentor verification: 135 focused checks/static checks pass; actual same-document retry and
+  synthetic control completed with strict counts/identity checks, all source endpoints200 and
+  47 artifact hashes verified. Old failure retained. Semantic shortcomings and branch review
+  remain separate; no full Extract readiness claim.

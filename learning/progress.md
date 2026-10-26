@@ -1950,3 +1950,15 @@ checks/static checks pass. Real synthetic scan has expected fields/row and worki
 Telenor v4 is structurally complete but retains ambiguous monetary fields and a summary-row
 semantic defect. Earlier failures remain saved. Full regression passed 1,949 / four provider exclusions in 369.15s; browser source selection verified. User review/merge deferred. No merge,
 release, held-out measurement or independent learner understanding claim.
+
+## 2026-10-26 — T051 exact-attempt runtime diagnosis
+
+The user clarified that the linked attempt had no fields. Mentor read its retained failure:
+identity verification rejected installed Ollama0.40.11 against live-profile0.40.3 before generation.
+The earlier response described a different attempt. Update only the live runtime pin; preserve
+model digest, exact compatibility guards and failed history. Retried same document in a new
+attempt; source inspection now shows supplier/number/date. Swedish money/subtotal/row defects
+remain separate. Mentor checks/qualification are delegated; user review/merge stays deferred.
+Verification:135 focused tests and static checks pass. Actual invoice retry and seven-field/one-row
+synthetic control complete with matching token counts,59 source endpoints200 and47 artifact hashes
+verified. Original failure preserved; mentor review complete within the runtime-repair scope.

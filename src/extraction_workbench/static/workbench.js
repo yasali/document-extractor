@@ -224,6 +224,7 @@
       if (active && observed === pageCount && result.attempt.version_manifest.identities.some(v => v.component === 'model')) status = 'All pages read. The local model is extracting fields; this can take several minutes.';
       if (result.attempt.reason?.code === 'unclassifiable_document') status = 'unclassifiable_document: The upload was accepted, but this attempt could not identify a supported invoice or quotation. No extraction proposal was made.';
       else if (result.attempt.reason) status += ` ${result.attempt.reason.code}: ${result.attempt.reason.message}`;
+      if (result.attempt.reason?.code === 'model_incompatible') status += ' The local model failed compatibility checks. Check the installed Ollama version and model against the selected configuration, then restart the local app after correcting it. No extraction proposal was published.';
       if (result.execution_error) status += ` Execution outcome needs inspection: ${result.execution_error.code}.`;
       text($('attempt-status'),status);
       const progress = [];

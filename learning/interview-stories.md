@@ -954,3 +954,8 @@ header/table declarations. Model-generated source IDs failed; explicit page/text
 quotes plus host span mapping removed that interface failure. A real synthetic scan worked;
 Telenor still showed semantic limitations despite passing structural checks. This demonstrates
 the difference between trustworthy references and trustworthy field meaning, not learner mastery.
+
+T051 mentor diagnosis: An empty proposal came from runtime identity drift before inference,
+not from field selection. Exact attempt/call records distinguished null response/unknown usage
+from the older partial proposal. Preserve both histories and verify a new source-backed result.
+Independent learner explanation remains unassessed.

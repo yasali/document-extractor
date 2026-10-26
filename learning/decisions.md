@@ -1367,3 +1367,7 @@ historical experiments. After model-ID copying failures, change the new provider
 exact source text/page/occurrence and let host code locate original spans. Keep ambiguous
 currency and semantic row defects visible; do not repair them from rule answers or labels.
 User defers review/merge into main.
+
+2026-10-26 T051: Requalify the live profile against the actually installed runtime instead of
+removing the exact version guard. Preserve the failed attempt and retry as a new configuration-
+bound attempt on the same document. A runtime repair does not establish semantic accuracy.
