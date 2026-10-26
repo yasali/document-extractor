@@ -10,6 +10,10 @@ workbench: extracted fields are proposals, not approved records.
 The [solution architecture](docs/architecture.md) explains the problem, processing flow,
 components, experimental local LLM path, evidence guarantees and current limitations.
 
+The reusable [clear architecture diagrams skill](.agents/skills/clear-architecture-diagrams/SKILL.md)
+is included in this repository. Ask Codex: `Use $clear-architecture-diagrams to explain this project.`
+Copy its folder into another project's `.agents/skills/` to reuse the same diagram style there.
+
 ## Current evidence
 
 The reviewed native/OCR rules matched the unchanged labels on **80/80 development documents** and
