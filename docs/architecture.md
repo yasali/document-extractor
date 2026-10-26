@@ -57,31 +57,7 @@ entry points and readiness:
 The earlier T048 Telenor result used the separate rules launcher. The current T051 retry
 `9927f1c0-abf3-4842-aa11-8a18a1444b98` used Qwen after native reading of both pages.
 
-```mermaid
-flowchart TD
-    UI["Browser UI<br/>Upload one invoice or quotation"] --> API["FastAPI / Workbench<br/>Check file and limits; retain original; start attempt"]
-    API --> TYPE{"Input format?"}
-    TYPE -->|PDF| PDF["PDF reader and renderer<br/>pdfplumber: embedded words + positions<br/>PDFium: page image"]
-    TYPE -->|PNG or JPEG| IMAGE["Pillow<br/>Decode image and retain page geometry"]
-    PDF --> ROUTE{"For this page:<br/>is embedded text usable?<br/>Enough readable words + valid positions"}
-    ROUTE -->|"Yes: use native text; skip PaddleOCR"| OBS["Common page observations<br/>Text + page identity + source locations<br/>Native and OCR pages can be combined"]
-    ROUTE -->|"No: send rendered page image"| OCR["Local PaddleOCR<br/>Recognize text from pixels<br/>Return text + polygons; host maps locations"]
-    IMAGE --> OCR
-    OCR -->|Recognized text and locations| OBS
-    PDF -.->|Rendered page image| PREVIEW["Source preview<br/>Original page image and host-owned highlights"]
-    IMAGE -.->|Page image| PREVIEW
-    OBS --> PREP["Host prompt preparation<br/>Arrange text in page/line order<br/>Local tokenizer checks full-input budget"]
-    PREP -->|"All pages as text, instructions and JSON schema"| LLM["Ollama + local Qwen LLM<br/>Classify document; select fields and rows<br/>Return statuses + exact source quotes"]
-    LLM --> CHECK["Host evidence and normalization checks<br/>Match quotes to source page and location<br/>Parse supported dates, amounts and currency"]
-    CHECK -->|Accepted proposal; uncertainty retained| RESULT["Browser result<br/>Proposed fields + rows + findings<br/>Click a source to highlight the original"]
-    PREVIEW -.->|Page display and highlight geometry| RESULT
-    API -.->|Pipeline retains original, attempts and diagnostics| STORE[("Local persistence<br/>SQLite journal + artifact files<br/>Pages, requests, responses, calls and proposals")]
-    CHECK -.->|Verified publication| STORE
-    OCR -->|Failure or unavailable OCR| FAIL["Visible failed attempt<br/>Retain diagnostics; no complete proposal<br/>No automatic rules fallback"]
-    PREP -->|Input exceeds budget| FAIL
-    LLM -->|Identity, timeout or response failure| FAIL
-    CHECK -->|Invalid source quotes or candidate shape| FAIL
-```
+![Local LLM extraction: native text or PaddleOCR](diagrams/llm-extraction-flow.svg)
 
 The routing decision runs **per page**, before semantic field extraction. “Yes” means usable
 embedded text, so PaddleOCR is skipped for that page. It does not mean all invoice fields were
@@ -90,12 +66,15 @@ preparation and OCR. A mixed PDF can take both branches on different pages, whic
 before one document-level LLM call. Qwen receives ordered text, not page images or coordinates.
 PDFium still creates the PDF preview even when no OCR runs.
 
-Solid arrows show processing/data paths; dotted arrows show preview/persistence connections.
+Straight arrows show the main processing path. Persistence and failure details remain in the
+component reference and later sections, outside this simplified diagram.
 The current heuristic checks text counts, printable content, corruption and valid positions;
 see [the component guide and situation table](llm-extraction.md) for thresholds and exact roles.
 This is document extraction, not conversational Q&A. Original uploads/attempts and bounded
 model requests/responses remain local and inspectable; the diagram is not an accuracy verdict.
-Editable diagram source: [llm-extraction-flow.mmd](diagrams/llm-extraction-flow.mmd).
+[Open the full-size diagram](diagrams/llm-extraction-flow.svg) ·
+[Mermaid source](diagrams/llm-extraction-flow.mmd) ·
+[Rebuild the fixed layout](diagrams/render_llm_flow.py).
 
 
 ## 3. Main components and responsibilities

@@ -4,34 +4,13 @@ Implemented on `codex/llm-extraction` for later review and merge. This path uses
 local Qwen model to select invoice/quotation fields and rows. No invoice-layout rules mapper
 is called, and no rules fallback substitutes a result when the model fails.
 
-```mermaid
-flowchart TD
-    UI["Browser UI<br/>Upload one invoice or quotation"] --> API["FastAPI / Workbench<br/>Check file and limits; retain original; start attempt"]
-    API --> TYPE{"Input format?"}
-    TYPE -->|PDF| PDF["PDF reader and renderer<br/>pdfplumber: embedded words + positions<br/>PDFium: page image"]
-    TYPE -->|PNG or JPEG| IMAGE["Pillow<br/>Decode image and retain page geometry"]
-    PDF --> ROUTE{"For this page:<br/>is embedded text usable?<br/>Enough readable words + valid positions"}
-    ROUTE -->|"Yes: use native text; skip PaddleOCR"| OBS["Common page observations<br/>Text + page identity + source locations<br/>Native and OCR pages can be combined"]
-    ROUTE -->|"No: send rendered page image"| OCR["Local PaddleOCR<br/>Recognize text from pixels<br/>Return text + polygons; host maps locations"]
-    IMAGE --> OCR
-    OCR -->|Recognized text and locations| OBS
-    PDF -.->|Rendered page image| PREVIEW["Source preview<br/>Original page image and host-owned highlights"]
-    IMAGE -.->|Page image| PREVIEW
-    OBS --> PREP["Host prompt preparation<br/>Arrange text in page/line order<br/>Local tokenizer checks full-input budget"]
-    PREP -->|"All pages as text, instructions and JSON schema"| LLM["Ollama + local Qwen LLM<br/>Classify document; select fields and rows<br/>Return statuses + exact source quotes"]
-    LLM --> CHECK["Host evidence and normalization checks<br/>Match quotes to source page and location<br/>Parse supported dates, amounts and currency"]
-    CHECK -->|Accepted proposal; uncertainty retained| RESULT["Browser result<br/>Proposed fields + rows + findings<br/>Click a source to highlight the original"]
-    PREVIEW -.->|Page display and highlight geometry| RESULT
-    API -.->|Pipeline retains original, attempts and diagnostics| STORE[("Local persistence<br/>SQLite journal + artifact files<br/>Pages, requests, responses, calls and proposals")]
-    CHECK -.->|Verified publication| STORE
-    OCR -->|Failure or unavailable OCR| FAIL["Visible failed attempt<br/>Retain diagnostics; no complete proposal<br/>No automatic rules fallback"]
-    PREP -->|Input exceeds budget| FAIL
-    LLM -->|Identity, timeout or response failure| FAIL
-    CHECK -->|Invalid source quotes or candidate shape| FAIL
-```
+![Local LLM extraction: native text or PaddleOCR](diagrams/llm-extraction-flow.svg)
 
-Diagram source: [llm-extraction-flow.mmd](diagrams/llm-extraction-flow.mmd).
-Solid arrows show processing/data paths; dotted arrows show preview and persistence connections.
+[Open the full-size diagram](diagrams/llm-extraction-flow.svg) ·
+[Mermaid source](diagrams/llm-extraction-flow.mmd) ·
+[Rebuild the fixed layout](diagrams/render_llm_flow.py).
+Straight arrows show the main processing path. PDFium also renders the PDF preview when OCR is skipped.
+Persistence and failure details are described below, outside this simplified diagram.
 The observation loop processes every page before one document-level LLM request. The diagram
 describes the explicit LLM launcher on8766, not the separate rules launcher.
 

@@ -1000,3 +1000,7 @@ T052 explanation: native extraction reads embedded PDF text/positions with pdfpl
 still renders the preview. Only pages failing native usability go to PaddleOCR. PNG/JPEG use
 Pillow then OCR; mixed PDFs combine both methods. Qwen receives ordered text, selects fields
 and quotes, and host checks locate evidence. A routing pass is not proof of field correctness.
+
+T052 diagram revision: user found the in-chat flow easier to follow. Documentation now embeds
+a shared SVG with fixed box positions and right-angle connectors; storage/failure details stay
+in prose. Clarity of the diagram does not establish independent learner mastery.
