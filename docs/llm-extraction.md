@@ -5,12 +5,61 @@ local Qwen model to select invoice/quotation fields and rows. No invoice-layout 
 is called, and no rules fallback substitutes a result when the model fails.
 
 ```mermaid
-flowchart LR
-    UI["Upload PDF or image"] --> READ["Read every page<br/>Native text or reviewed PaddleOCR"]
-    READ --> LLM["Local Qwen through Ollama<br/>Classify and extract fields/rows"]
-    LLM --> CHECK["Host checks<br/>Exact source quotes and normalization"]
-    CHECK --> RESULT["UI proposal<br/>Fields, uncertainty and source highlights"]
+flowchart TD
+    UI["Browser UI<br/>Upload one invoice or quotation"] --> API["FastAPI / Workbench<br/>Check file and limits; retain original; start attempt"]
+    API --> TYPE{"Input format?"}
+    TYPE -->|PDF| PDF["PDF reader and renderer<br/>pdfplumber: embedded words + positions<br/>PDFium: page image"]
+    TYPE -->|PNG or JPEG| IMAGE["Pillow<br/>Decode image and retain page geometry"]
+    PDF --> ROUTE{"For this page:<br/>is embedded text usable?<br/>Enough readable words + valid positions"}
+    ROUTE -->|"Yes: use native text; skip PaddleOCR"| OBS["Common page observations<br/>Text + page identity + source locations<br/>Native and OCR pages can be combined"]
+    ROUTE -->|"No: send rendered page image"| OCR["Local PaddleOCR<br/>Recognize text from pixels<br/>Return text + polygons; host maps locations"]
+    IMAGE --> OCR
+    OCR -->|Recognized text and locations| OBS
+    PDF -.->|Rendered page image| PREVIEW["Source preview<br/>Original page image and host-owned highlights"]
+    IMAGE -.->|Page image| PREVIEW
+    OBS --> PREP["Host prompt preparation<br/>Arrange text in page/line order<br/>Local tokenizer checks full-input budget"]
+    PREP -->|"All pages as text, instructions and JSON schema"| LLM["Ollama + local Qwen LLM<br/>Classify document; select fields and rows<br/>Return statuses + exact source quotes"]
+    LLM --> CHECK["Host evidence and normalization checks<br/>Match quotes to source page and location<br/>Parse supported dates, amounts and currency"]
+    CHECK -->|Accepted proposal; uncertainty retained| RESULT["Browser result<br/>Proposed fields + rows + findings<br/>Click a source to highlight the original"]
+    PREVIEW -.->|Page display and highlight geometry| RESULT
+    API -.->|Pipeline retains original, attempts and diagnostics| STORE[("Local persistence<br/>SQLite journal + artifact files<br/>Pages, requests, responses, calls and proposals")]
+    CHECK -.->|Verified publication| STORE
+    OCR -->|Failure or unavailable OCR| FAIL["Visible failed attempt<br/>Retain diagnostics; no complete proposal<br/>No automatic rules fallback"]
+    PREP -->|Input exceeds budget| FAIL
+    LLM -->|Identity, timeout or response failure| FAIL
+    CHECK -->|Invalid source quotes or candidate shape| FAIL
 ```
+
+Diagram source: [llm-extraction-flow.mmd](diagrams/llm-extraction-flow.mmd).
+Solid arrows show processing/data paths; dotted arrows show preview and persistence connections.
+The observation loop processes every page before one document-level LLM request. The diagram
+describes the explicit LLM launcher on8766, not the separate rules launcher.
+
+| Situation | Components used before the LLM |
+| --- | --- |
+| Digital PDF with usable embedded text | pdfplumber reads words/positions; PDFium renders preview; PaddleOCR is skipped |
+| Scanned PDF or unusable embedded text | PDFium renders the page; PaddleOCR recognizes the bitmap; host adapts its polygons |
+| PNG/JPEG | Pillow decodes the image; PaddleOCR recognizes it; host adapts its polygons |
+| Mixed PDF | Each page is routed separately; native and OCR observations enter the same document prompt |
+
+“Usable” is a routing heuristic, not an extraction-correctness verdict. The current observation
+profile requires at least20 non-whitespace characters, three words and98% printable characters,
+with valid boxes and no detected corrupt text. A page can pass these checks and still contain
+incorrect, incomplete or misleading text. The route does not check whether the LLM found every
+invoice field, and missing fields do not automatically trigger another OCR/model pass.
+
+For the actual Telenor retry `9927f1c0-abf3-4842-aa11-8a18a1444b98`, both pages took the **Yes**
+native branch. Qwen received ordered text from pdfplumber; PDFium supplied the preview. No
+PaddleOCR inference ran for that attempt. Qwen receives text rather than page images; source
+geometry remains host-owned. Valid quotes/shape permit a proposal, not approval or proof of
+semantic correctness. An unresolved currency can leave monetary fields ambiguous.
+
+Component-to-code mapping: `api.py` owns the browser service; `adapters/pdf.py` owns PDF/image
+observation; `routing.py` and `pipeline.py` select native/OCR per page; `adapters/ocr.py` owns
+PaddleOCR; `llm_pipeline.py` connects observation to the document model stage; `document_llm.py`
+prepares the prompt and anchors quotes using `evidence.py` and `normalization.py`;
+`adapters/ollama.py` owns local identity/transport/tokenization helpers. `storage.py` and
+`artifacts.py` retain records/files; `worker.py` enforces owned-process deadlines/cancellation.
 
 ## Run it
 

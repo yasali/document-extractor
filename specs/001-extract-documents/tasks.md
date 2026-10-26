@@ -759,3 +759,9 @@ The following is a verbatim snapshot of the approved [data-model.md](data-model.
   synthetic control completed with strict counts/identity checks, all source endpoints200 and
   47 artifact hashes verified. Old failure retained. Semantic shortcomings and branch review
   remain separate; no full Extract readiness claim.
+
+- [x] T052 Document current LLM component usage and conditional native/OCR flow, explicitly
+  requested by the user. Requirements, design/alternative, allowed/protected files, verification
+  and learning checkpoint: docs/evidence/extract/T052.md. Include named libraries, page-level
+  routing, preview path, text-only model input, checks/storage/failures and actual situations.
+  Documentation only; no application/runtime behavior change or merge.

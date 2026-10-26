@@ -1,11 +1,12 @@
 # Document Extractor: solution architecture
 
 **Snapshot:** 2026-10-25, application commit `0a120ec530c9abd909cef80361a12aea03a9cfe5`.
-**Branch update:** T050 adds an explicit live LLM browser path; see
+**Branch update (2026-10-26):** Sections 2–3 and the current diagram include the live LLM browser path; see
 [the current LLM component diagram and operating guide](llm-extraction.md). It automatically
 supplies native/OCR observations to Qwen and retains checked source quotes. The original rules
 launcher and historical experiments remain available. The sections below describe the earlier
-snapshot unless explicitly stated otherwise.
+snapshot unless explicitly stated otherwise. Section 6 preserves the earlier frozen-unit model experiment;
+the current live-model input/output flow is explained in the linked guide and section 2.
 
 This describes the implemented local Extract workbench, its experimental LLM path, and the
 remaining gaps. It is an architecture explanation, not a release or accuracy certification.
@@ -48,29 +49,53 @@ entry points and readiness:
 | --- | --- | --- | --- |
 | Legacy native rules | Native PDF text and original deterministic grammar | Ordinary CLI/API service default | Preserved baseline; narrower than the browser launcher |
 | Stacked/robust native rules | Native text with versioned layout association rules | Explicit `stacked-v1` or `stacked-v2` selection | Supports additional stacked layouts |
-| Audited robust native/OCR rules | Per-page native text or reviewed local PaddleOCR, then robust rules | `start-local-ui.sh` selects `stacked-v2` and an explicit audit/review | Current practical browser path |
-| LLM mapping | Frozen saved observations and host-declared units, mapped by a local Ollama model | Explicit library/development tooling | Experimental; not a public UI option or automatic fallback |
+| Audited robust native/OCR rules | Per-page native text or reviewed local PaddleOCR, then robust rules | `start-local-ui.sh` selects `stacked-v2` and an explicit audit/review | Separate rules browser on8765 |
+| Historical LLM experiment | Frozen saved observations and host-declared units, mapped by a local Ollama model | Explicit library/development tooling | Preserved experiment, separate from the live UI |
+| Current live LLM | Per-page native/OCR observations; Qwen selects fields/rows; host anchors quotes | `start-llm-ui.sh` / `--extractor llm` | Browser on8766; no rules mapper or rules fallback |
 
-**The working Telenor invoice result uses rules, not an LLM.** OCR is itself machine learning,
-but recognizing page text with PaddleOCR is a different operation from asking a language model
-to assign invoice fields. A rules failure in the browser does not trigger Ollama.
+**Current LLM component and conditional data flow (T050/T051):** this is the browser on8766.
+The earlier T048 Telenor result used the separate rules launcher. The current T051 retry
+`9927f1c0-abf3-4842-aa11-8a18a1444b98` used Qwen after native reading of both pages.
 
 ```mermaid
-flowchart LR
-    UI["Browser UI<br/>Upload invoice or quotation"] --> API["Python API<br/>Manage processing"]
-    API --> TEXT["Text reader<br/>Native PDF text or PaddleOCR"]
-    TEXT --> MAP["Field mapper<br/>Deterministic rules"]
-    MAP --> CHECK["Evidence checks<br/>Normalize source values"]
-    CHECK --> RESULT["Browser result<br/>Fields and source highlights"]
-    API --- STORE[("Local storage<br/>SQLite and artifact files")]
+flowchart TD
+    UI["Browser UI<br/>Upload one invoice or quotation"] --> API["FastAPI / Workbench<br/>Check file and limits; retain original; start attempt"]
+    API --> TYPE{"Input format?"}
+    TYPE -->|PDF| PDF["PDF reader and renderer<br/>pdfplumber: embedded words + positions<br/>PDFium: page image"]
+    TYPE -->|PNG or JPEG| IMAGE["Pillow<br/>Decode image and retain page geometry"]
+    PDF --> ROUTE{"For this page:<br/>is embedded text usable?<br/>Enough readable words + valid positions"}
+    ROUTE -->|"Yes: use native text; skip PaddleOCR"| OBS["Common page observations<br/>Text + page identity + source locations<br/>Native and OCR pages can be combined"]
+    ROUTE -->|"No: send rendered page image"| OCR["Local PaddleOCR<br/>Recognize text from pixels<br/>Return text + polygons; host maps locations"]
+    IMAGE --> OCR
+    OCR -->|Recognized text and locations| OBS
+    PDF -.->|Rendered page image| PREVIEW["Source preview<br/>Original page image and host-owned highlights"]
+    IMAGE -.->|Page image| PREVIEW
+    OBS --> PREP["Host prompt preparation<br/>Arrange text in page/line order<br/>Local tokenizer checks full-input budget"]
+    PREP -->|"All pages as text, instructions and JSON schema"| LLM["Ollama + local Qwen LLM<br/>Classify document; select fields and rows<br/>Return statuses + exact source quotes"]
+    LLM --> CHECK["Host evidence and normalization checks<br/>Match quotes to source page and location<br/>Parse supported dates, amounts and currency"]
+    CHECK -->|Accepted proposal; uncertainty retained| RESULT["Browser result<br/>Proposed fields + rows + findings<br/>Click a source to highlight the original"]
+    PREVIEW -.->|Page display and highlight geometry| RESULT
+    API -.->|Pipeline retains original, attempts and diagnostics| STORE[("Local persistence<br/>SQLite journal + artifact files<br/>Pages, requests, responses, calls and proposals")]
+    CHECK -.->|Verified publication| STORE
+    OCR -->|Failure or unavailable OCR| FAIL["Visible failed attempt<br/>Retain diagnostics; no complete proposal<br/>No automatic rules fallback"]
+    PREP -->|Input exceeds budget| FAIL
+    LLM -->|Identity, timeout or response failure| FAIL
+    CHECK -->|Invalid source quotes or candidate shape| FAIL
 ```
 
-Read left to right: upload a document, read its text, assign fields, check the source references,
-and display the proposal. Local storage retains the original, attempts and results. This is a
-document extraction flow; it does not accept a conversational query.
+The routing decision runs **per page**, before semantic field extraction. “Yes” means usable
+embedded text, so PaddleOCR is skipped for that page. It does not mean all invoice fields were
+correctly found. “No” uses the rendered bitmap for OCR; a PNG/JPEG goes directly through image
+preparation and OCR. A mixed PDF can take both branches on different pages, which are combined
+before one document-level LLM call. Qwen receives ordered text, not page images or coordinates.
+PDFium still creates the PDF preview even when no OCR runs.
 
-**AI in this flow:** PaddleOCR recognizes text when a page needs OCR. The Qwen/Ollama language
-model is a separate experiment described in section 6; the browser does not call it.
+Solid arrows show processing/data paths; dotted arrows show preview/persistence connections.
+The current heuristic checks text counts, printable content, corruption and valid positions;
+see [the component guide and situation table](llm-extraction.md) for thresholds and exact roles.
+This is document extraction, not conversational Q&A. Original uploads/attempts and bounded
+model requests/responses remain local and inspectable; the diagram is not an accuracy verdict.
+Editable diagram source: [llm-extraction-flow.mmd](diagrams/llm-extraction-flow.mmd).
 
 
 ## 3. Main components and responsibilities
@@ -89,7 +114,9 @@ Source paths below are relative to `src/extraction_workbench/`.
 | `adapters/ocr.py` | Explicit local PaddleOCR configuration, asset/version checks, CPU inference, bounded helper execution and geometric alignment |
 | `routing.py` | Native-text usability decision per page and adaptation of OCR captures into common observation records |
 | `mapping.py` | Business-document boundary, versioned rules, source coverage, row continuation, Swedish invoice rules, model-unit freezing and model-result merge |
-| `pipeline.py` | Attempt lifecycle, selected observation/mapping policy, publication and explicit experimental `ModelMappingStage` |
+| `pipeline.py` | Shared attempt lifecycle, native/OCR observation, publication and historical experimental `ModelMappingStage` |
+| `llm_pipeline.py` | Current live LLM pipeline: reviewed native/OCR observation, one document unit, retained request/call, exact identity checks and publication |
+| `document_llm.py`, `prompts/document-v1.jinja` | Current live model input preparation, complete text budgeting, constrained generation, page/text/occurrence quotes and host anchoring |
 | `worker.py` | Owned child processes, processing ownership lock, finite transport, cancellation, timeout and worker receipts |
 | `evidence.py` | Source membership, exact text spans and canonical geometry resolution |
 | `normalization.py` | Explicit numeric/date/currency conversion with provenance; preserves printed source meaning |
@@ -146,7 +173,15 @@ The audit gate binds OCR mapping to a reviewed collection, separate review decis
 configuration/environment identities. A stale or missing review fails rather than enabling OCR
 silently. This is evidence qualification for the recorded setup, not a statistical accuracy proof.
 
-### 4.4 Rules identify the business document and fields
+### 4.4 Field mapping depends on the explicitly selected path
+
+**Live LLM browser on8766:** `document_llm.py` arranges complete native/OCR observations into
+page-ordered text lines and a schema-constrained prompt. Local Qwen classifies the document and
+selects header roles, rows and exact source quotes. Host code finds the quoted text in original
+regions and normalizes supported values. This path does not call the rules mapper; the detailed
+current flow is in section 2 and [the LLM guide](llm-extraction.md).
+
+**Separate rules browser on8765 and explicit rules modes:**
 
 Boundary rules distinguish one invoice/quotation across pages from a bundle containing different
 documents. Repeated headings and consistent identifiers can belong to one document; conflicting
@@ -216,7 +251,13 @@ it to the wrong field. PaddleOCR may return a line polygon around `TOTAL USD 246
 text span may select `246.80` while its available spatial evidence remains the entire line.
 The UI should not invent digit-level boxes when the provider supplied line-level geometry.
 
-## 6. AI/LLM architecture in detail
+## 6. Historical frozen-unit LLM experiment
+
+Sections 6.1–6.7 preserve the earlier experiment, including its manual unit declarations,
+prompt revisions and0.40.3 runtime pin. They do not describe the current browser pipeline.
+For current automatic document preparation, quote anchoring and limits see section 2 and
+[Local LLM extraction](llm-extraction.md). The current live profile was qualified against
+Ollama0.40.11 in T051; the historical profile remains unchanged.
 
 ### 6.1 Why a language model exists here
 

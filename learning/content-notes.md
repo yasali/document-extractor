@@ -995,3 +995,8 @@ proposal can still include a summary as a row. No independent learner explanatio
 T051 teaching note: Diagnose the exact document and attempt first. An identity rejection before
 generation produces no model-extracted fields; it is different from a completed proposal with
 missing or ambiguous values. Runtime updates need explicit compatibility qualification.
+
+T052 explanation: native extraction reads embedded PDF text/positions with pdfplumber; PDFium
+still renders the preview. Only pages failing native usability go to PaddleOCR. PNG/JPEG use
+Pillow then OCR; mixed PDFs combine both methods. Qwen receives ordered text, selects fields
+and quotes, and host checks locate evidence. A routing pass is not proof of field correctness.

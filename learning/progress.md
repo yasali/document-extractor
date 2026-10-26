@@ -1962,3 +1962,10 @@ remain separate. Mentor checks/qualification are delegated; user review/merge st
 Verification:135 focused tests and static checks pass. Actual invoice retry and seven-field/one-row
 synthetic control complete with matching token counts,59 source endpoints200 and47 artifact hashes
 verified. Original failure preserved; mentor review complete within the runtime-repair scope.
+
+## 2026-10-26 — T052 component flow explanation
+
+User requested named components and conditional routing arrows. Updated current architecture
+and LLM guide with pdfplumber/PDFium/Pillow, per-page native/OCR decision, text-only Qwen input,
+host checks, preview/persistence and failures. Historical manual-unit experiment is labelled.
+Documentation checked against code; no new inference or independent learner mastery claim.
